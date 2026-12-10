@@ -42,7 +42,13 @@ def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
     assert ontology.version == "0.1"
     assert "cash_and_equivalents" in ontology.nodes
-    assert ontology.result_node_ids() == ["cash_conversion", "short_term_debt", "usable_cash"]
+    assert ontology.result_node_ids() == [
+        "cash_conversion",
+        "cash_reconciliation_gap",
+        "free_cash_flow",
+        "short_term_debt",
+        "usable_cash",
+    ]
 
 
 def test_alias_index():

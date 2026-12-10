@@ -25,7 +25,7 @@ def test_standard_relations():
     assert checks["short_term_debt"].value == 450_000_000
     assert checks["cash_conversion"].value == 1.25
     assert checks["usable_cash_guard"].status == "matched"
-    assert checks["profit_scope_guard"].status == "matched"
+    assert checks["profit_identity"].status == "matched"
     assert derived["usable_cash@2024-12-31@consolidated@CNY"] == 900_000_000
 
 

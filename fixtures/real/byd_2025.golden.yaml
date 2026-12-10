@@ -13,6 +13,14 @@ expected:
   - {node: revenue, value: 803964958000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
   - {node: net_profit_attributable, value: 32619022000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
   - {node: net_profit_total, value: 33760758000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
+  - {node: minority_interest, value: 1141736000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
   - {node: operating_cash_flow, value: 59135544000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 131}
   - {node: capex, value: 156807853000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 131}
-traps: [S003]
+  - {node: investing_cash_flow, value: -197463109000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 131}
+  - {node: debt_repaid, value: 69220472000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+  - {node: financing_cash_flow, value: 104613870000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+  - {node: fx_effect, value: -147650000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+  - {node: net_change_in_cash, value: -33861345000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+  - {node: beginning_cash, value: 102256542000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+  - {node: ending_cash, value: 68395197000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 132}
+traps: [S003, S011, S013, S015]

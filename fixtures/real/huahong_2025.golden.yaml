@@ -1,0 +1,24 @@
+name: huahong_2025
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: 35274327533.80, currency: CNY, period: "2025-12-31", scope: consolidated, page: 90}
+  - {node: notes_and_accounts_receivable, value: 1664562745.84, currency: CNY, period: "2025-12-31", scope: consolidated, page: 90}
+  - {node: other_receivables, value: 103038465.14, currency: CNY, period: "2025-12-31", scope: consolidated, page: 90}
+  - {node: inventories, value: 5341037484.06, currency: CNY, period: "2025-12-31", scope: consolidated, page: 90}
+  - {node: notes_and_accounts_payable, value: 2345223732.67, currency: CNY, period: "2025-12-31", scope: consolidated, page: 91}
+  - {node: non_current_liab_due_1y, value: 2860555161.48, currency: CNY, period: "2025-12-31", scope: consolidated, page: 91}
+  - {node: long_term_borrowings, value: 19589939159.44, currency: CNY, period: "2025-12-31", scope: consolidated, page: 91}
+  - {node: revenue, value: 17291450660.78, currency: CNY, period: "2025-12-31", scope: consolidated, page: 93}
+  - {node: net_profit_total, value: -807142983.69, currency: CNY, period: "2025-12-31", scope: consolidated, page: 93}
+  - {node: net_profit_attributable, value: 376611422.56, currency: CNY, period: "2025-12-31", scope: consolidated, page: 94}
+  - {node: minority_interest, value: -1183754406.25, currency: CNY, period: "2025-12-31", scope: consolidated, page: 94}
+  - {node: operating_cash_flow, value: 5065421315.35, currency: CNY, period: "2025-12-31", scope: consolidated, page: 95}
+  - {node: capex, value: 12931401008.84, currency: CNY, period: "2025-12-31", scope: consolidated, page: 95}
+  - {node: debt_repaid, value: 7705441077.22, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: investing_cash_flow, value: -13074905326.34, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: financing_cash_flow, value: 10491411381.55, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: fx_effect, value: -138357130.15, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: net_change_in_cash, value: 2343570240.41, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: beginning_cash, value: 32054025962.34, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+  - {node: ending_cash, value: 34397596202.75, currency: CNY, period: "2025-12-31", scope: consolidated, page: 96}
+traps: [S003, S011, S013, S015]

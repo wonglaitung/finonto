@@ -12,7 +12,7 @@ def test_parse_standard_fixture():
     doc = load_document(FIXTURES / "standard_a.txt")
     assert doc.market == "A_SHARE"
     assert doc.flags == set()
-    assert len(doc.rows) == 16
+    assert len(doc.rows) == 17
     first = doc.rows[0]
     assert first.label == "货币资金"
     assert first.unit == 1000

@@ -15,6 +15,7 @@ expected:
   - {node: revenue, value: 2000000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
   - {node: net_profit_attributable, value: 220000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
   - {node: net_profit_total, value: 200000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: minority_interest, value: 0, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
   - {node: operating_cash_flow, value: 250000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
   - {node: capex, value: 120000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
 traps: [S004]

@@ -41,7 +41,7 @@ python -m finonto eval --write-baseline
 | `opencode.json` | 项目级权限、ruff 格式化、watcher 忽略、外部 raw 读取 |
 | `.opencode/commands/` | `/check`、`/eval`、`/baseline`、`/change` |
 | `.opencode/agents/` | `reviewer`（只读审检）、`evaluator`（只读评测分析） |
-| `.opencode/skills/` | `verify-finonto`、`extend-finonto` 两个工作流 |
+| `.opencode/skills/` | `verify-finonto`、`extend-finonto`、`analyze-new-report`（真实年报实测）三个工作流 |
 
 提交前统一跑 `python scripts/verify.py --determinism`（`Makefile` 提供 `make check` 等等价快捷方式）。夹具变更会使基线 `dataset_digest` 失效，必须显式重建基线，不得手改。
 
@@ -49,9 +49,9 @@ python -m finonto eval --write-baseline
 
 | 路径 | 作用 |
 |---|---|
-| `ontology/credit_core.yaml` | 16 个核心科目节点、A股/港股别名、5 条勾稽/约束关系 |
-| `soul/soul.yaml` | v0.4 规则库：S001~S009，条件 → 动作 → 兜底 |
-| `fixtures/` | 9 份带陷阱的合成样本 + 人工标注；`fixtures/real/` 为真实年报摘录样本 |
+| `ontology/credit_core.yaml` | 24 个科目节点（含现金流桥接科目）、A股/港股别名、14 条勾稽/约束关系 |
+| `soul/soul.yaml` | v0.5 规则库：S001~S016，含现金流质量与桥接核查，条件 → 动作 → 兜底 |
+| `fixtures/` | 9 份带陷阱的合成样本 + 人工标注；`fixtures/real/` 为 5 份真实年报摘录样本 |
 | `finonto/` | 解析、映射、勾稽、规则路由、评测、错题归因 |
 | `eval/` | 基线、门禁阈值、错题日志 |
 
@@ -60,7 +60,7 @@ python -m finonto eval --write-baseline
 1. **解析**：文本夹具或 PDF → 行项目（带页码、单位、币种、期间、口径、原文摘录）
 2. **映射**：科目名 → 本体节点；未命中的科目进入 `unmapped`，作为补本体依据
 3. **来源闸门**：缺 `source_page` 或 `quote` 的数值强制置空并记 `G001`
-4. **勾稽**：本体声明的公式与约束按「期间 × 口径 × 币种」求值，不跨币种合并
+4. **勾稽**：本体声明的公式与约束按「期间 × 口径 × 币种」求值，不跨币种合并；含自由现金流、现金桥、期末现金与货币资金口径差、净利润恒等式
 5. **规则路由**：只激活命中条件的 soul 规则，输出发现
 6. **评测**：抽取准确率、幻觉率、溯源可验证率、陷阱识别率、回归零退化
 

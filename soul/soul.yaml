@@ -1,4 +1,4 @@
-version: "0.4"
+version: "0.5"
 updated: "2026-12-10"
 description: 港股/A股财报核查规则库。每条规则必须可触发、可核对、可兜底。
 
@@ -39,15 +39,15 @@ rules:
       message: 短期刚性债务缺少一年内到期或租赁负债，原文有相关披露，须补齐后再评估偿债压力。
 
   - id: S004
-    title: 归母与全口径净利润混用
+    title: 归母与全口径净利润恒等式不成立
     market: [A_SHARE, HKEX]
     when:
       check_status:
-        profit_scope_guard: [discrepancy]
+        profit_identity: [discrepancy]
     do:
       action: flag
       severity: high
-      message: 归母净利润大于全口径净利润，可能把归母当全口径或少数股东损益处理错误。
+      message: 全口径净利润不等于归母净利润加少数股东损益，可能把归母当全口径或漏提少数股东损益。
 
   - id: S005
     title: 追溯调整未采用调整后口径
@@ -102,3 +102,80 @@ rules:
       action: flag
       severity: low
       message: 存在未映射到本体的科目，先判断是别名缺失还是新科目，再决定补本体而非加提示词。
+
+  - id: S010
+    title: 盈利与经营现金流方向背离
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        earnings_cash_alignment: [discrepancy]
+    do:
+      action: flag
+      severity: medium
+      message: 归母净利润与经营现金流方向相反，须核对盈利质量与回款口径，不可只看利润。
+
+  - id: S011
+    title: 自由现金流为负
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        fcf_quality: [discrepancy]
+    do:
+      action: flag
+      severity: info
+      message: 经营现金流为正但扣除资本开支后为负，须区分扩张性投入与现金创造能力不足。
+
+  - id: S012
+    title: 现金桥不平
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        cash_bridge: [discrepancy]
+    do:
+      action: flag
+      severity: high
+      message: 经营、投资、筹资与汇率影响之和不等于现金净变动，须回查现金流表列错位或漏行。
+
+  - id: S013
+    title: 期末现金与货币资金不符
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        cash_tie: [discrepancy]
+    do:
+      action: flag
+      severity: high
+      message: 资产负债表货币资金与现金流量表期末现金不一致，须用受限资金或口径差异解释，禁止直接替代。
+
+  - id: S014
+    title: 融资输血掩盖经营失血
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        financing_dependence: [discrepancy]
+    do:
+      action: flag
+      severity: high
+      message: 经营现金流为负而筹资现金流为正，须核查债务依赖与再融资风险。
+
+  - id: S015
+    title: 自由现金流不足以覆盖偿债
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        debt_service_coverage: [discrepancy]
+    do:
+      action: flag
+      severity: medium
+      message: 自由现金流低于当期偿还债务支付的现金，须结合到期分布评估再融资压力。
+
+  - id: S016
+    title: 投资/筹资现金流行缺失
+    market: [A_SHARE, HKEX]
+    when:
+      nodes_missing: [investing_cash_flow, financing_cash_flow]
+      text_mentions_any: [投资活动, 筹资活动]
+    do:
+      action: flag
+      severity: low
+      message: 原文提及投资或筹资活动但未提取到对应现金流净额，须回查续表或列头。

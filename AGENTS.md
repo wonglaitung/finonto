@@ -22,8 +22,8 @@ finonto/                 包：document → mapper → checks → rules → pipe
   pipeline.py            来源闸门 + 编排
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
-ontology/credit_core.yaml  16 个节点、A股/港股别名、5 条关系
-soul/soul.yaml             v0.3 规则库（S001~S009）
+ontology/credit_core.yaml  24 个节点（含现金流桥接）、A股/港股别名、14 条关系
+soul/soul.yaml             v0.5 规则库（S001~S016）
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）
 tests/                     pytest 回归
@@ -74,6 +74,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 - 通用：先读 `docs/ARCHITECTURE.md` 与相关模块，再改；改完跑 `python scripts/verify.py`。
 - 新增/修改本体节点、关系、规则、夹具：使用 `.opencode/skills/extend-finonto/SKILL.md` 的工作流。
 - 提交前验证与回退定位：使用 `.opencode/skills/verify-finonto/SKILL.md`。
+- 分析不在测试案例中的真实年报：使用 `.opencode/skills/analyze-new-report/SKILL.md`。
 - 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`。提交前直接跑 `python scripts/verify.py`。
 
 ### 必须同时更新的地方

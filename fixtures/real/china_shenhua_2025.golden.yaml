@@ -1,0 +1,18 @@
+name: china_shenhua_2025
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: 96772000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 147}
+  - {node: notes_and_accounts_receivable, value: 13225000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 147}
+  - {node: other_receivables, value: 2910000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 147}
+  - {node: inventories, value: 11850000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 147}
+  - {node: short_term_borrowings, value: 409000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: notes_and_accounts_payable, value: 41176000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: non_current_liab_due_1y, value: 9364000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: long_term_borrowings, value: 28268000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 150}
+  - {node: revenue, value: 294916000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 155}
+  - {node: net_profit_total, value: 62783000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 155}
+  - {node: net_profit_attributable, value: 52849000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 156}
+  - {node: minority_interest, value: 9934000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 156}
+  - {node: operating_cash_flow, value: 75059000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 160}
+  - {node: capex, value: 48398000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 161}
+traps: [S003]

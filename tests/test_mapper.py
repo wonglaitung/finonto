@@ -12,7 +12,7 @@ ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
 def test_map_standard():
     doc = load_document(FIXTURES / "standard_a.txt")
     result = map_rows(doc, ONTOLOGY)
-    assert len(result.nodes) == 16
+    assert len(result.nodes) == 17
     assert result.unmapped == []
     cash = result.nodes["cash_and_equivalents"][0]
     assert cash.value_base == 1_000_000_000
