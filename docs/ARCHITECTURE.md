@@ -8,34 +8,17 @@
 
 ## 模块图
 
-```text
-                    ┌──────────────┐
-  .txt / .pdf ────▶ │ document.py  │ RawRow[]
-                    └──────┬───────┘
-                           ▼
-                    ┌──────────────┐
-                    │  mapper.py   │ NodeValue[] + unmapped + conflicts
-                    └──────┬───────┘
-                           ▼
-                    ┌──────────────┐
-                    │  pipeline    │ G001 source guard
-                    └──────┬───────┘
-              ┌────────────┴────────────┐
-              ▼                         ▼
-       ┌──────────────┐          ┌──────────────┐
-       │  checks.py   │          │   rules.py   │
-       │ 公式/约束     │          │ soul 路由     │
-       └──────┬───────┘          └──────┬───────┘
-              └────────────┬────────────┘
-                           ▼
-                    ┌──────────────┐
-                    │    Report    │
-                    └──────┬───────┘
-              ┌────────────┴────────────┐
-              ▼                         ▼
-       ┌──────────────┐          ┌──────────────┐
-       │ evaluation.py│          │attribution.py│
-       └──────────────┘          └──────────────┘
+```mermaid
+flowchart TD
+    SRC[".txt / .pdf"] --> DOC["document.py<br/>RawRow[]"]
+    DOC --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
+    MAP --> PIPE["pipeline<br/>G001 source guard"]
+    PIPE --> CHK["checks.py<br/>公式 / 约束"]
+    PIPE --> RULE["rules.py<br/>soul 路由"]
+    CHK --> REPORT["Report"]
+    RULE --> REPORT
+    REPORT --> EVAL["evaluation.py"]
+    REPORT --> ATTR["attribution.py"]
 ```
 
 `ontology.py` 是配置加载与校验层，不持有运行时状态；`models.py` 是跨模块契约；`expr.py` 是安全表达式求值器。
@@ -148,6 +131,20 @@ relations:
 
 `pipeline._source_guard` 是硬底线：缺 `page` 或 `quote` 的 `NodeValue` 直接移除，并产生 `G001`（critical）。之后勾稽和规则看到的都是“该节点缺失”，从机制上杜绝无依据数值进入结论。
 
+## 抄录与运行时边界
+
+评测里的数字由人工或 AI 从 `dump-pdf` 导出的文本中**抄录**成夹具：逐行决定科目、列、单位、期间、口径，并写下 `@page` 和原文行。PDF 正则适配器只做 best-effort 试跑，不保证列对齐，也不进评测基线。
+
+运行时链路**不接 LLM 自动映射**，理由是：
+
+- 名称相近但口径不同（租赁负债流动/非流动、银行借款短期/长期）容易被映射到错节点，污染后续公式与规则；
+- LLM 可能顺带给出数字，绕过 page/quote 来源闸门；
+- 输出不确定，会破坏 `PYTHONHASHSEED` 确定性与基线回归；
+- 临时猜测会掩盖本体别名缺口；正确做法是把映射沉淀为 `aliases` 并加测试；
+- MVP 要求离线可测，不依赖凭证和网络。
+
+允许 AI 在**制作夹具**时辅助把科目名对到本体节点，但结果必须落成 `ontology/credit_core.yaml` 的别名（冲突在加载时硬失败），数值仍然只来自原文。
+
 ## 评测层
 
 每个夹具对应一个 golden：
@@ -193,7 +190,7 @@ traps: [S001]
 
 - **新市场**：在 `markets` 与每个节点的 `aliases` 加键；更新测试。
 - **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不要在 checks 里硬编码。
-- **LLM 映射**：替换 `mapper.map_rows` 的匹配步骤，但输出仍必须是 `NodeValue`，并强制 page/quote；LLM 不得直接产出最终数值。
+- **LLM 映射**：目前未启用（见「抄录与运行时边界」）；若启用，仅替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue`，并强制 page/quote；LLM 不得直接产出最终数值。
 - **真实年报**：用 `dump-pdf` 导出页面文本，人工/脚本整理成夹具后再进入评测；不要用真实 PDF 的直接解析结果当 golden。
 
 ## 失败模式速查
