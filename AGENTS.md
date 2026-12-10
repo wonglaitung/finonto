@@ -75,6 +75,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 - 新增/修改本体节点、关系、规则、夹具：使用 `.opencode/skills/extend-finonto/SKILL.md` 的工作流。
 - 提交前验证与回退定位：使用 `.opencode/skills/verify-finonto/SKILL.md`。
 - 分析不在测试案例中的真实年报：使用 `.opencode/skills/analyze-new-report/SKILL.md`。
+- 错题回流：新报告暴露的别名缺口补本体、新陷阱补 soul 规则并升版本，报告本身变成 `fixtures/real/` 夹具；详见 `docs/ARCHITECTURE.md`「闭环迭代」。
 - 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`。提交前直接跑 `python scripts/verify.py`。
 
 ### 必须同时更新的地方

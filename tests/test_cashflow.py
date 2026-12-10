@@ -56,6 +56,21 @@ def test_huahong_minority_loss_does_not_fire_scope_rule():
     assert {"S011", "S013", "S015"} <= fired
 
 
+def test_cnooc_fx_presentation_makes_bridge_discrepancy():
+    report = analyze(load_document(REAL / "cnooc_2025.txt"), ONTOLOGY, SOUL)
+    checks = _check_map(report.checks)
+    assert checks["cash_bridge"].status == "discrepancy"
+    assert "S012" in {finding.rule_id for finding in report.findings}
+
+
+def test_china_telecom_short_term_debt_is_complete():
+    report = analyze(load_document(REAL / "china_telecom_2025.txt"), ONTOLOGY, SOUL)
+    checks = _check_map(report.checks)
+    assert checks["short_term_debt"].status == "computed"
+    assert checks["cash_bridge"].status == "discrepancy"
+    assert "S012" in {finding.rule_id for finding in report.findings}
+
+
 def test_cash_bridge_mismatch_is_discrepancy():
     nodes = {
         "operating_cash_flow": [_value("operating_cash_flow", 100)],

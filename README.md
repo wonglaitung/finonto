@@ -1,12 +1,50 @@
 # FinOnto（财析本体）
 
-用于验证「财务本体 + 版本化规则库 + 抽取级评测」这套新想法的独立 MVP，不修改 `financial_analysis` 主项目。
+一句话：**把财报分析里靠人临场判断的部分，变成可版本化、可测试、可回退的资产；剩下的数值计算全部交给确定性代码。**
 
-核心命题：**确定性代码负责结构、单位与勾稽，LLM 只负责把千变万化的科目名映射进本体**。本体提供概念骨架，`soul.yaml` 提供可触发、可核对、可兜底的检查规则，评测集守住「不退化」。
+FinOnto 是独立 MVP，不修改 `financial_analysis` 主项目。
 
-`soul.md` 在这里落成机器可读的 `soul.yaml`：规则不是写给模型自觉遵守的散文，而是能被路由器精确匹配、被回归集验证的资产。
+## 1. 为什么做
 
-## 快速开始
+纯提示词方案有三个问题：换个公司换个说法就要重写提示词；数字没有强制证据；对错无法回归。
+
+FinOnto 的答案是把判断拆成三层资产：
+
+- **本体（ontology）**：定义「有哪些科目、叫什么名字、彼此什么关系」。
+- **规则库（soul）**：定义「哪些陷阱要查、命中后报什么」。
+- **夹具 + golden + 评测门禁**：定义「什么叫对」，并防止改坏老样本。
+
+运行时不接 LLM 自动映射。设计上 LLM 最多把科目名映射到本体节点，且必须带页码和原文；当前链路完全由代码执行。
+
+## 2. 三层资产
+
+| 层 | 回答什么 | 当前内容 | 怎么改 |
+|---|---|---|---|
+| `ontology/credit_core.yaml` | 这个概念是什么、和谁有关系 | 24 个节点、A/H 双市场别名、14 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败 |
+| `soul/soul.yaml` | 该查什么陷阱 | v0.5，S001~S016，条件 → 动作 | 升版本、补规则、配负例 |
+| `fixtures/` + `eval/` | 怎么算对 | 9 份合成夹具 + 7 份真实年报夹具，golden + baseline + gate | 加夹具/golden，显式重建基线 |
+
+## 3. 数据怎么走
+
+1. **抄录**：人工或 AI 从年报文本抄成夹具，每行带 `@page` 和原文行。
+2. **解析**：`document.py` → `RawRow`（单位、币种、期间、口径、原文）。
+3. **映射**：`mapper.py` 把科目名对到本体节点；没命中的进 `unmapped`。
+4. **闸门**：`pipeline.py` 丢弃缺 `page`/`quote` 的值，产生 `G001`。
+5. **计算**：`checks.py` 按 `(period, scope, currency)` 求公式与约束；`rules.py` 路由 soul 规则。
+6. **评测**：`evaluation.py` 对 golden 算分，`attribution.py` 把差异归因到补别名/补规则。
+
+数字一旦抄进夹具，后面全是确定性代码。
+
+## 4. 闭环：越用越强
+
+新报告出现没见过的科目名 → 不写提示词，直接给本体补别名或节点；
+出现新陷阱或旧规则误触发 → soul 升版本、补规则并配负例；
+这份报告本身 → 变成 `fixtures/real/` 夹具，进入评测集；
+跑门禁 → 新行为有测试，老样本不能退化。
+
+是**人/AI 在改资产，不是系统自己学会**。但资产可以 diff、可以回归、可以回退；换个公司换个说法，不用重写提示词。详见 `docs/ARCHITECTURE.md`「闭环迭代」。
+
+## 5. 快速开始
 
 ```bash
 cd /data/finonto
@@ -14,82 +52,45 @@ python -m pip install -r requirements-dev.txt
 
 python -m finonto run fixtures/hidden_risk.txt
 python -m finonto eval --baseline eval/baseline.json
+python -m finonto eval --fixtures fixtures/real --baseline ""
 python -m finonto attribute
-python scripts/verify.py --determinism   # ruff + format + mypy + pytest + eval + 确定性
+python scripts/verify.py --determinism
 ```
 
-真实 PDF 可先限量试跑（适配器为 best-effort）：
+真实 PDF 可先限量试跑（best-effort，不进评测基线）：
 
 ```bash
-python -m finonto run /path/to/report.pdf --market HKEX --period 2024-12-31 --pages 20
+python -m finonto dump-pdf /path/to/report.pdf --out /tmp/opencode/report.txt
+python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pages 20 --json
 ```
 
-首次建立基线：
-
-```bash
-python -m finonto eval --write-baseline
-```
-
-## AI 编码工作流
-
-仓库已按 opencode 项目级配置搭好：
+## 6. 试新报告 / 改资产
 
 | 入口 | 作用 |
 |---|---|
-| `AGENTS.md` | AI 必须遵守的项目规则、命令、不变量、变更清单 |
-| `docs/ARCHITECTURE.md` | 模块、数据流、语义、扩展点、失败模式 |
-| `opencode.json` | 项目级权限、ruff 格式化、watcher 忽略、外部 raw 读取 |
+| `.opencode/skills/analyze-new-report/` | 把不在测试案例中的年报抄成夹具、试跑、决定是否晋升为回归样本 |
+| `.opencode/skills/extend-finonto/` | 新增/修改本体节点、关系、规则、夹具的工作流 |
+| `.opencode/skills/verify-finonto/` | 验证、回退定位、解释门禁失败 |
 | `.opencode/commands/` | `/check`、`/eval`、`/baseline`、`/change` |
-| `.opencode/agents/` | `reviewer`（只读审检）、`evaluator`（只读评测分析） |
-| `.opencode/skills/` | `verify-finonto`、`extend-finonto`、`analyze-new-report`（真实年报实测）三个工作流 |
 
-提交前统一跑 `python scripts/verify.py --determinism`（`Makefile` 提供 `make check` 等等价快捷方式）。夹具变更会使基线 `dataset_digest` 失效，必须显式重建基线，不得手改。
+夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。
 
-## 组成
+## 7. 边界与门禁
 
-| 路径 | 作用 |
-|---|---|
-| `ontology/credit_core.yaml` | 24 个科目节点（含现金流桥接科目）、A股/港股别名、14 条勾稽/约束关系 |
-| `soul/soul.yaml` | v0.5 规则库：S001~S016，含现金流质量与桥接核查，条件 → 动作 → 兜底 |
-| `fixtures/` | 9 份带陷阱的合成样本 + 人工标注；`fixtures/real/` 为 5 份真实年报摘录样本 |
-| `finonto/` | 解析、映射、勾稽、规则路由、评测、错题归因 |
-| `eval/` | 基线、门禁阈值、错题日志 |
+- 数字必须由人/AI 从原文抄出，带页码和原文；缺一即被闸门丢弃。
+- 运行时不接 LLM 自动映射（口径易错、可能编数、破坏确定性、掩盖别名缺口、依赖凭证）。
+- 不做汇率换算，不同币种不合并勾稽。
+- 输出全部排序，不依赖当前日期、随机数或 `set` 迭代序。
 
-## 流水线
+`eval/gate.yaml` 默认门禁：抽取准确率 ≥ 92%、幻觉率 = 0、溯源率 ≥ 95%、陷阱识别率 ≥ 85%、回归率 ≤ 2%。
 
-1. **解析**：文本夹具或 PDF → 行项目（带页码、单位、币种、期间、口径、原文摘录）
-2. **映射**：科目名 → 本体节点；未命中的科目进入 `unmapped`，作为补本体依据
-3. **来源闸门**：缺 `source_page` 或 `quote` 的数值强制置空并记 `G001`
-4. **勾稽**：本体声明的公式与约束按「期间 × 口径 × 币种」求值，不跨币种合并；含自由现金流、现金桥、期末现金与货币资金口径差、净利润恒等式
-5. **规则路由**：只激活命中条件的 soul 规则，输出发现
-6. **评测**：抽取准确率、幻觉率、溯源可验证率、陷阱识别率、回归零退化
+## 8. 与主项目的关系
 
-## 量化指标
+主项目 `financial_analysis` 已有确定性提取、LLM 补齐、工作底稿与检索评测。FinOnto 只验证它尚未闭环的四块：
 
-`eval/gate.yaml` 默认门禁：
+1. 声明式本体关系，而非硬编码勾稽；
+2. soul 规则库的版本化与错题回流；
+3. 抽取级评测，而非仅检索问答；
+4. 受限资金、短期刚性债务与现金流桥接口径。
 
-- 抽取准确率 ≥ 92%（数值 + 币种 + 期间 + 口径）
-- 幻觉率 = 0（原文未披露必须为 null）
-- 溯源可验证率 ≥ 95%
-- 陷阱识别率 ≥ 85%
-- 回归率 ≤ 2%
-
-## 设计边界
-
-- 数字由人工或 AI 从年报文本抄成夹具，代码只做确定性的换算、映射、校验与评测；PDF 适配器是 best-effort，仅用于把真实年报转成夹具，不进评测基线。
-- 运行时不接 LLM 自动映射（口径易错、可能绕开来源闸门、破坏确定性、掩盖别名缺口、依赖凭证）；AI 只在制作夹具时辅助认科目名，结果必须落成别名并加测试。
-- 不做汇率换算；不同币种不合并勾稽。
-- `soul.yaml` 只沉淀跨版式陷阱与兜底动作，不写单个公司的流水账。
-- 科目别名冲突在加载本体时直接报错，避免静默串科目。
-- 输出全部排序，跨进程可复现；不使用 `date.today()` 之类时间依赖。
-
-## 与主项目的关系
-
-主项目 `financial_analysis` 已有确定性提取、LLM 补齐、工作底稿与检索评测。FinOnto 只验证主项目尚未闭环的四块：
-
-1. 声明式本体关系（而非硬编码勾稽）
-2. soul 规则库的版本化与错题回流
-3. 抽取级评测（而非仅检索问答）
-4. 受限资金与短期刚性债务口径
-
-验证通过后，再把结论反哺主项目；本仓库保持独立。
+验证通过后再反哺主项目；本仓库保持独立。

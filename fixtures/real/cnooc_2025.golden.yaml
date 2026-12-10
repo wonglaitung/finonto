@@ -1,0 +1,17 @@
+name: cnooc_2025
+market: HKEX
+expected:
+  - {node: inventories, value: 6090000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 82}
+  - {node: notes_and_accounts_receivable, value: 32971000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 82}
+  - {node: cash_and_equivalents, value: 78679000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 82}
+  - {node: lease_liabilities_current, value: 2046000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 82}
+  - {node: notes_and_accounts_payable, value: 59631000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 82}
+  - {node: operating_cash_flow, value: 209042000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: capex, value: 111555000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: investing_cash_flow, value: -125264000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: financing_cash_flow, value: -85983000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: net_change_in_cash, value: -2205000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: beginning_cash, value: 81284000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: fx_effect, value: -400000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+  - {node: ending_cash, value: 78679000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 85}
+traps: [S003, S012]

@@ -1,0 +1,24 @@
+name: china_telecom_2025
+market: HKEX
+expected:
+  - {node: inventories, value: 3431000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 148}
+  - {node: notes_and_accounts_receivable, value: 53146000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 148}
+  - {node: cash_and_equivalents, value: 61394000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 148}
+  - {node: short_term_borrowings, value: 2448000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: non_current_liab_due_1y, value: 1466000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: notes_and_accounts_payable, value: 149704000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: lease_liabilities_current, value: 14239000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: long_term_borrowings, value: 6109000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 149}
+  - {node: net_profit_attributable, value: 33185000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 151}
+  - {node: minority_interest, value: 38000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 151}
+  - {node: net_profit_total, value: 33223000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 151}
+  - {node: operating_cash_flow, value: 125069000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: capex, value: 73115000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: investing_cash_flow, value: -100288000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: financing_cash_flow, value: -45489000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: debt_repaid, value: 12888000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: net_change_in_cash, value: -20708000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: beginning_cash, value: 82207000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: fx_effect, value: -105000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+  - {node: ending_cash, value: 61394000000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 153}
+traps: [S012]

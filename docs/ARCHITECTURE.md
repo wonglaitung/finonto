@@ -1,60 +1,19 @@
-# FinOnto Architecture
+# FinOnto 架构与不变量
 
-## 目标与非目标
+## 0. 主线：把判断变成资产，让代码执行
 
-目标：验证一套可迁移的财报分析骨架——本体负责概念与关系，确定性代码负责数值与勾稽，规则库负责陷阱核查，评测集负责防退化。
+FinOnto 要验证一句话：**财报分析里容易出错、需要临场判断的部分，应该变成可版本化的资产；数值与勾稽必须交给确定性代码。**
 
-非目标：完整年报解析器、LLM 抽取平台、知识图谱存储、Web UI。这些属于主项目 `financial_analysis`。FinOnto 保持小、可测、可替换。
+- 目标：一套可迁移的骨架——本体管概念与关系，规则库管陷阱，夹具管事实，评测管防退化。
+- 非目标：完整年报解析器、LLM 抽取平台、知识图谱存储、Web UI（属于主项目 `financial_analysis`）。
 
-## 模块图
+整份文档沿一条线展开：**先定义资产（第 1 节）→ 再看代码如何执行资产（第 2 节）→ 守住不变量（第 3 节）→ 说明边界与闭环（第 4、5 节）→ 最后是怎么扩展和排错（第 6、7 节）。**
 
-```mermaid
-flowchart TD
-    SRC[".txt / .pdf"] --> DOC["document.py<br/>RawRow[]"]
-    DOC --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
-    MAP --> PIPE["pipeline<br/>G001 source guard"]
-    PIPE --> CHK["checks.py<br/>公式 / 约束"]
-    PIPE --> RULE["rules.py<br/>soul 路由"]
-    CHK --> REPORT["Report"]
-    RULE --> REPORT
-    REPORT --> EVAL["evaluation.py"]
-    REPORT --> ATTR["attribution.py"]
-```
+## 1. 资产层
 
-`ontology.py` 是配置加载与校验层，不持有运行时状态；`models.py` 是跨模块契约；`expr.py` 是安全表达式求值器。
+### 1.1 ontology：概念、别名、关系
 
-## 数据模型
-
-- `RawRow`：解析原样。`raw_values` 与 `periods` 等长；`unit` 是换算到基准单位的乘数；`quote` 是原文行。
-- `NodeValue`：`value_base = raw_value × unit`。保留原始 `unit`、`currency`、`period`、`scope`、`page`、`quote`、`restated`。
-- `Report`：`nodes`、`derived`、`checks`、`findings`、`unmapped`、`flags`。所有序列化均显式排序。
-
-基准单位：金额统一折算为「元」（CNY）或「港币元」（HKD）等**各自币种**的基准单位；不做汇率换算。
-
-## 解析层
-
-文本夹具指令：
-
-| 指令 | 作用 |
-|---|---|
-| `@market A_SHARE\|HKEX` | 选择别名空间 |
-| `@page N` | 页码（1 基），写入 `source_page` |
-| `@unit 千元\|百万元\|亿元\|'000\|1000` | 单位乘数 |
-| `@currency CNY\|HKD\|USD` | 币种 |
-| `@period 2024-12-31` | 单期 |
-| `@columns p1 p2` | 多期并列，行值数必须等于期数 |
-| `@scope consolidated\|parent` | 合并/母公司 |
-| `@restated` | 该块为调整后口径 |
-| `@flag cross_page` | 显式文档标记 |
-| `@strip_source` | 清空 quote，用于验证 G001 |
-
-自动标记：`restatement`、`cross_page`、`multi_period`、`unit_switch`、`scope_mix`、`ocr_noise`。
-
-PDF 适配器：pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 个数字」的行；页级单位声明优先。它是 best-effort，不保证列对齐；评测只用文本夹具。
-
-## 本体层
-
-形如：
+`ontology/credit_core.yaml` 回答「有哪些科目、叫什么名字、彼此什么关系」。当前 24 个节点、14 条关系。
 
 ```yaml
 nodes:
@@ -75,28 +34,18 @@ relations:
     severity: high
 ```
 
-校验规则：
+加载时校验：
 
-- 节点 id 唯一；每个市场都有别名；同一市场内别名唯一（归一化后比较）。
-- 关系表达式只允许数值、节点名、`+ - * /`、比较、`and/or/not`；禁止函数调用、属性访问、下标。
+- 节点 id 唯一；每个市场都有别名；同一市场内别名归一化后唯一，冲突即硬失败。
+- 表达式只允许数值、节点名、`+ - * /`、比较、`and/or/not`；禁止函数调用、属性访问、下标。
 - `formula` 必须有 `result_node`；派生节点不得与本体节点重名；引用符号必须存在。
-- 公式先于约束求值，因此约束可以引用 `usable_cash` 这类派生值。
+- 公式先于约束求值，约束因此可引用 `usable_cash`、`free_cash_flow` 等派生值。
 
-## 勾稽层
+`ontology.py` 只做配置加载与校验，不持有运行时状态。
 
-按 `(period, scope, currency)` 分组，每组构造 `{node_id: value_base}`：
+### 1.2 soul：可触发、可核对的规则
 
-1. 依 YAML 顺序求公式，结果写回组内环境并进入 `derived`。
-2. 依 YAML 顺序求约束。
-3. 任一依赖缺失 -> `missing_node`，列出缺失符号。
-4. 表达式错误（除零等）-> `error`。
-5. 约束为假 -> `discrepancy`。
-
-不同币种、不同口径、不同期间永不合并。没有分组时仍为每条关系产出一条 `missing_node`，保证报告可见。
-
-## 规则层
-
-`soul/soul.yaml` 每条规则：
+`soul/soul.yaml` 回答「该查什么陷阱、命中后报什么」。当前 v0.5，S001~S016。
 
 ```yaml
 - id: S001
@@ -112,40 +61,21 @@ relations:
     message: ...
 ```
 
-条件语义（全部 AND）：
+`when` 条件全部 AND：
 
-- `market`：文档市场属于列表。
-- `nodes_present`：列出的节点都有非空值。
-- `nodes_missing`：列出的节点都没有非空值。
-- `check_status`：每个 relation 至少有一条结果命中给定状态列表。
+- `market`：文档市场在列表内。
+- `nodes_present` / `nodes_missing`：节点有无非空值。
+- `check_status`：某 relation 至少有一条结果命中给定状态。
 - `text_mentions_any`：原文包含任一 token。
 - `doc_flags_all` / `doc_flags_any`：文档标记集合。
 - `unmapped_at_least`：未映射科目数下限。
-- `all_nodes_restated`：所有非空值是否都标记为调整后。
-- `nodes_with_scope`：节点的所有值都处于指定口径。
-- `any_missing_source`：是否存在缺 page/quote 的值（通常已被 G001 清理，用于防御性检查）。
+- `all_nodes_restated`：非空值是否全部标记为调整后。
+- `nodes_with_scope`：节点所有值是否都处于指定口径。
+- `any_missing_source`：是否存在缺 page/quote 的值（防御性检查）。
 
-当前只支持 `action: flag`。新增动作必须先定义可测试的语义，禁止引入“让模型自行判断”的隐式动作。
+只支持 `action: flag`。新增动作必须先定义可测试语义，禁止「让模型自行判断」的隐式动作。
 
-## 来源闸门
-
-`pipeline._source_guard` 是硬底线：缺 `page` 或 `quote` 的 `NodeValue` 直接移除，并产生 `G001`（critical）。之后勾稽和规则看到的都是“该节点缺失”，从机制上杜绝无依据数值进入结论。
-
-## 抄录与运行时边界
-
-评测里的数字由人工或 AI 从 `dump-pdf` 导出的文本中**抄录**成夹具：逐行决定科目、列、单位、期间、口径，并写下 `@page` 和原文行。PDF 正则适配器只做 best-effort 试跑，不保证列对齐，也不进评测基线。
-
-运行时链路**不接 LLM 自动映射**，理由是：
-
-- 名称相近但口径不同（租赁负债流动/非流动、银行借款短期/长期）容易被映射到错节点，污染后续公式与规则；
-- LLM 可能顺带给出数字，绕过 page/quote 来源闸门；
-- 输出不确定，会破坏 `PYTHONHASHSEED` 确定性与基线回归；
-- 临时猜测会掩盖本体别名缺口；正确做法是把映射沉淀为 `aliases` 并加测试；
-- MVP 要求离线可测，不依赖凭证和网络。
-
-允许 AI 在**制作夹具**时辅助把科目名对到本体节点，但结果必须落成 `ontology/credit_core.yaml` 的别名（冲突在加载时硬失败），数值仍然只来自原文。
-
-## 评测层
+### 1.3 fixtures + golden + baseline：事实与门禁
 
 每个夹具对应一个 golden：
 
@@ -156,50 +86,152 @@ expected:
 traps: [S001]
 ```
 
+- 数值用基准单位（元/港币元）；期望 `null` 也计入。
+- `traps` 只写**必须触发**的规则，不是所有实际触发的规则。
+- 当前 9 份合成夹具 + 7 份真实年报夹具（`fixtures/real/`）。
+- `baseline.json` 记录 `dataset_digest`；夹具或 golden 改动会使其失效，必须显式 `eval --write-baseline` 重建。
+
+## 2. 运行时：确定性执行资产
+
+### 2.1 模块图
+
+```mermaid
+flowchart TD
+    SRC[".txt / .pdf"] --> DOC["document.py<br/>RawRow[]"]
+    DOC --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
+    MAP --> PIPE["pipeline<br/>G001 source guard"]
+    PIPE --> CHK["checks.py<br/>公式 / 约束"]
+    PIPE --> RULE["rules.py<br/>soul 路由"]
+    CHK --> REPORT["Report"]
+    RULE --> REPORT
+    REPORT --> EVAL["evaluation.py"]
+    REPORT --> ATTR["attribution.py"]
+```
+
+### 2.2 数据模型
+
+- `RawRow`：解析原样。`raw_values` 与 `periods` 等长；`unit` 是换算到基准单位的乘数；`quote` 是原文行。
+- `NodeValue`：`value_base = raw_value × unit`，并保留原始 `unit`、`currency`、`period`、`scope`、`page`、`quote`、`restated`。
+- `Report`：`nodes`、`derived`、`checks`、`findings`、`unmapped`、`flags`；序列化全部显式排序。
+
+基准单位：金额折算为各自币种的基准单位（CNY 元、HKD 港币元等），不做汇率换算。
+
+### 2.3 解析层：从文本到 RawRow
+
+文本夹具指令：
+
+| 指令 | 作用 |
+|---|---|
+| `@market A_SHARE\|HKEX` | 选择别名空间 |
+| `@page N` | 页码（1 基），写入 `source_page` |
+| `@unit 千元\|百万元\|亿元\|'000\|1000` | 单位乘数 |
+| `@currency CNY\|HKD\|USD` | 币种 |
+| `@period 2024-12-31` | 单期 |
+| `@columns p1 p2` | 多期并列，行值数必须等于期数 |
+| `@scope consolidated\|parent` | 合并/母公司 |
+| `@restated` | 该块为调整后口径 |
+| `@flag cross_page` | 显式文档标记 |
+| `@strip_source` | 清空 quote，用于验证 G001 |
+
+自动标记：`restatement`、`cross_page`、`multi_period`、`unit_switch`、`scope_mix`、`ocr_noise`。
+
+PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 个数字」的行；页级单位声明优先。它是 best-effort，不保证列对齐；**评测只用文本夹具**。
+
+### 2.4 映射与来源闸门
+
+`mapper.py` 用归一化别名把科目名映射到节点；未命中进 `unmapped`（补本体的依据），同节点多值冲突记入 `conflicts`。
+
+`pipeline._source_guard` 是硬底线：缺 `page` 或 `quote` 的 `NodeValue` 直接移除，并产生 `G001`（critical）。之后勾稽和规则看到的都是「该节点缺失」。
+
+### 2.5 勾稽层
+
+按 `(period, scope, currency)` 分组，每组构造 `{node_id: value_base}`：
+
+1. 依 YAML 顺序求公式，结果写回组内环境并进入 `derived`。
+2. 依 YAML 顺序求约束。
+3. 依赖缺失 → `missing_node`，列出缺失符号。
+4. 表达式错误（除零等）→ `error`。
+5. 约束为假 → `discrepancy`。
+
+没有分组时仍为每条关系产出一条 `missing_node`，保证报告可见。现有关系覆盖：可用现金、短期刚性债务、现金兑现比、自由现金流、现金桥、现金滚动、货币资金口径差、净利润恒等式、盈利现金方向、FCF 质量、融资依赖、偿债覆盖。
+
+### 2.6 规则层
+
+`rules.py` 把 soul 规则路由到 `Report.findings`。规则只读节点存在性、check 状态、原文标记和文档标记，不读模型输出的自然语言判断。
+
+### 2.7 评测与归因
+
 指标：
 
-- **抽取准确率**：数值（基准单位）、币种、期间、口径四项全对 / 全部期望条目；期望 null 也计入。
+- **抽取准确率**：数值、币种、期间、口径四项全对 / 全部期望条目；期望 null 也计入。
 - **幻觉率**：期望 null 但提取到值 / 期望 null 数。
-- **溯源率**：带 page+quote 的非空值占比；若 golden 指定页码，页码必须一致。
+- **溯源率**：带 page+quote 的非空值占比；golden 指定页码时必须一致。
 - **陷阱识别率**：golden traps 中实际触发的规则占比。
 - **回归率**：基线通过、当前失败的样本占比。
 
-门禁在 `eval/gate.yaml`。`baseline.json` 记录 `dataset_digest`；夹具或 golden 改动会使其失效，必须显式重建基线。
+`attribution.py` 把差异归因到具体动作：
 
-## 错题归因
-
-`attribution.py` 把差异映射为：
-
-- `mapping_miss` -> 补别名或新节点
-- `value_error` -> 单位、列错位、取错科目
-- `currency_error` / `period_error` / `scope_error` -> 元数据选择
-- `hallucination` -> 来源闸门回归
-- `missed_trap` -> 规则条件过窄或缺失
-- `ontology_gap` -> 未映射科目（即使样本通过也会记录，作为本体待办）
+| 差异 | 动作 |
+|---|---|
+| `mapping_miss` | 补别名或新节点 |
+| `value_error` | 查单位、列错位、取错科目 |
+| `currency_error` / `period_error` / `scope_error` | 查元数据选择 |
+| `hallucination` | 查来源闸门回归 |
+| `missed_trap` | 规则条件过窄或缺失 |
+| `ontology_gap` | 未映射科目，作为本体待办 |
 
 归因结果写入 `eval/error_log.json`（生成物，不提交）。
 
-## 确定性与可复现
+## 3. 四条不变量
 
-- 输出中的 nodes/checks/findings/unmapped/derived 全部排序。
-- 不依赖当前日期、随机数、`set` 迭代序。
-- 评测报告按样本名排序；门禁失败项顺序固定。
-- 跨进程验证：`PYTHONHASHSEED=1/2/3` 下同一命令输出哈希一致。
+1. **来源闸门**：缺 `page` 或 `quote` 的值必须被丢弃，规则看到的是节点缺失。
+2. **币种隔离**：公式/约束只在同一个 `(period, scope, currency)` 分组内求值，绝不跨币种合并。
+3. **确定性**：所有输出显式排序；不依赖当前日期、随机数、`set` 迭代序。
+4. **别名唯一**：同一市场内一个别名只能指向一个节点，冲突在加载本体时硬失败。
 
-## 扩展点
+跨进程验证：`PYTHONHASHSEED=1/2/3` 下同一命令输出哈希一致。
+
+## 4. 抄录与运行时边界
+
+评测里的数字由人工或 AI 从 `dump-pdf` 导出的文本中**抄录**成夹具：逐行决定科目、列、单位、期间、口径，写下 `@page` 和原文行。
+
+运行时链路**不接 LLM 自动映射**：
+
+- 名称相近但口径不同（租赁负债流动/非流动、银行借款短期/长期）容易映射到错节点，污染后续公式与规则；
+- LLM 可能顺带给出数字，绕过 page/quote 来源闸门；
+- 输出不确定，会破坏确定性与基线回归；
+- 临时猜测会掩盖别名缺口，正确做法是补 `aliases` 并加测试；
+- MVP 要求离线可测，不依赖凭证和网络。
+
+AI 可以在**制作夹具**时辅助把科目名对到本体节点，但结果必须落成 `ontology/credit_core.yaml` 的别名，数值仍然只来自原文。
+
+## 5. 闭环迭代：与纯提示词方案的核心区别
+
+FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本化、可回归的资产**：
+
+1. 新年报出现没见过的科目名 → 补别名或节点；同一市场别名冲突在加载时硬失败。
+2. 出现新陷阱或旧规则误触发 → soul 升版本，补规则/条件，并配负例证明不过度触发。
+3. 这份年报本身变成 `fixtures/real/` 的夹具 + golden，进入评测集。
+4. 跑 `python scripts/verify.py`：新行为有测试，老样本不能退化；夹具变更导致 digest 变化时显式重建基线。
+
+这里的「迭代」是人/AI 在动手改本体和规则，**不是系统自己学会**；但每次改动都留下可追溯的资产与测试，所以本体越用越全、规则越用越准。与一次性提示词相比，资产可以 diff、可以回归、可以回退；换个公司换个说法，不需要重写提示词。
+
+## 6. 扩展点
 
 - **新市场**：在 `markets` 与每个节点的 `aliases` 加键；更新测试。
-- **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不要在 checks 里硬编码。
-- **LLM 映射**：目前未启用（见「抄录与运行时边界」）；若启用，仅替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue`，并强制 page/quote；LLM 不得直接产出最终数值。
-- **真实年报**：用 `dump-pdf` 导出页面文本，人工/脚本整理成夹具后再进入评测；不要用真实 PDF 的直接解析结果当 golden。
+- **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不在 `checks.py` 硬编码。
+- **新规则**：见 `extend-finonto` skill；必须有命中、不命中、缺依赖的测试。
+- **真实年报**：见 `analyze-new-report` skill；导出文本、人工/脚本整理成夹具，不把 PDF 直接解析结果当 golden。
+- **LLM 映射**：目前未启用；若启用，只替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue` 并强制 page/quote，不得直接产出数值。
 
-## 失败模式速查
+## 7. 失败模式速查
 
 | 现象 | 根因 |
 |---|---|
-| 别名冲突 | 两个节点共用同一市场别名 |
+| 别名冲突 | 同市场两个节点共用一个别名 |
 | 节点整组缺失 | 单位/期间/口径指令未声明，或行值数与列数不一致 |
-| 勾稽 `missing_node` | 依赖科目未提取，或币种/口径分组不同 |
+| 勾稽 `missing_node` | 依赖科目未提取，或期间/口径/币种分组不同 |
 | 规则不触发 | `when` 条件过窄、原文 token 不在文本、`nodes_missing` 语义误用 |
-| 幻觉率上升 | 来源闸门被绕过或 golden 期望错误 |
+| 幻觉率上升 | 来源闸门被绕过，或 golden 期望错误 |
+| 现金桥不平但无规则命中 | 净变动口径差异（如是否含汇率影响），需回查金流表列示 |
 | 基线门禁失败 | 夹具变更导致 digest 失效，或真实回归 |
