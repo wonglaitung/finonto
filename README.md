@@ -20,18 +20,20 @@ FinOnto 的答案是把判断拆成三层资产：
 
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
-| `ontology/credit_core.yaml` | 这个概念是什么、和谁有关系 | 24 个节点、A/H 双市场别名、14 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败 |
-| `soul/soul.yaml` | 该查什么陷阱 | v0.5，S001~S016，条件 → 动作 | 升版本、补规则、配负例 |
-| `fixtures/` + `eval/` | 怎么算对 | 9 份合成夹具 + 7 份真实年报夹具，golden + baseline + gate | 加夹具/golden，显式重建基线 |
+| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 24 个节点、A/H 双市场别名、14 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
+| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.5，S001~S016，条件 → 动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
+| [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 7 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 ## 3. 数据怎么走
 
-1. **抄录**：人工或 AI 从年报文本抄成夹具，每行带 `@page` 和原文行。
-2. **解析**：`document.py` → `RawRow`（单位、币种、期间、口径、原文）。
-3. **映射**：`mapper.py` 把科目名对到本体节点；没命中的进 `unmapped`。
-4. **闸门**：`pipeline.py` 丢弃缺 `page`/`quote` 的值，产生 `G001`。
-5. **计算**：`checks.py` 按 `(period, scope, currency)` 求公式与约束；`rules.py` 路由 soul 规则。
-6. **评测**：`evaluation.py` 对 golden 算分，`attribution.py` 把差异归因到补别名/补规则。
+1. **抄录**：人工或 AI 从年报文本抄成夹具，每行带 `@page` 和原文行，例：[fixtures/real/byd_2025.txt](fixtures/real/byd_2025.txt)。
+2. **解析**：[document.py: load_text](finonto/document.py#L29) / [load_pdf](finonto/document.py#L122) → [RawRow](finonto/models.py#L8)（单位、币种、期间、口径、原文）。
+3. **映射**：[mapper.py: map_rows](finonto/mapper.py#L17) 把科目名对到 [NodeValue](finonto/models.py#L22)；没命中的进 `unmapped`。
+4. **闸门**：[pipeline.py: _source_guard](finonto/pipeline.py#L39) 丢弃缺 `page`/`quote` 的值，产生 `G001`。
+5. **计算**：[checks.py: run_checks](finonto/checks.py#L10) 按 `(period, scope, currency)` 求公式与约束；[rules.py: apply_rules](finonto/rules.py#L86) 路由 soul 规则；结果进 [Report](finonto/models.py#L126)。
+6. **评测**：[evaluation.py: evaluate_all](finonto/evaluation.py#L178) 对 golden 算分，[attribution.py: attribute_all](finonto/attribution.py#L23) 把差异归因到补别名/补规则。
+
+唯一入口是 [cli.py: main](finonto/cli.py#L58)，命令定义见 [cli.py: build_parser](finonto/cli.py#L24)；表达式安全求值见 [expr.py: evaluate](finonto/expr.py#L100)。
 
 数字一旦抄进夹具，后面全是确定性代码。
 
@@ -42,7 +44,7 @@ FinOnto 的答案是把判断拆成三层资产：
 这份报告本身 → 变成 `fixtures/real/` 夹具，进入评测集；
 跑门禁 → 新行为有测试，老样本不能退化。
 
-是**人/AI 在改资产，不是系统自己学会**。但资产可以 diff、可以回归、可以回退；换个公司换个说法，不用重写提示词。详见 `docs/ARCHITECTURE.md`「闭环迭代」。
+是**人/AI 在改资产，不是系统自己学会**。但资产可以 diff、可以回归、可以回退；换个公司换个说法，不用重写提示词。详见 [docs/ARCHITECTURE.md「闭环迭代」](docs/ARCHITECTURE.md#5-闭环迭代与纯提示词方案的核心区别)。
 
 ## 5. 快速开始
 
@@ -68,10 +70,11 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 
 | 入口 | 作用 |
 |---|---|
-| `.opencode/skills/analyze-new-report/` | 把不在测试案例中的年报抄成夹具、试跑、决定是否晋升为回归样本 |
-| `.opencode/skills/extend-finonto/` | 新增/修改本体节点、关系、规则、夹具的工作流 |
-| `.opencode/skills/verify-finonto/` | 验证、回退定位、解释门禁失败 |
-| `.opencode/commands/` | `/check`、`/eval`、`/baseline`、`/change` |
+| [AGENTS.md](AGENTS.md) | AI 必须遵守的项目规则、不变量与变更清单 |
+| [analyze-new-report](.opencode/skills/analyze-new-report/SKILL.md) | 把不在测试案例中的年报抄成夹具、试跑、决定是否晋升为回归样本 |
+| [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 新增/修改本体节点、关系、规则、夹具的工作流 |
+| [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 验证、回退定位、解释门禁失败 |
+| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change` |
 
 夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。
 
@@ -82,7 +85,7 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 - 不做汇率换算，不同币种不合并勾稽。
 - 输出全部排序，不依赖当前日期、随机数或 `set` 迭代序。
 
-`eval/gate.yaml` 默认门禁：抽取准确率 ≥ 92%、幻觉率 = 0、溯源率 ≥ 95%、陷阱识别率 ≥ 85%、回归率 ≤ 2%。
+[eval/gate.yaml](eval/gate.yaml) 默认门禁：抽取准确率 ≥ 92%、幻觉率 = 0、溯源率 ≥ 95%、陷阱识别率 ≥ 85%、回归率 ≤ 2%；阈值实现见 [evaluation.py: _gate_failures](finonto/evaluation.py#L339)。
 
 ## 8. 与主项目的关系
 
