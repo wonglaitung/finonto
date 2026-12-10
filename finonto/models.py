@@ -1,0 +1,188 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+
+@dataclass
+class RawRow:
+    label: str
+    raw_values: list[str]
+    page: int
+    unit: float
+    currency: str
+    periods: list[str]
+    scope: str
+    restated: bool
+    quote: str
+    line_no: int = 0
+
+
+@dataclass
+class NodeValue:
+    node_id: str
+    label: str
+    value_base: float
+    raw_value: float
+    unit: float
+    currency: str
+    period: str
+    scope: str
+    page: int
+    quote: str
+    restated: bool = False
+    market: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "node_id": self.node_id,
+            "label": self.label,
+            "value": self.value_base,
+            "raw_value": self.raw_value,
+            "unit": self.unit,
+            "currency": self.currency,
+            "period": self.period,
+            "scope": self.scope,
+            "page": self.page,
+            "quote": self.quote,
+            "restated": self.restated,
+            "market": self.market,
+        }
+
+
+@dataclass
+class UnmappedRow:
+    label: str
+    page: int
+    quote: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"label": self.label, "page": self.page, "quote": self.quote}
+
+
+@dataclass
+class CheckResult:
+    relation_id: str
+    kind: str
+    status: str
+    value: float | None = None
+    period: str = ""
+    scope: str = ""
+    currency: str = ""
+    missing: list[str] = field(default_factory=list)
+    detail: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "relation_id": self.relation_id,
+            "kind": self.kind,
+            "status": self.status,
+            "value": self.value,
+            "period": self.period,
+            "scope": self.scope,
+            "currency": self.currency,
+            "missing": sorted(self.missing),
+            "detail": self.detail,
+        }
+
+
+@dataclass
+class Finding:
+    rule_id: str
+    title: str
+    severity: str
+    message: str
+    nodes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "rule_id": self.rule_id,
+            "title": self.title,
+            "severity": self.severity,
+            "message": self.message,
+            "nodes": sorted(self.nodes),
+        }
+
+
+@dataclass
+class Document:
+    source: str
+    text: str
+    rows: list[RawRow]
+    market: str
+    flags: set[str] = field(default_factory=set)
+    strip_source: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source": self.source,
+            "market": self.market,
+            "flags": sorted(self.flags),
+            "row_count": len(self.rows),
+        }
+
+
+@dataclass
+class Report:
+    source: str
+    market: str
+    ontology_version: str
+    soul_version: str
+    nodes: dict[str, list[NodeValue]]
+    derived: dict[str, float]
+    checks: list[CheckResult]
+    findings: list[Finding]
+    unmapped: list[UnmappedRow]
+    flags: list[str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source": self.source,
+            "market": self.market,
+            "ontology_version": self.ontology_version,
+            "soul_version": self.soul_version,
+            "flags": sorted(self.flags),
+            "nodes": {
+                node_id: [v.to_dict() for v in sorted(values, key=_node_sort_key)]
+                for node_id, values in sorted(self.nodes.items())
+            },
+            "derived": {k: self.derived[k] for k in sorted(self.derived)},
+            "checks": [
+                c.to_dict()
+                for c in sorted(
+                    self.checks, key=lambda c: (c.relation_id, c.period, c.scope, c.currency)
+                )
+            ],
+            "findings": [
+                f.to_dict()
+                for f in sorted(
+                    self.findings, key=lambda f: (_severity_rank(f.severity), f.rule_id)
+                )
+            ],
+            "unmapped": [
+                u.to_dict() for u in sorted(self.unmapped, key=lambda u: (u.page, u.label))
+            ],
+            "summary": self.summary(),
+        }
+
+    def summary(self) -> dict[str, Any]:
+        non_null = [v for values in self.nodes.values() for v in values if v.value_base is not None]
+        sourced = [v for v in non_null if v.page and v.quote]
+        return {
+            "node_count": len(self.nodes),
+            "value_count": len(non_null),
+            "sourced_count": len(sourced),
+            "unmapped_count": len(self.unmapped),
+            "discrepancy_count": sum(1 for c in self.checks if c.status == "discrepancy"),
+            "finding_count": len(self.findings),
+            "finding_ids": sorted(f.rule_id for f in self.findings),
+        }
+
+
+def _node_sort_key(v: NodeValue) -> tuple[Any, ...]:
+    return (v.period, v.scope, v.currency, v.page, v.label)
+
+
+def _severity_rank(severity: str) -> int:
+    order = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
+    return order.get(severity, 9)

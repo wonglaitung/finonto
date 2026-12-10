@@ -1,0 +1,9 @@
+@market A_SHARE
+@page 100
+@unit 千元
+@currency CNY
+@period 2024-12-31
+@scope consolidated
+货币资金 | 1,000,000
+受限货币资金 | 100,000
+合同资产 | 80,000

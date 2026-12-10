@@ -1,0 +1,189 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from .attribution import attribute_all
+from .document import dump_pdf_text, load_document
+from .evaluation import baseline_payload, evaluate_all, write_json
+from .ontology import load_ontology
+from .pipeline import analyze
+from .rules import load_soul
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_ONTOLOGY = ROOT / "ontology" / "credit_core.yaml"
+DEFAULT_SOUL = ROOT / "soul" / "soul.yaml"
+DEFAULT_FIXTURES = ROOT / "fixtures"
+DEFAULT_BASELINE = ROOT / "eval" / "baseline.json"
+DEFAULT_GATE = ROOT / "eval" / "gate.yaml"
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="finonto", description="财报本体 + 规则库 MVP")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="分析单个文档")
+    run.add_argument("document", help="文本夹具或 PDF 路径")
+    run.add_argument("--market", choices=["A_SHARE", "HKEX"])
+    run.add_argument("--period", default="unknown")
+    run.add_argument("--pages", type=int, help="PDF 最多读取页数")
+    run.add_argument("--ontology", default=str(DEFAULT_ONTOLOGY))
+    run.add_argument("--soul", default=str(DEFAULT_SOUL))
+    run.add_argument("--out", help="输出 JSON 路径")
+    run.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
+    evaluate = sub.add_parser("eval", help="在夹具上跑量化评测与门禁")
+    evaluate.add_argument("--fixtures", default=str(DEFAULT_FIXTURES))
+    evaluate.add_argument("--baseline", default=str(DEFAULT_BASELINE))
+    evaluate.add_argument("--gate", default=str(DEFAULT_GATE))
+    evaluate.add_argument("--write-baseline", action="store_true", help="把当前结果写为基线")
+    evaluate.add_argument("--out", help="输出完整评测 JSON")
+    evaluate.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
+    attribute = sub.add_parser("attribute", help="错题归因：按类型定位并给出补别名/补规则建议")
+    attribute.add_argument("--fixtures", default=str(DEFAULT_FIXTURES))
+    attribute.add_argument("--out", default=str(ROOT / "eval" / "error_log.json"))
+
+    dump = sub.add_parser("dump-pdf", help="导出 PDF 每页文本，便于人工制作夹具")
+    dump.add_argument("pdf")
+    dump.add_argument("--pages", type=int, help="最多导出页数")
+    dump.add_argument("--out")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.command == "run":
+        return _cmd_run(args)
+    if args.command == "eval":
+        return _cmd_eval(args)
+    if args.command == "attribute":
+        return _cmd_attribute(args)
+    if args.command == "dump-pdf":
+        return _cmd_dump_pdf(args)
+    return 2
+
+
+def _cmd_run(args: argparse.Namespace) -> int:
+    ontology = load_ontology(args.ontology)
+    soul = load_soul(args.soul)
+    doc = load_document(args.document, market=args.market, period=args.period, max_pages=args.pages)
+    report = analyze(doc, ontology, soul)
+    payload = report.to_dict()
+    if args.out:
+        write_json(args.out, payload)
+    if args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(_format_report(payload))
+    return 0
+
+
+def _cmd_eval(args: argparse.Namespace) -> int:
+    ontology = load_ontology(DEFAULT_ONTOLOGY)
+    soul = load_soul(DEFAULT_SOUL)
+    report = evaluate_all(
+        fixtures_dir=args.fixtures,
+        ontology=ontology,
+        soul=soul,
+        baseline_path=args.baseline if not args.write_baseline else None,
+        gate_path=args.gate,
+    )
+    if args.write_baseline:
+        write_json(args.baseline, baseline_payload(report))
+    if args.out:
+        write_json(args.out, report)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(_format_eval(report))
+    return 0 if report["gate"]["passed"] else 1
+
+
+def _cmd_attribute(args: argparse.Namespace) -> int:
+    ontology = load_ontology(DEFAULT_ONTOLOGY)
+    soul = load_soul(DEFAULT_SOUL)
+    payload = attribute_all(args.fixtures, ontology, soul)
+    write_json(args.out, payload)
+    print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_dump_pdf(args: argparse.Namespace) -> int:
+    pages = dump_pdf_text(args.pdf, max_pages=args.pages)
+    chunks = [[f"===== PAGE {page} =====", text, ""] for page, text in pages]
+    output = "\n".join(chunk for group in chunks for chunk in group)
+    if args.out:
+        Path(args.out).write_text(output, encoding="utf-8")
+    else:
+        print(output)
+    return 0
+
+
+def _format_report(payload: dict[str, Any]) -> str:
+    summary = payload["summary"]
+    lines = [
+        f"FinOnto: {payload['source']}",
+        f"market={payload['market']} ontology={payload['ontology_version']} soul={payload['soul_version']}",
+        f"flags={payload['flags']}",
+        f"nodes={summary['node_count']} values={summary['value_count']} unmapped={summary['unmapped_count']}",
+        "",
+        "科目:",
+    ]
+    for node_id, values in payload["nodes"].items():
+        for value in values:
+            lines.append(
+                f"  {node_id} {value['period']} {value['scope']} {value['value']:,.0f} "
+                f"{value['currency']} p{value['page']}"
+            )
+    if payload["derived"]:
+        lines.append("")
+        lines.append("派生指标:")
+        for key, value in payload["derived"].items():
+            lines.append(f"  {key} = {value:,.4f}")
+    if payload["checks"]:
+        lines.append("")
+        lines.append("勾稽:")
+        for check in payload["checks"]:
+            extra = f" value={check['value']:,.4f}" if check["value"] is not None else ""
+            lines.append(f"  {check['relation_id']} [{check['status']}]{extra}")
+    if payload["unmapped"]:
+        lines.append("")
+        lines.append("未映射科目:")
+        for item in payload["unmapped"]:
+            lines.append(f"  {item['label']} (p{item['page']})")
+    lines.append("")
+    lines.append("发现:")
+    if not payload["findings"]:
+        lines.append("  (none)")
+    for finding in payload["findings"]:
+        lines.append(
+            f"  [{finding['severity']}] {finding['rule_id']} {finding['title']}: {finding['message']}"
+        )
+    return "\n".join(lines)
+
+
+def _format_eval(report: dict[str, Any]) -> str:
+    metrics = report["metrics"]
+    gate = report["gate"]
+    samples = report["samples"]
+    lines = [
+        f"FinOnto eval: {len(samples)} samples, {metrics['passed_samples']} passed",
+        f"extraction_accuracy={metrics['extraction_accuracy']:.4f} "
+        f"hallucination_rate={metrics['hallucination_rate']:.4f} "
+        f"traceability={metrics['traceability']:.4f} "
+        f"trap_recall={metrics['trap_recall']:.4f}",
+        f"regressions={report['regressions']}",
+        f"gate={'PASS' if gate['passed'] else 'FAIL'}",
+    ]
+    for failure in gate["failures"]:
+        lines.append(f"  FAIL {failure}")
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

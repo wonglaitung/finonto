@@ -1,0 +1,6 @@
+name: no_source
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: null}
+  - {node: restricted_cash, value: null}
+traps: [G001]

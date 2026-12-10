@@ -1,0 +1,32 @@
+name: multi_period_hk
+market: HKEX
+expected:
+  - {node: cash_and_equivalents, value: 900000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: restricted_cash, value: 80000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: short_term_borrowings, value: 250000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: non_current_liab_due_1y, value: 50000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: lease_liabilities_current, value: 40000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: notes_and_accounts_payable, value: 180000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: notes_and_accounts_receivable, value: 280000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: other_receivables, value: 15000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: inventories, value: 220000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: revenue, value: 1800000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: net_profit_attributable, value: 180000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: net_profit_total, value: 190000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: operating_cash_flow, value: 200000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: capex, value: 100000000, currency: HKD, period: "2023-12-31", scope: consolidated, page: 88}
+  - {node: cash_and_equivalents, value: 1000000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: restricted_cash, value: 100000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: short_term_borrowings, value: 300000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: non_current_liab_due_1y, value: 100000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: lease_liabilities_current, value: 50000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: notes_and_accounts_payable, value: 200000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: notes_and_accounts_receivable, value: 300000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: other_receivables, value: 20000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: inventories, value: 250000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: revenue, value: 2000000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: net_profit_attributable, value: 200000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: net_profit_total, value: 220000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: operating_cash_flow, value: 250000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+  - {node: capex, value: 120000000, currency: HKD, period: "2024-12-31", scope: consolidated, page: 88}
+traps: [S008]

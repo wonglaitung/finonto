@@ -1,0 +1,83 @@
+import json
+import shutil
+from pathlib import Path
+
+import yaml
+
+from finonto.evaluation import (
+    baseline_payload,
+    dataset_digest,
+    evaluate_all,
+    load_golden,
+)
+from finonto.ontology import load_ontology
+from finonto.rules import load_soul
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "fixtures"
+ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
+SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+
+
+def test_eval_all_passes():
+    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL)
+    assert report["metrics"]["extraction_accuracy"] == 1.0
+    assert report["metrics"]["hallucination_rate"] == 0.0
+    assert report["metrics"]["traceability"] == 1.0
+    assert report["metrics"]["trap_recall"] == 1.0
+    assert report["metrics"]["passed_samples"] == report["meta"]["sample_count"]
+    assert report["gate"]["passed"] is True
+    assert report["regressions"] == []
+
+
+def test_baseline_payload_shape():
+    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL)
+    payload = baseline_payload(report)
+    assert set(payload) == {"meta", "samples", "metrics"}
+    assert payload["meta"]["dataset_digest"] == dataset_digest(FIXTURES)
+    assert all("passed" in sample for sample in payload["samples"].values())
+
+
+def _copy_sample(tmp_path, mutate_value):
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    shutil.copyfile(FIXTURES / "standard_a.txt", fixtures / "standard_a.txt")
+    golden = load_golden(FIXTURES / "standard_a.golden.yaml")
+    data = {
+        "name": golden.name,
+        "market": golden.market,
+        "expected": golden.expected,
+        "traps": golden.traps,
+    }
+    data["expected"][0] = dict(data["expected"][0])
+    data["expected"][0]["value"] = mutate_value
+    (fixtures / "standard_a.golden.yaml").write_text(
+        yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
+    return fixtures
+
+
+def test_regression_detected(tmp_path):
+    fixtures = _copy_sample(tmp_path, mutate_value=1)
+    baseline = {
+        "meta": {"dataset_digest": dataset_digest(fixtures)},
+        "samples": {"standard_a": {"passed": True}},
+        "metrics": {},
+    }
+    baseline_path = tmp_path / "baseline.json"
+    baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
+
+    report = evaluate_all(fixtures, ONTOLOGY, SOUL, baseline_path=baseline_path)
+    assert report["regressions"] == ["standard_a"]
+    assert report["gate"]["passed"] is False
+    assert any(f["gate"] == "max_regression_rate" for f in report["gate"]["failures"])
+
+
+def test_dataset_digest_drift_detected(tmp_path):
+    baseline = {"meta": {"dataset_digest": "deadbeef"}, "samples": {}, "metrics": {}}
+    baseline_path = tmp_path / "baseline.json"
+    baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
+
+    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL, baseline_path=baseline_path)
+    assert report["gate"]["passed"] is False
+    assert any(f["gate"] == "dataset_digest" for f in report["gate"]["failures"])

@@ -1,0 +1,6 @@
+name: ontology_gap
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: 1000000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 100}
+  - {node: restricted_cash, value: 100000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 100}
+traps: [S009]

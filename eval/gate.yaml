@@ -1,0 +1,5 @@
+min_extraction_accuracy: 0.92
+max_hallucination_rate: 0.0
+min_traceability: 0.95
+min_trap_recall: 0.85
+max_regression_rate: 0.02

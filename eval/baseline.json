@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "dataset_digest": "1afec691ec9098d1",
+    "ontology_version": "0.1",
+    "sample_count": 9,
+    "soul_version": "0.3"
+  },
+  "metrics": {
+    "correct_values": 122,
+    "expected_nulls": 5,
+    "expected_traps": 9,
+    "expected_values": 122,
+    "extraction_accuracy": 1.0,
+    "hallucination_rate": 0.0,
+    "hallucinations": 0,
+    "missed_traps": 0,
+    "passed_samples": 9,
+    "traceability": 1.0,
+    "trap_recall": 1.0
+  },
+  "samples": {
+    "cross_page_alias": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "hidden_risk": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "multi_period_hk": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "negative_cash": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "no_source": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "ontology_gap": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "profit_scope": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "restatement": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "standard_a": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    }
+  }
+}

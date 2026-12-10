@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "docs/ARCHITECTURE.md"],
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "ask",
+      "ls *": "allow",
+      "cat *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow",
+      "python -m pytest*": "allow",
+      "python3 -m pytest*": "allow",
+      "python -m finonto*": "allow",
+      "python3 -m finonto*": "allow",
+      "python scripts/verify.py*": "allow",
+      "python3 scripts/verify.py*": "allow",
+      "ruff*": "allow",
+      "mypy*": "allow",
+      "make test*": "allow",
+      "make lint*": "allow",
+      "make format*": "allow",
+      "make typecheck*": "allow",
+      "make check*": "allow",
+      "make eval*": "allow",
+      "make attribute*": "allow",
+      "make baseline*": "ask",
+      "git commit*": "ask",
+      "git push*": "ask",
+      "git reset*": "ask",
+      "rm *": "ask",
+      "pip install*": "ask"
+    },
+    "external_directory": {
+      "*": "ask",
+      "/data/financial_analysis/raw/**": "allow",
+      "/data/financial_analysis/docs/**": "allow"
+    }
+  },
+  "formatter": {
+    "ruff": {
+      "command": ["ruff", "format", "$FILE"],
+      "extensions": [".py"]
+    }
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      "**/__pycache__/**",
+      ".pytest_cache/**",
+      ".mypy_cache/**",
+      ".ruff_cache/**",
+      ".venv/**",
+      "eval/error_log.json",
+      "eval/latest.json",
+      "node_modules/**"
+    ]
+  },
+  "tool_output": {
+    "max_lines": 600,
+    "max_bytes": 30720
+  }
+}

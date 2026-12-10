@@ -1,0 +1,20 @@
+name: profit_scope
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: 1000000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: restricted_cash, value: 100000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: trading_financial_assets, value: 50000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: short_term_borrowings, value: 300000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: non_current_liab_due_1y, value: 100000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: lease_liabilities_current, value: 50000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: notes_and_accounts_payable, value: 200000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: long_term_borrowings, value: 400000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: notes_and_accounts_receivable, value: 300000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: other_receivables, value: 20000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: inventories, value: 250000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: revenue, value: 2000000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: net_profit_attributable, value: 220000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: net_profit_total, value: 200000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: operating_cash_flow, value: 250000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+  - {node: capex, value: 120000000, currency: CNY, period: "2024-12-31", scope: consolidated, page: 85}
+traps: [S004]

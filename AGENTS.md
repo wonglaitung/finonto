@@ -1,0 +1,128 @@
+# AGENTS.md — FinOnto
+
+FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本化规则库（soul）+ 抽取级评测」能否突破纯提示词财报分析的准确率天花板。它不修改 `/data/financial_analysis` 主项目。
+
+## 第一原则
+
+- **确定性优先**：解析、单位换算、勾稽、规则匹配、评测全部用代码完成；LLM 只适合做「千变万化的科目名 → 本体节点」的语义映射，且输出必须可校验。
+- **无依据不产出**：数值必须带 `source_page` 与 `quote`；缺一即由 `G001` 强制置空，禁止猜数。
+- **本体是骨架，规则是动作，夹具是事实，评测是门禁**：改错层会污染整个系统。
+- **不做向后兼容**：接口/字段重构时同步更新所有调用点、测试、文档、配置，不保留兼容层和废弃分支。
+
+## 目录
+
+```text
+finonto/                 包：document → mapper → checks → rules → pipeline
+  cli.py                 唯一入口（python -m finonto）
+  document.py            文本夹具/PDF 解析
+  ontology.py            本体加载、别名索引、关系校验
+  mapper.py              科目名 → 本体节点，记录 unmapped/conflicts
+  checks.py              公式与约束求值（按期间×口径×币种分组）
+  rules.py               soul 规则加载与条件路由
+  pipeline.py            来源闸门 + 编排
+  evaluation.py          抽取级指标、基线、门禁
+  attribution.py         错题归因与补本体/补规则建议
+ontology/credit_core.yaml  16 个节点、A股/港股别名、5 条关系
+soul/soul.yaml             v0.3 规则库（S001~S009）
+fixtures/                  文本夹具 + golden 标注
+eval/                      baseline.json、gate.yaml、error_log.json（生成物）
+tests/                     pytest 回归
+docs/ARCHITECTURE.md       架构、数据流、不变量、扩展点
+```
+
+## 命令
+
+```bash
+python -m pip install -r requirements-dev.txt
+python scripts/verify.py --determinism   # 提交前完整门禁
+python -m pytest tests/ -q              # 单测
+python -m finonto eval --baseline eval/baseline.json
+python -m finonto attribute             # 错题归因
+python -m finonto eval --write-baseline # 仅在评测集有意变更时重建基线
+```
+
+`Makefile` 提供同名快捷方式（`make check` / `make eval` 等），但 `make` 未安装时以 `python scripts/verify.py` 为准。
+
+单例：`python -m pytest tests/test_pipeline.py -k source_guard -q`
+
+## 不可破坏的不变量
+
+1. **来源闸门**：`page` 或 `quote` 缺失的 `NodeValue` 必须被 `G001` 丢弃并使规则看到该节点缺失。
+2. **币种隔离**：公式/约束只在同一 `(period, scope, currency)` 分组内求值，绝不跨币种合并。
+3. **确定性**：所有输出列表/字典显式排序；禁止依赖 `set` 迭代序、`date.today()`、随机数或 wall clock。
+4. **别名唯一**：同一市场内一个别名只能指向一个节点；冲突在加载本体时硬失败。
+5. **口径显式**：`scope` 只允许 `consolidated` / `parent`；多期/多口径必须保留 `period` 与 `scope`。
+6. **基线只作门禁参照**：不手改 `eval/baseline.json`；夹具改动会使 `dataset_digest` 失效。
+7. **测试不联网、不写真实评测目录**：临时文件用 `tmp_path`，基线对比用临时目录。
+
+## 数据流
+
+```text
+文档 → RawRow[(label, value, unit, currency, period, scope, page, quote)]
+     → NodeValue[base value + 元数据]
+     → G001 来源闸门
+     → 分组勾稽 (period, scope, currency)
+     → soul 规则路由 (只激活命中条件的规则)
+     → Report{nodes, checks, findings, unmapped, flags}
+     → eval / attribution
+```
+
+细节见 `docs/ARCHITECTURE.md`。
+
+## 变更流程
+
+- 通用：先读 `docs/ARCHITECTURE.md` 与相关模块，再改；改完跑 `python scripts/verify.py`。
+- 新增/修改本体节点、关系、规则、夹具：使用 `.opencode/skills/extend-finonto/SKILL.md` 的工作流。
+- 提交前验证与回退定位：使用 `.opencode/skills/verify-finonto/SKILL.md`。
+- 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`。提交前直接跑 `python scripts/verify.py`。
+
+### 必须同时更新的地方
+
+| 改动 | 同步更新 |
+|---|---|
+| 新增节点/关系 | `ontology/credit_core.yaml`、mapper/checks 测试、README 节点数、必要夹具 |
+| 新增规则 | `soul/soul.yaml` 版本、规则测试或夹具 `traps`、`eval/baseline.json`（若夹具变） |
+| 新增夹具/期望值 | `<name>.golden.yaml`、`dataset_digest`、基线（经确认） |
+| 改指标/阈值 | `evaluation.py`、`eval/gate.yaml`、README、测试 |
+| 改报告字段 | `Report.to_dict`、CLI 文本输出、eval/attribution 消费者、文档 |
+
+## 测试要求
+
+- 改 `finonto/` 任何代码必须附带回归测试。
+- 规则改动至少覆盖：命中、不应命中（防过度触发）、缺失依赖。
+- 输入变体至少覆盖：简体/繁体、单位 token、括号负数、缺省值、期间/口径。
+- 评测改动必须证明：定向样本修复 + 无新增退化。
+- 时间相关逻辑不得依赖当前日期；需要日期时显式传参。
+- 提交前：`python scripts/verify.py --determinism` 全绿。
+
+## 代码风格
+
+- Python 3.10，`from __future__ import annotations`，完整类型标注；`mypy strict` 通过。
+- `ruff` 负责 lint/format；行宽 100；导入排序。
+- 优先小函数、纯函数、显式数据类；避免隐式全局状态。
+- 异常不要吞；错误信息带文件/样本/节点上下文。
+- 不硬编码凭证；本项目默认不需要 LLM 凭证。
+
+## 常见坑
+
+- **不要把同一个变量复用于不同结构**：例如未映射键与去重键必须用不同变量名；`mypy strict` 会抓这类类型漂移。
+- **夹具改了但基线没改**：eval 会以 `dataset_digest` 失败，这是保护，不是 bug。
+- **规则条件写太宽**：先加负例；`S001` 仅在“已提取货币资金 + 缺受限资金 + 原文提及受限”时触发。
+- **单位与期间**：golden 一律用基准单位（元/港币元），千元/百万元在解析层换算。
+- **PDF 适配器是 best-effort**：真实年报文本会换行、串列；评测只认文本夹具，PDF 用于 `--pages` 试跑和制作夹具。
+- **跨币种**：HKD 与 CNY 的同名节点不会合并勾稽；不要为了“凑上”而做汇率换算。
+
+## 完成标准
+
+一次改动完成需同时满足：
+
+1. `python scripts/verify.py --determinism` 全绿（ruff、format、mypy、pytest、eval gate、确定性）。
+2. 新行为有测试；失败路径有测试。
+3. 文档/阈值/基线状态一致。
+4. 明确报告：改了哪层、指标变化、基线是否需重生成、是否可提交。
+
+## 提交
+
+- 仅当用户明确要求时提交。
+- Conventional Commits；AI 编写/修改的提交标题末尾加 `[AI]`。
+- 不提交 `eval/error_log.json`、缓存、`.venv`、凭证。
