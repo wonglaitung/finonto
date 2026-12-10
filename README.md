@@ -74,7 +74,17 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 | [analyze-new-report](.opencode/skills/analyze-new-report/SKILL.md) | 把不在测试案例中的年报抄成夹具、试跑、决定是否晋升为回归样本 |
 | [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 新增/修改本体节点、关系、规则、夹具的工作流 |
 | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 验证、回退定位、解释门禁失败 |
-| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change` |
+| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/new-report` |
+| [finonto/transcription.py](finonto/transcription.py) | 独立校验：夹具每行的科目名和数值必须在指定页的 dump 原文中找到 |
+
+用技能跑一份新年报有两种方式：
+
+```text
+/new-report /data/financial_analysis/raw/中国电信2025年度报告.pdf
+# 或直接在会话里说：用 analyze-new-report 技能分析这份 PDF
+```
+
+技能会按固定顺序做：`dump-pdf` 导出文本 → 定位三张报表页 → 在 `/tmp/opencode/` 起草带页码和原文的夹具 → `python -m finonto check-source <fixture> --dump <dump>` 逐行核对原文 → `finonto run` 试跑 → 按层补别名/节点/规则 → 可选晋升到 `fixtures/real/` 并跑门禁。`check-source` 是独立于 golden 的校验，防止抄错或编造。**技能/命令不是热加载的，新增后要重启 opencode。**
 
 夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。
 

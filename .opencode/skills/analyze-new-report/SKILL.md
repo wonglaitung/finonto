@@ -18,7 +18,7 @@ Run from `/data/finonto`. Goal: turn a real annual report into a page-quoted Fin
 
 ```bash
 python -m finonto dump-pdf /data/financial_analysis/raw/<name>.pdf \
-  --out /tmp/opencode/<name>.txt
+  --out /tmp/opencode/<name>_dump.txt
 ```
 
 For a quick first look, `--pages N` limits to the first N pages. The dump inserts `===== PAGE n =====` markers; use that `n` as `@page`. Spec JSON page numbers from `financial_analysis` are often printed page numbers and can be off by a few pages — trust the dump marker.
@@ -65,8 +65,11 @@ Write `/tmp/opencode/<name>.txt` with only rows you can quote:
 Then run the pipeline:
 
 ```bash
+python -m finonto check-source /tmp/opencode/<name>.txt --dump /tmp/opencode/<name>_dump.txt
 python -m finonto run /tmp/opencode/<name>.txt --json
 ```
+
+`check-source` is the independent verification layer: every fixture row's label and value must be found on its declared page in the dump. Fix any `label_missing` / `value_missing` / `page_missing` before continuing — do not rely only on the golden you wrote yourself.
 
 Inspect `nodes`, `unmapped`, `derived`, `checks`, `findings`, `flags`.
 

@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from .attribution import attribute_all
 from .document import dump_pdf_text, load_document
@@ -12,6 +12,7 @@ from .evaluation import baseline_payload, evaluate_all, write_json
 from .ontology import load_ontology
 from .pipeline import analyze
 from .rules import load_soul
+from .transcription import verify_transcription
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ONTOLOGY = ROOT / "ontology" / "credit_core.yaml"
@@ -52,6 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
     dump.add_argument("--pages", type=int, help="最多导出页数")
     dump.add_argument("--out")
 
+    check_source = sub.add_parser("check-source", help="校验夹具原文行是否来自 dump 文本")
+    check_source.add_argument("fixture")
+    check_source.add_argument("--dump", required=True, help="dump-pdf 导出的文本路径")
+    check_source.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
     return parser
 
 
@@ -65,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_attribute(args)
     if args.command == "dump-pdf":
         return _cmd_dump_pdf(args)
+    if args.command == "check-source":
+        return _cmd_check_source(args)
     return 2
 
 
@@ -122,6 +130,23 @@ def _cmd_dump_pdf(args: argparse.Namespace) -> int:
     else:
         print(output)
     return 0
+
+
+def _cmd_check_source(args: argparse.Namespace) -> int:
+    result = cast(dict[str, Any], verify_transcription(args.fixture, args.dump))
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(
+            f"check-source: {result['ok']}/{result['rows']} rows verified, "
+            f"passed={result['passed']}"
+        )
+        for failure in result["failures"]:
+            print(
+                f"  FAIL p{failure['page']} {failure['label']} | {failure['value']}: "
+                f"{failure['detail']}"
+            )
+    return 0 if result["passed"] else 1
 
 
 def _format_report(payload: dict[str, Any]) -> str:
