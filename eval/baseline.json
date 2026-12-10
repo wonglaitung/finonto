@@ -3,7 +3,7 @@
     "dataset_digest": "1afec691ec9098d1",
     "ontology_version": "0.1",
     "sample_count": 9,
-    "soul_version": "0.3"
+    "soul_version": "0.4"
   },
   "metrics": {
     "correct_values": 122,

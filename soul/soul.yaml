@@ -1,4 +1,4 @@
-version: "0.3"
+version: "0.4"
 updated: "2026-12-10"
 description: 港股/A股财报核查规则库。每条规则必须可触发、可核对、可兜底。
 
@@ -32,7 +32,7 @@ rules:
     when:
       check_status:
         short_term_debt: [missing_node]
-      text_mentions_any: [租赁负债, 一年内到期, 即期借款]
+      text_mentions_any: [租赁负债, 租賃負債, 一年内到期, 一年內到期, 即期借款]
     do:
       action: flag
       severity: high

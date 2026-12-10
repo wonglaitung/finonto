@@ -1,0 +1,18 @@
+name: byd_2025
+market: A_SHARE
+expected:
+  - {node: cash_and_equivalents, value: 75424747000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 124}
+  - {node: trading_financial_assets, value: 54532541000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 124}
+  - {node: notes_and_accounts_receivable, value: 37004685000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 124}
+  - {node: other_receivables, value: 3153552000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 124}
+  - {node: inventories, value: 138420580000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 124}
+  - {node: short_term_borrowings, value: 38484710000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 125}
+  - {node: notes_and_accounts_payable, value: 186742375000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 125}
+  - {node: non_current_liab_due_1y, value: 6311964000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 125}
+  - {node: long_term_borrowings, value: 60705569000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 125}
+  - {node: revenue, value: 803964958000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
+  - {node: net_profit_attributable, value: 32619022000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
+  - {node: net_profit_total, value: 33760758000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 127}
+  - {node: operating_cash_flow, value: 59135544000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 131}
+  - {node: capex, value: 156807853000, currency: CNY, period: "2025-12-31", scope: consolidated, page: 131}
+traps: [S003]

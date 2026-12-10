@@ -50,8 +50,8 @@ python -m finonto eval --write-baseline
 | 路径 | 作用 |
 |---|---|
 | `ontology/credit_core.yaml` | 16 个核心科目节点、A股/港股别名、5 条勾稽/约束关系 |
-| `soul/soul.yaml` | v0.3 规则库：S001~S009，条件 → 动作 → 兜底 |
-| `fixtures/` | 9 份带陷阱的合成样本 + 人工标注 |
+| `soul/soul.yaml` | v0.4 规则库：S001~S009，条件 → 动作 → 兜底 |
+| `fixtures/` | 9 份带陷阱的合成样本 + 人工标注；`fixtures/real/` 为真实年报摘录样本 |
 | `finonto/` | 解析、映射、勾稽、规则路由、评测、错题归因 |
 | `eval/` | 基线、门禁阈值、错题日志 |
 
