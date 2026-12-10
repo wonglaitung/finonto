@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "repoId": "30f15f047b6268a6456a46128d4015e7",
+  "salt": "4ce4f9cabbb02aee4ca9829646f2d4d6",
+  "machines": [
+    "rtx4090-7702ce"
+  ],
+  "createdAt": 1796906812726
+}
