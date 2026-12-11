@@ -92,14 +92,11 @@ def build_parser() -> argparse.ArgumentParser:
     candidates.add_argument("--out", required=True, help="输出目录")
     candidates.add_argument("--spec", help="spec JSON，提供 currency/unit")
 
-    end_to_end = sub.add_parser(
-        "forecast-report", help="输入财报 PDF 与假设，端到端生成现金流预测报告"
-    )
+    end_to_end = sub.add_parser("report", help="输入财报 PDF 与假设，生成现金流预测报告")
     end_to_end.add_argument("pdf")
     end_to_end.add_argument("--assumptions", required=True, help="显式假设 JSON")
     end_to_end.add_argument("--spec", help="spec JSON，提供 currency/unit")
-    end_to_end.add_argument("--work-dir", default="/tmp/opencode/forecast_report")
-    end_to_end.add_argument("--out", help="输出 Markdown 路径")
+    end_to_end.add_argument("--out", help="输出目录，默认 reports/<pdf文件名>")
     end_to_end.add_argument("--json", action="store_true", help="stdout 输出 JSON payload")
 
     check_source = sub.add_parser("check-source", help="校验夹具原文行是否来自 dump 文本")
@@ -120,8 +117,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_attribute(args)
     if args.command == "dump-pdf":
         return _cmd_dump_pdf(args)
-    if args.command == "forecast-report":
-        return _cmd_forecast_report(args)
+    if args.command == "report":
+        return _cmd_report(args)
     if args.command == "candidates":
         return _cmd_candidates(args)
     if args.command == "check-source":
@@ -310,7 +307,7 @@ def _cmd_project(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_forecast_report(args: argparse.Namespace) -> int:
+def _cmd_report(args: argparse.Namespace) -> int:
     data = json.loads(Path(args.assumptions).read_text(encoding="utf-8"))
     scenarios_cfg = data.get("scenarios") or {}
     sensitivity_cfg = data.get("sensitivity") or {}
@@ -319,10 +316,12 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
     }
     params = ProjectionParams(**params_data)
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
+    out_dir = Path(args.out) if args.out else Path("reports") / Path(args.pdf).stem
+    out_dir.mkdir(parents=True, exist_ok=True)
     ontology = load_ontology(DEFAULT_ONTOLOGY)
     rules = load_rules(DEFAULT_RULES)
     result = best_candidate(args.pdf, ontology, spec)
-    fixture, _, dump = _write_candidates(args.pdf, result, spec, Path(args.work_dir))
+    fixture, _, dump = _write_candidates(args.pdf, result, spec, out_dir)
     source_check = cast(dict[str, Any], verify_transcription(fixture, dump))
     if not source_check["passed"]:
         for failure in source_check["failures"]:
@@ -358,8 +357,8 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
         scenarios=scenarios or None,
         sensitivity_rows=sensitivity_rows,
     )
-    if args.out:
-        Path(args.out).write_text(text, encoding="utf-8")
+    report_path = out_dir / "report.md"
+    report_path.write_text(text, encoding="utf-8")
     if args.json:
         print(
             json.dumps(
@@ -377,7 +376,8 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
             )
         )
     else:
-        print(text)
+        print(f"source-check: {source_check['ok']}/{source_check['rows']} passed")
+        print(f"report: {report_path}")
     return 0
 
 
