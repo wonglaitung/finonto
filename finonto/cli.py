@@ -16,7 +16,7 @@ from .evaluation import baseline_payload, evaluate_all, write_json
 from .forecast import forecast_input
 from .ontology import load_ontology
 from .pipeline import analyze
-from .projection import ProjectionParams, project
+from .projection import ProjectionParams, project, project_scenarios, sensitivity
 from .rules import load_soul
 from .transcription import verify_transcription
 
@@ -67,6 +67,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     projection.add_argument("--debt-repayment", type=float, required=True, help="每年偿债支付额")
     projection.add_argument("--years", type=int, default=3)
+    projection.add_argument("--gross-margin", type=float)
+    projection.add_argument("--ar-days", type=float)
+    projection.add_argument("--inventory-days", type=float)
+    projection.add_argument("--ap-days", type=float)
+    projection.add_argument("--interest-rate", type=float)
+    projection.add_argument("--opening-debt", type=float)
+    projection.add_argument("--min-cash", type=float)
+    projection.add_argument("--revolver-capacity", type=float)
+    projection.add_argument(
+        "--scenarios", help="JSON: {name: {growth, capex_ratio, debt_repayment, ...}}"
+    )
+    projection.add_argument("--sensitivity-growth", type=float, nargs="+")
+    projection.add_argument("--sensitivity-capex", type=float, nargs="+")
     projection.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
     forecast = sub.add_parser("forecast-input", help="输出现金流预测所需的最小结构化输入")
@@ -210,24 +223,68 @@ def _cmd_candidates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _projection_params(args: argparse.Namespace, **overrides: Any) -> ProjectionParams:
+    values: dict[str, Any] = {
+        "growth": args.growth,
+        "capex_ratio": args.capex_ratio,
+        "debt_repayment": args.debt_repayment,
+        "years": args.years,
+        "gross_margin": args.gross_margin,
+        "ar_days": args.ar_days,
+        "inventory_days": args.inventory_days,
+        "ap_days": args.ap_days,
+        "interest_rate": args.interest_rate,
+        "opening_debt": args.opening_debt,
+        "min_cash": args.min_cash,
+        "revolver_capacity": args.revolver_capacity,
+    }
+    values.update(overrides)
+    return ProjectionParams(**values)
+
+
 def _cmd_project(args: argparse.Namespace) -> int:
-    params = ProjectionParams(
-        growth=args.growth,
-        capex_ratio=args.capex_ratio,
-        debt_repayment=args.debt_repayment,
-        years=args.years,
-    )
+    if bool(args.sensitivity_growth) != bool(args.sensitivity_capex):
+        print("--sensitivity-growth 与 --sensitivity-capex 必须同时给出", file=sys.stderr)
+        return 2
     doc = load_document(args.fixture)
     report = analyze(doc, load_ontology(DEFAULT_ONTOLOGY), load_soul(DEFAULT_SOUL))
-    rows = project(report, params)
-    if args.json:
-        print(json.dumps(rows, ensure_ascii=False, indent=2, sort_keys=True))
+    output: Any
+    if args.scenarios:
+        data = json.loads(Path(args.scenarios).read_text(encoding="utf-8"))
+        scenarios = {
+            str(name): _projection_params(args, **values) for name, values in sorted(data.items())
+        }
+        output = project_scenarios(report, scenarios)
+    elif args.sensitivity_growth:
+        output = sensitivity(
+            report,
+            _projection_params(args),
+            args.sensitivity_growth,
+            args.sensitivity_capex,
+        )
     else:
-        for row in rows:
-            print(
-                f"year {row['year']}: revenue={row['revenue']} cfo={row['operating_cash_flow']} "
-                f"capex={row['capex']} fcf={row['free_cash_flow']} cash={row['ending_cash']}"
-            )
+        output = project(report, _projection_params(args))
+    if args.json:
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+    elif isinstance(output, dict):
+        for name, rows in output.items():
+            print(f"scenario {name}:")
+            for row in rows:
+                print(
+                    f"  year {row['year']}: fcf={row['free_cash_flow']} cash={row['ending_cash']}"
+                )
+    else:
+        for row in output:
+            if "growth" in row:
+                print(
+                    f"growth={row['growth']} capex={row['capex_ratio']}: "
+                    f"fcf={row['free_cash_flow']} cash={row['ending_cash']}"
+                )
+            else:
+                print(
+                    f"year {row['year']}: revenue={row['revenue']} cfo={row['operating_cash_flow']} "
+                    f"capex={row['capex']} fcf={row['free_cash_flow']} cash={row['ending_cash']}"
+                )
     return 0
 
 

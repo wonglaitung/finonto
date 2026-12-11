@@ -22,7 +22,7 @@ finonto/                 包：document → mapper → checks → rules → pipe
   pipeline.py            来源闸门 + 编排
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
-ontology/credit_core.yaml  38 个节点（含现金流桥接、银行/保险科目）、A股/港股别名+英文通用别名、20 条关系
+ontology/credit_core.yaml  38 个节点（含现金流桥接、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 soul/soul.yaml             v0.6 规则库（S001~S020）
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）

@@ -16,11 +16,20 @@ NODE_FIELDS = (
     "ending_cash",
     "debt_repaid",
     "short_term_debt",
+    "notes_and_accounts_receivable",
+    "inventories",
+    "notes_and_accounts_payable",
     "revenue",
     "net_profit_attributable",
     "net_profit_total",
 )
-DERIVED_FIELDS = ("usable_cash", "free_cash_flow", "cash_reconciliation_gap", "short_term_debt")
+DERIVED_FIELDS = (
+    "usable_cash",
+    "free_cash_flow",
+    "cash_reconciliation_gap",
+    "short_term_debt",
+    "interest_bearing_debt",
+)
 
 
 def forecast_input(report: Report) -> dict[str, Any]:
