@@ -3,3 +3,9 @@
 @currency CNY
 @period 2025-12-31
 @scope consolidated
+@page 70
+Profitfortheyear | 23,131
+@page 74
+Non-controllinginterests | 7,441
+@page 88
+Revenue | 22,346

@@ -31,7 +31,7 @@ FinOnto 的答案是把判断拆成三层资产：
 3. **映射**：[mapper.py: map_rows](finonto/mapper.py#L17) 把科目名对到 [NodeValue](finonto/models.py#L22)；没命中的进 `unmapped`。
 4. **闸门**：[pipeline.py: _source_guard](finonto/pipeline.py#L39) 丢弃缺 `page`/`quote` 的值，产生 `G001`。
 5. **计算**：[checks.py: run_checks](finonto/checks.py#L10) 按 `(period, scope, currency)` 求公式与约束；[rules.py: apply_rules](finonto/rules.py#L86) 路由 soul 规则；结果进 [Report](finonto/models.py#L126)。
-6. **评测**：[evaluation.py: evaluate_all](finonto/evaluation.py#L178) 对 golden 算分，[attribution.py: attribute_all](finonto/attribution.py#L23) 把差异归因到补别名/补规则。
+6. **评测与输出**：[evaluation.py: evaluate_all](finonto/evaluation.py#L178) 对 golden 算分，[attribution.py: attribute_all](finonto/attribution.py#L23) 把差异归因到补别名/补规则；[forecast.py: forecast_input](finonto/forecast.py#L20) 把解析结果整理成现金流预测所需的结构化输入。
 
 唯一入口是 [cli.py: main](finonto/cli.py#L58)，命令定义见 [cli.py: build_parser](finonto/cli.py#L24)；表达式安全求值见 [expr.py: evaluate](finonto/expr.py#L100)。
 
@@ -84,7 +84,15 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 # 或直接在会话里说：用 analyze-new-report 技能分析这份 PDF
 ```
 
-技能会按固定顺序做：`dump-pdf` 导出文本 → 定位三张报表页 → 在 `/tmp/opencode/` 起草带页码和原文的夹具 → `python -m finonto check-source <fixture> --dump <dump>` 逐行核对原文 → `finonto run` 试跑 → 按层补别名/节点/规则 → 可选晋升到 `fixtures/real/` 并跑门禁。`check-source` 是独立于 golden 的校验，防止抄错或编造。**技能/命令不是热加载的，新增后要重启 opencode。**
+技能会按固定顺序做：`dump-pdf` 导出文本 → 定位三张报表页 → 在 `/tmp/opencode/` 起草带页码和原文的夹具 → `python -m finonto check-source <fixture> --dump <dump>` 逐行核对原文 → `finonto run` 试跑 → 按层补别名/节点/规则 → 可选晋升到 `fixtures/real/` 并跑门禁。`check-source` 是独立于 golden 的校验，防止抄错或编造。`python scripts/verify.py --source-dir <dump目录>` 会把这一步并入全部门禁（默认 `/tmp/opencode/candidates`，目录不存在则跳过并提示）。**技能/命令不是热加载的，新增后要重启 opencode。**
+
+从新 PDF 重生成候选夹具（仍须人工/AI 复核后再晋升）：
+
+```bash
+python -m finonto candidates /path/to/report.pdf --out /tmp/opencode/candidates \
+  --spec /data/financial_analysis/specs/比亚迪股份/比亚迪股份_2025.json
+python -m finonto forecast-input fixtures/real/byd_2025.txt --json
+```
 
 夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。
 

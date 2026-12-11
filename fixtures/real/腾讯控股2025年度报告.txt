@@ -3,3 +3,31 @@
 @currency CNY
 @period 2025-12-31
 @scope consolidated
+@page 4
+Revenues | 560,118
+@page 4
+Profitfortheyear | 227,810
+@page 4
+ProfitattributabletoequityholdersoftheCompany | 224,822
+@page 4
+Non-controllinginterests | 70,394
+@page 18
+Capitalexpenditure | 19,632
+@page 132
+Financialassetsatfairvaluethroughprofitorloss | 207,157
+@page 132
+Inventories | 530
+@page 132
+Accountsreceivable | 49,930
+@page 132
+Restrictedcash | 6,977
+@page 132
+Cashandcashequivalents | 141,041
+@page 134
+Accountspayable | 121,127
+@page 134
+Leaseliabilities | 5,386
+@page 139
+Cashgeneratedfromoperations | 347,751
+@page 140
+Netincrease/(decrease)incashandcashequivalents | 10,165

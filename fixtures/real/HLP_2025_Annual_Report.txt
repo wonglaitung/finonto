@@ -3,3 +3,25 @@
 @currency CNY
 @period 2025-12-31
 @scope consolidated
+@page 144
+Revenue | 11,242
+@page 144
+Profitfortheyear | 2,328
+@page 146
+Tradeandotherreceivables | 2,692
+@page 146
+Tradeandotherpayables | 10,167
+@page 146
+Leaseliabilities | 11
+@page 146
+Non-controllinginterests | 9,737
+@page 149
+Cashgeneratedfromoperations | 7,074
+@page 149
+Netcashusedininvestingactivities | (2,421)
+@page 149
+Effectofforeignexchangeratechanges | (251)
+@page 149
+Cashandcashequivalents | 10,198
+@page 171
+Netprofitattributabletoshareholders | 1,806

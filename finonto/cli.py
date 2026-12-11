@@ -2,13 +2,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, cast
 
+import yaml
+
 from .attribution import attribute_all
+from .candidate import best_candidate
 from .document import dump_pdf_text, load_document
 from .evaluation import baseline_payload, evaluate_all, write_json
+from .forecast import forecast_input
 from .ontology import load_ontology
 from .pipeline import analyze
 from .rules import load_soul
@@ -53,6 +58,15 @@ def build_parser() -> argparse.ArgumentParser:
     dump.add_argument("--pages", type=int, help="最多导出页数")
     dump.add_argument("--out")
 
+    forecast = sub.add_parser("forecast-input", help="输出现金流预测所需的最小结构化输入")
+    forecast.add_argument("fixture")
+    forecast.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
+    candidates = sub.add_parser("candidates", help="从年报 PDF 生成候选夹具（需人工复核）")
+    candidates.add_argument("pdf")
+    candidates.add_argument("--out", required=True, help="输出目录")
+    candidates.add_argument("--spec", help="spec JSON，提供 currency/unit")
+
     check_source = sub.add_parser("check-source", help="校验夹具原文行是否来自 dump 文本")
     check_source.add_argument("fixture")
     check_source.add_argument("--dump", required=True, help="dump-pdf 导出的文本路径")
@@ -71,8 +85,12 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_attribute(args)
     if args.command == "dump-pdf":
         return _cmd_dump_pdf(args)
+    if args.command == "candidates":
+        return _cmd_candidates(args)
     if args.command == "check-source":
         return _cmd_check_source(args)
+    if args.command == "forecast-input":
+        return _cmd_forecast_input(args)
     return 2
 
 
@@ -129,6 +147,66 @@ def _cmd_dump_pdf(args: argparse.Namespace) -> int:
         Path(args.out).write_text(output, encoding="utf-8")
     else:
         print(output)
+    return 0
+
+
+def _cmd_candidates(args: argparse.Namespace) -> int:
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
+    result = best_candidate(args.pdf, load_ontology(DEFAULT_ONTOLOGY), spec)
+    stem = Path(args.pdf).stem.replace(" ", "_")
+    currency = str(spec.get("currency") or "CNY")
+    unit = spec.get("unit") or 1
+    year_match = re.search(r"(20\d{2})", Path(args.pdf).name)
+    period = f"{year_match.group(1)}-12-31" if year_match else "unknown"
+    header = [
+        f"@market {result.market}",
+        f"@unit {unit}",
+        f"@currency {currency}",
+        f"@period {period}",
+        "@scope consolidated",
+    ]
+    lines = list(header)
+    expected: list[dict[str, Any]] = []
+    for row in result.rows:
+        if not lines or lines[-1] != f"@page {row.page}":
+            lines.append(f"@page {row.page}")
+        lines.append(f"{row.label} | {row.raw_value}")
+        expected.append(
+            {
+                "node": row.node_id,
+                "value": row.value_base,
+                "currency": currency,
+                "period": period,
+                "scope": "consolidated",
+                "page": row.page,
+            }
+        )
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{stem}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / f"{stem}.golden.yaml").write_text(
+        yaml.safe_dump(
+            {"name": stem, "market": result.market, "expected": expected, "traps": []},
+            allow_unicode=True,
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (out / f"{stem}_dump.txt").write_text(result.dump, encoding="utf-8")
+    print(f"{stem}: {result.market}, {len(result.rows)} candidate rows")
+    return 0
+
+
+def _cmd_forecast_input(args: argparse.Namespace) -> int:
+    ontology = load_ontology(DEFAULT_ONTOLOGY)
+    soul = load_soul(DEFAULT_SOUL)
+    doc = load_document(args.fixture)
+    payload = forecast_input(analyze(doc, ontology, soul))
+    if args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        for key, value in payload.items():
+            print(f"{key}: {value}")
     return 0
 
 

@@ -3,3 +3,11 @@
 @currency CNY
 @period 2025-12-31
 @scope consolidated
+@page 1
+Stock | 82800
+@page 14
+Netcashgeneratedfromoperatingactivities | 4,615,432,022
+@page 14
+Netcashusedinfinancingactivities | (4,790,565,895)
+@page 14
+Netdecreaseincashandcashequivalents | (175,133,873)

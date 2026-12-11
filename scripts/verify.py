@@ -7,8 +7,14 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from finonto.transcription import verify_transcription  # noqa: E402
+
 PY_TARGETS = ["finonto", "tests", "scripts"]
 MYPY_TARGETS = ["finonto", "scripts"]
 
@@ -29,6 +35,33 @@ def _run(label: str, command: list[str], env: dict[str, str] | None = None) -> i
     if env:
         full_env.update(env)
     return subprocess.run(command, cwd=ROOT, env=full_env, check=False).returncode
+
+
+def _check_sources(source_dir: Path, fixtures_dir: Path) -> int:
+    if not source_dir.exists():
+        print(f"\n== source-check ==\n+ skipped (no dump dir: {source_dir})")
+        return 0
+    verified = 0
+    skipped = 0
+    failures: list[str] = []
+    for fixture in sorted(fixtures_dir.glob("*.txt")):
+        dump = source_dir / f"{fixture.stem}_dump.txt"
+        if not dump.exists():
+            skipped += 1
+            continue
+        result = cast(dict[str, Any], verify_transcription(fixture, dump))
+        if result["passed"]:
+            verified += 1
+            continue
+        for failure in result["failures"]:
+            failures.append(
+                f"{fixture.name}:{failure['page']} {failure['label']} "
+                f"| {failure['value']}: {failure['detail']}"
+            )
+    print(f"\n== source-check ==\n+ verified {verified}, skipped {skipped}")
+    for failure in failures:
+        print(f"  FAIL {failure}")
+    return 1 if failures else 0
 
 
 def _eval_hash(seed: str) -> str:
@@ -55,6 +88,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-eval", action="store_true", help="skip the eval gate")
     parser.add_argument(
         "--determinism", action="store_true", help="compare eval output across hash seeds"
+    )
+    parser.add_argument(
+        "--source-dir",
+        type=Path,
+        default=None,
+        help="directory with <fixture>_dump.txt files for source verification",
     )
     args = parser.parse_args(argv)
 
@@ -87,6 +126,12 @@ def main(argv: list[str] | None = None) -> int:
         if code != 0:
             print(f"\nFAILED: {label}", file=sys.stderr)
             return code
+
+    source_dir = args.source_dir or Path("/tmp/opencode/candidates")
+    source_code = _check_sources(source_dir, ROOT / "fixtures" / "real")
+    if source_code != 0:
+        print("\nFAILED: source-check", file=sys.stderr)
+        return source_code
 
     if args.determinism:
         hashes = {seed: _eval_hash(seed) for seed in ("1", "2", "3")}

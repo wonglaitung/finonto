@@ -3,3 +3,21 @@
 @currency HKD
 @period 2025-12-31
 @scope consolidated
+@page 8
+Totalrevenue | 55,465
+@page 8
+Profitfortheyear | 15,558
+@page 8
+Non-controllinginterests | (245)
+@page 69
+Stock | 2993
+@page 176
+Short-termloans | 847
+@page 178
+Cashgeneratedfromoperations | 15,887
+@page 178
+Netcashusedininvestingactivities | (16,572)
+@page 178
+Netincreaseincashandcashequivalents | 16,213
+@page 178
+Cashandcashequivalents | 21,836
