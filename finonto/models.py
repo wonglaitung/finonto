@@ -127,7 +127,7 @@ class Report:
     source: str
     market: str
     ontology_version: str
-    soul_version: str
+    rules_version: str
     nodes: dict[str, list[NodeValue]]
     derived: dict[str, float]
     checks: list[CheckResult]
@@ -140,7 +140,7 @@ class Report:
             "source": self.source,
             "market": self.market,
             "ontology_version": self.ontology_version,
-            "soul_version": self.soul_version,
+            "rules_version": self.rules_version,
             "flags": sorted(self.flags),
             "nodes": {
                 node_id: [v.to_dict() for v in sorted(values, key=_node_sort_key)]

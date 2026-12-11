@@ -7,12 +7,12 @@ from finonto.document import load_document
 from finonto.models import NodeValue
 from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
-from finonto.rules import RuleContext, apply_rules, load_soul
+from finonto.rules import RuleContext, apply_rules, load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 CASES = {
     "standard_a.txt": set(),
@@ -29,12 +29,12 @@ CASES = {
 
 @pytest.mark.parametrize(("name", "expected"), CASES.items())
 def test_findings_per_fixture(name, expected):
-    report = analyze(load_document(FIXTURES / name), ONTOLOGY, SOUL)
+    report = analyze(load_document(FIXTURES / name), ONTOLOGY, RULES)
     assert {f.rule_id for f in report.findings} == expected
 
 
 def test_source_guard_nulls_unsourced_values():
-    report = analyze(load_document(FIXTURES / "no_source.txt"), ONTOLOGY, SOUL)
+    report = analyze(load_document(FIXTURES / "no_source.txt"), ONTOLOGY, RULES)
     assert report.nodes == {}
     assert [f.rule_id for f in report.findings] == ["G001"]
     assert all(c.status == "missing_node" for c in report.checks)
@@ -54,7 +54,7 @@ def test_parent_only_scope_rule():
         quote="货币资金 | 100",
     )
     findings = apply_rules(
-        SOUL,
+        RULES,
         RuleContext(
             market="A_SHARE",
             nodes={"cash_and_equivalents": [value]},
@@ -68,8 +68,8 @@ def test_parent_only_scope_rule():
 
 
 def test_report_is_deterministic():
-    first = analyze(load_document(FIXTURES / "multi_period_hk.txt"), ONTOLOGY, SOUL)
-    second = analyze(load_document(FIXTURES / "multi_period_hk.txt"), ONTOLOGY, SOUL)
+    first = analyze(load_document(FIXTURES / "multi_period_hk.txt"), ONTOLOGY, RULES)
+    second = analyze(load_document(FIXTURES / "multi_period_hk.txt"), ONTOLOGY, RULES)
     assert json.dumps(first.to_dict(), ensure_ascii=False, sort_keys=True) == json.dumps(
         second.to_dict(), ensure_ascii=False, sort_keys=True
     )

@@ -106,7 +106,7 @@ Inspect `nodes`, `unmapped`, `derived`, `checks`, `findings`, `flags`.
 | `discrepancy` check | Re-read the page and re-extract; do not change golden to hide it. |
 | Rule fires unexpectedly | Check `when` tokens; narrow the condition, add a negative test. |
 
-If you change ontology/soul, bump the relevant version and add tests per AGENTS.md.
+If you change ontology/rules, bump the relevant version and add tests per AGENTS.md.
 
 ## 6. Promote to a regression fixture (optional)
 
@@ -121,7 +121,7 @@ Only when the user wants this report in the test set:
    ```
 4. Update `tests/test_real_cases.py` sample count and add any needed rule/alias tests.
 5. If promoting into the main `fixtures/` directory instead, regenerate the baseline explicitly with `python -m finonto eval --write-baseline` and report the digest change.
-6. Before committing any fixture/ontology/soul change, run `/review` so the read-only `reviewer` agent checks the diff for invariant violations and missing tests.
+6. Before committing any fixture/ontology/rules change, run `/review` so the read-only `reviewer` agent checks the diff for invariant violations and missing tests.
 
 ## 7. Attribute and verify
 
@@ -134,4 +134,4 @@ python scripts/verify.py --determinism
 
 ## Final report to the user
 
-State: source PDF path, market/period/unit/currency, extracted nodes and values, unmapped labels, fired rules, the forecast report path and key scenario numbers, whether promoted to `fixtures/real`, any ontology/soul changes, and verify result. After saving any config/skill change, tell the user to quit and restart opencode for it to take effect.
+State: source PDF path, market/period/unit/currency, extracted nodes and values, unmapped labels, fired rules, the forecast report path and key scenario numbers, whether promoted to `fixtures/real`, any ontology/rules changes, and verify result. After saving any config/skill change, tell the user to quit and restart opencode for it to take effect.

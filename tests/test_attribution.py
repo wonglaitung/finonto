@@ -6,16 +6,16 @@ import yaml
 from finonto.attribution import attribute_all
 from finonto.evaluation import load_golden
 from finonto.ontology import load_ontology
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def test_attribute_real_fixtures_flags_ontology_gap():
-    payload = attribute_all(FIXTURES, ONTOLOGY, SOUL)
+    payload = attribute_all(FIXTURES, ONTOLOGY, RULES)
     assert payload["totals"] == {"ontology_gap": 1}
     errors = payload["samples"]["ontology_gap"]["errors"]
     assert errors[0]["type"] == "ontology_gap"
@@ -39,7 +39,7 @@ def test_attribute_value_error_has_suggestion(tmp_path):
         yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
 
-    payload = attribute_all(fixtures, ONTOLOGY, SOUL)
+    payload = attribute_all(fixtures, ONTOLOGY, RULES)
     errors = payload["samples"]["standard_a"]["errors"]
     value_errors = [e for e in errors if e["type"] == "value_error"]
     assert value_errors

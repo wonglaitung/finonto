@@ -1,6 +1,6 @@
 # AGENTS.md — FinOnto
 
-FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本化规则库（soul）+ 抽取级评测」能否突破纯提示词财报分析的准确率天花板。它不修改 `/data/financial_analysis` 主项目。
+FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本化规则库（rules）+ 抽取级评测」能否突破纯提示词财报分析的准确率天花板。它不修改 `/data/financial_analysis` 主项目。
 
 ## 第一原则
 
@@ -18,12 +18,12 @@ finonto/                 包：document → mapper → checks → rules → pipe
   ontology.py            本体加载、别名索引、关系校验
   mapper.py              科目名 → 本体节点，记录 unmapped/conflicts
   checks.py              公式与约束求值（按期间×口径×币种分组）
-  rules.py               soul 规则加载与条件路由
+  rules.py               规则加载与条件路由
   pipeline.py            来源闸门 + 编排
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
 ontology/credit_core.yaml  38 个节点（含现金流桥接、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
-soul/soul.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
+rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）
 tests/                     pytest 回归
@@ -62,7 +62,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
      → NodeValue[base value + 元数据]
      → G001 来源闸门
      → 分组勾稽 (period, scope, currency)
-     → soul 规则路由 (只激活命中条件的规则)
+     → 规则路由 (只激活命中条件的规则)
      → Report{nodes, checks, findings, unmapped, flags}
      → eval / attribution
 ```
@@ -75,7 +75,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 - 新增/修改本体节点、关系、规则、夹具：使用 `.opencode/skills/extend-finonto/SKILL.md` 的工作流。
 - 提交前验证与回退定位：使用 `.opencode/skills/verify-finonto/SKILL.md`。
 - 分析不在测试案例中的真实年报：使用 `.opencode/skills/analyze-new-report/SKILL.md`。
-- 错题回流：新报告暴露的别名缺口补本体、新陷阱补 soul 规则并升版本，报告本身变成 `fixtures/real/` 夹具；详见 `docs/ARCHITECTURE.md`「闭环迭代」。
+- 错题回流：新报告暴露的别名缺口补本体、新陷阱补 规则并升版本，报告本身变成 `fixtures/real/` 夹具；详见 `docs/ARCHITECTURE.md`「闭环迭代」。
 - 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`、`/new-report <pdf路径>`、`/review`。`/review` 调用只读 `reviewer` agent 在提交前证伪改动，不改代码、不重建基线。技能与命令不是热加载，新增后需重启 opencode。提交前直接跑 `python scripts/verify.py`。
 
 ### 必须同时更新的地方
@@ -83,7 +83,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 | 改动 | 同步更新 |
 |---|---|
 | 新增节点/关系 | `ontology/credit_core.yaml`、mapper/checks 测试、README 节点数、必要夹具 |
-| 新增规则 | `soul/soul.yaml` 版本、规则测试或夹具 `traps`、`eval/baseline.json`（若夹具变） |
+| 新增规则 | `rules/rules.yaml` 版本、规则测试或夹具 `traps`、`eval/baseline.json`（若夹具变） |
 | 新增夹具/期望值 | `<name>.golden.yaml`、`dataset_digest`、基线（经确认） |
 | 改指标/阈值 | `evaluation.py`、`eval/gate.yaml`、README、测试 |
 | 改报告字段 | `Report.to_dict`、CLI 文本输出、eval/attribution 消费者、文档 |

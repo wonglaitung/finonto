@@ -33,7 +33,7 @@ Expected current state:
 | value_error | unit multiplier, column alignment, or wrong label |
 | currency_error / scope_error / period_error | document directives, header handling, or candidate picking |
 | hallucination | `_source_guard` in `finonto/pipeline.py` |
-| missed_trap | rule `when` condition in `soul/soul.yaml` or missing rule |
+| missed_trap | rule `when` condition in `rules/rules.yaml` or missing rule |
 | ontology_gap | add alias/node only if the subject is analysis-relevant |
 | dataset_digest gate failure | fixtures changed; baseline is stale |
 

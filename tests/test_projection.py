@@ -6,16 +6,16 @@ from finonto.document import load_document
 from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
 from finonto.projection import ProjectionParams, project, project_scenarios, sensitivity
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures" / "real" / "byd_2025.txt"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def _report():
-    return analyze(load_document(FIXTURE), ONTOLOGY, SOUL)
+    return analyze(load_document(FIXTURE), ONTOLOGY, RULES)
 
 
 def test_projection_uses_explicit_parameters():

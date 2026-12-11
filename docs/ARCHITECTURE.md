@@ -43,9 +43,9 @@ relations:
 
 `ontology.py` 只做配置加载与校验，不持有运行时状态。
 
-### 1.2 soul：可触发、可核对的规则
+### 1.2 rules：可触发、可核对的规则
 
-`soul/soul.yaml` 回答「该查什么陷阱、命中后报什么」。当前 v0.7，S001~S020。每条提示语须包含：代码观察到什么、可能是哪类误报、人工该查什么；规则只给可核对的线索，不替人下结论。
+`rules/rules.yaml` 回答「该查什么陷阱、命中后报什么」。当前 v0.7，S001~S020。每条提示语须包含：代码观察到什么、可能是哪类误报、人工该查什么；规则只给可核对的线索，不替人下结论。
 
 ```yaml
 - id: S001
@@ -101,7 +101,7 @@ flowchart TD
     DOC --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
     MAP --> PIPE["pipeline<br/>G001 source guard"]
     PIPE --> CHK["checks.py<br/>公式 / 约束"]
-    PIPE --> RULE["rules.py<br/>soul 路由"]
+    PIPE --> RULE["rules.py<br/>规则路由"]
     CHK --> REPORT["Report"]
     RULE --> REPORT
     REPORT --> EVAL["evaluation.py"]
@@ -157,7 +157,7 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 ### 2.6 规则层
 
-`rules.py` 把 soul 规则路由到 `Report.findings`。规则只读节点存在性、check 状态、原文标记和文档标记，不读模型输出的自然语言判断。
+`rules.py` 把 规则路由到 `Report.findings`。规则只读节点存在性、check 状态、原文标记和文档标记，不读模型输出的自然语言判断。
 
 ### 2.7 评测与归因
 
@@ -212,7 +212,7 @@ AI 可以在**制作夹具**时辅助把科目名对到本体节点，但结果�
 FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本化、可回归的资产**：
 
 1. 新年报出现没见过的科目名 → 补别名或节点；同一市场别名冲突在加载时硬失败。
-2. 出现新陷阱或旧规则误触发 → soul 升版本，补规则/条件，并配负例证明不过度触发。
+2. 出现新陷阱或旧规则误触发 → 规则库升版本，补规则/条件，并配负例证明不过度触发。
 3. 这份年报本身变成 `fixtures/real/` 的夹具 + golden，进入评测集。
 4. 跑 `python scripts/verify.py`：新行为有测试，老样本不能退化；夹具变更导致 digest 变化时显式重建基线。
 

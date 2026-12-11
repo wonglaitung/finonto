@@ -4,15 +4,15 @@ from .checks import run_checks
 from .mapper import map_rows
 from .models import Document, Finding, NodeValue, Report
 from .ontology import Ontology
-from .rules import RuleContext, SoulRules, apply_rules
+from .rules import RuleContext, RuleLibrary, apply_rules
 
 
-def analyze(doc: Document, ontology: Ontology, soul: SoulRules) -> Report:
+def analyze(doc: Document, ontology: Ontology, rules: RuleLibrary) -> Report:
     mapped = map_rows(doc, ontology)
     nodes, guard_findings = _source_guard(mapped.nodes)
     checks, derived = run_checks(nodes, ontology)
     rule_findings = apply_rules(
-        soul,
+        rules,
         RuleContext(
             market=doc.market,
             nodes=nodes,
@@ -26,7 +26,7 @@ def analyze(doc: Document, ontology: Ontology, soul: SoulRules) -> Report:
         source=doc.source,
         market=doc.market,
         ontology_version=ontology.version,
-        soul_version=soul.version,
+        rules_version=rules.version,
         nodes=nodes,
         derived=derived,
         checks=checks,

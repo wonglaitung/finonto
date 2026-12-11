@@ -12,7 +12,7 @@ from .document import load_document
 from .models import NodeValue, Report
 from .ontology import Ontology
 from .pipeline import analyze
-from .rules import SoulRules
+from .rules import RuleLibrary
 
 DEFAULT_GATE = {
     "min_extraction_accuracy": 0.92,
@@ -178,7 +178,7 @@ def evaluate_sample(report: Report, golden: GoldenSample) -> SampleResult:
 def evaluate_all(
     fixtures_dir: str | Path,
     ontology: Ontology,
-    soul: SoulRules,
+    rules: RuleLibrary,
     baseline_path: str | Path | None = None,
     gate_path: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -190,7 +190,7 @@ def evaluate_all(
             raise FileNotFoundError(f"缺少标注文件: {golden_path}")
         golden = load_golden(golden_path)
         doc = load_document(fixture, market=golden.market)
-        analysis = analyze(doc, ontology, soul)
+        analysis = analyze(doc, ontology, rules)
         results.append(evaluate_sample(analysis, golden))
 
     metrics = _aggregate(results)
@@ -207,7 +207,7 @@ def evaluate_all(
     payload: dict[str, Any] = {
         "meta": {
             "ontology_version": ontology.version,
-            "soul_version": soul.version,
+            "rules_version": rules.version,
             "sample_count": len(results),
             "dataset_digest": current_digest,
         },

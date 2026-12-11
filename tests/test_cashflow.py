@@ -6,12 +6,12 @@ from finonto.mapper import map_rows
 from finonto.models import CheckResult, NodeValue
 from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
-from finonto.rules import RuleContext, apply_rules, load_soul
+from finonto.rules import RuleContext, apply_rules, load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL = ROOT / "fixtures" / "real"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def _value(node_id: str, value: float, currency: str = "CNY") -> NodeValue:
@@ -34,7 +34,7 @@ def _check_map(checks: list[CheckResult]) -> dict[str, CheckResult]:
 
 
 def test_byd_cash_bridge_and_rollforward_match():
-    report = analyze(load_document(REAL / "byd_2025.txt"), ONTOLOGY, SOUL)
+    report = analyze(load_document(REAL / "byd_2025.txt"), ONTOLOGY, RULES)
     checks = _check_map(report.checks)
     assert checks["cash_bridge"].status == "matched"
     assert checks["cash_rollforward"].status == "matched"
@@ -47,7 +47,7 @@ def test_byd_cash_bridge_and_rollforward_match():
 
 
 def test_huahong_minority_loss_does_not_fire_scope_rule():
-    report = analyze(load_document(REAL / "huahong_2025.txt"), ONTOLOGY, SOUL)
+    report = analyze(load_document(REAL / "huahong_2025.txt"), ONTOLOGY, RULES)
     checks = _check_map(report.checks)
     assert checks["profit_identity"].status == "matched"
     assert checks["cash_bridge"].status == "matched"
@@ -57,14 +57,14 @@ def test_huahong_minority_loss_does_not_fire_scope_rule():
 
 
 def test_cnooc_fx_presentation_makes_bridge_discrepancy():
-    report = analyze(load_document(REAL / "cnooc_2025.txt"), ONTOLOGY, SOUL)
+    report = analyze(load_document(REAL / "cnooc_2025.txt"), ONTOLOGY, RULES)
     checks = _check_map(report.checks)
     assert checks["cash_bridge"].status == "discrepancy"
     assert "S012" in {finding.rule_id for finding in report.findings}
 
 
 def test_china_telecom_short_term_debt_is_complete():
-    report = analyze(load_document(REAL / "china_telecom_2025.txt"), ONTOLOGY, SOUL)
+    report = analyze(load_document(REAL / "china_telecom_2025.txt"), ONTOLOGY, RULES)
     checks = _check_map(report.checks)
     assert checks["short_term_debt"].status == "computed"
     assert checks["cash_bridge"].status == "discrepancy"
@@ -121,7 +121,7 @@ def _rule_fired(rule_id: str, *, status: str, text: str = "") -> bool:
         flags=set(),
         unmapped=[],
     )
-    return rule_id in {finding.rule_id for finding in apply_rules(SOUL, ctx)}
+    return rule_id in {finding.rule_id for finding in apply_rules(RULES, ctx)}
 
 
 def test_cash_bridge_rule_hit_and_no_hit():
@@ -147,8 +147,8 @@ def test_missing_cash_flow_lines_rule_bounds():
         flags=set(),
         unmapped=[],
     )
-    assert "S016" in {f.rule_id for f in apply_rules(SOUL, ctx_missing)}
-    assert "S016" not in {f.rule_id for f in apply_rules(SOUL, ctx_quiet)}
+    assert "S016" in {f.rule_id for f in apply_rules(RULES, ctx_missing)}
+    assert "S016" not in {f.rule_id for f in apply_rules(RULES, ctx_quiet)}
 
 
 def test_new_cash_flow_aliases_map():

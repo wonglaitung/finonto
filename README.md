@@ -11,7 +11,7 @@ FinOnto 是独立 MVP，不修改 `financial_analysis` 主项目。
 FinOnto 的答案是把判断拆成三层资产：
 
 - **本体（ontology）**：定义「有哪些科目、叫什么名字、彼此什么关系」。
-- **规则库（soul）**：定义「哪些陷阱要查、命中后报什么」。
+- **规则库（rules）**：定义「哪些陷阱要查、命中后报什么」。
 - **夹具 + golden + 评测门禁**：定义「什么叫对」，并防止改坏老样本。
 
 运行时不接 LLM 自动映射。设计上 LLM 最多把科目名映射到本体节点，且必须带页码和原文；当前链路完全由代码执行。
@@ -21,7 +21,7 @@ FinOnto 的答案是把判断拆成三层资产：
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
 | [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 38 个节点（含现金流桥接与银行/保险科目）、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
-| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、可能误报原因与人工核查动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
+| [rules/rules.yaml](rules/rules.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、可能误报原因与人工核查动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_rules](finonto/rules.py#L47) |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 46 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 ## 3. 数据怎么走
@@ -52,7 +52,7 @@ flowchart TD
 2. **解析**：[document.py: load_text](finonto/document.py#L29) / [load_pdf](finonto/document.py#L122) → [RawRow](finonto/models.py#L8)（单位、币种、期间、口径、原文）。
 3. **映射**：[mapper.py: map_rows](finonto/mapper.py#L17) 把科目名对到 [NodeValue](finonto/models.py#L22)；没命中的进 `unmapped`。
 4. **闸门**：[pipeline.py: _source_guard](finonto/pipeline.py#L39) 丢弃缺 `page`/`quote` 的值，产生 `G001`。
-5. **计算**：[checks.py: run_checks](finonto/checks.py#L10) 按 `(period, scope, currency)` 求公式与约束；[rules.py: apply_rules](finonto/rules.py#L86) 路由 soul 规则；结果进 [Report](finonto/models.py#L126)。
+5. **计算**：[checks.py: run_checks](finonto/checks.py#L10) 按 `(period, scope, currency)` 求公式与约束；[rules.py: apply_rules](finonto/rules.py#L86) 路由 规则；结果进 [Report](finonto/models.py#L126)。
 6. **评测与输出**：[evaluation.py: evaluate_all](finonto/evaluation.py#L178) 对 golden 算分，[attribution.py: attribute_all](finonto/attribution.py#L23) 把差异归因到补别名/补规则；[forecast.py: forecast_input](finonto/forecast.py#L20) 把解析结果整理成现金流预测所需的结构化输入。
 
 唯一入口是 [cli.py: main](finonto/cli.py#L58)，命令定义见 [cli.py: build_parser](finonto/cli.py#L24)；表达式安全求值见 [expr.py: evaluate](finonto/expr.py#L100)。
@@ -62,7 +62,7 @@ flowchart TD
 ## 4. 闭环：越用越强
 
 新报告出现没见过的科目名 → 不写提示词，直接给本体补别名或节点；
-出现新陷阱或旧规则误触发 → soul 升版本、补规则并配负例；
+出现新陷阱或旧规则误触发 → 规则库升版本、补规则并配负例；
 这份报告本身 → 变成 `fixtures/real/` 夹具，进入评测集；
 跑门禁 → 新行为有测试，老样本不能退化。
 
@@ -149,7 +149,7 @@ python -m finonto forecast-report /path/to/report.pdf \
 主项目 `financial_analysis` 已有确定性提取、LLM 补齐、工作底稿与检索评测。FinOnto 只验证它尚未闭环的四块：
 
 1. 声明式本体关系，而非硬编码勾稽；
-2. soul 规则库的版本化与错题回流；
+2. 规则库的版本化与错题回流；
 3. 抽取级评测，而非仅检索问答；
 4. 受限资金、短期刚性债务与现金流桥接口径。
 

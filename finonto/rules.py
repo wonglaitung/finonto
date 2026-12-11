@@ -9,7 +9,7 @@ import yaml
 from .models import CheckResult, Finding, NodeValue, UnmappedRow
 
 
-class SoulError(ValueError):
+class RuleError(ValueError):
     pass
 
 
@@ -29,7 +29,7 @@ _ALLOWED_WHEN = {
 
 
 @dataclass
-class SoulRules:
+class RuleLibrary:
     version: str
     rules: list[dict[str, Any]]
 
@@ -44,48 +44,48 @@ class RuleContext:
     unmapped: list[UnmappedRow]
 
 
-def load_soul(path: str | Path) -> SoulRules:
+def load_rules(path: str | Path) -> RuleLibrary:
     path = Path(path)
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except FileNotFoundError as exc:
-        raise SoulError(f"规则文件不存在: {path}") from exc
+        raise RuleError(f"规则文件不存在: {path}") from exc
     except yaml.YAMLError as exc:
-        raise SoulError(f"规则 YAML 解析失败: {path}: {exc}") from exc
+        raise RuleError(f"规则 YAML 解析失败: {path}: {exc}") from exc
     if not isinstance(data, dict):
-        raise SoulError(f"规则顶层必须为映射: {path}")
+        raise RuleError(f"规则顶层必须为映射: {path}")
     version = str(data.get("version", ""))
     if not version:
-        raise SoulError("规则库缺少 version")
+        raise RuleError("规则库缺少 version")
     rules = data.get("rules")
     if not isinstance(rules, list):
-        raise SoulError("规则库缺少 rules 列表")
+        raise RuleError("规则库缺少 rules 列表")
     seen: set[str] = set()
     for rule in rules:
         for key in ("id", "title", "when", "do"):
             if key not in rule:
-                raise SoulError(f"规则缺少字段 {key}: {rule}")
+                raise RuleError(f"规则缺少字段 {key}: {rule}")
         rule_id = str(rule["id"])
         if rule_id in seen:
-            raise SoulError(f"重复规则 id: {rule_id}")
+            raise RuleError(f"重复规则 id: {rule_id}")
         seen.add(rule_id)
         when = rule["when"]
         if not isinstance(when, dict) or not when:
-            raise SoulError(f"规则 {rule_id} 的 when 必须为非空映射")
+            raise RuleError(f"规则 {rule_id} 的 when 必须为非空映射")
         unknown = sorted(set(when) - _ALLOWED_WHEN)
         if unknown:
-            raise SoulError(f"规则 {rule_id} 含未知条件: {unknown}")
+            raise RuleError(f"规则 {rule_id} 含未知条件: {unknown}")
         action = rule["do"].get("action") if isinstance(rule["do"], dict) else None
         if action != "flag":
-            raise SoulError(f"规则 {rule_id} 暂只支持 action=flag")
+            raise RuleError(f"规则 {rule_id} 暂只支持 action=flag")
         if "severity" not in rule["do"] or "message" not in rule["do"]:
-            raise SoulError(f"规则 {rule_id} 缺少 severity/message")
-    return SoulRules(version=version, rules=rules)
+            raise RuleError(f"规则 {rule_id} 缺少 severity/message")
+    return RuleLibrary(version=version, rules=rules)
 
 
-def apply_rules(soul: SoulRules, ctx: RuleContext) -> list[Finding]:
+def apply_rules(library: RuleLibrary, ctx: RuleContext) -> list[Finding]:
     findings: list[Finding] = []
-    for rule in soul.rules:
+    for rule in library.rules:
         if not _matches(rule["when"], ctx):
             continue
         action = rule["do"]

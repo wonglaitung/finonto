@@ -18,12 +18,12 @@ from .ontology import load_ontology
 from .pipeline import analyze
 from .projection import ProjectionParams, project, project_scenarios, sensitivity
 from .reporting import render_forecast_report
-from .rules import load_soul
+from .rules import load_rules
 from .transcription import verify_transcription
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ONTOLOGY = ROOT / "ontology" / "credit_core.yaml"
-DEFAULT_SOUL = ROOT / "soul" / "soul.yaml"
+DEFAULT_RULES = ROOT / "rules" / "rules.yaml"
 DEFAULT_FIXTURES = ROOT / "fixtures"
 DEFAULT_BASELINE = ROOT / "eval" / "baseline.json"
 DEFAULT_GATE = ROOT / "eval" / "gate.yaml"
@@ -39,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--period", default="unknown")
     run.add_argument("--pages", type=int, help="PDF 最多读取页数")
     run.add_argument("--ontology", default=str(DEFAULT_ONTOLOGY))
-    run.add_argument("--soul", default=str(DEFAULT_SOUL))
+    run.add_argument("--rules", default=str(DEFAULT_RULES))
     run.add_argument("--out", help="输出 JSON 路径")
     run.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
@@ -135,9 +135,9 @@ def main(argv: list[str] | None = None) -> int:
 
 def _cmd_run(args: argparse.Namespace) -> int:
     ontology = load_ontology(args.ontology)
-    soul = load_soul(args.soul)
+    rules = load_rules(args.rules)
     doc = load_document(args.document, market=args.market, period=args.period, max_pages=args.pages)
-    report = analyze(doc, ontology, soul)
+    report = analyze(doc, ontology, rules)
     payload = report.to_dict()
     if args.out:
         write_json(args.out, payload)
@@ -150,11 +150,11 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 def _cmd_eval(args: argparse.Namespace) -> int:
     ontology = load_ontology(DEFAULT_ONTOLOGY)
-    soul = load_soul(DEFAULT_SOUL)
+    rules = load_rules(DEFAULT_RULES)
     report = evaluate_all(
         fixtures_dir=args.fixtures,
         ontology=ontology,
-        soul=soul,
+        rules=rules,
         baseline_path=args.baseline if not args.write_baseline else None,
         gate_path=args.gate,
     )
@@ -171,8 +171,8 @@ def _cmd_eval(args: argparse.Namespace) -> int:
 
 def _cmd_attribute(args: argparse.Namespace) -> int:
     ontology = load_ontology(DEFAULT_ONTOLOGY)
-    soul = load_soul(DEFAULT_SOUL)
-    payload = attribute_all(args.fixtures, ontology, soul)
+    rules = load_rules(DEFAULT_RULES)
+    payload = attribute_all(args.fixtures, ontology, rules)
     write_json(args.out, payload)
     print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
     return 0
@@ -269,7 +269,7 @@ def _cmd_project(args: argparse.Namespace) -> int:
         print("--sensitivity-growth 与 --sensitivity-capex 必须同时给出", file=sys.stderr)
         return 2
     doc = load_document(args.fixture)
-    report = analyze(doc, load_ontology(DEFAULT_ONTOLOGY), load_soul(DEFAULT_SOUL))
+    report = analyze(doc, load_ontology(DEFAULT_ONTOLOGY), load_rules(DEFAULT_RULES))
     output: Any
     if args.scenarios:
         data = json.loads(Path(args.scenarios).read_text(encoding="utf-8"))
@@ -320,7 +320,7 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
     params = ProjectionParams(**params_data)
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
     ontology = load_ontology(DEFAULT_ONTOLOGY)
-    soul = load_soul(DEFAULT_SOUL)
+    rules = load_rules(DEFAULT_RULES)
     result = best_candidate(args.pdf, ontology, spec)
     fixture, _, dump = _write_candidates(args.pdf, result, spec, Path(args.work_dir))
     source_check = cast(dict[str, Any], verify_transcription(fixture, dump))
@@ -328,7 +328,7 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
         for failure in source_check["failures"]:
             print(f"source-check FAIL: {failure}", file=sys.stderr)
         return 1
-    report = analyze(load_document(fixture), ontology, soul)
+    report = analyze(load_document(fixture), ontology, rules)
     base = forecast_input(report)
     rows = project(report, params)
     scenarios = {
@@ -383,9 +383,9 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
 
 def _cmd_forecast_input(args: argparse.Namespace) -> int:
     ontology = load_ontology(DEFAULT_ONTOLOGY)
-    soul = load_soul(DEFAULT_SOUL)
+    rules = load_rules(DEFAULT_RULES)
     doc = load_document(args.fixture)
-    payload = forecast_input(analyze(doc, ontology, soul))
+    payload = forecast_input(analyze(doc, ontology, rules))
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
     else:
@@ -415,7 +415,7 @@ def _format_report(payload: dict[str, Any]) -> str:
     summary = payload["summary"]
     lines = [
         f"FinOnto: {payload['source']}",
-        f"market={payload['market']} ontology={payload['ontology_version']} soul={payload['soul_version']}",
+        f"market={payload['market']} ontology={payload['ontology_version']} rules={payload['rules_version']}",
         f"flags={payload['flags']}",
         f"nodes={summary['node_count']} values={summary['value_count']} unmapped={summary['unmapped_count']}",
         "",

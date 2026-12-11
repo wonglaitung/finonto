@@ -2,8 +2,8 @@
   "meta": {
     "dataset_digest": "349754857c706786",
     "ontology_version": "0.1",
-    "sample_count": 9,
-    "soul_version": "0.7"
+    "rules_version": "0.7",
+    "sample_count": 9
   },
   "metrics": {
     "correct_values": 124,

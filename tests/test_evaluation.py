@@ -11,16 +11,16 @@ from finonto.evaluation import (
     load_golden,
 )
 from finonto.ontology import load_ontology
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def test_eval_all_passes():
-    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL)
+    report = evaluate_all(FIXTURES, ONTOLOGY, RULES)
     assert report["metrics"]["extraction_accuracy"] == 1.0
     assert report["metrics"]["hallucination_rate"] == 0.0
     assert report["metrics"]["traceability"] == 1.0
@@ -40,7 +40,7 @@ def test_fixtures_and_goldens_are_paired():
 
 
 def test_baseline_payload_shape():
-    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL)
+    report = evaluate_all(FIXTURES, ONTOLOGY, RULES)
     payload = baseline_payload(report)
     assert set(payload) == {"meta", "samples", "metrics"}
     assert payload["meta"]["dataset_digest"] == dataset_digest(FIXTURES)
@@ -76,7 +76,7 @@ def test_regression_detected(tmp_path):
     baseline_path = tmp_path / "baseline.json"
     baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
 
-    report = evaluate_all(fixtures, ONTOLOGY, SOUL, baseline_path=baseline_path)
+    report = evaluate_all(fixtures, ONTOLOGY, RULES, baseline_path=baseline_path)
     assert report["regressions"] == ["standard_a"]
     assert report["gate"]["passed"] is False
     assert any(f["gate"] == "max_regression_rate" for f in report["gate"]["failures"])
@@ -87,6 +87,6 @@ def test_dataset_digest_drift_detected(tmp_path):
     baseline_path = tmp_path / "baseline.json"
     baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
 
-    report = evaluate_all(FIXTURES, ONTOLOGY, SOUL, baseline_path=baseline_path)
+    report = evaluate_all(FIXTURES, ONTOLOGY, RULES, baseline_path=baseline_path)
     assert report["gate"]["passed"] is False
     assert any(f["gate"] == "dataset_digest" for f in report["gate"]["failures"])

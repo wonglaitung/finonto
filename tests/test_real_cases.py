@@ -6,12 +6,12 @@ from finonto.document import load_document
 from finonto.evaluation import evaluate_all
 from finonto.mapper import map_rows
 from finonto.ontology import load_ontology
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL = ROOT / "fixtures" / "real"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 KNOWN_EMPTY = {
     "中旅国际2024年报_数据加附注_.golden",
     "交银金租2024年报_数据加附注_.golden",
@@ -41,7 +41,7 @@ def test_real_goldens_are_not_vacuously_empty():
 
 
 def test_real_cases_pass_gate():
-    report = evaluate_all(REAL, ONTOLOGY, SOUL)
+    report = evaluate_all(REAL, ONTOLOGY, RULES)
     assert report["meta"]["sample_count"] == 46
     assert report["metrics"]["extraction_accuracy"] == 1.0
     assert report["metrics"]["traceability"] == 1.0

@@ -6,16 +6,16 @@ from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
 from finonto.projection import ProjectionParams, project
 from finonto.reporting import render_forecast_report
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures" / "real" / "byd_2025.txt"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def test_render_forecast_report():
-    report = analyze(load_document(FIXTURE), ONTOLOGY, SOUL)
+    report = analyze(load_document(FIXTURE), ONTOLOGY, RULES)
     base = forecast_input(report)
     params = ProjectionParams(growth=0.05, capex_ratio=0.1, debt_repayment=1_000_000_000)
     rows = project(report, params)

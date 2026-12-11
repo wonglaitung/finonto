@@ -4,17 +4,17 @@ from finonto.document import load_document
 from finonto.forecast import forecast_input
 from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
-from finonto.rules import load_soul
+from finonto.rules import load_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures"
 REAL = FIXTURES / "real"
 ONTOLOGY = load_ontology(ROOT / "ontology" / "credit_core.yaml")
-SOUL = load_soul(ROOT / "soul" / "soul.yaml")
+RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 
 def _forecast(path):
-    return forecast_input(analyze(load_document(path), ONTOLOGY, SOUL))
+    return forecast_input(analyze(load_document(path), ONTOLOGY, RULES))
 
 
 def test_forecast_input_from_real_fixture():

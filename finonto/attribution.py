@@ -7,7 +7,7 @@ from .document import load_document
 from .evaluation import evaluate_sample, load_golden
 from .ontology import Ontology
 from .pipeline import analyze
-from .rules import SoulRules
+from .rules import RuleLibrary
 
 _SUGGESTIONS = {
     "mapping_miss": "检查别名映射；若为真实新科目，补 ontology 别名而不是加提示词。",
@@ -20,14 +20,16 @@ _SUGGESTIONS = {
 }
 
 
-def attribute_all(fixtures_dir: str | Path, ontology: Ontology, soul: SoulRules) -> dict[str, Any]:
+def attribute_all(
+    fixtures_dir: str | Path, ontology: Ontology, rules: RuleLibrary
+) -> dict[str, Any]:
     fixtures_dir = Path(fixtures_dir)
     samples: dict[str, Any] = {}
     totals: dict[str, int] = {}
     for fixture in sorted(fixtures_dir.glob("*.txt")):
         golden = load_golden(fixture.with_name(f"{fixture.stem}.golden.yaml"))
         doc = load_document(fixture, market=golden.market)
-        report = analyze(doc, ontology, soul)
+        report = analyze(doc, ontology, rules)
         result = evaluate_sample(report, golden)
         errors: list[dict[str, Any]] = []
         for error in result.errors:
@@ -51,7 +53,7 @@ def attribute_all(fixtures_dir: str | Path, ontology: Ontology, soul: SoulRules)
             "errors": errors,
         }
     return {
-        "meta": {"ontology_version": ontology.version, "soul_version": soul.version},
+        "meta": {"ontology_version": ontology.version, "rules_version": rules.version},
         "totals": {k: totals[k] for k in sorted(totals)},
         "samples": samples,
     }
