@@ -1,0 +1,15 @@
+@market HKEX
+@unit 1
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 14
+收入 | 124,493
+@page 14
+現金及現金等價物 | 36,850
+@page 14
+短期借款 | 10,257
+@page 14
+應付票據 | 10,505
+@page 173
+經營活動產生的現金淨額 | 2023

@@ -1,0 +1,11 @@
+@market HKEX
+@unit 1000000
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 74
+收益 | (228)
+@page 87
+現金及現金等價物 | 292,918
+@page 87
+應收賬款 | 13,676

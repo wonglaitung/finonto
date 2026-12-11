@@ -1,0 +1,15 @@
+@market HKEX
+@unit 1
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 159
+收益 | 159,774
+@page 159
+年內溢利 | 32,819,375
+@page 162
+應付賬款 | 121,968,760
+@page 163
+租賃負債 | 5,339,749
+@page 163
+衍生金融工具 | 37,812

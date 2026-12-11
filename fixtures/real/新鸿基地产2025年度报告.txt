@@ -1,0 +1,13 @@
+@market HKEX
+@unit 1000000
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 207
+存貨 | 85
+@page 208
+收入 | 2,231
+@page 213
+租賃負債 | 2,455
+@page 213
+衍生金融工具 | 433

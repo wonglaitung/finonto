@@ -1,0 +1,17 @@
+@market HKEX
+@unit 1
+@currency CNY
+@period 2024-12-31
+@scope consolidated
+@page 112
+現金及銀行結餘 | 2,444,190
+@page 116
+衍生金融工具 | 21,422
+@page 116
+存貨 | 21,207
+@page 116
+經營活動所得現金淨額 | 1,021,501
+@page 170
+收入 | 1,290,789
+@page 206
+租賃負債 | 2,252

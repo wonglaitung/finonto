@@ -1,0 +1,21 @@
+@market HKEX
+@unit 1
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 133
+現金及現金等價物 | 8,683,063
+@page 154
+收益 | 5
+@page 185
+應收賬款 | 654,635
+@page 185
+其他應收款 | 437,778
+@page 185
+衍生金融工具 | 202,052
+@page 185
+應付賬款 | 2,072,845
+@page 185
+租賃負債 | 1,184,159
+@page 214
+存貨 | 355,606

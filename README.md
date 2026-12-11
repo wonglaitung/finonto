@@ -22,7 +22,7 @@ FinOnto 的答案是把判断拆成三层资产：
 |---|---|---|---|
 | [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 24 个节点、A/H 双市场别名、14 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
 | [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.5，S001~S016，条件 → 动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
-| [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 7 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
+| [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 46 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 ## 3. 数据怎么走
 

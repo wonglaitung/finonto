@@ -1,0 +1,15 @@
+@market HKEX
+@unit 1000000
+@currency CNY
+@period 2025-12-31
+@scope consolidated
+@page 156
+衍生金融工具 | 1,054
+@page 161
+現金及現金等價物 | 1,315
+@page 161
+匯率變動對現金及現金等價物的影響 | 201
+@page 207
+租賃負債 | 14
+@page 211
+收入 | 349
