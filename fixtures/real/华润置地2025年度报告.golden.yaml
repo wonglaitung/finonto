@@ -1,4 +1,34 @@
 name: 华润置地2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: revenue
+  value: 159774.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 159
+- node: net_profit_total
+  value: 32819375.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 159
+- node: notes_and_accounts_payable
+  value: 121968760.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 162
+- node: lease_liabilities_current
+  value: 5339749.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 163
+- node: trading_financial_assets
+  value: 37812.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 163
 traps: []

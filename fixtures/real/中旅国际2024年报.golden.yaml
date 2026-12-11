@@ -1,4 +1,40 @@
 name: 中旅国际2024年报
 market: HKEX
-expected: []
+expected:
+- node: cash_and_equivalents
+  value: 2444190.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 112
+- node: trading_financial_assets
+  value: 21422.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 116
+- node: inventories
+  value: 21207.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 116
+- node: operating_cash_flow
+  value: 1021501.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 116
+- node: revenue
+  value: 1290789.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 170
+- node: lease_liabilities_current
+  value: 2252.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 206
 traps: []

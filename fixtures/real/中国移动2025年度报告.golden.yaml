@@ -1,4 +1,64 @@
 name: 中国移动2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: revenue
+  value: 4000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 81
+- node: net_profit_total
+  value: 137264000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 81
+- node: cash_and_equivalents
+  value: 167309000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: inventories
+  value: 196000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 86
+- node: notes_and_accounts_receivable
+  value: -31412000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 86
+- node: other_receivables
+  value: -4867000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 86
+- node: notes_and_accounts_payable
+  value: 47942000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 86
+- node: operating_cash_flow
+  value: 232919000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 86
+- node: capex
+  value: -156951000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 87
+- node: lease_liabilities_current
+  value: 38114000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 156
 traps: []

@@ -1,4 +1,22 @@
 name: 阿里巴巴-SW2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: revenue
+  value: -228000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 74
+- node: cash_and_equivalents
+  value: 292918000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 87
+- node: notes_and_accounts_receivable
+  value: 13676000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 87
 traps: []

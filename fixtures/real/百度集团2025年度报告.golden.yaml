@@ -1,4 +1,34 @@
 name: 百度集团2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: revenue
+  value: 124493.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 14
+- node: cash_and_equivalents
+  value: 36850.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 14
+- node: short_term_borrowings
+  value: 10257.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 14
+- node: notes_and_accounts_payable
+  value: 10505.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 14
+- node: operating_cash_flow
+  value: 2023.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 173
 traps: []

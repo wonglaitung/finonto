@@ -1,4 +1,52 @@
 name: 中远海能2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: cash_and_equivalents
+  value: 8683063.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 133
+- node: revenue
+  value: 5.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 154
+- node: notes_and_accounts_receivable
+  value: 654635.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: other_receivables
+  value: 437778.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: trading_financial_assets
+  value: 202052.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: notes_and_accounts_payable
+  value: 2072845.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: lease_liabilities_current
+  value: 1184159.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: inventories
+  value: 355606.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 214
 traps: []

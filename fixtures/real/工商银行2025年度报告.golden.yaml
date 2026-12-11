@@ -1,4 +1,46 @@
 name: 工商银行2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: short_term_borrowings
+  value: 7784541.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 25
+- node: revenue
+  value: 1432.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 162
+- node: cash_and_equivalents
+  value: -492047.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 168
+- node: beginning_cash
+  value: 2290404.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 168
+- node: fx_effect
+  value: -29347.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 168
+- node: ending_cash
+  value: 1769010.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 168
+- node: trading_financial_assets
+  value: 21.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 202
 traps: []

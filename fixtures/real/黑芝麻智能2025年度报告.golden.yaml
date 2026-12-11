@@ -1,4 +1,64 @@
 name: 黑芝麻智能2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: fx_effect
+  value: -35112.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 16
+- node: revenue
+  value: 822328.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 116
+- node: net_profit_total
+  value: -1424700.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 121
+- node: notes_and_accounts_receivable
+  value: 499713.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 177
+- node: other_receivables
+  value: 105029.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 177
+- node: cash_and_equivalents
+  value: 1446756.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 177
+- node: notes_and_accounts_payable
+  value: 213299.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 177
+- node: lease_liabilities_current
+  value: 38682.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 177
+- node: inventories
+  value: 22748.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 194
+- node: operating_cash_flow
+  value: -1189754.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 194
 traps: []

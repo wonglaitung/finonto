@@ -1,4 +1,46 @@
 name: 农业银行2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: net_profit_total
+  value: 291041.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 186
+- node: operating_cash_flow
+  value: 2112907.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 187
+- node: cash_and_equivalents
+  value: 394699.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 188
+- node: beginning_cash
+  value: 1846612.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 188
+- node: fx_effect
+  value: -1969.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 188
+- node: ending_cash
+  value: 2239342.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 188
+- node: revenue
+  value: 3.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 197
 traps: []

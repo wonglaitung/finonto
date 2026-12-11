@@ -1,4 +1,58 @@
 name: MTR_2025_Annual_Report
 market: A_SHARE
-expected: []
+expected:
+- node: revenue
+  value: 55465000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 8
+- node: net_profit_total
+  value: 15558000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 8
+- node: minority_interest
+  value: -245000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 8
+- node: inventories
+  value: 2993000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 69
+- node: short_term_borrowings
+  value: 847000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 176
+- node: operating_cash_flow
+  value: 15887000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 178
+- node: investing_cash_flow
+  value: -16572000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 178
+- node: net_change_in_cash
+  value: 16213000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 178
+- node: cash_and_equivalents
+  value: 21836000000.0
+  currency: HKD
+  period: '2025-12-31'
+  scope: consolidated
+  page: 178
 traps: []

@@ -1,4 +1,64 @@
 name: 交银金租2024年报
 market: A_SHARE
-expected: []
+expected:
+- node: net_profit_total
+  value: 4367295.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 76
+- node: lease_liabilities_current
+  value: 1630.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 76
+- node: net_change_in_cash
+  value: -13272161.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 76
+- node: ending_cash
+  value: 10745801.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 77
+- node: cash_and_equivalents
+  value: 25153576.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
+- node: trading_financial_assets
+  value: 154708.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
+- node: notes_and_accounts_receivable
+  value: 136928.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
+- node: short_term_borrowings
+  value: -12718340.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
+- node: notes_and_accounts_payable
+  value: -2493190.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
+- node: long_term_borrowings
+  value: -19238507.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 90
 traps: []

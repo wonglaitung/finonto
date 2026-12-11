@@ -1,4 +1,64 @@
 name: 智谱2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: revenue
+  value: 724334000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 77
+- node: net_profit_total
+  value: -4718167000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 77
+- node: inventories
+  value: -87985000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: notes_and_accounts_receivable
+  value: -164189000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: restricted_cash
+  value: -3169000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: notes_and_accounts_payable
+  value: 743427000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: operating_cash_flow
+  value: -2246123000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 83
+- node: net_change_in_cash
+  value: 1018595000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 84
+- node: other_receivables
+  value: 263805000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 122
+- node: lease_liabilities_current
+  value: 236402000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 147
 traps: []

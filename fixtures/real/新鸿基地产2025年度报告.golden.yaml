@@ -1,4 +1,28 @@
 name: 新鸿基地产2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: inventories
+  value: 85000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 207
+- node: revenue
+  value: 2231000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 208
+- node: lease_liabilities_current
+  value: 2455000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 213
+- node: trading_financial_assets
+  value: 433000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 213
 traps: []

@@ -1,4 +1,64 @@
 name: 地平线机器人2025年度报告
 market: HKEX
-expected: []
+expected:
+- node: restricted_cash
+  value: 5379.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 142
+- node: inventories
+  value: 1069224.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 142
+- node: notes_and_accounts_receivable
+  value: 1760048.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 142
+- node: cash_and_equivalents
+  value: 20188070.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 142
+- node: lease_liabilities_current
+  value: 42659.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 142
+- node: fx_effect
+  value: -257780.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 146
+- node: revenue
+  value: 40914.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 179
+- node: net_profit_total
+  value: -1543423.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 179
+- node: other_receivables
+  value: 31398.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 194
+- node: notes_and_accounts_payable
+  value: 219986.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 220
 traps: []
