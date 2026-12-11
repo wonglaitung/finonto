@@ -26,6 +26,28 @@ FinOnto 的答案是把判断拆成三层资产：
 
 ## 3. 数据怎么走
 
+```mermaid
+flowchart TD
+    PDF["年报 PDF"] --> SKILL
+    subgraph AI["技能 / AI"]
+        SKILL["analyze-new-report<br/>读三张表"] --> GAP{"本体缺口?"}
+        GAP -- 是 --> FIX["extend-finonto<br/>补别名/节点/关系 + 测试"]
+        FIX --> DRAFT
+        GAP -- 否 --> DRAFT["抄录夹具<br/>@page + 原文"]
+        DRAFT --> CHECK["check-source<br/>逐行核对原文"]
+        CHECK -- 失败 --> DRAFT
+    end
+    CHECK -- 通过 --> DOC
+    subgraph CODE["确定性代码"]
+        DOC["document.py<br/>RawRow"] --> MAP["mapper.py<br/>别名映射"]
+        MAP --> PIPE["pipeline.py<br/>G001 来源闸门"]
+        PIPE --> CALC["checks.py + rules.py<br/>勾稽 / 规则 / Report"]
+        CALC --> EVAL["evaluation.py + attribution.py<br/>评测 / 归因"]
+        CALC --> FC["forecast.py<br/>历史底座"]
+        FC --> PROJ["projection.py + reporting.py<br/>显式参数情景 → 预测报告"]
+    end
+```
+
 1. **抄录**：人工或 AI 从年报文本抄成夹具，每行带 `@page` 和原文行，例：[fixtures/real/byd_2025.txt](fixtures/real/byd_2025.txt)。
 2. **解析**：[document.py: load_text](finonto/document.py#L29) / [load_pdf](finonto/document.py#L122) → [RawRow](finonto/models.py#L8)（单位、币种、期间、口径、原文）。
 3. **映射**：[mapper.py: map_rows](finonto/mapper.py#L17) 把科目名对到 [NodeValue](finonto/models.py#L22)；没命中的进 `unmapped`。
