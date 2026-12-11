@@ -1,20 +1,74 @@
 name: 农业银行2025年度报告
 market: HKEX
 expected:
-- node: net_profit_total
-  value: 291041.0
+- node: total_liabilities
+  value: 45541303.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 186
+  page: 10
+- node: total_assets
+  value: 48784674.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 10
+- node: interest_expense
+  value: 61700.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 32
+- node: interest_income
+  value: 105749.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 32
+- node: loans_and_advances
+  value: 26163780.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 32
+- node: fee_income
+  value: 101954.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 182
+- node: net_profit_total
+  value: 292003.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 182
+- node: total_equity
+  value: 3243371.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: financial_investments
+  value: -29473.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 187
 - node: operating_cash_flow
   value: 2112907.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 187
-- node: cash_and_equivalents
-  value: 394699.0
+- node: fx_effect
+  value: -1969.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 188
+- node: ending_cash
+  value: 2239342.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -25,14 +79,8 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 188
-- node: fx_effect
-  value: -1969.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 188
-- node: ending_cash
-  value: 2239342.0
+- node: cash_and_equivalents
+  value: 394699.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated

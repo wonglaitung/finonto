@@ -1,22 +1,70 @@
 name: HSBC_2025_Annual_Report
 market: A_SHARE
 expected:
+- node: revenue
+  value: 71020.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 17
 - node: net_profit_total
   value: 23131.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 70
+- node: interest_expense
+  value: -63078.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 71
+- node: interest_income
+  value: 2025.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 71
+- node: financial_investments
+  value: 99675.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 74
+- node: insurance_reserves
+  value: 122955.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 74
+- node: loans_and_advances
+  value: 55.3
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 74
 - node: minority_interest
   value: 7441.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 74
-- node: revenue
-  value: 22346.0
+- node: premium_income
+  value: 1209.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 88
+  page: 81
+- node: debt_securities_issued
+  value: 14260.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 165
+- node: subordinated_liabilities
+  value: 1737.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 165
 traps: []

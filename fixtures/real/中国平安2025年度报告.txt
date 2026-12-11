@@ -6,15 +6,21 @@
 @page 60
 Cashandcashequivalents | 280,268
 @page 60
-Stocks | 958,089
+Stocks | 541,328
 @page 204
-Totalrevenue | 1,140,324
+Insurancerevenue | 559,502
+@page 204
+Interestexpense | (21,609)
 @page 204
 Profitfortheyear | 158,301
+@page 204
+Totalrevenue | 1,140,324
 @page 206
 Accountsreceivable | 43,678
 @page 206
 Financialassetsatfairvaluethroughprofitorloss | 2,713,327
+@page 206
+Loansandadvancestocustomers | 3,409,074
 @page 206
 Non-controllinginterests | 415,569
 @page 207
@@ -22,12 +28,16 @@ Accountspayable | 5,791
 @page 207
 Bondspayable | 853,661
 @page 207
+Customerdeposits | 3,809,246
+@page 207
+Insurancecontractliabilities | 5,360,910
+@page 207
 Leaseliabilities | 8,407
-@page 210
-Repaymentofborrowings | (1,083,496)
-@page 210
-Netincrease/(decrease)incashandcashequivalents | 174,067
 @page 210
 Cashandcashequivalentsatthebeginningoftheyear | 479,045
 @page 210
 Cashandcashequivalentsattheendoftheyear | 650,224
+@page 210
+Netincrease/(decrease)incashandcashequivalents | 174,067
+@page 210
+Repaymentofborrowings | (1,083,496)

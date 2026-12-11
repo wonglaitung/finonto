@@ -1,4 +1,4 @@
-version: "0.5"
+version: "0.6"
 updated: "2026-12-10"
 description: 港股/A股财报核查规则库。每条规则必须可触发、可核对、可兜底。
 
@@ -179,3 +179,47 @@ rules:
       action: flag
       severity: low
       message: 原文提及投资或筹资活动但未提取到对应现金流净额，须回查续表或列头。
+
+  - id: S017
+    title: 资产恒等式不成立
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        balance_sheet_identity: [discrepancy]
+    do:
+      action: flag
+      severity: high
+      message: 资产总额不等于负债总额加权益总额，须回查总额行或口径。
+
+  - id: S018
+    title: 存贷比过高
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        ldr_guard: [discrepancy]
+    do:
+      action: flag
+      severity: medium
+      message: 客户贷款与垫款相对客户存款比例超过 1.2，须核查贷款/存款口径与期限结构。
+
+  - id: S019
+    title: 利息收支倒挂
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        interest_spread_guard: [discrepancy]
+    do:
+      action: flag
+      severity: medium
+      message: 利息支出大于利息收入，须区分利息净额列示与总收支口径。
+
+  - id: S020
+    title: 保费与准备金背离
+    market: [A_SHARE, HKEX]
+    when:
+      check_status:
+        insurance_reserve_coverage: [discrepancy]
+    do:
+      action: flag
+      severity: medium
+      message: 有保费收入但保险合同准备金为空或非正，须回查准备金附注。

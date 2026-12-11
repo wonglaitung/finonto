@@ -1,24 +1,42 @@
 name: 招商银行2025年度报告
 market: A_SHARE
 expected:
-- node: revenue
-  value: 337532.0
+- node: interest_expense
+  value: 9440.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 14
-- node: net_profit_total
-  value: 151126.0
+  page: 23
+- node: interest_income
+  value: 26238.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 14
-- node: trading_financial_assets
-  value: 18208.0
+  page: 23
+- node: central_bank_balances
+  value: 541270.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 129
+  page: 23
+- node: deposits_from_customers
+  value: 9494649.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 23
+- node: long_term_borrowings
+  value: 142445.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 23
+- node: loans_and_advances
+  value: 7063820.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 23
 - node: short_term_borrowings
   value: 61817.0
   currency: CNY
@@ -31,26 +49,56 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 129
-- node: long_term_borrowings
-  value: 156146.0
+- node: trading_financial_assets
+  value: 18208.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 129
-- node: operating_cash_flow
-  value: 408485.0
+- node: financial_investments
+  value: 3795562.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 137
+  page: 129
+- node: net_profit_total
+  value: 136184.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 133
+- node: fee_income
+  value: 69091.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 133
+- node: revenue
+  value: 299392.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 133
 - node: investing_cash_flow
   value: -335237.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 137
-- node: financing_cash_flow
-  value: -151124.0
+- node: operating_cash_flow
+  value: 408485.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 137
+- node: beginning_cash
+  value: 715995.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 138
+- node: ending_cash
+  value: 634300.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -62,19 +110,13 @@ expected:
   scope: consolidated
   page: 138
 - node: cash_and_equivalents
-  value: 157544.0
+  value: -81695.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 138
-- node: beginning_cash
-  value: 715995.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 138
-- node: ending_cash
-  value: 634300.0
+- node: financing_cash_flow
+  value: -151124.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated

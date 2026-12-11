@@ -3,9 +3,25 @@
 @currency CNY
 @period 2025-12-31
 @scope consolidated
+@page 17
+Revenue | 71,020
 @page 70
 Profitfortheyear | 23,131
+@page 71
+Interestexpense | (63,078)
+@page 71
+Interestincome | 2025
+@page 74
+Debtsecurities | 99,675
+@page 74
+Insurancecontractliabilities | 122,955
+@page 74
+Loansandadvancestocustomers | 55.3
 @page 74
 Non-controllinginterests | 7,441
-@page 88
-Revenue | 22,346
+@page 81
+Insurancerevenue | 1,209
+@page 165
+Debtsecuritiesissued | 14,260
+@page 165
+Subordinatedliabilities | 1,737

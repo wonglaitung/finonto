@@ -1,0 +1,17 @@
+===== PAGE 12 =====
+收入及利潤 Revenue and profit
+收入 Revenue 7,780,765 7,937,480
+收入結構
+收入分別佔總收入62.6%、23.2%、6.1%及8.1%。
+現金及現金等價物 Cash and cash equivalents 1,103,037 1,238,278
+===== PAGE 90 =====
+存貨 Inventories 22 207,054 229,081
+應收賬款和其他應收款 Trade and other receivables 20 2,941,122 2,335,716
+===== PAGE 91 =====
+應付賬款和其他應付款 Trade and other payables 28 697,588 907,982
+===== PAGE 94 =====
+投資活動所用的現金淨額 Net cash used in investing activities (229,179) (367,686)
+===== PAGE 95 =====
+受限制現金變動 Changes in restricted cash 41,090 47,369
+租賃負債支付款項 Payments related to lease liabilities 32(c) (17,724) (4,033)
+融資活動所用的現金淨額 Net cash used in financing activities (615,050) (409,708)

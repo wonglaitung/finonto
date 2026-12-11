@@ -1,18 +1,66 @@
 name: 工商银行2025年度报告
 market: HKEX
 expected:
+- node: deposits_from_customers
+  value: 37311778.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 12
+- node: revenue
+  value: 4774.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 23
+- node: interest_expense
+  value: 81109.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 25
+- node: interest_income
+  value: 132153.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 25
+- node: loans_and_advances
+  value: 29873346.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 25
 - node: short_term_borrowings
   value: 7784541.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 25
-- node: revenue
-  value: 1432.0
+- node: financial_investments
+  value: 5246478.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 162
+  page: 49
+- node: trading_financial_assets
+  value: 200.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 152
+- node: fee_income
+  value: 126722.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 161
+- node: fx_effect
+  value: -29347.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 168
 - node: cash_and_equivalents
   value: -492047.0
   currency: CNY
@@ -25,22 +73,10 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 168
-- node: fx_effect
-  value: -29347.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 168
 - node: ending_cash
   value: 1769010.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 168
-- node: trading_financial_assets
-  value: 21.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 202
 traps: []

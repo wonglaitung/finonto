@@ -1,0 +1,19 @@
+===== PAGE 67 =====
+利息支出 Interest expense (67,445) (87,140)
+利息收入 Interest income 115,096 134,475
+以實際利息法計算的利息收入 Interest income calculated using the
+淨利息收入 Net interest income 6 47,651 47,335
+===== PAGE 70 =====
+客戶存款 Deposits from customers 31 2,946,201 2,722,196
+後償負債 Subordinated liabilities 35 75,757 71,982
+衍生金融工具 Derivative financial instruments 22 65,357 73,896
+衍生金融工具 Derivative financial instruments 22 57,439 56,599
+證券投資 Investment in securities 24 1,382,511 1,184,491
+負債總額 Total liabilities 3,917,819 3,692,605
+貸款及其他賬項 Advances and other accounts 23 1,707,581 1,669,683
+資產總額 Total assets 4,257,196 4,011,306
+===== PAGE 210 =====
+收益 - 174,903 218,569 288,339 222,214 101,710 3,565 1,009,300
+===== PAGE 212 =====
+租賃負債 Lease liabilities 42 87 338 932 274 1,673
+租賃負債 Lease liabilities 45 87 313 772 276 1,493

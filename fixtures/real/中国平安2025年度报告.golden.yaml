@@ -8,19 +8,31 @@ expected:
   scope: consolidated
   page: 60
 - node: inventories
-  value: 958089.0
+  value: 541328.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 60
-- node: revenue
-  value: 1140324.0
+- node: premium_income
+  value: 559502.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 204
+- node: interest_expense
+  value: -21609.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 204
 - node: net_profit_total
   value: 158301.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 204
+- node: revenue
+  value: 1140324.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -33,6 +45,12 @@ expected:
   page: 206
 - node: trading_financial_assets
   value: 2713327.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 206
+- node: loans_and_advances
+  value: 3409074.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -55,14 +73,32 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 207
+- node: deposits_from_customers
+  value: 3809246.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 207
+- node: insurance_reserves
+  value: 5360910.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 207
 - node: lease_liabilities_current
   value: 8407.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 207
-- node: debt_repaid
-  value: -1083496.0
+- node: beginning_cash
+  value: 479045.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 210
+- node: ending_cash
+  value: 650224.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -73,14 +109,8 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 210
-- node: beginning_cash
-  value: 479045.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 210
-- node: ending_cash
-  value: 650224.0
+- node: debt_repaid
+  value: -1083496.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated

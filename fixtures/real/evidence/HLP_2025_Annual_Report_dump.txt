@@ -1,0 +1,126 @@
+===== PAGE 144 =====
+Revenue 2(a) 9,950 11,242 9,140 10,314
+Profit for the year 2(b) 2,328 2,657 2,146 2,417
+Profit for the year 2,328 2,657 2,146 2,417
+===== PAGE 146 =====
+159
+Consolidated Statement of Financial Position
+At December 31, 2025
+For information purpose only
+2025 2024 2025 2024
+Note HK$ Million HK$ Million RMB Million RMB Million
+Non-current assets
+Investment properties 10 167,897 166,519 151,372 155,224
+Investment properties under development 10 27,359 24,001 24,711 22,226
+Property, plant and equipment 10 3,055 2,833 2,759 2,625
+Interests in joint ventures 12 1,076 1,104 967 1,040
+Other assets 13 73 76 66 72
+Deferred tax assets 19(b) 153 140 138 132
+199,613 194,673 180,013 181,319
+Current assets
+Cash and deposits with banks 14 6,335 10,303 5,705 9,676
+Trade and other receivables 15 2,692 3,183 2,429 2,968
+Properties for sale 16 14,272 13,489 12,860 12,603
+23,299 26,975 20,994 25,247
+Current liabilities
+Bank loans and other borrowings 17 4,913 9,340 4,429 8,749
+Trade and other payables 18 10,167 9,291 9,169 8,651
+Lease liabilities 11(a) 26 23 23 21
+Current tax payable 19(a) 318 294 287 273
+15,424 18,948 13,908 17,694
+Net current assets 7,875 8,027 7,086 7,553
+Total assets less current liabilities 207,488 202,700 187,099 188,872
+Non-current liabilities
+Bank loans and other borrowings 17 48,676 48,036 43,811 45,077
+Lease liabilities 11(a) 254 240 229 222
+Deferred tax liabilities 19(b) 14,092 13,374 12,726 12,394
+63,022 61,650 56,766 57,693
+NET ASSETS 144,466 141,050 130,333 131,179
+Capital and reserves
+Share capital 20 43,837 42,051 41,045 39,410
+Reserves 21 90,892 89,536 80,492 83,010
+Shareholders’ equity 134,729 131,587 121,537 122,420
+Non-controlling interests 9,737 9,463 8,796 8,759
+TOTAL EQUITY 144,466 141,050 130,333 131,179
+Weber W.P. Lo Kenneth K.K. Chiu
+Chief Executive Officer Chief Financial Officer
+The accompanying notes form part of these financial statements.
+Hang Lung Properties Limited 2025 Annual Report
+===== PAGE 149 =====
+162
+Consolidated Cash Flow Statement
+For the year ended December 31, 2025
+For information purpose only
+2025 2024 2025 2024
+Note HK$ Million HK$ Million RMB Million RMB Million
+Operating activities
+Cash generated from operations 22 7,074 6,387 6,469 5,855
+Tax paid
+Hong Kong Profits Tax paid (225) (385) (208) (355)
+Chinese Mainland Income Tax paid (985) (1,046) (903) (953)
+Net cash generated from operating activities 5,864 4,956 5,358 4,547
+Investing activities
+Payment for investment properties (148) (872) (111) (826)
+Payment for investment properties
+under development (1,960) (2,210) (1,793) (2,014)
+Payment for property, plant and equipment (248) (170) (225) (147)
+Net sale proceeds from disposal of property,
+plant and equipment – 23 – 21
+Net sale proceeds from disposal of
+investment properties 148 – 137 –
+Interest received 33 42 30 38
+Dividend received from a joint venture 31 38 29 36
+Increase in bank deposits with maturity
+greater than 3 months (31) (24) (28) (22)
+Increase in cash restricted for use (246) – (222) –
+Net cash used in investing activities (2,421) (3,173) (2,183) (2,914)
+Financing activities
+Proceeds from new bank loans and
+other borrowings 23 40,805 44,599 37,626 41,147
+Repayment of bank loans and
+other borrowings 23 (45,419) (37,647) (41,894) (34,744)
+Capital element of lease rentals paid 23 (13) (17) (12) (15)
+Interest and other borrowing costs paid (1,881) (2,009) (1,730) (1,840)
+Interest element of lease rentals paid 23 (13) (13) (12) (12)
+Dividends paid (727) (1,164) (666) (1,080)
+Dividends paid to non-controlling interests (500) (544) (456) (496)
+Net cash (used in) / generated from
+financing activities (7,748) 3,205 (7,144) 2,960
+(Decrease) / increase in cash and
+cash equivalents (4,305) 4,988 (3,969) 4,593
+Effect of foreign exchange rate changes 59 (61) (251) 192
+Cash and cash equivalents at January 1 10,198 5,271 9,579 4,794
+Cash and cash equivalents at December 31 14 5,952 10,198 5,359 9,579
+The accompanying notes form part of these financial statements.
+===== PAGE 171 =====
+184 Notes to the Financial Statements
+8 Dividends (Continued)
+(b) The final dividend of HK$1,913 million (calculated based on HK40 cents per share and the total number
+of issued shares as of the dividend pay-out date) for the year ended December 31, 2024 was approved
+and paid in the year ended December 31, 2025 (2024: HK$2,699 million), of which HK$1,347 million was
+settled through scrip dividend pursuant to the Scrip Dividend Arrangement announced by the Company
+on January 24, 2025.
+Included in 2025 interim dividend paid during the year, HK$439 million was settled through scrip dividend
+pursuant to the Scrip Dividend Arrangement announced by the Company on July 30, 2025.
+9 Earnings Per Share
+(a) The calculation of basic and diluted earnings per share is based on the following data:
+HK$ Million 2025 2024
+Net profit attributable to shareholders 1,806 2,153
+Number of shares
+2025 2024
+Weighted average number of shares used in calculating
+basic earnings per share 4,917,535,138 4,635,426,372
+Effect of dilutive potential ordinary shares – share options 1,088,328 –
+diluted earnings per share 4,918,623,466 4,635,426,372
+(b) The underlying net profit attributable to shareholders, which excluded changes in fair value of
+properties net of related income tax and non-controlling interests, is calculated as follows:
+Effect of changes in fair value of properties 1,051 937
+Effect of income tax for changes in fair value of properties 310 20
+Effect of changes in fair value of investment properties of joint ventures 31 11
+1,392 968
+Non-controlling interests 4 (26)
+1,396 942
+Underlying net profit attributable to shareholders 3,202 3,095
+The earnings per share based on underlying net profit attributable to shareholders was:
+Basic HK$0.65 HK$0.67
+Diluted HK$0.65 HK$0.67

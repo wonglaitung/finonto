@@ -20,6 +20,16 @@ KNOWN_EMPTY = {
 }
 
 
+def test_real_fixtures_have_committed_evidence():
+    evidence_dir = REAL / "evidence"
+    for fixture in REAL.glob("*.txt"):
+        evidence = evidence_dir / f"{fixture.stem}_dump.txt"
+        assert evidence.exists(), f"{fixture.name} has no committed evidence"
+        if fixture.with_suffix(".golden.yaml").stem in KNOWN_EMPTY:
+            continue
+        assert evidence.stat().st_size > 0, f"{fixture.name} evidence is empty"
+
+
 def test_real_goldens_are_not_vacuously_empty():
     for golden_path in REAL.glob("*.golden.yaml"):
         data = yaml.safe_load(golden_path.read_text(encoding="utf-8")) or {}

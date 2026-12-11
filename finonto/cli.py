@@ -16,6 +16,7 @@ from .evaluation import baseline_payload, evaluate_all, write_json
 from .forecast import forecast_input
 from .ontology import load_ontology
 from .pipeline import analyze
+from .projection import ProjectionParams, project
 from .rules import load_soul
 from .transcription import verify_transcription
 
@@ -58,6 +59,16 @@ def build_parser() -> argparse.ArgumentParser:
     dump.add_argument("--pages", type=int, help="最多导出页数")
     dump.add_argument("--out")
 
+    projection = sub.add_parser("project", help="用显式参数生成 3 年现金流情景表")
+    projection.add_argument("fixture")
+    projection.add_argument("--growth", type=float, required=True, help="收入/CFO 年增速，如 0.05")
+    projection.add_argument(
+        "--capex-ratio", type=float, required=True, help="capex 占收入比例，如 0.1"
+    )
+    projection.add_argument("--debt-repayment", type=float, required=True, help="每年偿债支付额")
+    projection.add_argument("--years", type=int, default=3)
+    projection.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
     forecast = sub.add_parser("forecast-input", help="输出现金流预测所需的最小结构化输入")
     forecast.add_argument("fixture")
     forecast.add_argument("--json", action="store_true", help="stdout 输出 JSON")
@@ -89,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_candidates(args)
     if args.command == "check-source":
         return _cmd_check_source(args)
+    if args.command == "project":
+        return _cmd_project(args)
     if args.command == "forecast-input":
         return _cmd_forecast_input(args)
     return 2
@@ -194,6 +207,27 @@ def _cmd_candidates(args: argparse.Namespace) -> int:
     )
     (out / f"{stem}_dump.txt").write_text(result.dump, encoding="utf-8")
     print(f"{stem}: {result.market}, {len(result.rows)} candidate rows")
+    return 0
+
+
+def _cmd_project(args: argparse.Namespace) -> int:
+    params = ProjectionParams(
+        growth=args.growth,
+        capex_ratio=args.capex_ratio,
+        debt_repayment=args.debt_repayment,
+        years=args.years,
+    )
+    doc = load_document(args.fixture)
+    report = analyze(doc, load_ontology(DEFAULT_ONTOLOGY), load_soul(DEFAULT_SOUL))
+    rows = project(report, params)
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        for row in rows:
+            print(
+                f"year {row['year']}: revenue={row['revenue']} cfo={row['operating_cash_flow']} "
+                f"capex={row['capex']} fcf={row['free_cash_flow']} cash={row['ending_cash']}"
+            )
     return 0
 
 

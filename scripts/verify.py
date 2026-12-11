@@ -37,7 +37,7 @@ def _run(label: str, command: list[str], env: dict[str, str] | None = None) -> i
     return subprocess.run(command, cwd=ROOT, env=full_env, check=False).returncode
 
 
-def _check_sources(source_dir: Path, fixtures_dir: Path) -> int:
+def _check_sources(source_dir: Path, fixtures_dir: Path, require_all: bool = False) -> int:
     if not source_dir.exists():
         print(f"\n== source-check ==\n+ skipped (no dump dir: {source_dir})")
         return 0
@@ -58,6 +58,8 @@ def _check_sources(source_dir: Path, fixtures_dir: Path) -> int:
                 f"{fixture.name}:{failure['page']} {failure['label']} "
                 f"| {failure['value']}: {failure['detail']}"
             )
+    if require_all and skipped:
+        failures.append(f"{skipped} fixture(s) have no corresponding dump in {source_dir}")
     print(f"\n== source-check ==\n+ verified {verified}, skipped {skipped}")
     for failure in failures:
         print(f"  FAIL {failure}")
@@ -127,8 +129,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\nFAILED: {label}", file=sys.stderr)
             return code
 
-    source_dir = args.source_dir or Path("/tmp/opencode/candidates")
-    source_code = _check_sources(source_dir, ROOT / "fixtures" / "real")
+    source_dir = args.source_dir or ROOT / "fixtures" / "real" / "evidence"
+    source_code = _check_sources(
+        source_dir, ROOT / "fixtures" / "real", require_all=args.source_dir is None
+    )
     if source_code != 0:
         print("\nFAILED: source-check", file=sys.stderr)
         return source_code

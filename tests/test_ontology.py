@@ -46,6 +46,8 @@ def test_load_real_ontology():
         "cash_conversion",
         "cash_reconciliation_gap",
         "free_cash_flow",
+        "loan_deposit_ratio",
+        "net_interest_balance",
         "short_term_debt",
         "usable_cash",
     ]

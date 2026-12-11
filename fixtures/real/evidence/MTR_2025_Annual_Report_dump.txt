@@ -1,0 +1,132 @@
+===== PAGE 8 =====
+Total revenue
+Total revenue 55,465 100.0 60,011 100.0 (7.6)
+Profit for the year 15,558 16,067 (3.2)
+Profit for the year attributable to shareholders of
+Profit for the year attributable to shareholders
+Total profit for the year attributable to shareholders
+Key Figures
+2025 2024 Favourable/
+(Unfavourable)
+HK$ million % HK$ million % Change %
+Recurrent business revenue
+– Hong Kong transport services
+– Hong Kong transport operations 23,595 42.6 23,013 38.3 2.5
+– Hong Kong station commercial businesses 5,345 9.6 5,343 8.9 0.0
+– Total Hong Kong transport services 28,940 52.2 28,356 47.2 2.1
+– Hong Kong property rental and management businesses 5,067 9.1 5,379 9.0 (5.8)
+– C hinese Mainland and international railway, property rental
+and management subsidiaries 20,686 37.3 25,467 42.4 (18.8)
+– Other businesses 758 1.4 809 1.4 (6.3)
+55,451 100.0 60,011 100.0 (7.6)
+Property development business revenue
+– Chinese Mainland property development 14 – – – n/m
+Total EBITDA(1)
+Recurrent business EBITDA
+– Hong Kong transport operations 7,904 25.6 7,694 25.6 2.7
+– Hong Kong station commercial businesses 4,584 14.8 4,658 15.5 (1.6)
+– Total Hong Kong transport services 12,488 40.4 12,352 41.1 1.1
+– Hong Kong property rental and management businesses 3,855 12.5 4,195 13.9 (8.1)
+and management subsidiaries 1,734 5.6 1,656 5.5 4.7
+– O ther businesses, project studies and business
+development expenses (376) (1.2) (296) (1.0) (27.0)
+17,701 57.3 17,907 59.5 (1.2)
+Property development business EBITDA
+– Hong Kong property development 13,212 42.7 12,185 40.5 8.4
+– Chinese Mainland property development 9 – (3) – n/m
+13,221 42.7 12,182 40.5 8.5
+Total EBITDA 30,922 100.0 30,089 100.0 2.8
+Total EBIT(2)
+Recurrent business EBIT
+EBIT
+– Hong Kong transport operations (254) (1.1) (63) (0.3) (303.2)
+– Hong Kong station commercial businesses 3,660 16.6 3,773 16.9 (3.0)
+– Total Hong Kong transport services 3,406 15.5 3,710 16.6 (8.2)
+– Hong Kong property rental and management businesses 3,821 17.4 4,169 18.7 (8.3)
+and management subsidiaries 1,198 5.4 1,223 5.5 (2.0)
+development expenses (450) (2.0) (364) (1.6) (23.6)
+Share of profit of associates and joint ventures 787 3.6 1,340 6.1 (41.3)
+8,762 39.9 10,078 45.3 (13.1)
+Property development business EBIT
+– Hong Kong property development 13,212 60.1 12,185 54.7 8.4
+13,221 60.1 12,182 54.7 8.5
+Total EBIT 21,983 100.0 22,260 100.0 (1.2)
+Loss from fair value measurement of investment properties (2,060) (1,703) (21.0)
+Interest and finance charges (1,006) (1,032) 2.5
+Profit before taxation 18,917 19,525 (3.1)
+Income tax (3,359) (3,458) 2.9
+Non-controlling interests (245) (295) 16.9
+the Company and perpetual capital securities holders 15,313 15,772 (2.9)
+Perpetual capital securities (636) – n/m
+the Company 14,677 15,772 (6.9)
+of the Company arising from:
+Recurrent businesses
+– in Hong Kong 4,962 5,981 (17.0)
+– outside Hong Kong 691 1,229 (43.8)
+5,653 7,210 (21.6)
+Property development businesses
+– in Hong Kong 11,066 10,235 8.1
+– outside Hong Kong 18 30 (40.0)
+11,084 10,265 8.0
+Underlying businesses 16,737 17,475 (4.2)
+Fair value measurement of investment properties (2,060) (1,703) (21.0)
+of the Company 14,677 15,772 (6.9)
+Notes
+1 EBITDA represents operating profit/(loss) before fair value measurement of investment properties, depreciation, amortisation, variable annual payment, share of profit of
+associates and joint ventures, interest, finance charges and taxation.
+2 EBIT represents profit/(loss) before fair value measurement of investment properties, interest, finance charges and taxation and after variable annual payment.
+n/m: not meaningful
+6 MTR Corporation Limited Annual Report 2025 7
+===== PAGE 69 =====
+Stock Codes Telephone: (852) 2993 2111
+The Stock Exchange of Hong Kong 66 Facsimile: (852) 2798 8822
+===== PAGE 176 =====
+Short-term loans 35A 49 847
+===== PAGE 178 =====
+CONSOLIDATED STATEMENT OF CASH FLOWS
+for the year ended 31 December in HK$ million Note 2025 2024
+Cash flows from operating activities
+Cash generated from operations 43 15,887 19,741
+Purchase of tax reserve certificates (571) (60)
+Current tax paid
+– Hong Kong Profits Tax paid (3,118) (762)
+– Tax paid outside Hong Kong (324) (428)
+Net cash generated from operating activities 11,874 18,491
+Cash flows from investing activities
+Capital expenditure
+– Purchase of assets for Hong Kong transport and related operations (10,115) (11,486)
+– Hong Kong railway extension projects (8,191) (5,817)
+– Investment property projects and fitting out work (341) (666)
+– Shenzhen Metro Line 13 Phase 1 project (833) (1,310)
+– Other capital projects (114) (137)
+(19,594) (19,416)
+Fixed and variable annual payments (3,775) (3,105)
+Receipts in respect of property development 13,729 3,007
+Payments in respect of property development (2,896) (1,259)
+Decrease in bank deposits with more than three months to maturity
+when placed or pledged, and structured bank deposits 416 750
+Dividends and distributions received from associates 699 639
+Net capital recouped from/(investments in) associates and joint ventures 126 (73)
+Net increase in investments in securities (5,282) (1,154)
+Others 5 344
+Net cash used in investing activities (16,572) (20,267)
+Cash flows from financing activities
+Purchase of shares for Executive Share Incentive Scheme (113) (207)
+Proceeds from loans and capital market instruments 63,087 45,842
+Repayment of loans, capital market instruments and others (55,464) (27,405)
+Interest and finance charges paid (2,556) (2,497)
+Interest received 1,613 1,177
+Capital element of lease rentals paid (255) (189)
+Equity contributions from holders of non-controlling interests 136 6
+Repayment of loan from holders of non-controlling interests – (13)
+Net proceeds from issuance of perpetual capital securities 23,472 –
+Distributions paid to perpetual capital securities holders (612) –
+Dividends paid to equity shareholders of the Company (8,155) (7,946)
+Dividends paid to holders of non-controlling interests (242) (265)
+Net cash generated from financing activities 20,911 8,503
+Net increase in cash and cash equivalents 16,213 6,727
+Cash and cash equivalents at 1 January 21,836 15,575
+Effect of exchange rate changes 559 (466)
+Cash and cash equivalents at 31 December 34 38,608 21,836
+The notes on pages 177 to 258 form part of the consolidated financial statements.
+176 MTR Corporation Limited Annual Report 2025 PB

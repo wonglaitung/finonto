@@ -7,14 +7,14 @@ expected:
   period: '2024-12-31'
   scope: consolidated
   page: 76
-- node: lease_liabilities_current
-  value: 1630.0
+- node: net_change_in_cash
+  value: -13272161.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 76
-- node: net_change_in_cash
-  value: -13272161.0
+- node: lease_liabilities_current
+  value: 234.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
@@ -25,40 +25,58 @@ expected:
   period: '2024-12-31'
   scope: consolidated
   page: 77
-- node: cash_and_equivalents
-  value: 25153576.0
+- node: interest_expense
+  value: -5068964.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
+  page: 79
+- node: interest_income
+  value: 98288.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 79
 - node: trading_financial_assets
-  value: 154708.0
+  value: 221227.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
-- node: notes_and_accounts_receivable
-  value: 136928.0
+  page: 87
+- node: financial_investments
+  value: 1227552.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
-- node: short_term_borrowings
-  value: -12718340.0
+  page: 87
+- node: long_term_borrowings
+  value: -5618677.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
+  page: 87
 - node: notes_and_accounts_payable
   value: -2493190.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
-- node: long_term_borrowings
-  value: -19238507.0
+  page: 87
+- node: notes_and_accounts_receivable
+  value: 136928.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
-  page: 90
+  page: 87
+- node: short_term_borrowings
+  value: -10503647.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 87
+- node: cash_and_equivalents
+  value: 23724978.0
+  currency: CNY
+  period: '2024-12-31'
+  scope: consolidated
+  page: 87
 traps: []

@@ -2,11 +2,29 @@ name: 建设银行2025年度报告
 market: HKEX
 expected:
 - node: short_term_borrowings
-  value: 4235650.0
+  value: 7419848.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 99
+  page: 27
+- node: interest_expense
+  value: -580488.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: interest_income
+  value: 1153262.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
+- node: fee_income
+  value: 123708.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 185
 - node: debt_repaid
   value: -118569.0
   currency: CNY
@@ -19,8 +37,8 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 192
-- node: cash_and_equivalents
-  value: 492396.0
+- node: ending_cash
+  value: 1061844.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -31,16 +49,22 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 192
-- node: ending_cash
-  value: 1061844.0
+- node: cash_and_equivalents
+  value: 492396.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 192
 - node: trading_financial_assets
-  value: 1158.0
+  value: 614.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 217
+- node: premium_income
+  value: 5868.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 218
 traps: []

@@ -1,20 +1,68 @@
 name: 中银香港2025年度报告
 market: HKEX
 expected:
-- node: trading_financial_assets
-  value: 15463000000.0
+- node: interest_expense
+  value: -67445000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 210
+  page: 67
+- node: interest_income
+  value: 115096000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 67
+- node: deposits_from_customers
+  value: 2946201000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: subordinated_liabilities
+  value: 75757000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: trading_financial_assets
+  value: 57439000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: financial_investments
+  value: 1382511000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: total_liabilities
+  value: 3917819000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: loans_and_advances
+  value: 1707581000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
+- node: total_assets
+  value: 4257196000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 70
 - node: revenue
-  value: 1009300000000.0
+  value: 174903000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 210
 - node: lease_liabilities_current
-  value: 1673000000.0
+  value: 313000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated

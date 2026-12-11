@@ -1,0 +1,148 @@
+===== PAGE 4 =====
+Revenues 560,118 554,552 609,015 660,257 751,766
+Profit for the year 227,810 188,709 118,048 196,467 229,801
+Financial Summary
+CONDENSED CONSOLIDATED STATEMENTS OF COMPREHENSIVE INCOME
+Year ended 31 December
+2021 2022 2023 2024 2025
+RMB’Million RMB’Million RMB’Million RMB’Million RMB’Million
+Gross profit 245,944 238,746 293,109 349,246 422,593
+Operating profit 124,656 110,827 160,074 208,099 241,562
+Profit before income tax 248,062 210,225 161,324 241,485 277,249
+Profit attributable to equity holders of the Company 224,822 188,243 115,216 194,073 224,842
+Total comprehensive income for the year 200,390 59,564 107,182 284,342 275,351
+Total comprehensive income attributable to
+equity holders of the Company 200,323 60,699 102,130 279,009 267,794
+Non-IFRS operating profit 152,729 143,203 191,886 237,811 280,656
+Non-IFRS profit attributable to
+equity holders of the Company 123,788 115,649 157,688 222,703 259,626
+CONDENSED CONSOLIDATED STATEMENTS OF FINANCIAL POSITION
+As at 31 December
+Assets
+Non-current assets 1,127,552 1,012,142 1,058,800 1,284,815 1,443,526
+Current assets 484,812 565,989 518,446 496,180 595,460
+Total assets 1,612,364 1,578,131 1,577,246 1,780,995 2,038,986
+Equity and liabilities
+Equity attributable to equity holders of the Company 806,299 721,391 808,591 973,548 1,154,152
+Non-controlling interests 70,394 61,469 65,090 80,348 86,913
+Total equity 876,693 782,860 873,681 1,053,896 1,241,065
+Non-current liabilities 332,573 361,067 351,408 330,190 385,170
+Current liabilities 403,098 434,204 352,157 396,909 412,751
+Total liabilities 735,671 795,271 703,565 727,099 797,921
+Total equity and liabilities 1,612,364 1,578,131 1,577,246 1,780,995 2,038,986
+Annual Report 2025 3
+===== PAGE 18 =====
+Capital expenditures (d) 19,632 12,983 36,578 79,198 76,760
+(d) Capital expenditures primarily consist of investments in IT infrastructure (including computer equipment, components, and software),
+===== PAGE 132 =====
+Consolidated Statement of Financial Position
+As at 31 December 2025
+As at 31 December
+2025 2024
+Note RMB’Million RMB’Million
+ASSETS
+Non-current assets
+Property, plant and equipment 17 149,905 80,185
+Land use rights 18 22,339 23,117
+Right-of-use assets 19 17,367 17,679
+Construction in progress 20 9,670 12,302
+Investment properties 950 801
+Intangible assets 21 205,999 196,127
+Investments in associates 22 342,409 290,343
+Investments in joint ventures 23 6,303 7,072
+Financial assets at fair value through profit or loss 25 207,157 204,999
+Financial assets at fair value through other comprehensive income 26 356,640 302,360
+Prepayments, deposits and other assets 27 24,540 42,828
+Other financial assets 28 1,327 1,076
+Deferred income tax assets 29 28,618 28,325
+Term deposits 30 70,302 77,601
+1,443,526 1,284,815
+Current assets
+Inventories 530 440
+Accounts receivable 31 49,930 48,203
+Prepayments, deposits and other assets 27 111,270 101,044
+Other financial assets 28 4,201 4,750
+Financial assets at fair value through profit or loss 25 35,929 9,568
+Financial assets at fair value through other comprehensive income 26 8,781 3,345
+Term deposits 30 236,801 192,977
+Restricted cash 32 6,977 3,334
+Cash and cash equivalents 32 141,041 132,519
+595,460 496,180
+Total assets 2,038,986 1,780,995
+Annual Report 2025 131
+===== PAGE 134 =====
+Accounts payable 40 121,127 118,712
+Lease liabilities 5,386 5,600
+===== PAGE 139 =====
+Consolidated Statement of Cash Flows
+For the year ended 31 December 2025
+Year ended 31 December
+2025 2024
+Note RMB’Million RMB’Million
+Cash flows from operating activities
+Cash generated from operations 43(a) 347,751 304,705
+Income tax paid (44,699) (46,184)
+Net cash flows generated from operating activities 303,052 258,521
+Cash flows from investing activities
+Payments for business combinations, net of cash acquired (11,541) (7,847)
+(Outflow)/inflow of cash from disposals of investments
+in subsidiaries, net of cash disposed of (97) 1
+Purchase of/prepayments for property, plant and equipment,
+construction in progress and investment properties (87,482) (62,927)
+Proceeds from disposal of property, plant and equipment 152 203
+Purchase of/prepayments for intangible assets (25,399) (26,394)
+Refund from/(payments for) land use rights 6 (6,727)
+Payments for acquisition of investments in associates (24,637) (1,967)
+Proceeds from disposal of investments in associates 1,549 4,627
+Payments for acquisition of investments in joint ventures (10) (22)
+Proceeds from disposal of investments in joint ventures 19 267
+Payments for acquisition of financial assets at fair value through
+other comprehensive income (73,517) (14,022)
+Proceeds from disposal of financial assets at fair value through
+other comprehensive income 70,033 25,490
+Payments for acquisition of financial assets at fair value through profit or loss (131,087) (66,603)
+Proceeds from disposal of financial assets at fair value through profit or loss 96,904 69,562
+Payments for acquisition/settlement of other financial instruments (3,219) (3,564)
+Net inflow from acquisition/settlement of other financial instruments 2,176 1,724
+Payments for loans to investees and others (755) (630)
+Loans repayments from investees and others 1,025 485
+Receipt from maturity of term deposits with initial terms of over three months 241,403 248,446
+Placement of term deposits with initial terms of over three months (282,289) (300,723)
+Interest received 14,534 14,913
+Dividends received 6,500 3,521
+Net cash flows used in investing activities (205,732) (122,187)
+138 Tencent Holdings Limited
+===== PAGE 140 =====
+Consolidated Statement of Cash Flows
+For the year ended 31 December 2025
+Year ended 31 December
+2025 2024
+Note RMB’Million RMB’Million
+Cash flows from financing activities
+Proceeds from short-term borrowings 113,557 62,563
+Repayments of short-term borrowings (121,385) (40,049)
+Proceeds from long-term borrowings 108,683 52,021
+Repayments of long-term borrowings (48,530) (74,642)
+Net proceeds from issuance of notes payable 8,968 –
+Repayments of notes payable (8,587) (14,213)
+Principal elements of lease payments 19(b) (6,783) (6,369)
+Interest paid (13,180) (12,417)
+Payments for repurchase of shares (73,312) (102,331)
+Proceeds from issuance of ordinary shares as a result of exercise
+of share options 2,721 1,932
+Payments for withholding individual income tax for share option schemes (954) (105)
+Payments for shares purchased/withheld for share award schemes (4,869) (3,420)
+Proceeds from issuance of additional equity interests
+of non wholly-owned subsidiaries 582 161
+Proceeds from transfer of interests in subsidiaries to non-controlling interests 83 –
+Payments for acquisition of non-controlling interests
+in non wholly-owned subsidiaries (4,242) (8,381)
+Dividends paid to the Company’s shareholders (37,535) (28,859)
+Dividends paid to non-controlling interests (2,372) (2,385)
+Net cash flows used in financing activities (87,155) (176,494)
+Net increase/(decrease) in cash and cash equivalents 10,165 (40,160)
+Cash and cash equivalents at beginning of the year 132,519 172,320
+Exchange (losses)/gains on cash and cash equivalents (1,643) 359
+Cash and cash equivalents at end of the year 32(a) 141,041 132,519
+The notes on pages 140 to 272 are an integral part of these consolidated financial statements.
+Annual Report 2025 139

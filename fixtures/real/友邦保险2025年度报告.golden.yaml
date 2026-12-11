@@ -1,18 +1,30 @@
 name: 友邦保险2025年度报告
 market: HKEX
 expected:
-- node: trading_financial_assets
-  value: 1054000000.0
+- node: cash_and_equivalents
+  value: 9609000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 156
-- node: cash_and_equivalents
-  value: 1315000000.0
+- node: total_liabilities
+  value: 301815000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 161
+  page: 156
+- node: total_assets
+  value: 345423000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 156
+- node: trading_financial_assets
+  value: 5664000000.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 156
 - node: fx_effect
   value: 201000000.0
   currency: CNY
@@ -26,7 +38,7 @@ expected:
   scope: consolidated
   page: 207
 - node: revenue
-  value: 349000000.0
+  value: 507000000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated

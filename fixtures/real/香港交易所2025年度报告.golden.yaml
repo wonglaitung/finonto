@@ -1,8 +1,8 @@
 name: 香港交易所2025年度报告
 market: HKEX
 expected:
-- node: trading_financial_assets
-  value: 160608.0
+- node: notes_and_accounts_payable
+  value: 50846.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
@@ -13,22 +13,40 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 145
-- node: notes_and_accounts_payable
-  value: 50846.0
+- node: lease_liabilities_current
+  value: 214.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 145
-- node: lease_liabilities_current
-  value: 1034.0
+- node: total_liabilities
+  value: 518875.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 145
+- node: total_assets
+  value: 547221.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 145
+- node: trading_financial_assets
+  value: 160686.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 145
 - node: revenue
-  value: 5.0
+  value: 1.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
-  page: 156
+  page: 154
+- node: interest_expense
+  value: 14.0
+  currency: CNY
+  period: '2025-12-31'
+  scope: consolidated
+  page: 195
 traps: []

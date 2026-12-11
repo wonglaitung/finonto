@@ -20,8 +20,8 @@ FinOnto 的答案是把判断拆成三层资产：
 
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
-| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 24 个节点、A/H 双市场别名、14 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
-| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.5，S001~S016，条件 → 动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
+| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 38 个节点（含现金流桥接与银行/保险科目）、A/H 双市场别名 + 英文通用别名、20 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
+| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.6，S001~S020，条件 → 动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 46 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 ## 3. 数据怎么走
@@ -84,7 +84,7 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 # 或直接在会话里说：用 analyze-new-report 技能分析这份 PDF
 ```
 
-技能会按固定顺序做：`dump-pdf` 导出文本 → 定位三张报表页 → 在 `/tmp/opencode/` 起草带页码和原文的夹具 → `python -m finonto check-source <fixture> --dump <dump>` 逐行核对原文 → `finonto run` 试跑 → 按层补别名/节点/规则 → 可选晋升到 `fixtures/real/` 并跑门禁。`check-source` 是独立于 golden 的校验，防止抄错或编造。`python scripts/verify.py --source-dir <dump目录>` 会把这一步并入全部门禁（默认 `/tmp/opencode/candidates`，目录不存在则跳过并提示）。**技能/命令不是热加载的，新增后要重启 opencode。**
+技能会按固定顺序做：`dump-pdf` 导出文本 → 定位三张报表页 → 在 `/tmp/opencode/` 起草带页码和原文的夹具 → `python -m finonto check-source <fixture> --dump <dump>` 逐行核对原文 → `finonto run` 试跑 → 按层补别名/节点/规则 → 可选晋升到 `fixtures/real/` 并跑门禁。`check-source` 是独立于 golden 的校验，防止抄错或编造。证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)（216KB，仅保留命中原文行），所以 `python scripts/verify.py --determinism` 在全新机器上也会跑 `source-check`，不再是 skip；`--source-dir` 可指向临时 dump 覆盖默认路径。**技能/命令不是热加载的，新增后要重启 opencode。**
 
 从新 PDF 重生成候选夹具（仍须人工/AI 复核后再晋升）：
 
@@ -92,6 +92,8 @@ python -m finonto run /path/to/report.pdf --market HKEX --period 2025-12-31 --pa
 python -m finonto candidates /path/to/report.pdf --out /tmp/opencode/candidates \
   --spec /data/financial_analysis/specs/比亚迪股份/比亚迪股份_2025.json
 python -m finonto forecast-input fixtures/real/byd_2025.txt --json
+python -m finonto project fixtures/real/byd_2025.txt \
+  --growth 0.05 --capex-ratio 0.1 --debt-repayment 1000000000 --years 3 --json
 ```
 
 夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。

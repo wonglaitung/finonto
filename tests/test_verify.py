@@ -35,3 +35,13 @@ def test_check_sources_skips_when_no_dump_dir(tmp_path):
     fixtures = tmp_path / "fixtures"
     fixtures.mkdir()
     assert verify_script._check_sources(tmp_path / "missing", fixtures) == 0
+
+
+def test_check_sources_requires_all_when_strict(tmp_path):
+    sources, fixtures = _setup(tmp_path, "===== PAGE 1 =====\n货币资金 1,000\n")
+    (fixtures / "orphan.txt").write_text(
+        "@market A_SHARE\n@unit 元\n@currency CNY\n@period 2024-12-31\n",
+        encoding="utf-8",
+    )
+    assert verify_script._check_sources(sources, fixtures) == 0
+    assert verify_script._check_sources(sources, fixtures, require_all=True) == 1

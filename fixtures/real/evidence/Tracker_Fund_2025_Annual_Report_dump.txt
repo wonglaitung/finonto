@@ -1,0 +1,43 @@
+===== PAGE 1 =====
+Stock Code: 2800/82800
+===== PAGE 14 =====
+TRACKER FUND OF HONG KONG ANNUAL REPORT 2025 13
+STATEMENT OF CASH FLOWS
+FOR THE YEAR ENDED 31ST DECEMBER 2025
+For the year ended For the year ended
+31.12.2025 31.12.2024
+Notes HK$ HK$
+Cash flows from operating activities
+Proceeds from sale of investments 18,264,066,115 9,303,960,293
+Payments for purchase of investments (18,238,660,822) (9,343,743,165)
+Dividends received 4,688,245,195 5,579,086,921
+Bank interest received 32,817,796 66,399,883
+Transaction fee received 16,559,999 16,065,000
+Other income received 14,031 –
+Management fee paid (30,143,556) (28,059,230)
+Trustee fee paid (30,143,556) (28,059,230)
+Index license fee paid (21,666,371) (23,736,253)
+Registrar fee paid (2,130,297) (1,737,006)
+Publication and printing expenses paid (1,796,731) (2,708,623)
+Transaction costs on investments paid (42,315,027) (22,212,184)
+Conversion agent fee paid (13,416,000) (12,900,000)
+Bank charges paid (866,896) (1,179,037)
+Legal and other professional fees paid (311,837) (239,000)
+Other operating expenses paid (4,820,021) (4,043,899)
+Net cash generated from operating activities 4,615,432,022 5,496,894,470
+Cash flows from financing activities
+Cash component received on issue of units 10 3,709,399,031 3,897,398,163
+Cash component paid on redemption of units 10 (4,188,505,602) (3,881,484,419)
+Interim distribution paid 4(b), 15 (1,341,228,819) (1,118,113,685)
+Final distribution paid 4(b), 15 (2,970,230,505) (4,442,053,054)
+Net cash used in financing activities (4,790,565,895) (5,544,252,995)
+Net decrease in cash and cash equivalents (175,133,873) (47,358,525)
+Cash and cash equivalents at the beginning
+of the year 407,170,052 454,528,577
+Cash and cash equivalents at the end of
+the year 232,036,179 407,170,052
+Analysis of balances of cash and
+cash equivalents:
+Bank balances 7(f) 232,036,179 407,170,052
+Please refer to note 10 for details of major non-cash transactions.
+The notes on pages 14 to 40 form part of these financial statements.

@@ -30,6 +30,15 @@ def test_eval_all_passes():
     assert report["regressions"] == []
 
 
+def test_fixtures_and_goldens_are_paired():
+    for directory in (FIXTURES, FIXTURES / "real"):
+        txt_stems = {path.stem for path in directory.glob("*.txt")}
+        golden_stems = {
+            path.name[: -len(".golden.yaml")] for path in directory.glob("*.golden.yaml")
+        }
+        assert txt_stems == golden_stems, str(directory)
+
+
 def test_baseline_payload_shape():
     report = evaluate_all(FIXTURES, ONTOLOGY, SOUL)
     payload = baseline_payload(report)
