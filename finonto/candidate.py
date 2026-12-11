@@ -86,6 +86,19 @@ def extract_candidates(
                 if match is None:
                     continue
                 node_id, label = match
+                if node_id == "fx_effect":
+                    continue
+                if node_id in {"total_assets", "total_liabilities", "total_equity"} and any(
+                    token in text
+                    for token in (
+                        "財務摘要",
+                        "财务摘要",
+                        "財務概要",
+                        "财务概要",
+                        "Financial Summary",
+                    )
+                ):
+                    continue
                 raw = select_value(NUM_RE.findall(line))
                 if not raw:
                     continue
@@ -95,6 +108,9 @@ def extract_candidates(
                     continue
                 if value is None:
                     continue
+                if node_id in {"capex", "debt_repaid"} and value < 0:
+                    value = abs(value)
+                    raw = raw.replace("(", "").replace(")", "").strip()
                 raw_rows.append(CandidateRow(node_id, label, raw, page_no, value * unit))
 
     return CandidateResult(market=market, rows=dedupe_rows(raw_rows), dump="\n".join(dump))

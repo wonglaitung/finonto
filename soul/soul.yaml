@@ -1,225 +1,278 @@
-version: "0.6"
-updated: "2026-12-10"
+version: '0.7'
+updated: '2026-12-10'
 description: 港股/A股财报核查规则库。每条规则必须可触发、可核对、可兜底。
-
 rules:
-  - id: S001
-    title: 受限资金未扣减
-    market: [A_SHARE, HKEX]
-    when:
-      nodes_present: [cash_and_equivalents]
-      nodes_missing: [restricted_cash]
-      text_mentions_any: [受限, 已抵押, 质押, 冻结]
-    do:
-      action: flag
-      severity: high
-      message: 已提取货币资金但未发现受限资金，原文提及受限/抵押/质押，须回查附注后再计算可用现金。
-
-  - id: S002
-    title: 可用现金为负
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        usable_cash_guard: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 可用现金为负，受限资金或货币资金口径可能取错，禁止直接用于流动性判断。
-
-  - id: S003
-    title: 短期刚性债务漏项
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        short_term_debt: [missing_node]
-      text_mentions_any: [租赁负债, 租賃負債, 一年内到期, 一年內到期, 即期借款]
-    do:
-      action: flag
-      severity: high
-      message: 短期刚性债务缺少一年内到期或租赁负债，原文有相关披露，须补齐后再评估偿债压力。
-
-  - id: S004
-    title: 归母与全口径净利润恒等式不成立
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        profit_identity: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 全口径净利润不等于归母净利润加少数股东损益，可能把归母当全口径或漏提少数股东损益。
-
-  - id: S005
-    title: 追溯调整未采用调整后口径
-    market: [A_SHARE, HKEX]
-    when:
-      doc_flags_all: [restatement]
-      all_nodes_restated: false
-    do:
-      action: flag
-      severity: high
-      message: 原文存在追溯调整/重述，但提取值未标记为调整后口径，须改用调整后数据并注明。
-
-  - id: S006
-    title: 跨页断表疑似漏行
-    market: [A_SHARE, HKEX]
-    when:
-      doc_flags_all: [cross_page]
-      nodes_missing: [inventories]
-      text_mentions_any: [存货]
-    do:
-      action: flag
-      severity: medium
-      message: 表格跨页且原文提及存货但未提取到，疑似续表列头缺失导致漏行，须回看续页。
-
-  - id: S007
-    title: 仅有母公司口径
-    market: [A_SHARE, HKEX]
-    when:
-      nodes_with_scope:
-        cash_and_equivalents: parent
-    do:
-      action: flag
-      severity: medium
-      message: 货币资金仅有母公司口径，缺合并口径，跨主体比较前须确认口径。
-
-  - id: S008
-    title: 单位切换已折算
-    market: [A_SHARE, HKEX]
-    when:
-      doc_flags_any: [unit_switch]
-    do:
-      action: flag
-      severity: info
-      message: 文档存在多种列示单位，已统一折算到基准单位，结论中须注明原始单位。
-
-  - id: S009
-    title: 未映射科目待补本体
-    market: [A_SHARE, HKEX]
-    when:
-      unmapped_at_least: 1
-    do:
-      action: flag
-      severity: low
-      message: 存在未映射到本体的科目，先判断是别名缺失还是新科目，再决定补本体而非加提示词。
-
-  - id: S010
-    title: 盈利与经营现金流方向背离
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        earnings_cash_alignment: [discrepancy]
-    do:
-      action: flag
-      severity: medium
-      message: 归母净利润与经营现金流方向相反，须核对盈利质量与回款口径，不可只看利润。
-
-  - id: S011
-    title: 自由现金流为负
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        fcf_quality: [discrepancy]
-    do:
-      action: flag
-      severity: info
-      message: 经营现金流为正但扣除资本开支后为负，须区分扩张性投入与现金创造能力不足。
-
-  - id: S012
-    title: 现金桥不平
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        cash_bridge: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 经营、投资、筹资与汇率影响之和不等于现金净变动，须回查现金流表列错位或漏行。
-
-  - id: S013
-    title: 期末现金与货币资金不符
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        cash_tie: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 资产负债表货币资金与现金流量表期末现金不一致，须用受限资金或口径差异解释，禁止直接替代。
-
-  - id: S014
-    title: 融资输血掩盖经营失血
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        financing_dependence: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 经营现金流为负而筹资现金流为正，须核查债务依赖与再融资风险。
-
-  - id: S015
-    title: 自由现金流不足以覆盖偿债
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        debt_service_coverage: [discrepancy]
-    do:
-      action: flag
-      severity: medium
-      message: 自由现金流低于当期偿还债务支付的现金，须结合到期分布评估再融资压力。
-
-  - id: S016
-    title: 投资/筹资现金流行缺失
-    market: [A_SHARE, HKEX]
-    when:
-      nodes_missing: [investing_cash_flow, financing_cash_flow]
-      text_mentions_any: [投资活动, 筹资活动]
-    do:
-      action: flag
-      severity: low
-      message: 原文提及投资或筹资活动但未提取到对应现金流净额，须回查续表或列头。
-
-  - id: S017
-    title: 资产恒等式不成立
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        balance_sheet_identity: [discrepancy]
-    do:
-      action: flag
-      severity: high
-      message: 资产总额不等于负债总额加权益总额，须回查总额行或口径。
-
-  - id: S018
-    title: 存贷比过高
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        ldr_guard: [discrepancy]
-    do:
-      action: flag
-      severity: medium
-      message: 客户贷款与垫款相对客户存款比例超过 1.2，须核查贷款/存款口径与期限结构。
-
-  - id: S019
-    title: 利息收支倒挂
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        interest_spread_guard: [discrepancy]
-    do:
-      action: flag
-      severity: medium
-      message: 利息支出大于利息收入，须区分利息净额列示与总收支口径。
-
-  - id: S020
-    title: 保费与准备金背离
-    market: [A_SHARE, HKEX]
-    when:
-      check_status:
-        insurance_reserve_coverage: [discrepancy]
-    do:
-      action: flag
-      severity: medium
-      message: 有保费收入但保险合同准备金为空或非正，须回查准备金附注。
+- id: S001
+  title: 受限资金未扣减
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    nodes_present:
+    - cash_and_equivalents
+    nodes_missing:
+    - restricted_cash
+    text_mentions_any:
+    - 受限
+    - 已抵押
+    - 质押
+    - 冻结
+  do:
+    action: flag
+    severity: high
+    message: 已提取货币资金且未见受限资金，但原文提及受限/抵押/质押/冻结。先确认是否漏抄受限资金行；若确实无该行，回查附注后再计算可用现金。
+- id: S002
+  title: 可用现金为负
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      usable_cash_guard:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 可用现金为负：货币资金小于受限资金。先复核两者是否取错列或口径；若无误，禁止直接用于流动性判断。
+- id: S003
+  title: 短期刚性债务漏项
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      short_term_debt:
+      - missing_node
+    text_mentions_any:
+    - 租赁负债
+    - 租賃負債
+    - 一年内到期
+    - 一年內到期
+    - 即期借款
+  do:
+    action: flag
+    severity: high
+    message: 短期刚性债务公式缺少一年内到期非流动负债或流动租赁负债，且原文提及租赁负债/一年内到期。先核对金额是否被误抄成现金流量表科目；再查流动负债与附注是否单列该项。确实未披露则保留为口径风险。
+- id: S004
+  title: 归母与全口径净利润恒等式不成立
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      profit_identity:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 全口径净利润不等于归母净利润加少数股东损益。先核对是否取错列或漏抄少数股东损益；若无误，回查权益变动表分配口径。
+- id: S005
+  title: 追溯调整未采用调整后口径
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    doc_flags_all:
+    - restatement
+    all_nodes_restated: false
+  do:
+    action: flag
+    severity: high
+    message: 原文有追溯调整/重述标记，但提取值未全部标记为调整后。先确认是否用了调整前列；若只需调整后口径，改用调整后并注明。
+- id: S006
+  title: 跨页断表疑似漏行
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    doc_flags_all:
+    - cross_page
+    nodes_missing:
+    - inventories
+    text_mentions_any:
+    - 存货
+  do:
+    action: flag
+    severity: medium
+    message: 表格跨页且原文提及存货但未提取到。先查续表列头是否漏行；若确实无存货，记录为未披露。
+- id: S007
+  title: 仅有母公司口径
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    nodes_with_scope:
+      cash_and_equivalents: parent
+  do:
+    action: flag
+    severity: medium
+    message: 货币资金仅有母公司口径。合并分析前确认是否存在合并口径；没有则不要跨主体比较。
+- id: S008
+  title: 单位切换已折算
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    doc_flags_any:
+    - unit_switch
+  do:
+    action: flag
+    severity: info
+    message: 文档存在多种列示单位。已折算到基准单位；结论中须注明原始单位，并复核是否有单位误读。
+- id: S009
+  title: 未映射科目待补本体
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    unmapped_at_least: 1
+  do:
+    action: flag
+    severity: low
+    message: 存在未映射科目。先判断是别名缺失还是新概念；补本体别名并加测试，不要靠提示词临时猜。
+- id: S010
+  title: 盈利与经营现金流方向背离
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      earnings_cash_alignment:
+      - discrepancy
+  do:
+    action: flag
+    severity: medium
+    message: 归母净利润与经营现金流方向相反。先核对列/期间/口径是否取错；若无误，回查收入确认与回款政策，不只看利润。
+- id: S011
+  title: 自由现金流为负
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      fcf_quality:
+      - discrepancy
+  do:
+    action: flag
+    severity: info
+    message: 经营现金流为正但扣资本开支后为负。先确认 capex 是否把现金流量表流出按正数抄入；若无误，区分扩张性投入与现金创造能力。
+- id: S012
+  title: 现金桥不平
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      cash_bridge:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 经营+投资+筹资+汇率影响之和不等于现金净变动。先确认净变动是否已含汇率影响，避免重复加；再查是否取错列或漏行。
+- id: S013
+  title: 期末现金与货币资金不符
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      cash_tie:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 资产负债表货币资金与现金流量表期末现金不一致。先用受限资金和口径差异解释；解释不了再回查两表列示。
+- id: S014
+  title: 融资输血掩盖经营失血
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      financing_dependence:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 经营现金流为负而筹资现金流为正。先确认是否取错列；若无误，核查债务依赖与再融资风险。
+- id: S015
+  title: 自由现金流不足以覆盖偿债
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      debt_service_coverage:
+      - discrepancy
+  do:
+    action: flag
+    severity: medium
+    message: 自由现金流低于当期偿债支付。先核对偿债支付是否包含本金与利息的合并列示；若无误，结合到期分布评估再融资压力。
+- id: S016
+  title: 投资/筹资现金流行缺失
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    nodes_missing:
+    - investing_cash_flow
+    - financing_cash_flow
+    text_mentions_any:
+    - 投资活动
+    - 筹资活动
+  do:
+    action: flag
+    severity: low
+    message: 原文提及投资/筹资活动但未提取对应净额。先查续表或列头，补真实行；不要用估值替代。
+- id: S017
+  title: 资产恒等式不成立
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      balance_sheet_identity:
+      - discrepancy
+  do:
+    action: flag
+    severity: high
+    message: 资产总额不等于负债加权益。先确认三项是否来自同一页、同一列、同一口径；若无误，回查资产负债表总额行。
+- id: S018
+  title: 存贷比过高
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      ldr_guard:
+      - discrepancy
+  do:
+    action: flag
+    severity: medium
+    message: 存贷比超过 1.2。先核对贷款与存款是否取错科目或口径；若无误，结合期限结构判断，不直接下结论。
+- id: S019
+  title: 利息收支倒挂
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      interest_spread_guard:
+      - discrepancy
+  do:
+    action: flag
+    severity: medium
+    message: 利息支出大于利息收入。先确认是否为利息净额列示或口径差异；若无误，回查利息收入/支出明细。
+- id: S020
+  title: 保费与准备金背离
+  market:
+  - A_SHARE
+  - HKEX
+  when:
+    check_status:
+      insurance_reserve_coverage:
+      - discrepancy
+  do:
+    action: flag
+    severity: medium
+    message: 有保费收入但准备金为空或非正。先确认是否漏抄准备金行；若无误，回查保险负债附注。

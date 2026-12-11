@@ -1,11 +1,11 @@
 ---
 name: analyze-new-report
-description: Use when analyzing a financial report PDF that is not in FinOnto's fixtures, to turn it into a page-quoted FinOnto report and optionally promote it into fixtures/real. Triggers: 新财报, 真实年报, 不在测试案例中, 分析某某年度报告, dump-pdf, 实测, 试跑年报.
+description: Use when analyzing a financial report PDF, to produce an end-to-end cash-flow forecast report with page-quoted evidence, or to turn it into a regression fixture. Triggers: 新财报, 真实年报, 不在测试案例中, 分析某某年度报告, dump-pdf, 实测, 试跑年报, 现金流预测报告, 端到端预测, forecast-report.
 ---
 
 # Analyze a New Financial Report
 
-Run from `/data/finonto`. Goal: turn a real annual report into a page-quoted FinOnto report, then decide whether it becomes a regression fixture. Do not modify `/data/financial_analysis`.
+Run from `/data/finonto`. Goal: start from one real annual report PDF and produce an end-to-end cash-flow forecast report whose numbers are page-quoted and verified, then decide whether the candidate fixture becomes a regression fixture. Do not modify `/data/financial_analysis`.
 
 ## Hard rules
 
@@ -13,6 +13,28 @@ Run from `/data/finonto`. Goal: turn a real annual report into a page-quoted Fin
 - Keep PDF dumps and drafts in `/tmp/opencode/`, never in the repo.
 - No cross-currency merging; no汇率换算. `CNY`/`HKD`/`USD` stay isolated.
 - Do not edit `eval/baseline.json` by hand.
+
+## 0. End-to-end: PDF + assumptions → forecast report
+
+This is the primary path. The user supplies a PDF and the assumptions; the code supplies only arithmetic.
+
+1. Copy the assumptions template and edit the values explicitly:
+   ```bash
+   cp .opencode/skills/analyze-new-report/assumptions.example.json /tmp/opencode/assumptions.json
+   ```
+   Required: `growth`, `capex_ratio`, `debt_repayment`, `years`. Optional: gross margin, AR/inventory/AP days, interest rate, opening debt, minimum cash, revolver capacity, named `scenarios`, and `sensitivity` grids. All assumptions are human/user-provided; never invent them.
+2. If the report has a `financial_analysis/specs` JSON, pass it via `--spec` so currency/unit are correct. Without a spec the defaults are CNY/1 and must be checked against the report.
+3. Run:
+   ```bash
+   python -m finonto forecast-report <pdf> \
+     --assumptions /tmp/opencode/assumptions.json \
+     --spec /data/financial_analysis/specs/<issuer>/<file>.json \
+     --work-dir /tmp/opencode/e2e \
+     --out /tmp/opencode/forecast.md
+   ```
+   Add `--json` to also get the full payload. The Markdown report contains: source/口径, historical base, user assumptions, base 3-year scenario, optional multi-scenario table, optional sensitivity matrix, fired rules, and boundary notes.
+4. The command writes a draft fixture, golden and dump into `--work-dir` and runs `check-source` first. It fails if any row cannot be verified against the dump. Treat the output as a **draft**: inspect `S012` (cash bridge), `S015`, `S017` (balance-sheet identity) and any other finding. If a finding comes from candidate extraction rather than the issuer, curate the fixture using sections 1–5 below, then re-run.
+5. Only promote the fixture into `fixtures/real/` after the draft passes review (section 6).
 
 ## 1. Export the report text
 
@@ -111,4 +133,4 @@ python scripts/verify.py --determinism
 
 ## Final report to the user
 
-State: source PDF path, market/period/unit/currency, extracted nodes and values, unmapped labels, fired rules, whether promoted to `fixtures/real`, any ontology/soul changes, and verify result. After saving any config/skill change, tell the user to quit and restart opencode for it to take effect.
+State: source PDF path, market/period/unit/currency, extracted nodes and values, unmapped labels, fired rules, the forecast report path and key scenario numbers, whether promoted to `fixtures/real`, any ontology/soul changes, and verify result. After saving any config/skill change, tell the user to quit and restart opencode for it to take effect.

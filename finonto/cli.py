@@ -17,6 +17,7 @@ from .forecast import forecast_input
 from .ontology import load_ontology
 from .pipeline import analyze
 from .projection import ProjectionParams, project, project_scenarios, sensitivity
+from .reporting import render_forecast_report
 from .rules import load_soul
 from .transcription import verify_transcription
 
@@ -91,6 +92,16 @@ def build_parser() -> argparse.ArgumentParser:
     candidates.add_argument("--out", required=True, help="输出目录")
     candidates.add_argument("--spec", help="spec JSON，提供 currency/unit")
 
+    end_to_end = sub.add_parser(
+        "forecast-report", help="输入财报 PDF 与假设，端到端生成现金流预测报告"
+    )
+    end_to_end.add_argument("pdf")
+    end_to_end.add_argument("--assumptions", required=True, help="显式假设 JSON")
+    end_to_end.add_argument("--spec", help="spec JSON，提供 currency/unit")
+    end_to_end.add_argument("--work-dir", default="/tmp/opencode/forecast_report")
+    end_to_end.add_argument("--out", help="输出 Markdown 路径")
+    end_to_end.add_argument("--json", action="store_true", help="stdout 输出 JSON payload")
+
     check_source = sub.add_parser("check-source", help="校验夹具原文行是否来自 dump 文本")
     check_source.add_argument("fixture")
     check_source.add_argument("--dump", required=True, help="dump-pdf 导出的文本路径")
@@ -109,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_attribute(args)
     if args.command == "dump-pdf":
         return _cmd_dump_pdf(args)
+    if args.command == "forecast-report":
+        return _cmd_forecast_report(args)
     if args.command == "candidates":
         return _cmd_candidates(args)
     if args.command == "check-source":
@@ -176,13 +189,13 @@ def _cmd_dump_pdf(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_candidates(args: argparse.Namespace) -> int:
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
-    result = best_candidate(args.pdf, load_ontology(DEFAULT_ONTOLOGY), spec)
-    stem = Path(args.pdf).stem.replace(" ", "_")
+def _write_candidates(
+    pdf: str | Path, result: Any, spec: dict[str, Any], out: Path
+) -> tuple[Path, Path, Path]:
+    stem = Path(pdf).stem.replace(" ", "_")
     currency = str(spec.get("currency") or "CNY")
     unit = spec.get("unit") or 1
-    year_match = re.search(r"(20\d{2})", Path(args.pdf).name)
+    year_match = re.search(r"(20\d{2})", Path(pdf).name)
     period = f"{year_match.group(1)}-12-31" if year_match else "unknown"
     header = [
         f"@market {result.market}",
@@ -207,10 +220,12 @@ def _cmd_candidates(args: argparse.Namespace) -> int:
                 "page": row.page,
             }
         )
-    out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"{stem}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (out / f"{stem}.golden.yaml").write_text(
+    fixture = out / f"{stem}.txt"
+    golden = out / f"{stem}.golden.yaml"
+    dump = out / f"{stem}_dump.txt"
+    fixture.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    golden.write_text(
         yaml.safe_dump(
             {"name": stem, "market": result.market, "expected": expected, "traps": []},
             allow_unicode=True,
@@ -218,8 +233,15 @@ def _cmd_candidates(args: argparse.Namespace) -> int:
         ),
         encoding="utf-8",
     )
-    (out / f"{stem}_dump.txt").write_text(result.dump, encoding="utf-8")
-    print(f"{stem}: {result.market}, {len(result.rows)} candidate rows")
+    dump.write_text(result.dump, encoding="utf-8")
+    return fixture, golden, dump
+
+
+def _cmd_candidates(args: argparse.Namespace) -> int:
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
+    result = best_candidate(args.pdf, load_ontology(DEFAULT_ONTOLOGY), spec)
+    fixture, _, _ = _write_candidates(args.pdf, result, spec, Path(args.out))
+    print(f"{fixture.stem}: {result.market}, {len(result.rows)} candidate rows")
     return 0
 
 
@@ -285,6 +307,77 @@ def _cmd_project(args: argparse.Namespace) -> int:
                     f"year {row['year']}: revenue={row['revenue']} cfo={row['operating_cash_flow']} "
                     f"capex={row['capex']} fcf={row['free_cash_flow']} cash={row['ending_cash']}"
                 )
+    return 0
+
+
+def _cmd_forecast_report(args: argparse.Namespace) -> int:
+    data = json.loads(Path(args.assumptions).read_text(encoding="utf-8"))
+    scenarios_cfg = data.get("scenarios") or {}
+    sensitivity_cfg = data.get("sensitivity") or {}
+    params_data = {
+        key: value for key, value in data.items() if key not in {"scenarios", "sensitivity"}
+    }
+    params = ProjectionParams(**params_data)
+    spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
+    ontology = load_ontology(DEFAULT_ONTOLOGY)
+    soul = load_soul(DEFAULT_SOUL)
+    result = best_candidate(args.pdf, ontology, spec)
+    fixture, _, dump = _write_candidates(args.pdf, result, spec, Path(args.work_dir))
+    source_check = cast(dict[str, Any], verify_transcription(fixture, dump))
+    if not source_check["passed"]:
+        for failure in source_check["failures"]:
+            print(f"source-check FAIL: {failure}", file=sys.stderr)
+        return 1
+    report = analyze(load_document(fixture), ontology, soul)
+    base = forecast_input(report)
+    rows = project(report, params)
+    scenarios = {
+        str(name): project(report, ProjectionParams(**{**params_data, **values}))
+        for name, values in sorted(scenarios_cfg.items())
+    }
+    sensitivity_rows = (
+        sensitivity(
+            report,
+            params,
+            sensitivity_cfg.get("growth", []),
+            sensitivity_cfg.get("capex_ratio", []),
+        )
+        if sensitivity_cfg
+        else None
+    )
+    text = render_forecast_report(
+        source=str(args.pdf),
+        market=report.market,
+        period=base["period"],
+        currency=base["currency"],
+        base=base,
+        params=params,
+        rows=rows,
+        findings=report.findings,
+        source_check=source_check,
+        scenarios=scenarios or None,
+        sensitivity_rows=sensitivity_rows,
+    )
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "report": text,
+                    "source_check": source_check,
+                    "base": base,
+                    "rows": rows,
+                    "scenarios": scenarios,
+                    "sensitivity": sensitivity_rows,
+                },
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            )
+        )
+    else:
+        print(text)
     return 0
 
 

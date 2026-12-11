@@ -21,7 +21,7 @@ FinOnto 的答案是把判断拆成三层资产：
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
 | [ontology/credit_core.yaml](ontology/credit_core.yaml) | 这个概念是什么、和谁有关系 | 38 个节点（含现金流桥接与银行/保险科目）、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同一市场别名冲突在加载时硬失败；加载器见 [ontology.py: load_ontology](finonto/ontology.py#L106) |
-| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.6，S001~S020，条件 → 动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
+| [soul/soul.yaml](soul/soul.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、可能误报原因与人工核查动作 | 升版本、补规则、配负例；加载器见 [rules.py: load_soul](finonto/rules.py#L47) |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 46 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 ## 3. 数据怎么走
@@ -98,6 +98,11 @@ python -m finonto project fixtures/real/byd_2025.txt \
   --interest-rate 0.05 --opening-debt 50000000000 \
   --min-cash 100000000000 --revolver-capacity 50000000000 --json
 # 多情景：--scenarios <json文件>；敏感性矩阵：--sensitivity-growth 0.03 0.05 --sensitivity-capex 0.08 0.1
+
+# 端到端：一份 PDF + 显式假设 → 现金流预测报告（Markdown）
+cp .opencode/skills/analyze-new-report/assumptions.example.json /tmp/opencode/assumptions.json
+python -m finonto forecast-report /path/to/report.pdf \
+  --assumptions /tmp/opencode/assumptions.json --out /tmp/opencode/forecast.md
 ```
 
 夹具或 golden 改动会让 `dataset_digest` 失效，必须用 `python -m finonto eval --write-baseline` 显式重建，不得手改 `eval/baseline.json`。
