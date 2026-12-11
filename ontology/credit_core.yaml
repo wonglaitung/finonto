@@ -300,6 +300,7 @@ nodes:
     - Cash generated from operations
     - Net cash provided by operating activities
     - 經營活動所得現金流量淨額
+    - Net cash flows generated from operating activities
 - id: capex
   name_zh: 资本开支
   statement: CF
@@ -319,6 +320,7 @@ nodes:
     - Purchase of property, plant and equipment
     - Purchases of property, plant and equipment
     - 購買物業、設備及器材、在建工程與投資物業的付款╱預付款項
+    - Capital expenditure payments
 - id: investing_cash_flow
   name_zh: 投资活动现金流量净额
   statement: CF
@@ -336,6 +338,7 @@ nodes:
     - Net cash from investing activities
     - Net cash provided by investing activities
     - 投資活動耗用現金流量淨額
+    - Net cash flows used in investing activities
 - id: financing_cash_flow
   name_zh: 筹资活动现金流量净额
   statement: CF
@@ -353,6 +356,7 @@ nodes:
     - Net cash from financing activities
     - Net cash provided by financing activities
     - 融資活動耗用現金流量淨額
+    - Net cash flows generated from/(used in) financing activities
 - id: fx_effect
   name_zh: 汇率变动对现金的影响
   statement: CF
@@ -399,6 +403,7 @@ nodes:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
     - 年初的現金及現金等價物
+    - Cash and cash equivalents at beginning of the period
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
@@ -414,6 +419,7 @@ nodes:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
     - 年末的現金及現金等價物
+    - Cash and cash equivalents at end of the period
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS
