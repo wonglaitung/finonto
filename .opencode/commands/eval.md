@@ -3,7 +3,7 @@ description: Run FinOnto eval against baseline and attribute any regression.
 agent: evaluator
 ---
 
-Use the `verify-finonto` skill's evaluation section.
+Use the `verify-finonto` skill.
 
 1. Run `python -m finonto eval --baseline eval/baseline.json`.
 2. If the gate fails or a sample dropped, run `python -m finonto attribute`.

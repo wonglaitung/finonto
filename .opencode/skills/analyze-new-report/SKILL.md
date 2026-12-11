@@ -1,6 +1,6 @@
 ---
 name: analyze-new-report
-description: Use when analyzing a financial report PDF, to produce an end-to-end cash-flow forecast report with page-quoted evidence, or to turn it into a regression fixture. Triggers: 新财报, 真实年报, 不在测试案例中, 分析某某年度报告, dump-pdf, 实测, 试跑年报, 现金流预测报告, 端到端预测, forecast-report.
+description: "Use when analyzing a financial report PDF, to produce an end-to-end cash-flow forecast report with page-quoted evidence, or to turn it into a regression fixture. Triggers: 新财报, 真实年报, 不在测试案例中, 分析某某年度报告, dump-pdf, 实测, 试跑年报, 现金流预测报告, 端到端预测, forecast-report."
 ---
 
 # Analyze a New Financial Report
@@ -121,6 +121,7 @@ Only when the user wants this report in the test set:
    ```
 4. Update `tests/test_real_cases.py` sample count and add any needed rule/alias tests.
 5. If promoting into the main `fixtures/` directory instead, regenerate the baseline explicitly with `python -m finonto eval --write-baseline` and report the digest change.
+6. Before committing any fixture/ontology/soul change, run `/review` so the read-only `reviewer` agent checks the diff for invariant violations and missing tests.
 
 ## 7. Attribute and verify
 

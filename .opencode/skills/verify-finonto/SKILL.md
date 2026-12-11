@@ -5,7 +5,7 @@ description: Use when verifying changes in /data/finonto, running or interpretin
 
 # Verify FinOnto
 
-Run from `/data/finonto`. Do not weaken a test or edit `eval/baseline.json` to make a check pass.
+Run from `/data/finonto`. Do not weaken a test or edit `eval/baseline.json` to make a check pass. Before committing, also run `/review` to invoke the read-only `reviewer` agent on the current diff; it must not edit code or regenerate the baseline.
 
 ## Full Gate
 
@@ -18,9 +18,10 @@ It runs, in order: `ruff check`, `ruff format --check`, `mypy finonto scripts`, 
 Expected current state:
 
 - ruff: `All checks passed!`
-- mypy: `Success: no issues found in 14 source files`
+- mypy: `Success: no issues found in 20 source files`
 - pytest: all tests pass
 - eval: 9/9 samples, `extraction_accuracy=1.0`, `hallucination_rate=0.0`, `traceability=1.0`, `trap_recall=1.0`, `gate=PASS`
+- source-check: 46/46 real fixtures verified, `skipped 0`
 
 ## Interpreting Failures
 

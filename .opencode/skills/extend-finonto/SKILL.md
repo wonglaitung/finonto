@@ -68,4 +68,4 @@ FinOnto is intentional about boundaries: ontology = concepts/aliases/relations; 
 
 ## Finish
 
-Run `python scripts/verify.py`. Report node/rule/fixture changes, new tests, eval metrics, and whether the baseline must be regenerated.
+Run `python scripts/verify.py`, then `/review` to let the read-only `reviewer` agent falsify the change before commit. Report node/rule/fixture changes, new tests, eval metrics, and whether the baseline must be regenerated.

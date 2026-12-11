@@ -36,6 +36,7 @@
     "external_directory": {
       "*": "ask",
       "/data/financial_analysis/raw/**": "allow",
+      "/data/financial_analysis/specs/**": "allow",
       "/data/financial_analysis/docs/**": "allow"
     }
   },
