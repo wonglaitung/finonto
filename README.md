@@ -26,10 +26,11 @@ python -m finonto report /path/to/report.pdf \
   --out /tmp/opencode/<issuer>_report
 ```
 
-- `--spec` 可选，用于提供正确的币种和单位；没有时按报表表头核对默认值。
+- `--spec` 可选，用于提供正确的币种、单位、市场和期间；没有时按报表表头核对默认值。
+- 若已手工修订夹具，用 `--fixture <夹具>` 跳过候选抽取，直接用该夹具生成报告。
 - 不写 `--out` 时输出到 `reports/<pdf文件名>`。
 - 输出目录就是一份报告：`report.md`、候选夹具、golden、dump、evidence 都在里面。
-- `report.md` 包含：来源与口径、历史底座、用户假设、3 年基准情景、可选多情景与敏感性矩阵、规则发现、边界说明。
+- `report.md` 包含：来源与口径、历史底座、用户假设、3 年基准情景、可选多情景与敏感性矩阵、规则发现、**分析师复核清单**、边界说明。复核清单列出机械做了哪些检查、哪些未核/异常、哪些留给人工判断，方便你按自己的经验判断它是否做完做对。
 - 参数全部显式；代码只做算术，不替你做预测假设。
 
 在 opencode 里也可以直接说：`/new-report <pdf路径>`，或「用 analyze-new-report 技能分析这份 PDF」。技能会走同一条命令，并在发现本体缺口时提示补别名/节点。技能与命令**不是热加载**，改完 `.opencode/` 要重启 opencode。
@@ -93,6 +94,11 @@ flowchart TD
 | [AGENTS.md](AGENTS.md) | AI 必须遵守的项目规则、不变量与变更清单 |
 | [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/new-report`、`/review` |
 | [finonto/transcription.py](finonto/transcription.py) | 独立校验：夹具每行科目名和数值必须在指定页原文中找到 |
+
+已入库的完整示例（含 PDF 原文链接、夹具、证据、假设、报告与分析）：
+
+- [腾讯 2026Q3 现金流报告](examples/cash-flow/tencent-2026q3/report.md) · [分析师解读](examples/cash-flow/tencent-2026q3/analysis.md)
+- [阿里巴巴 2026 年 9 月季度现金流报告](examples/cash-flow/alibaba-2026q3/report.md) · [分析师解读](examples/cash-flow/alibaba-2026q3/analysis.md)
 
 低层命令按需使用：
 

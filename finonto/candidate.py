@@ -121,7 +121,9 @@ def best_candidate(
     ontology: Ontology,
     spec: dict[str, Any] | None = None,
 ) -> CandidateResult:
-    results = [
-        extract_candidates(pdf_path, ontology, market, spec) for market in ("A_SHARE", "HKEX")
-    ]
+    markets = ("A_SHARE", "HKEX")
+    spec = spec or {}
+    if spec.get("market") in markets:
+        return extract_candidates(pdf_path, ontology, str(spec["market"]), spec)
+    results = [extract_candidates(pdf_path, ontology, market, spec) for market in markets]
     return max(results, key=lambda result: len(result.rows))

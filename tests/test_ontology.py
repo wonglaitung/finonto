@@ -4,6 +4,7 @@ import pytest
 import yaml
 
 from finonto.ontology import OntologyError, load_ontology
+from finonto.units import normalize_label
 
 ROOT = Path(__file__).resolve().parents[1]
 ONTOLOGY = ROOT / "ontology" / "credit_core.yaml"
@@ -62,6 +63,29 @@ def test_alias_index():
     assert a_share["租赁负债"] == "lease_liabilities_current"
     assert hkex["银行结余及现金"] == "cash_and_equivalents"
     assert hkex["受限制现金"] == "restricted_cash"
+
+
+def test_alibaba_interim_cash_flow_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    assert (
+        index[normalize_label("Acquisitions of land use rights, property and equipment")] == "capex"
+    )
+    assert (
+        index[
+            normalize_label(
+                "Decrease Increase in cash and cash equivalents, restricted cash and escrow receivables"
+            )
+        ]
+        == "net_change_in_cash"
+    )
+    assert (
+        index[
+            normalize_label(
+                "Cash and cash equivalents, restricted cash and escrow receivables at beginning of period"
+            )
+        ]
+        == "beginning_cash"
+    )
 
 
 def test_duplicate_alias_rejected(tmp_path):

@@ -30,7 +30,7 @@ Run from `/data/finonto`. Goal: **one PDF + explicit assumptions → one folder 
      --spec /data/financial_analysis/specs/<issuer>/<file>.json \
      --out /tmp/opencode/<issuer>_report
    ```
-   Omit `--out` to write to `reports/<pdf文件名>`. The command runs `check-source` first; it fails if any row cannot be verified against the dump.
+   Omit `--out` to write to `reports/<pdf文件名>`. Use `--fixture <已修订夹具>` to skip auto-extraction and reuse a curated fixture. The command runs `check-source` first; it fails if any row cannot be verified against the dump.
 4. The output folder contains `report.md`, the draft fixture, golden, dump and evidence. The Markdown report contains: source/口径, historical base, user assumptions, base 3-year scenario, optional scenarios/sensitivity, fired rules, and boundary notes.
 5. Inspect findings. If a finding is caused by candidate extraction (wrong column, summary page, FX double-count), fix the fixture in that folder and re-run `finonto report`. If it is a real issuer disclosure issue, keep the finding and explain it.
 6. Only if the user wants a regression corpus: promote the fixture into `fixtures/real/`, add golden evidence, update `tests/test_real_cases.py`, then run `python scripts/verify.py --determinism`.

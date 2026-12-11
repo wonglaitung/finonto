@@ -1,0 +1,12 @@
+name: alibaba_sep2026
+market: HKEX
+expected:
+  - {node: operating_cash_flow, value: 38635000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: investing_cash_flow, value: -38795000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: financing_cash_flow, value: 62164000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: fx_effect, value: -2794000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: net_change_in_cash, value: 59210000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: beginning_cash, value: 173568000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: ending_cash, value: 232778000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+  - {node: capex, value: 118155000000, currency: CNY, period: "2026-09-YTD", scope: consolidated, page: 53}
+traps: []

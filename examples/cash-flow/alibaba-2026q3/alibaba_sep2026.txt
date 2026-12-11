@@ -1,0 +1,15 @@
+# 来源: Alibaba Group September Quarter 2026 Results, HKEX announcement, page 53
+@market HKEX
+@unit 1000000
+@currency CNY
+@period 2026-09-YTD
+@scope consolidated
+@page 53
+Cash flows from operating activities | 38,635
+Net cash used in investing activities | (38,795)
+Net cash provided by financing activities | 62,164
+Effect of exchange rate changes on cash and cash equivalents, restricted cash and escrow receivables | (2,794)
+(Decrease) Increase in cash and cash equivalents, restricted cash and escrow receivables | 59,210
+Cash and cash equivalents, restricted cash and escrow receivables at beginning of period | 173,568
+Cash and cash equivalents, restricted cash and escrow receivables at end of period | 232,778
+Acquisitions of land use rights, property and equipment | 118,155

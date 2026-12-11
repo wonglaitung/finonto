@@ -1,0 +1,13 @@
+# 来源: Tencent 3Q2026 results announcement, HKEX, page 24
+@market HKEX
+@unit 1000000
+@currency CNY
+@period 2026Q3-YTD
+@scope consolidated
+@page 24
+Net cash flows generated from operating activities | 156,713
+Net cash flows used in investing activities | (122,357)
+Net cash flows generated from/(used in) financing activities | 60,910
+Net increase in cash and cash equivalents | 95,266
+Cash and cash equivalents at beginning of the period | 141,041
+Cash and cash equivalents at end of the period | 231,717

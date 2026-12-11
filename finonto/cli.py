@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any, cast
@@ -95,7 +96,8 @@ def build_parser() -> argparse.ArgumentParser:
     end_to_end = sub.add_parser("report", help="输入财报 PDF 与假设，生成现金流预测报告")
     end_to_end.add_argument("pdf")
     end_to_end.add_argument("--assumptions", required=True, help="显式假设 JSON")
-    end_to_end.add_argument("--spec", help="spec JSON，提供 currency/unit")
+    end_to_end.add_argument("--spec", help="spec JSON，提供 currency/unit/market/period")
+    end_to_end.add_argument("--fixture", help="使用已有夹具，跳过候选抽取")
     end_to_end.add_argument("--out", help="输出目录，默认 reports/<pdf文件名>")
     end_to_end.add_argument("--json", action="store_true", help="stdout 输出 JSON payload")
 
@@ -192,8 +194,11 @@ def _write_candidates(
     stem = Path(pdf).stem.replace(" ", "_")
     currency = str(spec.get("currency") or "CNY")
     unit = spec.get("unit") or 1
-    year_match = re.search(r"(20\d{2})", Path(pdf).name)
-    period = f"{year_match.group(1)}-12-31" if year_match else "unknown"
+    if spec.get("period"):
+        period = str(spec["period"])
+    else:
+        year_match = re.search(r"(20\d{2})", Path(pdf).name)
+        period = f"{year_match.group(1)}-12-31" if year_match else "unknown"
     header = [
         f"@market {result.market}",
         f"@unit {unit}",
@@ -320,8 +325,22 @@ def _cmd_report(args: argparse.Namespace) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     ontology = load_ontology(DEFAULT_ONTOLOGY)
     rules = load_rules(DEFAULT_RULES)
-    result = best_candidate(args.pdf, ontology, spec)
-    fixture, _, dump = _write_candidates(args.pdf, result, spec, out_dir)
+    if args.fixture:
+        source_fixture = Path(args.fixture)
+        source_dump = source_fixture.with_name(f"{source_fixture.stem}_dump.txt")
+        source_golden = source_fixture.with_suffix(".golden.yaml")
+        if not source_dump.exists():
+            print(f"missing dump: {source_dump}", file=sys.stderr)
+            return 1
+        fixture = out_dir / source_fixture.name
+        dump = out_dir / source_dump.name
+        shutil.copyfile(source_fixture, fixture)
+        shutil.copyfile(source_dump, dump)
+        if source_golden.exists():
+            shutil.copyfile(source_golden, out_dir / source_golden.name)
+    else:
+        result = best_candidate(args.pdf, ontology, spec)
+        fixture, _, dump = _write_candidates(args.pdf, result, spec, out_dir)
     source_check = cast(dict[str, Any], verify_transcription(fixture, dump))
     if not source_check["passed"]:
         for failure in source_check["failures"]:
@@ -354,6 +373,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
         rows=rows,
         findings=report.findings,
         source_check=source_check,
+        checks=report.checks,
         scenarios=scenarios or None,
         sensitivity_rows=sensitivity_rows,
     )

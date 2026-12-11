@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .models import Finding
+from .models import CheckResult, Finding
 from .projection import ProjectionParams
 
 BASE_FIELDS = (
@@ -51,6 +51,74 @@ def _table(headers: tuple[str, ...], rows: list[tuple[Any, ...]]) -> list[str]:
     return lines
 
 
+STATUS_LABEL = {
+    "matched": "通过",
+    "discrepancy": "异常",
+    "missing_node": "缺依赖",
+    "computed": "已算",
+    "error": "错误",
+}
+
+
+def _analyst_checklist(
+    base: dict[str, Any],
+    rows: list[dict[str, Any]],
+    findings: list[Finding],
+    source_check: dict[str, Any],
+    checks: list[CheckResult] | None,
+) -> list[str]:
+    status = {check.relation_id: check.status for check in checks or []}
+
+    def _state(name: str) -> str:
+        return STATUS_LABEL.get(status.get(name, ""), "未核")
+
+    present = [field for field in BASE_FIELDS if base.get(field) is not None]
+    missing = [field for field in BASE_FIELDS if base.get(field) is None]
+    cfo = base.get("operating_cash_flow")
+    capex = base.get("capex")
+    fcf_value = None if cfo is None or capex is None else round(cfo - capex, 2)
+    fcf = "未算（缺 CFO/capex）" if fcf_value is None else f"{fcf_value:,.2f}"
+    last = rows[-1] if rows else {}
+    ending = _fmt(last.get("ending_cash"))
+    scenario_summary = (
+        f"第 {last.get('year', '—')} 年期末现金 {ending}；"
+        f"循环贷 {_fmt(last.get('revolver_draw', 0))}；缺口 {_fmt(last.get('shortfall', 0))}"
+        if last
+        else "未生成情景"
+    )
+    rule_ids = sorted({finding.rule_id for finding in findings})
+    items = [
+        (
+            "原文核验",
+            f"{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过"
+            if source_check.get("passed")
+            else "失败",
+            "check-source",
+        ),
+        (
+            "期间/口径",
+            f"{base.get('period') or '—'} / {base.get('scope') or '—'} / {base.get('currency') or '—'}",
+            "夹具指令",
+        ),
+        (
+            "关键字段",
+            f"已取 {len(present)}/{len(BASE_FIELDS)}；缺 {', '.join(missing) or '无'}",
+            "历史底座",
+        ),
+        ("现金桥", _state("cash_bridge"), "checks.cash_bridge"),
+        ("滚动勾稽", _state("cash_rollforward"), "checks.cash_rollforward"),
+        ("资产恒等", _state("balance_sheet_identity"), "checks.balance_sheet_identity"),
+        ("盈利现金方向", _state("earnings_cash_alignment"), "checks.earnings_cash_alignment"),
+        ("自由现金流", fcf, "forecast-input: CFO - capex"),
+        ("偿债覆盖", _state("debt_service_coverage"), "checks.debt_service_coverage"),
+        ("融资依赖", _state("financing_dependence"), "checks.financing_dependence"),
+        ("情景现金", scenario_summary, "project"),
+        ("规则发现", f"{len(findings)} 条：{', '.join(rule_ids) or '无'}", "rules"),
+        ("未做", "OCR/字体修复、预测假设生成、跨币种换算、新准则判断", "边界"),
+    ]
+    return _table(("检查项", "结果", "依据"), items)
+
+
 def render_forecast_report(
     *,
     source: str,
@@ -62,6 +130,7 @@ def render_forecast_report(
     rows: list[dict[str, Any]],
     findings: list[Finding],
     source_check: dict[str, Any],
+    checks: list[CheckResult] | None = None,
     scenarios: dict[str, list[dict[str, Any]]] | None = None,
     sensitivity_rows: list[dict[str, Any]] | None = None,
 ) -> str:
@@ -132,10 +201,12 @@ def render_forecast_report(
             )
     else:
         lines.append("- 无")
+    lines.extend(["", "## 7. 分析师复核清单", ""])
+    lines.extend(_analyst_checklist(base, rows, findings, source_check, checks))
     lines.extend(
         [
             "",
-            "## 7. 边界",
+            "## 8. 边界",
             "",
             "- 只提供历史底座上的算术情景；不含概率、折现、税务明细和完整营运资本融资结构。",
             "- 未抽取到的字段显示为空，不会用模型补数。",

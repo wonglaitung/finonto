@@ -35,3 +35,5 @@ def test_render_forecast_report():
     assert "## 3. 基准情景" in text
     assert "free_cash_flow" in text
     assert "S003" in text
+    assert "## 7. 分析师复核清单" in text
+    assert "原文核验" in text

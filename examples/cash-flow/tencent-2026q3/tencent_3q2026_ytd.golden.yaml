@@ -1,0 +1,10 @@
+name: tencent_3q2026_ytd
+market: HKEX
+expected:
+  - {node: operating_cash_flow, value: 156713000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+  - {node: investing_cash_flow, value: -122357000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+  - {node: financing_cash_flow, value: 60910000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+  - {node: net_change_in_cash, value: 95266000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+  - {node: beginning_cash, value: 141041000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+  - {node: ending_cash, value: 231717000000, currency: CNY, period: "2026Q3-YTD", scope: consolidated, page: 24}
+traps: []

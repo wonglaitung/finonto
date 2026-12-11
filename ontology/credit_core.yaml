@@ -301,6 +301,7 @@ nodes:
     - Net cash provided by operating activities
     - 經營活動所得現金流量淨額
     - Net cash flows generated from operating activities
+    - Cash flows from operating activities
 - id: capex
   name_zh: 资本开支
   statement: CF
@@ -321,6 +322,7 @@ nodes:
     - Purchases of property, plant and equipment
     - 購買物業、設備及器材、在建工程與投資物業的付款╱預付款項
     - Capital expenditure payments
+    - Acquisitions of land use rights, property and equipment
 - id: investing_cash_flow
   name_zh: 投资活动现金流量净额
   statement: CF
@@ -371,6 +373,8 @@ nodes:
     - Effect of foreign exchange rate changes
     - Exchange differences on cash and cash equivalents
     - 現金及現金等價物的滙兌（虧損）╱收益
+    - Effect of exchange rate changes on cash and cash equivalents, restricted cash
+      and escrow receivables
 - id: net_change_in_cash
   name_zh: 现金及现金等价物净变动
   statement: CF
@@ -388,6 +392,9 @@ nodes:
     - Net decrease in cash and cash equivalents
     - Net increase/(decrease) in cash and cash equivalents
     - 現金及現金等價物增加╱（減少）淨額
+    - Decrease Increase in cash and cash equivalents, restricted cash and escrow receivables
+    - (Decrease) Increase in cash and cash equivalents, restricted cash and escrow
+      receivables
 - id: beginning_cash
   name_zh: 期初现金及现金等价物余额
   statement: CF
@@ -404,6 +411,8 @@ nodes:
     - Cash and cash equivalents at beginning of year
     - 年初的現金及現金等價物
     - Cash and cash equivalents at beginning of the period
+    - Cash and cash equivalents, restricted cash and escrow receivables at beginning
+      of period
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
@@ -420,6 +429,8 @@ nodes:
     - Cash and cash equivalents at year end
     - 年末的現金及現金等價物
     - Cash and cash equivalents at end of the period
+    - Cash and cash equivalents, restricted cash and escrow receivables at end of
+      period
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS
