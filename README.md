@@ -88,9 +88,9 @@ flowchart TD
     G4 -- 否 --> OUT["交付本地报告目录"]
     G4 -- 是 --> P["promote 夹具 + golden + 证据 → verify"]
 
-    classDef ai fill:#e8f0ff,stroke:#3366cc;
-    classDef human fill:#fff3cd,stroke:#cc8800;
-    classDef code fill:#e6ffed,stroke:#228822;
+    classDef ai fill:#153a6b,stroke:#5b9bd5,color:#ffffff;
+    classDef human fill:#5a3d0a,stroke:#d69e2e,color:#ffffff;
+    classDef code fill:#14452f,stroke:#38a169,color:#ffffff;
     class A1,A2 ai;
     class G1,G2,G3,G4 human;
     class C1,C2,P code;
@@ -119,9 +119,9 @@ flowchart TD
     H4 -- 否 --> OUT["可提交"]
     H4 -- 是 --> C2["代码：eval --write-baseline → verify"]
 
-    classDef ai fill:#e8f0ff,stroke:#3366cc;
-    classDef human fill:#fff3cd,stroke:#cc8800;
-    classDef code fill:#e6ffed,stroke:#228822;
+    classDef ai fill:#153a6b,stroke:#5b9bd5,color:#ffffff;
+    classDef human fill:#5a3d0a,stroke:#d69e2e,color:#ffffff;
+    classDef code fill:#14452f,stroke:#38a169,color:#ffffff;
     class A1,A2,A3 ai;
     class H1,H2,H3,H4 human;
     class C1,C2 code;
@@ -143,9 +143,9 @@ flowchart LR
     ZH -- 确认 --> ZC["代码：写基线并复验"]
     ZH -- 否认 --> STOP["停止"]
 
-    classDef ai fill:#e8f0ff,stroke:#3366cc;
-    classDef human fill:#fff3cd,stroke:#cc8800;
-    classDef code fill:#e6ffed,stroke:#228822;
+    classDef ai fill:#153a6b,stroke:#5b9bd5,color:#ffffff;
+    classDef human fill:#5a3d0a,stroke:#d69e2e,color:#ffffff;
+    classDef code fill:#14452f,stroke:#38a169,color:#ffffff;
     class XA,YA ai;
     class ZH,H,STOP human;
     class XC,ZC code;
