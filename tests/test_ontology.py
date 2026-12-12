@@ -41,7 +41,7 @@ def _node(node_id, aliases):
 
 def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
-    assert ontology.version == "0.1"
+    assert ontology.version == "0.2"
     assert "cash_and_equivalents" in ontology.nodes
     assert ontology.result_node_ids() == [
         "cash_conversion",
@@ -86,6 +86,112 @@ def test_alibaba_interim_cash_flow_aliases():
         ]
         == "beginning_cash"
     )
+
+
+def test_icbc_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "營業收入": "revenue",
+        "經營活動產生的現金流量淨額": "operating_cash_flow",
+        "購建物業和設備及其他資產所支付的現金": "capex",
+        "償還債務證券所支付的現金": "debt_repaid",
+        "淨利潤": "net_profit_total",
+        "歸屬於母公司股東的淨利潤": "net_profit_attributable",
+        "現金及現金等價物淨減少": "net_change_in_cash",
+        "金融投資": "financial_investments",
+        "投資活動產生的現金流量淨額": "investing_cash_flow",
+        "籌資活動產生的現金流量淨額": "financing_cash_flow",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
+def test_cmb_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("A_SHARE")
+    aliases = {
+        "本行股东的净利润": "net_profit_attributable",
+        "购建固定资产和其他资产所支付的现金": "capex",
+        "汇率变动对现金及现金等价物的影响额": "fx_effect",
+        "现金及现金等价物净（减少）/增加额": "net_change_in_cash",
+        "偿还债券支付的现金": "debt_repaid",
+        "贷款和垫款总额": "loans_and_advances",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
+def test_abc_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "購入物業、設備和其他資產所付現金": "capex",
+        "投資活動所用現金淨額": "investing_cash_flow",
+        "籌資活動所得現金淨額": "financing_cash_flow",
+        "償付已發行債務證券支付的現金": "debt_repaid",
+        "吸收存款": "deposits_from_customers",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
+def test_ccb_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "經營收入": "revenue",
+        "歸屬於本行股東的淨利潤": "net_profit_attributable",
+        "發放貸款和墊款": "loans_and_advances",
+        "購建固定資產和其他長期資產支付的現金": "capex",
+        "投資活動所用的現金流量淨額": "investing_cash_flow",
+        "籌資活動產生╱（所用）的現金流量淨額": "financing_cash_flow",
+        "現金及現金等價物淨增加╱（減少）額": "net_change_in_cash",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
+def test_bochk_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "經營收入": "revenue",
+        "年度溢利": "net_profit_total",
+        "本銀行股東 Equity holders of the Bank": "net_profit_attributable",
+        "經營業務之現金（流出）／流入淨額": "operating_cash_flow",
+        "增置物業、器材及設備": "capex",
+        "投資業務之現金流出淨額": "investing_cash_flow",
+        "融資業務之現金流出淨額": "financing_cash_flow",
+        "贖回後償負債所付款項": "debt_repaid",
+        "匯率變動對現金及等同現金項目的影響": "fx_effect",
+        "匯率變動對現金及等同現金項目的": "fx_effect",
+        "現金及等同現金項目減少": "net_change_in_cash",
+        "於1月1日之現金及等同現金項目": "beginning_cash",
+        "於12月31日之現金及等同現金項目": "ending_cash",
+        "現金及等同現金項目": "cash_and_equivalents",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
+def test_hsbc_annual_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "Revenue": "revenue",
+        "Profit for the year": "net_profit_total",
+        "Profit attributable to shareholders of company": "net_profit_attributable",
+        "Net cash from operating activities": "operating_cash_flow",
+        "Net cash flows from the purchase and sale of property, plant and equipment": "capex",
+        "Net cash from investing activities": "investing_cash_flow",
+        "Net cash from financing activities": "financing_cash_flow",
+        "Subordinated loan capital repaid": "debt_repaid",
+        "Net decrease in cash and cash equivalents": "net_change_in_cash",
+        "Cash and cash equivalents at 1 Jan": "beginning_cash",
+        "Exchange differences in respect of cash and cash equivalents": "fx_effect",
+        "Cash and cash equivalents at 31 Dec": "ending_cash",
+        "Cash and cash equivalents": "cash_and_equivalents",
+        "Customer accounts": "deposits_from_customers",
+        "Loans and advances to customers": "loans_and_advances",
+        "Financial investments": "financial_investments",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
 
 
 def test_duplicate_alias_rejected(tmp_path):
