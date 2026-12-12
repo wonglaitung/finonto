@@ -21,6 +21,7 @@ RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 def test_eval_all_passes():
     report = evaluate_all(FIXTURES, ONTOLOGY, RULES)
+    assert report["meta"]["sample_count"] == 51
     assert report["metrics"]["extraction_accuracy"] == 1.0
     assert report["metrics"]["hallucination_rate"] == 0.0
     assert report["metrics"]["traceability"] == 1.0
@@ -90,3 +91,33 @@ def test_dataset_digest_drift_detected(tmp_path):
     report = evaluate_all(FIXTURES, ONTOLOGY, RULES, baseline_path=baseline_path)
     assert report["gate"]["passed"] is False
     assert any(f["gate"] == "dataset_digest" for f in report["gate"]["failures"])
+
+
+def test_baseline_version_stale_detected(tmp_path):
+    baseline = {
+        "meta": {
+            "dataset_digest": dataset_digest(FIXTURES),
+            "ontology_version": "0.1",
+            "rules_version": RULES.version,
+        },
+        "samples": {},
+        "metrics": {},
+    }
+    baseline_path = tmp_path / "baseline.json"
+    baseline_path.write_text(json.dumps(baseline), encoding="utf-8")
+
+    report = evaluate_all(FIXTURES, ONTOLOGY, RULES, baseline_path=baseline_path)
+    assert report["gate"]["passed"] is False
+    assert any(f["gate"] == "ontology_version_stale" for f in report["gate"]["failures"])
+
+
+def test_dataset_digest_tracks_real_golden(tmp_path):
+    fixtures = tmp_path / "fixtures"
+    real = fixtures / "real"
+    real.mkdir(parents=True)
+    shutil.copyfile(FIXTURES / "real" / "byd_2025.txt", real / "byd_2025.txt")
+    shutil.copyfile(FIXTURES / "real" / "byd_2025.golden.yaml", real / "byd_2025.golden.yaml")
+    before = dataset_digest(fixtures)
+    golden = real / "byd_2025.golden.yaml"
+    golden.write_text(golden.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    assert dataset_digest(fixtures) != before

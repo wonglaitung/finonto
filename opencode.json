@@ -2,7 +2,17 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["AGENTS.md", "docs/ARCHITECTURE.md"],
   "permission": {
-    "edit": "allow",
+    "edit": {
+      "*": "allow",
+      "eval/baseline.json": "ask",
+      "**/eval/baseline.json": "ask",
+      "fixtures/**": "ask",
+      "**/fixtures/**": "ask",
+      "ontology/**": "ask",
+      "**/ontology/**": "ask",
+      "rules/**": "ask",
+      "**/rules/**": "ask"
+    },
     "bash": {
       "*": "ask",
       "ls *": "allow",
@@ -15,6 +25,11 @@
       "python3 -m pytest*": "allow",
       "python -m finonto*": "allow",
       "python3 -m finonto*": "allow",
+      "python -m finonto eval --write-baseline*": "ask",
+      "python3 -m finonto eval --write-baseline*": "ask",
+      "*write-baseline*": "ask",
+      "* > eval/baseline.json*": "ask",
+      "* >> eval/baseline.json*": "ask",
       "python scripts/verify.py*": "allow",
       "python3 scripts/verify.py*": "allow",
       "ruff*": "allow",

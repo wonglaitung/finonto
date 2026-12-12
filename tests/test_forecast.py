@@ -35,3 +35,31 @@ def test_forecast_input_all_missing_when_source_guard_drops_values():
     assert payload["operating_cash_flow"] is None
     assert payload["free_cash_flow"] is None
     assert payload["period"] == ""
+
+
+def test_forecast_input_preserves_parent_scope(tmp_path):
+    fixture = tmp_path / "parent.txt"
+    fixture.write_text(
+        "\n".join(
+            [
+                "@market A_SHARE",
+                "@unit 1",
+                "@currency CNY",
+                "@period 2025-12-31",
+                "@scope parent",
+                "@page 1",
+                "营业收入 | 1,000",
+                "经营活动产生的现金流量净额 | 200",
+                "购建固定资产、无形资产和其他长期资产支付的现金 | 50",
+                "期末现金及现金等价物余额 | 300",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    payload = _forecast(fixture)
+    assert payload["scope"] == "parent"
+    assert payload["revenue"] == 1_000
+    assert payload["operating_cash_flow"] == 200
+    assert payload["capex"] == 50
+    assert payload["free_cash_flow"] == 150
+    assert payload["ending_cash"] == 300

@@ -184,7 +184,7 @@ def evaluate_all(
 ) -> dict[str, Any]:
     fixtures_dir = Path(fixtures_dir)
     results: list[SampleResult] = []
-    for fixture in sorted(fixtures_dir.glob("*.txt")):
+    for fixture in _sample_fixtures(fixtures_dir):
         golden_path = fixture.with_name(f"{fixture.stem}.golden.yaml")
         if not golden_path.exists():
             raise FileNotFoundError(f"缺少标注文件: {golden_path}")
@@ -203,6 +203,16 @@ def evaluate_all(
     baseline_digest = (baseline or {}).get("meta", {}).get("dataset_digest")
     if baseline_digest and baseline_digest != current_digest:
         failures.append({"gate": "dataset_digest", "detail": "评测集已变化，基线需重新生成"})
+    baseline_meta = (baseline or {}).get("meta", {})
+    for key, current in (
+        ("ontology_version", ontology.version),
+        ("rules_version", rules.version),
+    ):
+        previous = baseline_meta.get(key)
+        if previous and previous != current:
+            failures.append(
+                {"gate": f"{key}_stale", "detail": f"基线 {key}={previous}，当前={current}"}
+            )
 
     payload: dict[str, Any] = {
         "meta": {
@@ -242,13 +252,30 @@ def write_json(path: str | Path, payload: dict[str, Any]) -> None:
 def dataset_digest(fixtures_dir: str | Path) -> str:
     fixtures_dir = Path(fixtures_dir)
     digest = hashlib.sha256()
-    files = sorted(list(fixtures_dir.glob("*.txt")) + list(fixtures_dir.glob("*.golden.yaml")))
-    for path in files:
-        digest.update(path.name.encode("utf-8"))
+    for path in _sample_files(fixtures_dir):
+        digest.update(path.relative_to(fixtures_dir).as_posix().encode("utf-8"))
         digest.update(b"\0")
         digest.update(path.read_bytes())
         digest.update(b"\0")
     return digest.hexdigest()[:16]
+
+
+def _sample_fixtures(fixtures_dir: Path) -> list[Path]:
+    return sorted(
+        path
+        for path in fixtures_dir.rglob("*.txt")
+        if "evidence" not in path.relative_to(fixtures_dir).parts
+    )
+
+
+def _sample_files(fixtures_dir: Path) -> list[Path]:
+    fixtures = _sample_fixtures(fixtures_dir)
+    goldens = sorted(
+        path
+        for path in fixtures_dir.rglob("*.golden.yaml")
+        if "evidence" not in path.relative_to(fixtures_dir).parts
+    )
+    return sorted(fixtures + goldens)
 
 
 def _pick_candidate(candidates: list[NodeValue], entry: dict[str, Any]) -> NodeValue | None:

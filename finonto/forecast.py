@@ -34,10 +34,11 @@ DERIVED_FIELDS = (
 
 def forecast_input(report: Report) -> dict[str, Any]:
     values = [value for group in report.nodes.values() for value in group]
-    consolidated = [value for value in values if value.scope == "consolidated"] or values
-    scope = "consolidated" if consolidated else ""
-    period = max({value.period for value in consolidated}, default="")
-    currencies = sorted({value.currency for value in consolidated if value.period == period})
+    consolidated = [value for value in values if value.scope == "consolidated"]
+    selected = consolidated or values
+    scope = selected[0].scope if selected else ""
+    period = max({value.period for value in selected}, default="")
+    currencies = sorted({value.currency for value in selected if value.period == period})
     currency = currencies[0] if currencies else ""
 
     payload: dict[str, Any] = {

@@ -118,9 +118,9 @@
 
 | 字段 | 说明 |
 | :--- | :--- |
-| `meta.dataset_digest` | 夹具/golden 集合摘要；改动后失效 |
-| `meta.ontology_version` / `meta.rules_version` | 生成时的资产版本 |
-| `meta.sample_count` | 样本数 |
+| `meta.dataset_digest` | `fixtures/**/*.txt` + `*.golden.yaml` 的递归摘要（排除 `evidence/`）；改动后失效 |
+| `meta.ontology_version` / `meta.rules_version` | 生成时的资产版本；与当前不一致时门禁失败 |
+| `meta.sample_count` | 样本数；当前 9 份合成 + 42 份真实 = 51 |
 | `metrics` | 五项指标与计数 |
 | `samples.<name>.passed` | 样本是否通过 |
 | `samples.<name>.extraction_accuracy` | 样本抽取准确率 |
@@ -150,7 +150,7 @@
 | 币种 | `CNY`、`HKD`、`USD`（基准单位各自独立，不换算） |
 | 报表 | `BS`、`IS`、`CF` |
 | 关系类型 | `formula`、`constraint` |
-| check 状态 | `ok`、`discrepancy`、`missing_node`、`error` |
+| check 状态 | `computed`（公式成功）、`matched`（约束成立）、`discrepancy`（约束不成立）、`missing_node`、`error` |
 | 规则动作 | `flag` |
 | finding 严重级 | `critical`、`high`、`medium`、`low`、`info` |
 

@@ -138,7 +138,7 @@ def render_forecast_report(
         "# 现金流预测报告",
         "",
         f"- 来源：`{source}`",
-        f"- 市场：{market}；期间：{period}；口径：consolidated；币种：{currency}",
+        f"- 市场：{market}；期间：{period}；口径：{base.get('scope', '')}；币种：{currency}",
         "- 单位：基准单位（元/港币元）；假设由调用方显式给出，代码不做隐含预测。",
         f"- 原文校验：{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过 check-source。",
         "",

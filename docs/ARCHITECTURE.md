@@ -88,7 +88,7 @@ traps: [S001]
 
 - 数值用基准单位（元/港币元）；期望 `null` 也计入。
 - `traps` 只写**必须触发**的规则，不是所有实际触发的规则。
-- 当前 9 份合成夹具 + 46 份真实年报夹具（`fixtures/real/`）。
+- 当前 9 份合成夹具 + 42 份真实年报夹具（`fixtures/real/`）。
 - `baseline.json` 记录 `dataset_digest`；夹具或 golden 改动会使其失效，必须显式 `eval --write-baseline` 重建。
 
 ## 2. 运行时：确定性执行资产

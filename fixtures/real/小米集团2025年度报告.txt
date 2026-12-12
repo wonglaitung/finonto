@@ -1,5 +1,0 @@
-@market A_SHARE
-@unit 1
-@currency CNY
-@period 2025-12-31
-@scope consolidated
