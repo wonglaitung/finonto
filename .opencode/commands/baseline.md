@@ -3,7 +3,7 @@ description: Intentionally regenerate eval/baseline.json after a reviewed fixtur
 agent: build
 ---
 
-Only proceed if the user explicitly wants a new baseline and the reason is a reviewed dataset or metric change, not a hidden regression.
+Only proceed if the user explicitly wants a new baseline and the reason is a reviewed dataset or metric change, not a hidden regression. Use `question` to confirm: "`dataset_digest` changed: `…`. Is this intentional?" → `确认重建` / `先查回归` / `不重建`. Stop until the user selects.
 
 1. State the dataset change and why the old baseline is invalid.
 2. Run `python -m finonto eval --write-baseline` (or `make baseline` if make is installed).

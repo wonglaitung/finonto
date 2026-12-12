@@ -46,6 +46,7 @@ Expected current state:
   python scripts/verify.py --determinism
   ```
 - Never regenerate to hide a regression. Fix the underlying extraction, ontology, or rule first.
+- Ask with `question` before rebuilding: "`dataset_digest` changed: `…`. Is this an intentional fixture/metric change?" → `确认重建` / `先查回归` / `不重建`. Stop until the user selects.
 - Before committing, run `/review` for a read-only falsification pass. It must not edit code or regenerate the baseline.
 
 ## Verdict

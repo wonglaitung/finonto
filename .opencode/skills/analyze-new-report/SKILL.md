@@ -17,7 +17,7 @@ Run from `/data/finonto`. Goal: **one PDF + explicit assumptions → one folder 
 
 ## Mandatory human decision gates
 
-This skill is AI-in-the-loop, not autonomous. A passing `check-source` verifies **what was transcribed**, not **what should have been transcribed**. Stop and ask the user at every gate (use the `question` tool or plain chat) and wait; never infer approval from silence.
+This skill is AI-in-the-loop, not autonomous. A passing `check-source` verifies **what was transcribed**, not **what should have been transcribed**. Stop and ask the user at every gate with the `question` tool (plain chat only as fallback) and wait; never infer approval from silence.
 
 1. **Assumptions gate** — before generating anything, show the assumption values (`growth`, `capex_ratio`, `debt_repayment`, `years`, optional fields) and ask the user to confirm. The model must not choose or change them.
 2. **Coverage gate** — after drafting the fixture, show a coverage table for `finonto.forecast.NODE_FIELDS` plus derived fields (`free_cash_flow`, `interest_bearing_debt`, `cash_reconciliation_gap`). Mark each as `present` / `missing` / `not disclosed in this report`. Ask the user whether to add missing lines. Do **not** finalize a cash-flow-only fixture without explicit confirmation.
@@ -25,6 +25,75 @@ This skill is AI-in-the-loop, not autonomous. A passing `check-source` verifies 
 4. **Promotion gate** — never write to `fixtures/real/`, change shared ontology/rules, or rebuild the baseline without a separate explicit user request.
 
 If the user is not available, stop after the gate and deliver the draft; do not continue autonomously.
+
+## Gate question templates
+
+Use `question` at every gate. Put the evidence in the question text; make the options the concrete decisions. When the user picks `修改` / `指定补充`, ask a follow-up instead of inventing values.
+
+Gate 1 — assumptions:
+
+```json
+{
+  "questions": [{
+    "question": "确认本次使用这组假设吗？growth=…, capex_ratio=…, debt_repayment=…, years=…",
+    "header": "Gate 1 假设",
+    "options": [
+      {"label": "确认", "description": "按这组值生成报告"},
+      {"label": "修改", "description": "我来给新值"},
+      {"label": "取消", "description": "停止本次分析"}
+    ]
+  }]
+}
+```
+
+Gate 2 — coverage (attach the coverage table above the question):
+
+```json
+{
+  "questions": [{
+    "question": "关键字段覆盖见表：missing=…, not disclosed=…。缺失项怎么处理？",
+    "header": "Gate 2 覆盖",
+    "options": [
+      {"label": "按建议补齐", "description": "补表中可补的 missing 行后重跑"},
+      {"label": "指定补充", "description": "我指定要补的字段或行"},
+      {"label": "保持现状", "description": "接受不完整报告，继续生成"},
+      {"label": "取消", "description": "停止本次分析"}
+    ]
+  }]
+}
+```
+
+Gate 3 — finding (ask once per finding or missing critical field):
+
+```json
+{
+  "questions": [{
+    "question": "finding X：这是抽取问题还是发行人披露问题？",
+    "header": "Gate 3 发现",
+    "options": [
+      {"label": "修夹具", "description": "确认是抄错/列错/汇率重复，修后重跑"},
+      {"label": "保留发现", "description": "确认是真实披露或口径风险"},
+      {"label": "我来定论", "description": "我写结论，你照此处理"}
+    ]
+  }]
+}
+```
+
+Gate 4 — promotion:
+
+```json
+{
+  "questions": [{
+    "question": "是否把这份夹具晋升为共享资产（fixtures/real + golden + 测试）？",
+    "header": "Gate 4 入库",
+    "options": [
+      {"label": "否，只交付报告", "description": "留在本地目录，不改仓库"},
+      {"label": "是，走 /change", "description": "按错题回流流程改共享资产"},
+      {"label": "取消", "description": "不交付也不入库"}
+    ]
+  }]
+}
+```
 
 ## Main flow
 
