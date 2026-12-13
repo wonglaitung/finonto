@@ -1,4 +1,4 @@
-# 来源: /data/financial_analysis/raw/中国海洋石油2025年度报告.pdf
+# 来源: ../financial_analysis/raw/中国海洋石油2025年度报告.pdf
 # 真实年报摘录：合并财务状况表、合并现金流量表（2025 列）
 @market HKEX
 @unit 百万元

@@ -1,4 +1,4 @@
-# 来源: /data/financial_analysis/raw/中国神华2025年度报告.pdf
+# 来源: ../financial_analysis/raw/中国神华2025年度报告.pdf
 # 真实年报摘录：合并资产负债表、合并利润表、合并现金流量表（2025 列）
 @market A_SHARE
 @unit 百万元

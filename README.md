@@ -7,14 +7,15 @@
 - **是什么**：个人版现金流分析工具。输入一份财报 PDF，输出一份带原文证据、可复核、能与上期对比的现金流报告。
 - **怎么工作**：人/AI 在环里维护资产（本体、规则、夹具、基线），代码确定性地执行来源校验、单位换算、勾稽、规则与评测。
 - **不是什么**：全自动财报解析器、运行时 LLM 抽取平台、知识图谱、Web UI。
-- **边界**：所有数据留在本地；不修改 `/data/financial_analysis` 主项目。
+- **边界**：所有数据留在本地；不修改 `../financial_analysis` 主项目。
 
 ## 2. 快速开始
 
 安装：
 
+在仓库根目录运行：
+
 ```bash
-cd /data/finonto
 python -m pip install -r requirements-dev.txt
 ```
 
@@ -22,13 +23,14 @@ python -m pip install -r requirements-dev.txt
 
 ```bash
 # 1. 复制假设模板，按你的判断改参数
-cp .opencode/skills/analyze-new-report/assumptions.example.json /tmp/opencode/assumptions.json
+mkdir -p reports
+cp .opencode/skills/analyze-new-report/assumptions.example.json reports/assumptions.json
 
 # 2. 一条命令生成报告
-python -m finonto report /path/to/report.pdf \
-  --assumptions /tmp/opencode/assumptions.json \
-  --spec /data/financial_analysis/specs/<issuer>/<file>.json \
-  --out /tmp/opencode/<issuer>_report
+python -m finonto report <pdf> \
+  --assumptions reports/assumptions.json \
+  --spec ../financial_analysis/specs/<issuer>/<file>.json \
+  --out reports/<issuer>_report
 ```
 
 - `--spec` 可选，提供正确的币种、单位、市场和期间；没有时按报表表头核对默认值。
@@ -217,7 +219,7 @@ python scripts/verify.py --determinism
 低层命令按需使用：
 
 ```bash
-python -m finonto candidates <pdf> --out /tmp/opencode/candidates --spec <spec.json>
+python -m finonto candidates <pdf> --out reports/candidates --spec <spec.json>
 python -m finonto forecast-input fixtures/real/byd_2025.txt --json
 python -m finonto project fixtures/real/byd_2025.txt \
   --growth 0.05 --capex-ratio 0.1 --debt-repayment 1000000000 --years 3 --json

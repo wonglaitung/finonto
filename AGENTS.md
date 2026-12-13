@@ -1,6 +1,6 @@
 # AGENTS.md — FinOnto
 
-FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本化规则库（rules）+ 抽取级评测」能否突破纯提示词财报分析的准确率天花板。它不修改 `/data/financial_analysis` 主项目。
+FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本化规则库（rules）+ 抽取级评测」能否突破纯提示词财报分析的准确率天花板。它不修改 `../financial_analysis` 主项目。
 
 ## 第一原则
 

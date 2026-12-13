@@ -1,6 +1,6 @@
 # 现金流预测报告
 
-- 来源：`/tmp/opencode/alibaba_sep2026.pdf`
+- 来源：`alibaba_sep2026.pdf`（外部 PDF）
 - 市场：HKEX；期间：2026-09-YTD；口径：consolidated；币种：CNY
 - 单位：基准单位（元/港币元）；假设由调用方显式给出，代码不做隐含预测。
 - 原文校验：8/8 行通过 check-source。

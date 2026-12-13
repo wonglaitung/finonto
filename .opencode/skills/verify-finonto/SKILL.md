@@ -5,7 +5,7 @@ description: "Use when changing FinOnto code, ontology, rules or fixtures. For a
 
 # Verify FinOnto
 
-Run from `/data/finonto`. Do not weaken a test or edit `eval/baseline.json` to make a check pass.
+Run from the repository root. Do not weaken a test or edit `eval/baseline.json` to make a check pass.
 
 For a single report, `finonto report` already verifies every row with `check-source`. Run this full gate only when changing code, ontology, rules, or fixtures.
 

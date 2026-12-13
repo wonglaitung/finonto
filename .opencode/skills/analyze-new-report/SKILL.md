@@ -5,7 +5,7 @@ description: "Use when analyzing one financial report PDF as a personal cash-flo
 
 # Analyze a New Financial Report
 
-Run from `/data/finonto`. Goal: **one PDF + explicit assumptions → one folder containing a verified cash-flow forecast report**. The tool is personal and local; do not modify `/data/financial_analysis`.
+Run from the repository root. Goal: **one PDF + explicit assumptions → one folder containing a verified cash-flow forecast report**. The tool is personal and local; do not modify `../financial_analysis`.
 
 ## Hard rules
 
@@ -99,16 +99,17 @@ Gate 4 — promotion:
 
 1. Copy the assumptions template and edit it, then run **Gate 1**:
    ```bash
-   cp .opencode/skills/analyze-new-report/assumptions.example.json /tmp/opencode/assumptions.json
+   mkdir -p reports
+   cp .opencode/skills/analyze-new-report/assumptions.example.json reports/assumptions.json
    ```
    Required: `growth`, `capex_ratio`, `debt_repayment`, `years`. Optional fields are enabled only when present. Show the values and get user confirmation before continuing.
-2. If the report has a matching `financial_analysis/specs` JSON, pass it with `--spec` for correct `currency/unit`. Otherwise check the report header before trusting defaults.
+2. If the report has a matching `../financial_analysis/specs` JSON, pass it with `--spec` for correct `currency/unit`. Otherwise check the report header before trusting defaults.
 3. Generate the report:
    ```bash
    python -m finonto report <pdf> \
-     --assumptions /tmp/opencode/assumptions.json \
-     --spec /data/financial_analysis/specs/<issuer>/<file>.json \
-     --out /tmp/opencode/<issuer>_report
+     --assumptions reports/assumptions.json \
+     --spec ../financial_analysis/specs/<issuer>/<file>.json \
+     --out reports/<issuer>_report
    ```
    Omit `--out` to write to `reports/<pdf文件名>`. Use `--fixture <已修订夹具>` to skip auto-extraction and reuse a curated fixture. The command runs `check-source` first; it fails if any row cannot be verified against the dump. Treat the output as a **draft** until Gate 2 and Gate 3 are completed.
 4. The output folder contains `report.md`, the draft fixture, golden, dump and evidence. The Markdown report contains: source/口径, historical base, user assumptions, base 3-year scenario, optional scenarios/sensitivity, fired rules, and boundary notes.

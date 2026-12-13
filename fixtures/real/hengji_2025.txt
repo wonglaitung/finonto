@@ -1,4 +1,4 @@
-# 来源: /data/financial_analysis/raw/恒基地产2025年度报告.pdf
+# 来源: ../financial_analysis/raw/恒基地产2025年度报告.pdf
 # 真实年报摘录：综合损益表、综合财务状况表、综合现金流量表（2025 列）
 @market HKEX
 @unit 百万元

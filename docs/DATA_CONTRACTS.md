@@ -204,5 +204,5 @@ traps: []
 
 - 必提交生成物：`eval/baseline.json`（仅显式重建后提交）。
 - 不提交：`eval/error_log.json`、`eval/latest.json`、缓存、`.venv`、凭证。
-- 个人报告目录（如 `reports/`、`/tmp/opencode/<issuer>_report`）是本地产物；除非用户明确要求晋升，不进入 `fixtures/real/`。
+- 个人报告目录（如 `reports/<issuer>_report`）是本地产物；除非用户明确要求晋升，不进入 `fixtures/real/`。
 - 校验方式：单份夹具 `python -m finonto check-source <fixture> --dump <dump>`；全量 `python scripts/verify.py --determinism`。

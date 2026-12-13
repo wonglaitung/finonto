@@ -1,6 +1,6 @@
 # 现金流预测报告
 
-- 来源：`/tmp/opencode/tencent_3q2026.pdf`
+- 来源：`tencent_3q2026.pdf`（外部 PDF）
 - 市场：HKEX；期间：2026Q3-YTD；口径：consolidated；币种：CNY
 - 单位：基准单位（元/港币元）；假设由调用方显式给出，代码不做隐含预测。
 - 原文校验：6/6 行通过 check-source。

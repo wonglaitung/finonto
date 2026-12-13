@@ -13,6 +13,8 @@ dist/
 *.egg-info/
 eval/latest.json
 eval/error_log.json
+reports/
+tmp/
 .DS_Store
 .idea/
 .vscode/
