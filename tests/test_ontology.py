@@ -41,7 +41,7 @@ def _node(node_id, aliases):
 
 def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
-    assert ontology.version == "0.2"
+    assert ontology.version == "0.3"
     assert "cash_and_equivalents" in ontology.nodes
     assert ontology.result_node_ids() == [
         "cash_conversion",
@@ -63,6 +63,24 @@ def test_alias_index():
     assert a_share["租赁负债"] == "lease_liabilities_current"
     assert hkex["银行结余及现金"] == "cash_and_equivalents"
     assert hkex["受限制现金"] == "restricted_cash"
+
+
+def test_standard_statement_line_aliases():
+    ontology = load_ontology(ONTOLOGY)
+    a_share = ontology.alias_index("A_SHARE")
+    hkex = ontology.alias_index("HKEX")
+    assert a_share[normalize_label("固定资产")] == "property_plant_and_equipment"
+    assert hkex[normalize_label("投資物業")] == "investment_properties"
+    assert hkex[normalize_label("使用權資產")] == "right_of_use_assets"
+    assert a_share[normalize_label("无形资产")] == "other_intangible_assets"
+    assert hkex[normalize_label("商譽")] == "goodwill"
+    assert a_share[normalize_label("营业成本")] == "cost_of_sales"
+    assert hkex[normalize_label("銷售成本")] == "cost_of_sales"
+    assert a_share[normalize_label("财务费用")] == "finance_costs"
+    assert hkex[normalize_label("財務費用")] == "finance_costs"
+    assert a_share[normalize_label("所得税费用")] == "income_tax_expense"
+    assert a_share[normalize_label("短期借款")] == "short_term_borrowings"
+    assert hkex[normalize_label("銀行及其他借款")] == "short_term_borrowings"
 
 
 def test_alibaba_interim_cash_flow_aliases():

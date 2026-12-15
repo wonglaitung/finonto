@@ -1,4 +1,4 @@
-version: '0.2'
+version: '0.3'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -35,6 +35,7 @@ nodes:
     - Bank balances and cash
     - Cash at banks and in hand
     - Cash and bank deposits
+    - Cash and deposits with banks
 - id: restricted_cash
   name_zh: 受限资金
   statement: BS
@@ -80,16 +81,19 @@ nodes:
     A_SHARE:
     - 短期借款
     - 拆入资金
+    - 银行及其他借款
     HKEX:
     - 短期借款
     - 短期貸款
     - 银行贷款（即期）
     - 计息银行及其他借款（流动部分）
+    - 銀行及其他借款
     common:
     - Short-term borrowings
     - Bank borrowings
     - Short-term loans
     - Loans and borrowings
+    - Bank and other borrowings
 - id: non_current_liab_due_1y
   name_zh: 一年内到期的非流动负债
   statement: BS
@@ -130,6 +134,7 @@ nodes:
     - 应付票据及应付账款
     - 应付票据
     - 应付账款
+    - 应付账款及应计费用
     HKEX:
     - 贸易应付款项
     - 贸易及其他应付款项
@@ -146,6 +151,7 @@ nodes:
     - Accounts payable
     - Trade and other payables
     - Payables
+    - Payables, accruals and other liabilities
 - id: long_term_borrowings
   name_zh: 长期借款及应付债券
   statement: BS
@@ -345,6 +351,7 @@ nodes:
     - Capital expenditure payments
     - Acquisitions of land use rights, property and equipment
     - Net cash flows from the purchase and sale of property, plant and equipment
+    - Payment for property, plant and equipment
 - id: investing_cash_flow
   name_zh: 投资活动现金流量净额
   statement: CF
@@ -409,8 +416,7 @@ nodes:
     - Exchange differences on cash and cash equivalents
     - Exchange differences in respect of cash and cash equivalents
     - 現金及現金等價物的滙兌（虧損）╱收益
-    - Effect of exchange rate changes on cash and cash equivalents, restricted cash
-      and escrow receivables
+    - Effect of exchange rate changes on cash and cash equivalents, restricted cash and escrow receivables
 - id: net_change_in_cash
   name_zh: 现金及现金等价物净变动
   statement: CF
@@ -434,8 +440,7 @@ nodes:
     - NET INCREASE/(DECREASE) IN CASH AND CASH EQUIVALENTS
     - 現金及現金等價物增加╱（減少）淨額
     - Decrease Increase in cash and cash equivalents, restricted cash and escrow receivables
-    - (Decrease) Increase in cash and cash equivalents, restricted cash and escrow
-      receivables
+    - (Decrease) Increase in cash and cash equivalents, restricted cash and escrow receivables
 - id: beginning_cash
   name_zh: 期初现金及现金等价物余额
   statement: CF
@@ -455,8 +460,7 @@ nodes:
     - Cash and cash equivalents at 1 Jan
     - 年初的現金及現金等價物
     - Cash and cash equivalents at beginning of the period
-    - Cash and cash equivalents, restricted cash and escrow receivables at beginning
-      of period
+    - Cash and cash equivalents, restricted cash and escrow receivables at beginning of period
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
@@ -476,8 +480,7 @@ nodes:
     - CASH AND CASH EQUIVALENTS AT THE END OF YEAR
     - 年末的現金及現金等價物
     - Cash and cash equivalents at end of the period
-    - Cash and cash equivalents, restricted cash and escrow receivables at end of
-      period
+    - Cash and cash equivalents, restricted cash and escrow receivables at end of period
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS
@@ -510,6 +513,8 @@ nodes:
     - Repayments of bank and other borrowings
     - Repayment of debt securities
     - Subordinated loan capital repaid
+    - Repayment of bank loans and other borrowings
+    - Repayments of bank loans and other borrowings
 - id: deposits_from_customers
   name_zh: 客户存款
   statement: BS
@@ -696,6 +701,872 @@ nodes:
     common:
     - Cash and balances with central banks
     - Balances with central banks
+- id: property_plant_and_equipment
+  name_zh: 物业、厂房及设备
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 固定资产
+    - 物业、厂房及设备
+    HKEX:
+    - 物業、廠房及設備
+    - 物业、厂房及设备
+    - 固定資產
+    common:
+    - Property, plant and equipment
+    - Property, plant & equipment
+    - PPE
+- id: investment_properties
+  name_zh: 投资性房地产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 投资性房地产
+    - 投资物业
+    HKEX:
+    - 投資物業
+    - 投资物业
+    - 投資性房地產
+    common:
+    - Investment properties
+- id: right_of_use_assets
+  name_zh: 使用权资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 使用权资产
+    HKEX:
+    - 使用權資產
+    - 使用权资产
+    common:
+    - Right-of-use assets
+    - ROU assets
+- id: investments_in_associates
+  name_zh: 对联营企业的投资
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 对联营企业的投资
+    - 联营企业投资
+    HKEX:
+    - 於聯營公司的投資
+    - 于联营公司的投资
+    - 對聯營公司的投資
+    - 对联营公司的投资
+    common:
+    - Investments in associates
+    - Interests in associates
+    - Investment in associates
+- id: other_intangible_assets
+  name_zh: 其他无形资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 无形资产
+    - 其他无形资产
+    HKEX:
+    - 其他無形資產
+    - 無形資產
+    - 其他无形资产
+    common:
+    - Other intangible assets
+    - Intangible assets
+- id: goodwill
+  name_zh: 商誉
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 商誉
+    HKEX:
+    - 商譽
+    - 商誉
+    common:
+    - Goodwill
+- id: operating_concession_rights
+  name_zh: 特许经营权
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 特许经营权
+    - 经营特许权
+    HKEX:
+    - 特許經營權
+    - 經營特許權
+    - 特许经营权
+    common:
+    - Operating concession rights
+    - Service concession rights
+- id: service_concession_receivables
+  name_zh: 应收特许经营权款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收特许经营权款项
+    - 应收特许经营安排款项
+    HKEX:
+    - 應收特許經營安排款項
+    - 应收特许经营安排款项
+    common:
+    - Receivables under service concession arrangements
+- id: equity_investments_fvoci
+  name_zh: 其他权益工具投资
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他权益工具投资
+    - 以公允价值计量且其变动计入其他综合收益的权益投资
+    HKEX:
+    - 其他權益工具投資
+    - 以公允價值計量且其變動計入其他綜合收益的權益投資
+    common:
+    - Equity investments designated at fair value through other comprehensive income
+    - Equity investments at FVOCI
+- id: deferred_tax_assets
+  name_zh: 递延所得税资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 递延所得税资产
+    HKEX:
+    - 遞延所得稅資產
+    - 递延所得税资产
+    common:
+    - Deferred tax assets
+- id: tax_recoverable
+  name_zh: 应收税费
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收税费
+    - 应收所得税
+    HKEX:
+    - 應收稅項
+    - 可收回稅項
+    - 应收税费
+    common:
+    - Tax recoverable
+- id: prepayments_and_other_receivables
+  name_zh: 预付款项及其他应收款
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 预付款项及其他应收款
+    - 预付款项
+    HKEX:
+    - 預付款項及其他應收款項
+    - 预付款项及其他应收款
+    common:
+    - Prepayments and other receivables
+    - Prepayments, deposits and other receivables
+- id: receivables_prepayments_and_other_receivables
+  name_zh: 应收款项、预付款项及其他应收款
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收款项、预付款项及其他应收款
+    HKEX:
+    - 應收款項、預付款項及其他應收款項
+    common:
+    - Receivables, prepayments and other receivables
+    - Receivables, prepayments, and other receivables
+- id: due_from_ultimate_holding_company
+  name_zh: 应收最终控股公司款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收最终控股公司款项
+    HKEX:
+    - 應收最終控股公司款項
+    - 应收最终控股公司款项
+    common:
+    - Due from the ultimate holding company
+    - Due from ultimate holding company
+- id: due_from_immediate_holding_company
+  name_zh: 应收直接控股公司款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收直接控股公司款项
+    HKEX:
+    - 應收直接控股公司款項
+    - 应收直接控股公司款项
+    common:
+    - Due from the immediate holding company
+    - Due from immediate holding company
+- id: due_from_fellow_subsidiaries
+  name_zh: 应收同系子公司款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收同系子公司款项
+    HKEX:
+    - 應收同系子公司款項
+    - 应收同系子公司款项
+    common:
+    - Due from fellow subsidiaries
+- id: due_from_non_controlling_interest_holders
+  name_zh: 应收非控股权益持有人款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收非控股权益持有人款项
+    HKEX:
+    - 應收非控股權益持有人款項
+    - 应收非控股权益持有人款项
+    common:
+    - Due from non-controlling equity holders of subsidiaries
+    - Due from non-controlling interest holders
+- id: contract_liabilities
+  name_zh: 合同负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 合同负债
+    HKEX:
+    - 合同負債
+    - 合同负债
+    common:
+    - Contract liabilities
+- id: tax_payable
+  name_zh: 应交税费
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应交税费
+    - 应交所得税
+    HKEX:
+    - 應付稅項
+    - 應交稅費
+    - 应交税费
+    common:
+    - Tax payable
+    - Income taxes payable
+- id: deferred_tax_liabilities
+  name_zh: 递延所得税负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 递延所得税负债
+    HKEX:
+    - 遞延所得稅負債
+    - 递延所得税负债
+    common:
+    - Deferred tax liabilities
+- id: due_to_ultimate_holding_company
+  name_zh: 应付最终控股公司款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应付最终控股公司款项
+    HKEX:
+    - 應付最終控股公司款項
+    - 应付最终控股公司款项
+    common:
+    - Due to the ultimate holding company
+    - Due to ultimate holding company
+- id: due_to_fellow_subsidiaries
+  name_zh: 应付同系子公司款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应付同系子公司款项
+    HKEX:
+    - 應付同系子公司款項
+    - 应付同系子公司款项
+    common:
+    - Due to fellow subsidiaries
+- id: due_to_non_controlling_interest_holders
+  name_zh: 应付非控股权益持有人款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应付非控股权益持有人款项
+    HKEX:
+    - 應付非控股權益持有人款項
+    - 应付非控股权益持有人款项
+    common:
+    - Due to non-controlling equity holders of subsidiaries
+    - Due to non-controlling interest holders
+- id: other_liabilities_and_contract_liabilities
+  name_zh: 其他负债及合同负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他负债及合同负债
+    HKEX:
+    - 其他負債及合同負債
+    - 其他负债及合同负债
+    common:
+    - Other liabilities and contract liabilities
+- id: share_capital
+  name_zh: 股本
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 股本
+    - 实收资本
+    HKEX:
+    - 股本
+    - 實收資本
+    common:
+    - Share capital
+    - Capital (fully paid up)
+- id: reserves
+  name_zh: 储备
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 储备
+    HKEX:
+    - 儲備
+    - 储备
+    common:
+    - Reserves
+- id: perpetual_capital_instruments
+  name_zh: 永续资本工具
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 永续资本工具
+    - 其他权益工具
+    HKEX:
+    - 永續資本工具
+    - 其他權益工具
+    common:
+    - Perpetual capital instruments
+- id: cost_of_sales
+  name_zh: 营业成本
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 营业成本
+    - 主营业务成本
+    - 销售成本
+    HKEX:
+    - 銷售成本
+    - 營業成本
+    - 销售成本
+    common:
+    - Cost of sales
+    - Cost of goods sold
+- id: other_income
+  name_zh: 其他收入
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 其他收益
+    - 其他收入
+    HKEX:
+    - 其他收入
+    - 其他收益
+    common:
+    - Other income
+- id: selling_and_distribution_expenses
+  name_zh: 销售及分销费用
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 销售费用
+    - 销售及分销费用
+    HKEX:
+    - 銷售及分銷費用
+    - 销售及分销费用
+    common:
+    - Selling and distribution expenses
+    - Selling and distribution costs
+- id: administrative_expenses
+  name_zh: 行政费用
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 管理费用
+    - 行政费用
+    HKEX:
+    - 行政費用
+    - 管理費用
+    - 行政费用
+    common:
+    - Administrative expenses
+    - General and administrative expenses
+- id: other_operating_income_expense_net
+  name_zh: 其他经营收入/支出净额
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 其他经营收入/支出净额
+    HKEX:
+    - 其他經營收入/支出淨額
+    - 其他经营收入/支出净额
+    common:
+    - Other operating (expense)/income, net
+    - Other operating income/(expenses), net
+- id: finance_costs
+  name_zh: 财务费用
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 财务费用
+    - 融资成本
+    HKEX:
+    - 財務費用
+    - 融資成本
+    - 财务费用
+    common:
+    - Finance costs
+    - Finance expenses
+- id: exchange_differences_net
+  name_zh: 汇兑差额净额
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 汇兑差额净额
+    - 汇兑收益/亏损净额
+    HKEX:
+    - 匯兌差額淨額
+    - 匯兌收益/虧損淨額
+    common:
+    - Exchange differences, net
+- id: exchange_gain_loss_cash_flow
+  name_zh: 汇兑（收益）/亏损净额（现金流调整）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 汇兑（收益）/亏损净额
+    HKEX:
+    - 匯兌（收益）/虧損淨額
+    common:
+    - Exchange (gain)/loss, net
+- id: share_of_profit_of_associates
+  name_zh: 应占联营公司损益
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 对联营企业和合营企业的投资收益
+    - 应占联营公司损益
+    HKEX:
+    - 應佔聯營公司損益
+    - 分佔聯營公司溢利減虧損
+    - 应占联营公司损益
+    common:
+    - Share of profits less losses of associates
+    - Share of results of associates
+- id: income_tax_expense
+  name_zh: 所得税费用
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 所得税费用
+    HKEX:
+    - 所得稅費用
+    - 稅項
+    - 所得税费用
+    common:
+    - Income tax expense
+    - Taxation
+- id: profit_before_tax
+  name_zh: 除税前利润
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 利润总额
+    - 除税前利润
+    HKEX:
+    - 除稅前溢利
+    - 除税前利润
+    - 稅前溢利
+    common:
+    - Profit before tax
+    - Profit before taxation
+- id: loss_on_disposal_of_ppe_net
+  name_zh: 处置物业、厂房及设备净亏损
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置固定资产净损失
+    HKEX:
+    - 處置物業、廠房及設備淨虧損
+    common:
+    - Loss on disposal of property, plant and equipment, net
+- id: depreciation_of_property_plant_and_equipment
+  name_zh: 物业、厂房及设备折旧
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 固定资产折旧
+    - 物业、厂房及设备折旧
+    HKEX:
+    - 物業、廠房及設備折舊
+    - 物业、厂房及设备折旧
+    common:
+    - Depreciation of property, plant and equipment
+- id: depreciation_of_right_of_use_assets
+  name_zh: 使用权资产折旧
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 使用权资产折旧
+    HKEX:
+    - 使用權資產折舊
+    - 使用权资产折旧
+    common:
+    - Depreciation of right-of-use assets
+- id: amortisation_of_operating_concession_rights
+  name_zh: 特许经营权摊销
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 特许经营权摊销
+    HKEX:
+    - 特許經營權攤銷
+    - 特许经营权摊销
+    common:
+    - Amortisation of operating concession rights
+- id: amortisation_of_other_intangible_assets
+  name_zh: 其他无形资产摊销
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 无形资产摊销
+    - 其他无形资产摊销
+    HKEX:
+    - 其他無形資產攤銷
+    - 無形資產攤銷
+    - 其他无形资产摊销
+    common:
+    - Amortisation of other intangible assets
+- id: impairment_of_property_plant_and_equipment
+  name_zh: 物业、厂房及设备减值
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 固定资产减值
+    - 物业、厂房及设备减值
+    HKEX:
+    - 物業、廠房及設備減值
+    - 物业、厂房及设备减值
+    common:
+    - Impairment of items of property, plant and equipment
+- id: impairment_of_goodwill
+  name_zh: 商誉减值
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 商誉减值
+    HKEX:
+    - 商譽減值
+    - 商誉减值
+    common:
+    - Impairment of goodwill
+- id: changes_in_fair_value_of_investment_properties
+  name_zh: 投资物业公允价值变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 投资性房地产公允价值变动
+    HKEX:
+    - 投資物業公允價值變動
+    - 投资物业公允价值变动
+    common:
+    - Changes in fair value of investment properties
+- id: loss_on_deemed_disposal_of_associates
+  name_zh: 视同处置联营公司亏损
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 视同处置联营公司亏损
+    HKEX:
+    - 視同處置聯營公司虧損
+    - 视同处置联营公司亏损
+    common:
+    - Loss on deemed disposal of associates
+- id: provision_for_impairment_of_trade_receivables
+  name_zh: 贸易应收款项减值准备
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 贸易应收款项减值准备
+    - 应收款项减值准备
+    HKEX:
+    - 貿易應收款項減值準備
+    - 应收款项减值准备
+    common:
+    - Provision of impairment losses for trade receivables, net
+- id: interest_paid
+  name_zh: 已付利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 支付的利息
+    - 已付利息
+    HKEX:
+    - 已付利息
+    common:
+    - Interest paid
+- id: interest_received
+  name_zh: 已收利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收到的利息
+    - 已收利息
+    HKEX:
+    - 已收利息
+    common:
+    - Interest received
+- id: dividends_received_from_associates
+  name_zh: 已收联营公司股息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 取得投资收益收到的现金
+    HKEX:
+    - 已收聯營公司股息
+    - 收到聯營公司股息
+    - 已收联营公司股息
+    common:
+    - Dividends received from associates
+    - Dividend received from associates
+- id: income_taxes_paid
+  name_zh: 已付所得税
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 支付的各项税费
+    - 支付的所得税
+    HKEX:
+    - 已付所得稅
+    - 支付的各項稅費
+    - 中國內地稅項付款
+    common:
+    - Chinese Mainland tax paid
+    - Income taxes paid
+- id: new_borrowings
+  name_zh: 新增借款
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 取得借款收到的现金
+    - 新增借款
+    HKEX:
+    - 新增銀行及其他借款
+    - 取得借款收到的现金
+    common:
+    - New bank and other borrowings
+    - Proceeds from new bank loans and other borrowings
+    - Proceeds from borrowings
+- id: additions_to_land
+  name_zh: 添置土地
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购入土地
+    - 添置土地
+    HKEX:
+    - 添置土地
+    - 購入土地
+    common:
+    - Additions to land
+- id: additions_to_investment_properties
+  name_zh: 添置投资物业
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 投资性房地产支出
+    - 添置投资物业
+    HKEX:
+    - 添置投資物業
+    - 投资性房地产支出
+    common:
+    - Additions to investment properties
+    - Payment for investment properties
+- id: additions_to_service_concession_arrangements
+  name_zh: 添置服务特许经营安排
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 服务特许经营安排支出
+    HKEX:
+    - 添置服務特許經營安排
+    - 服务特许经营安排支出
+    common:
+    - Additions to service concession arrangements
+- id: business_acquisitions
+  name_zh: 收购子公司
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收购子公司支付的现金净额
+    - 收购子公司及其他营业单位支付的现金净额
+    HKEX:
+    - 收購附屬公司支付的現金淨額
+    - 收購附屬公司
+    common:
+    - Business combinations through acquisition of subsidiaries
+- id: dividends_paid_to_immediate_holding_company
+  name_zh: 向直接控股公司支付股息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 向直接控股公司支付股息
+    HKEX:
+    - 向直接控股公司支付股息
+    common:
+    - Dividends paid to the immediate holding company
+- id: capital_contribution_from_nci
+  name_zh: 非控股权益注资
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 非控股权益注资
+    HKEX:
+    - 非控股權益注資
+    common:
+    - Capital contribution from non-controlling equity holders of subsidiaries
+- id: capital_reduction_to_nci
+  name_zh: 非控股权益减资
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 非控股权益减资
+    HKEX:
+    - 非控股權益減資
+    common:
+    - Capital reduction to a non-controlling equity holder of a subsidiary
+- id: dividends_paid_to_nci
+  name_zh: 向非控股权益持有人支付股息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 向非控股权益持有人支付股息
+    HKEX:
+    - 向非控股權益持有人支付股息
+    - 向非控股權益股東支付股息
+    common:
+    - Dividends paid to non-controlling equity holders of subsidiaries
+    - Dividends paid to non-controlling interests
+- id: increase_in_due_from_fellow_subsidiaries
+  name_zh: 应收同系子公司款项增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应收同系子公司款项增加
+    HKEX:
+    - 應收同系子公司款項增加
+    common:
+    - Increase in balance due from fellow subsidiaries
+- id: interest_received_from_fellow_subsidiaries
+  name_zh: 已收同系子公司利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已收同系子公司利息
+    HKEX:
+    - 已收同系子公司利息
+    common:
+    - Interest received from fellow subsidiaries
+- id: change_in_inventories
+  name_zh: 存货变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 存货的减少/（增加）
+    - 存货减少
+    HKEX:
+    - 存貨減少
+    - 存貨（增加）/減少
+    - 存貨的（增加）/減少
+    common:
+    - (Increase)/decrease in inventories
+- id: change_in_receivables_prepayments
+  name_zh: 应收款项及预付款项变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应收款项、预付款项及其他应收款变动
+    HKEX:
+    - 應收款項、預付款項及其他應收款項變動
+    common:
+    - (Increase)/decrease in receivables, prepayments, and other receivables
+- id: change_in_service_concession_receivables
+  name_zh: 应收特许经营权款项变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应收特许经营权款项变动
+    HKEX:
+    - 應收特許經營安排款項變動
+    common:
+    - Decrease/(increase) in receivables under service concession arrangements
+- id: change_in_payables_accruals_other_liabilities
+  name_zh: 应付款项及应计费用变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应付款项、应计费用及其他负债变动
+    HKEX:
+    - 應付款項、應計費用及其他負債變動
+    common:
+    - Decrease in payables, accruals and other liabilities
+- id: change_in_restricted_cash
+  name_zh: 受限资金变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 受限资金变动
+    HKEX:
+    - 受限制銀行結餘變動
+    common:
+    - (Increase)/decrease in restricted bank balances
+- id: change_in_contract_liabilities
+  name_zh: 合同负债变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 合同负债变动
+    HKEX:
+    - 合同負債變動
+    common:
+    - (Decrease)/increase in contract liabilities
+- id: movement_in_nci_balances
+  name_zh: 非控股权益往来款变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 非控股权益往来款变动
+    HKEX:
+    - 非控股權益往來款變動
+    common:
+    - Movement in balances with non-controlling equity holders of subsidiaries, net
+- id: movement_in_immediate_holding_company_balances
+  name_zh: 直接控股公司往来款变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 直接控股公司往来款变动
+    HKEX:
+    - 直接控股公司往來款變動
+    common:
+    - Movements in balances with the immediate holding company
+- id: bank_interest_income
+  name_zh: 银行利息收入
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 银行利息收入
+    HKEX:
+    - 銀行利息收入
+    common:
+    - Bank interest income
+- id: interest_income_from_fellow_subsidiaries
+  name_zh: 同系子公司利息收入
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 同系子公司利息收入
+    HKEX:
+    - 同系子公司利息收入
+    common:
+    - Interest income from fellow subsidiaries
 relations:
 - id: usable_cash
   kind: formula
@@ -719,8 +1590,7 @@ relations:
   description: 可用现金不得为负；为负说明受限资金提取或货币资金口径有误
 - id: profit_identity
   kind: constraint
-  expr: -0.01 <= net_profit_total - net_profit_attributable - minority_interest <=
-    0.01
+  expr: -0.01 <= net_profit_total - net_profit_attributable - minority_interest <= 0.01
   severity: high
   description: 全口径净利润 = 归母净利润 + 少数股东损益；少数股东亏损时归母可大于全口径
 - id: free_cash_flow
@@ -730,8 +1600,8 @@ relations:
   description: 自由现金流 = 经营活动现金流净额 - 资本开支
 - id: cash_bridge
   kind: constraint
-  expr: -1 <= net_change_in_cash - (operating_cash_flow + investing_cash_flow + financing_cash_flow
-    + fx_effect) <= 1
+  expr: -1 <= net_change_in_cash - (operating_cash_flow + investing_cash_flow + financing_cash_flow +
+    fx_effect) <= 1
   severity: high
   description: 现金净变动 = 经营 + 投资 + 筹资 + 汇率影响
 - id: cash_rollforward

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from finonto.expr import referenced_names
 from finonto.spreading import (
     SpreadingFillError,
     SpreadingProfileError,
@@ -350,12 +351,11 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 378
-    assert len(profile.variables) == 37
+    assert len(profile.variables) == 18
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 218
-    assert (
-        profile.variables["depreciation_ppe"].source
-        == "Depreciation of property, plant and equipment"
-    )
+    assert sum(1 for cell in profile.cells if cell.kind == "raw_label") == 6
+    assert profile.variables["capex_abs"].source == "capex"
+    assert profile.variables["capex_abs"].transform == "abs"
 
 
 def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
@@ -372,6 +372,18 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
         wb.create_sheet(sheet)
     wb.save(template)
 
+    node_ids = set(profile.required_nodes)
+    for cell in profile.cells:
+        if cell.kind == "node":
+            node_ids.add(str(cell.source))
+    for spec in profile.variables.values():
+        if spec.kind == "node":
+            node_ids.add(spec.source)
+    for cell in profile.cells:
+        if cell.kind == "formula":
+            for name in referenced_names(cell.expr or str(cell.source)):
+                if name not in profile.variables:
+                    node_ids.add(name)
     nodes = {
         node_id: [
             {
@@ -382,7 +394,7 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
             }
             for period in ("2025-12-31", "2024-12-31")
         ]
-        for node_id in profile.required_nodes
+        for node_id in sorted(node_ids)
     }
     occurrences: dict[tuple[str, int], int] = {}
     for cell in profile.cells:
@@ -413,11 +425,11 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
     result = fill_template(parsed, profile, template, tmp_path / "filled.xlsx")
     filled_cells = set(result["filled_cells"])
     assert "BSinput!D13" in filled_cells
-    assert "BSinput!D101" not in filled_cells
+    assert "BSinput!D101" in filled_cells
     assert "CFinput!E31" in filled_cells
     assert "BSinput!D7" not in filled_cells
 
     filled = openpyxl.load_workbook(tmp_path / "filled.xlsx", data_only=False)
-    assert filled["BSinput"]["D13"].value == pytest.approx(1.0)
-    assert filled["BSinput"]["D65"].value == pytest.approx(3.0)
-    assert filled["CFinput"]["E31"].value == pytest.approx(2.0)
+    assert filled["BSinput"]["D13"].value == pytest.approx(1000.0)
+    assert filled["BSinput"]["D65"].value == pytest.approx(3000.0)
+    assert filled["CFinput"]["E31"].value == pytest.approx(2000.0)

@@ -13,7 +13,7 @@ FinOnto 要验证一句话：**财报分析里容易出错、需要临场判断�
 
 ### 1.1 ontology：概念、别名、关系
 
-`ontology/credit_core.yaml` 回答「有哪些科目、叫什么名字、彼此什么关系」。当前 38 个节点、21 条关系，覆盖现金流桥接与银行/保险科目。
+`ontology/credit_core.yaml` 回答「有哪些科目、叫什么名字、彼此什么关系」。当前 111 个节点、21 条关系，覆盖核心财务科目、现金流桥接、模板所需标准报表行项与银行/保险科目。
 
 ```yaml
 nodes:
@@ -44,6 +44,8 @@ relations:
 `ontology.py` 只做配置加载与校验，不持有运行时状态。
 
 **模板不是本体的一部分**：ontology 只面对财报科目名与通用勾稽，不知道任何 Spreading 模板的 sheet、行号、单元格或公司自定义行。模板是标准 `NodeValue`/`Report` 的下游消费者；template profile 的加载、覆盖检查与填表引擎已实现，不反向修改 ontology。
+
+**禁止用 raw_label 绕过 ontology 缺口**：标准财报科目应先成为 ontology 节点，并配齐 A_SHARE/HKEX/common 多语言 aliases，profile 再用 `kind: node` 消费；只有模板自定义行、模板特有拆分/聚合才留在 profile 的 `raw_label`/`formula`。缺节点/别名时回补 ontology，禁止把单份报告的英文/中文措辞写死进 profile 冒充通用映射。
 
 ### 1.2 rules：可触发、可核对的规则
 

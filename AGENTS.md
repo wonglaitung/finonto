@@ -24,7 +24,7 @@ finonto/                 包：document → mapper → checks → rules → pipe
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
   spreading.py            模板 profile 加载、覆盖检查与填表引擎
-ontology/credit_core.yaml  38 个节点（含现金流桥接、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
+ontology/credit_core.yaml  111 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）
@@ -121,6 +121,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 - **单位与期间**：golden 一律用基准单位（元/港币元），千元/百万元在解析层换算。
 - **PDF 适配器是 best-effort**：真实年报文本会换行、串列；评测只认文本夹具，PDF 用于 `--pages` 试跑和制作夹具。
 - **跨币种**：HKD 与 CNY 的同名节点不会合并勾稽；不要为了“凑上”而做汇率换算。
+- **不要用 profile 的 `raw_label` 绕过 ontology 缺口**：标准财报科目（PPE、投资物业、借款、股本、费用、税项等）必须先落 ontology node，并补 A_SHARE/HKEX/common 简繁体/英文 aliases；profile 对这类行必须用 `kind: node`。只有模板自定义行、模板特有拆分/聚合才用 `raw_label`/`formula`。缺节点/别名时回补 ontology，不得把单份报告的措辞写死进 profile 冒充通用映射。
 
 ## 完成标准
 

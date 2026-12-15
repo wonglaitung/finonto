@@ -6,43 +6,24 @@ period_columns:
   "2024-12-31": {BSinput: F, PLinput: F, CFinput: G}
 required_nodes: [revenue, inventories, restricted_cash, cash_and_equivalents, net_profit_attributable, minority_interest]
 variables:
-  due_from_ultimate: {kind: raw_label, source: "Due from the ultimate holding company", page: 9}
-  due_from_immediate: {kind: raw_label, source: "Due from the immediate holding company", page: 9}
-  due_from_nci: {kind: raw_label, source: "Due from non-controlling equity holders of subsidiaries", page: 9}
-  receivables_prepayments_bs: {kind: raw_label, source: "Receivables, prepayments and other receivables", page: 9}
-  tax_recoverable: {kind: raw_label, source: "Tax recoverable", page: 9}
-  bank_borrowings_current: {kind: raw_label, source: "Bank and other borrowings", page: 10, occurrence: 1, transform: "negate"}
-  lease_liabilities_current: {kind: raw_label, source: "Lease liabilities", page: 10, occurrence: 1, transform: "negate"}
-  receivables_prepayments: {kind: raw_label, source: "(Increase)/decrease in receivables, prepayments, and other receivables", page: 14}
-  service_concession_change: {kind: raw_label, source: "Decrease/(increase) in receivables under service concession arrangements", page: 14}
-  inventory_change: {kind: raw_label, source: "(Increase)/decrease in inventories", page: 14}
-  payables_change: {kind: raw_label, source: "Decrease in payables, accruals and other liabilities", page: 14}
-  restricted_change: {kind: raw_label, source: "(Increase)/decrease in restricted bank balances", page: 14}
-  contract_liabilities_change: {kind: raw_label, source: "(Decrease)/increase in contract liabilities", page: 14}
-  nci_movement: {kind: raw_label, source: "Movement in balances with non-controlling equity holders of subsidiaries, net", page: 14}
-  immediate_holding_movement: {kind: raw_label, source: "Movements in balances with the immediate holding company", page: 14}
-  finance_costs_cf: {kind: raw_label, source: "Finance costs", page: 14}
-  bank_interest_income: {kind: raw_label, source: "Bank interest income", page: 14, transform: "negative_abs"}
-  interest_income_fellow: {kind: raw_label, source: "Interest income from fellow subsidiaries", page: 14, transform: "negative_abs"}
-  impairment_ppe: {kind: raw_label, source: "Impairment of items of property, plant and equipment", page: 14}
-  impairment_goodwill: {kind: raw_label, source: "Impairment of goodwill", page: 14}
-  fv_investment_properties: {kind: raw_label, source: "Changes in fair value of investment properties", page: 14}
-  loss_deemed_disposal: {kind: raw_label, source: "Loss on deemed disposal of associates", page: 14, optional: true}
-  depreciation_ppe: {kind: raw_label, source: "Depreciation of property, plant and equipment", page: 14}
-  depreciation_rou: {kind: raw_label, source: "Depreciation of right-of-use assets", page: 14}
-  amortisation_concession: {kind: raw_label, source: "Amortisation of operating concession rights", page: 14}
-  amortisation_other_intangible: {kind: raw_label, source: "Amortisation of other intangible assets", page: 14}
-  ppe_purchases: {kind: raw_label, source: "Purchases of property, plant and equipment", page: 15}
-  additions_land: {kind: raw_label, source: "Additions to land", page: 15, optional: true}
-  business_acq: {kind: raw_label, source: "Business combinations through acquisition of subsidiaries", page: 15, optional: true}
-  increase_due_fellow: {kind: raw_label, source: "Increase in balance due from fellow subsidiaries", page: 15}
-  interest_received_fellow: {kind: raw_label, source: "Interest received from fellow subsidiaries", page: 15}
-  new_borrowings: {kind: raw_label, source: "New bank and other borrowings", page: 16}
-  repayments_borrowings: {kind: raw_label, source: "Repayments of bank and other borrowings", page: 16}
-  dividends_immediate: {kind: raw_label, source: "Dividends paid to the immediate holding company", page: 16, optional: true}
-  capital_contribution_nci: {kind: raw_label, source: "Capital contribution from non-controlling equity holders of subsidiaries", page: 16, optional: true}
-  capital_reduction_nci: {kind: raw_label, source: "Capital reduction to a non-controlling equity holder of a subsidiary", page: 16, optional: true}
-  dividends_nci: {kind: raw_label, source: "Dividends paid to non-controlling equity holders of subsidiaries", page: 16}
+  bank_borrowings_current_abs: {kind: node, source: "short_term_borrowings", transform: "abs"}
+  lease_liabilities_current_abs: {kind: node, source: "lease_liabilities_current", transform: "abs"}
+  loss_deemed_disposal: {kind: node, source: "loss_on_deemed_disposal_of_associates", optional: true}
+  finance_costs_abs: {kind: node, source: "finance_costs", transform: "abs"}
+  bank_interest_income_abs: {kind: node, source: "bank_interest_income", transform: "abs"}
+  interest_income_fellow_abs: {kind: node, source: "interest_income_from_fellow_subsidiaries", transform: "abs"}
+  capex_abs: {kind: node, source: "capex", transform: "abs"}
+  additions_land_abs: {kind: node, source: "additions_to_land", transform: "abs", optional: true}
+  interest_received_fellow_abs: {kind: node, source: "interest_received_from_fellow_subsidiaries", transform: "abs"}
+  debt_repaid_abs: {kind: node, source: "debt_repaid", transform: "abs"}
+  additions_investment_properties_abs: {kind: node, source: "additions_to_investment_properties", transform: "abs"}
+  additions_service_concession_abs: {kind: node, source: "additions_to_service_concession_arrangements", transform: "abs"}
+  business_acq: {kind: node, source: "business_acquisitions", optional: true}
+  dividends_immediate_abs: {kind: node, source: "dividends_paid_to_immediate_holding_company", transform: "abs", optional: true}
+  capital_contribution_nci_abs: {kind: node, source: "capital_contribution_from_nci", transform: "abs", optional: true}
+  capital_reduction_nci_abs: {kind: node, source: "capital_reduction_to_nci", transform: "abs", optional: true}
+  dividends_nci_abs: {kind: node, source: "dividends_paid_to_nci", transform: "abs"}
+  income_taxes_paid_abs: {kind: node, source: "income_taxes_paid", transform: "abs"}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -56,22 +37,22 @@ cells:
   - {sheet: BSinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D12, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D13, kind: raw_label, source: "Property, plant and equipment", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F13, kind: raw_label, source: "Property, plant and equipment", period: "2024-12-31", page: 9}
-  - {sheet: BSinput, cell: D15, kind: raw_label, source: "Investment properties", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F15, kind: raw_label, source: "Investment properties", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D13, kind: node, source: "property_plant_and_equipment", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F13, kind: node, source: "property_plant_and_equipment", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D15, kind: node, source: "investment_properties", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F15, kind: node, source: "investment_properties", period: "2024-12-31"}
   - {sheet: BSinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D17, kind: raw_label, source: "Equity investments designated at fair value through other comprehensive income", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F17, kind: raw_label, source: "Equity investments designated at fair value through other comprehensive income", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D17, kind: node, source: "equity_investments_fvoci", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F17, kind: node, source: "equity_investments_fvoci", period: "2024-12-31"}
   - {sheet: BSinput, cell: D18, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F18, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D19, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F19, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D21, kind: raw_label, source: "Right-of-use assets", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F21, kind: raw_label, source: "Right-of-use assets", period: "2024-12-31", page: 9}
-  - {sheet: BSinput, cell: D22, kind: raw_label, source: "Investments in associates", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F22, kind: raw_label, source: "Investments in associates", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D21, kind: node, source: "right_of_use_assets", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F21, kind: node, source: "right_of_use_assets", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D22, kind: node, source: "investments_in_associates", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F22, kind: node, source: "investments_in_associates", period: "2024-12-31"}
   - {sheet: BSinput, cell: D23, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F23, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D24, kind: ignore, period: "2025-12-31"}
@@ -86,10 +67,10 @@ cells:
   - {sheet: BSinput, cell: F28, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D29, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F29, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D31, kind: raw_label, source: "Other intangible assets", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F31, kind: raw_label, source: "Other intangible assets", period: "2024-12-31", page: 9}
-  - {sheet: BSinput, cell: D32, kind: raw_label, source: "Goodwill", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F32, kind: raw_label, source: "Goodwill", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D31, kind: node, source: "other_intangible_assets", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F31, kind: node, source: "other_intangible_assets", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D32, kind: node, source: "goodwill", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F32, kind: node, source: "goodwill", period: "2024-12-31"}
   - {sheet: BSinput, cell: D33, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F33, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D34, kind: ignore, period: "2025-12-31"}
@@ -98,22 +79,22 @@ cells:
   - {sheet: BSinput, cell: F36, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D37, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F37, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D38, kind: raw_label, source: "Operating concession rights", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F38, kind: raw_label, source: "Operating concession rights", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D38, kind: node, source: "operating_concession_rights", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F38, kind: node, source: "operating_concession_rights", period: "2024-12-31"}
   - {sheet: BSinput, cell: D39, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F39, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D40, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F40, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D41, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F41, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D43, kind: raw_label, source: "Receivables under service concession arrangements", period: "2025-12-31", page: 9, occurrence: 1}
-  - {sheet: BSinput, cell: F43, kind: raw_label, source: "Receivables under service concession arrangements", period: "2024-12-31", page: 9, occurrence: 1}
+  - {sheet: BSinput, cell: D43, kind: node, source: "service_concession_receivables", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F43, kind: node, source: "service_concession_receivables", period: "2024-12-31"}
   - {sheet: BSinput, cell: D44, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F44, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D45, kind: raw_label, source: "Prepayments and other receivables", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F45, kind: raw_label, source: "Prepayments and other receivables", period: "2024-12-31", page: 9}
-  - {sheet: BSinput, cell: D46, kind: raw_label, source: "Deferred tax assets", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F46, kind: raw_label, source: "Deferred tax assets", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D45, kind: node, source: "prepayments_and_other_receivables", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F45, kind: node, source: "prepayments_and_other_receivables", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F46, kind: node, source: "deferred_tax_assets", period: "2024-12-31"}
   - {sheet: BSinput, cell: D49, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F49, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D50, kind: ignore, period: "2025-12-31"}
@@ -136,14 +117,14 @@ cells:
   - {sheet: BSinput, cell: F59, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D61, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F61, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D62, kind: raw_label, source: "Due from fellow subsidiaries", period: "2025-12-31", page: 9}
-  - {sheet: BSinput, cell: F62, kind: raw_label, source: "Due from fellow subsidiaries", period: "2024-12-31", page: 9}
+  - {sheet: BSinput, cell: D62, kind: node, source: "due_from_fellow_subsidiaries", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F62, kind: node, source: "due_from_fellow_subsidiaries", period: "2024-12-31"}
   - {sheet: BSinput, cell: D63, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F63, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D64, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F64, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate + due_from_immediate + due_from_nci", period: "2025-12-31"}
-  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate + due_from_immediate + due_from_nci", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders", period: "2024-12-31"}
   - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D68, kind: ignore, period: "2025-12-31"}
@@ -160,8 +141,8 @@ cells:
   - {sheet: BSinput, cell: F74, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D75, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F75, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D76, kind: formula, expr: "receivables_prepayments_bs + tax_recoverable + due_from_ultimate", period: "2025-12-31"}
-  - {sheet: BSinput, cell: F76, kind: formula, expr: "receivables_prepayments_bs + tax_recoverable + due_from_ultimate", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D76, kind: formula, expr: "receivables_prepayments_and_other_receivables + tax_recoverable + due_from_ultimate_holding_company", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F76, kind: formula, expr: "receivables_prepayments_and_other_receivables + tax_recoverable + due_from_ultimate_holding_company", period: "2024-12-31"}
   - {sheet: BSinput, cell: D77, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F77, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D78, kind: node, source: "restricted_cash", period: "2025-12-31"}
@@ -172,16 +153,16 @@ cells:
   - {sheet: BSinput, cell: F81, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D86, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F86, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current + lease_liabilities_current", period: "2025-12-31"}
-  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current + lease_liabilities_current", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs + lease_liabilities_current_abs", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current_abs + lease_liabilities_current_abs", period: "2024-12-31"}
   - {sheet: BSinput, cell: D89, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F89, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D90, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F90, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D91, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F91, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D93, kind: raw_label, source: "Payables, accruals and other liabilities", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F93, kind: raw_label, source: "Payables, accruals and other liabilities", period: "2024-12-31", page: 10, transform: "negate"}
+  - {sheet: BSinput, cell: D93, kind: node, source: "notes_and_accounts_payable", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F93, kind: node, source: "notes_and_accounts_payable", period: "2024-12-31", transform: "abs"}
   - {sheet: BSinput, cell: D94, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F94, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D95, kind: ignore, period: "2025-12-31"}
@@ -190,18 +171,18 @@ cells:
   - {sheet: BSinput, cell: F97, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D98, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F98, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D100, kind: raw_label, source: "Due to non-controlling equity holders of subsidiaries", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F100, kind: raw_label, source: "Due to non-controlling equity holders of subsidiaries", period: "2024-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: D101, kind: raw_label, source: "Due to the ultimate holding company", period: "2025-12-31", page: 10, transform: "negate", optional: true}
-  - {sheet: BSinput, cell: F101, kind: raw_label, source: "Due to the ultimate holding company", period: "2024-12-31", page: 10, transform: "negate", optional: true}
-  - {sheet: BSinput, cell: D102, kind: raw_label, source: "Contract liabilities", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F102, kind: raw_label, source: "Contract liabilities", period: "2024-12-31", page: 10, transform: "negate"}
+  - {sheet: BSinput, cell: D100, kind: node, source: "due_to_non_controlling_interest_holders", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F100, kind: node, source: "due_to_non_controlling_interest_holders", period: "2024-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: D101, kind: node, source: "due_to_ultimate_holding_company", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F101, kind: node, source: "due_to_ultimate_holding_company", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D102, kind: node, source: "contract_liabilities", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F102, kind: node, source: "contract_liabilities", period: "2024-12-31", transform: "abs"}
   - {sheet: BSinput, cell: D103, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F103, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D104, kind: raw_label, source: "Due to fellow subsidiaries", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F104, kind: raw_label, source: "Due to fellow subsidiaries", period: "2024-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: D105, kind: raw_label, source: "Tax payable", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F105, kind: raw_label, source: "Tax payable", period: "2024-12-31", page: 10, transform: "negate"}
+  - {sheet: BSinput, cell: D104, kind: node, source: "due_to_fellow_subsidiaries", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F104, kind: node, source: "due_to_fellow_subsidiaries", period: "2024-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: D105, kind: node, source: "tax_payable", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F105, kind: node, source: "tax_payable", period: "2024-12-31", transform: "abs"}
   - {sheet: BSinput, cell: D106, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F106, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D108, kind: ignore, period: "2025-12-31"}
@@ -214,18 +195,18 @@ cells:
   - {sheet: BSinput, cell: F111, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D116, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F116, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D117, kind: raw_label, source: "Bank and other borrowings", period: "2025-12-31", page: 10, occurrence: 2, transform: "negate"}
-  - {sheet: BSinput, cell: F117, kind: raw_label, source: "Bank and other borrowings", period: "2024-12-31", page: 10, occurrence: 2, transform: "negate"}
-  - {sheet: BSinput, cell: D118, kind: raw_label, source: "Lease liabilities", period: "2025-12-31", page: 10, occurrence: 2, transform: "negate"}
-  - {sheet: BSinput, cell: F118, kind: raw_label, source: "Lease liabilities", period: "2024-12-31", page: 10, occurrence: 2, transform: "negate"}
+  - {sheet: BSinput, cell: D117, kind: raw_label, source: "Bank and other borrowings", period: "2025-12-31", occurrence: 2, transform: "abs"}
+  - {sheet: BSinput, cell: F117, kind: raw_label, source: "Bank and other borrowings", period: "2024-12-31", occurrence: 2, transform: "abs"}
+  - {sheet: BSinput, cell: D118, kind: raw_label, source: "Lease liabilities", period: "2025-12-31", occurrence: 2, transform: "abs"}
+  - {sheet: BSinput, cell: F118, kind: raw_label, source: "Lease liabilities", period: "2024-12-31", occurrence: 2, transform: "abs"}
   - {sheet: BSinput, cell: D119, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F119, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D121, kind: raw_label, source: "Deferred tax liabilities", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F121, kind: raw_label, source: "Deferred tax liabilities", period: "2024-12-31", page: 10, transform: "negate"}
+  - {sheet: BSinput, cell: D121, kind: node, source: "deferred_tax_liabilities", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F121, kind: node, source: "deferred_tax_liabilities", period: "2024-12-31", transform: "abs"}
   - {sheet: BSinput, cell: D122, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F122, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D123, kind: raw_label, source: "Other liabilities and contract liabilities", period: "2025-12-31", page: 10, transform: "negate"}
-  - {sheet: BSinput, cell: F123, kind: raw_label, source: "Other liabilities and contract liabilities", period: "2024-12-31", page: 10, transform: "negate"}
+  - {sheet: BSinput, cell: D123, kind: node, source: "other_liabilities_and_contract_liabilities", period: "2025-12-31", transform: "abs"}
+  - {sheet: BSinput, cell: F123, kind: node, source: "other_liabilities_and_contract_liabilities", period: "2024-12-31", transform: "abs"}
   - {sheet: BSinput, cell: D125, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F125, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D126, kind: ignore, period: "2025-12-31"}
@@ -240,14 +221,14 @@ cells:
   - {sheet: BSinput, cell: F131, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D138, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F138, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D140, kind: raw_label, source: "Non-controlling interests", period: "2025-12-31", page: 11}
-  - {sheet: BSinput, cell: F140, kind: raw_label, source: "Non-controlling interests", period: "2024-12-31", page: 11}
-  - {sheet: BSinput, cell: D141, kind: raw_label, source: "Share capital", period: "2025-12-31", page: 11}
-  - {sheet: BSinput, cell: F141, kind: raw_label, source: "Share capital", period: "2024-12-31", page: 11}
-  - {sheet: BSinput, cell: D142, kind: raw_label, source: "Reserves", period: "2025-12-31", page: 11}
-  - {sheet: BSinput, cell: F142, kind: raw_label, source: "Reserves", period: "2024-12-31", page: 11}
-  - {sheet: BSinput, cell: D143, kind: raw_label, source: "Perpetual capital instruments", period: "2025-12-31", page: 11}
-  - {sheet: BSinput, cell: F143, kind: raw_label, source: "Perpetual capital instruments", period: "2024-12-31", page: 11}
+  - {sheet: BSinput, cell: D140, kind: raw_label, source: "Non-controlling interests", period: "2025-12-31", occurrence: 3}
+  - {sheet: BSinput, cell: F140, kind: raw_label, source: "Non-controlling interests", period: "2024-12-31", occurrence: 3}
+  - {sheet: BSinput, cell: D141, kind: node, source: "share_capital", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F141, kind: node, source: "share_capital", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D142, kind: node, source: "reserves", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F142, kind: node, source: "reserves", period: "2024-12-31"}
+  - {sheet: BSinput, cell: D143, kind: node, source: "perpetual_capital_instruments", period: "2025-12-31"}
+  - {sheet: BSinput, cell: F143, kind: node, source: "perpetual_capital_instruments", period: "2024-12-31"}
   - {sheet: BSinput, cell: D144, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F144, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D145, kind: ignore, period: "2025-12-31"}
@@ -266,8 +247,8 @@ cells:
   - {sheet: PLinput, cell: F8, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D9, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F9, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D10, kind: raw_label, source: "Cost of sales", period: "2025-12-31", page: 7, transform: "abs"}
-  - {sheet: PLinput, cell: F10, kind: raw_label, source: "Cost of sales", period: "2024-12-31", page: 7, transform: "abs"}
+  - {sheet: PLinput, cell: D10, kind: node, source: "cost_of_sales", period: "2025-12-31", transform: "abs"}
+  - {sheet: PLinput, cell: F10, kind: node, source: "cost_of_sales", period: "2024-12-31", transform: "abs"}
   - {sheet: PLinput, cell: D11, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
@@ -276,8 +257,8 @@ cells:
   - {sheet: PLinput, cell: F15, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: raw_label, source: "Other income", period: "2025-12-31", page: 7}
-  - {sheet: PLinput, cell: F17, kind: raw_label, source: "Other income", period: "2024-12-31", page: 7}
+  - {sheet: PLinput, cell: D17, kind: node, source: "other_income", period: "2025-12-31"}
+  - {sheet: PLinput, cell: F17, kind: node, source: "other_income", period: "2024-12-31"}
   - {sheet: PLinput, cell: D18, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F18, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
@@ -290,14 +271,14 @@ cells:
   - {sheet: PLinput, cell: F22, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D23, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F23, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D25, kind: raw_label, source: "Selling and distribution expenses", period: "2025-12-31", page: 7, transform: "abs"}
-  - {sheet: PLinput, cell: F25, kind: raw_label, source: "Selling and distribution expenses", period: "2024-12-31", page: 7, transform: "abs"}
+  - {sheet: PLinput, cell: D25, kind: node, source: "selling_and_distribution_expenses", period: "2025-12-31", transform: "abs"}
+  - {sheet: PLinput, cell: F25, kind: node, source: "selling_and_distribution_expenses", period: "2024-12-31", transform: "abs"}
   - {sheet: PLinput, cell: D26, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F26, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D27, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F27, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D28, kind: raw_label, source: "Administrative expenses", period: "2025-12-31", page: 7, transform: "abs"}
-  - {sheet: PLinput, cell: F28, kind: raw_label, source: "Administrative expenses", period: "2024-12-31", page: 7, transform: "abs"}
+  - {sheet: PLinput, cell: D28, kind: node, source: "administrative_expenses", period: "2025-12-31", transform: "abs"}
+  - {sheet: PLinput, cell: F28, kind: node, source: "administrative_expenses", period: "2024-12-31", transform: "abs"}
   - {sheet: PLinput, cell: D29, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F29, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D30, kind: ignore, period: "2025-12-31"}
@@ -306,24 +287,24 @@ cells:
   - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D32, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F32, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D33, kind: raw_label, source: "Other operating (expense)/income, net", period: "2025-12-31", page: 7}
-  - {sheet: PLinput, cell: F33, kind: raw_label, source: "Other operating (expense)/income, net", period: "2024-12-31", page: 7}
+  - {sheet: PLinput, cell: D33, kind: node, source: "other_operating_income_expense_net", period: "2025-12-31"}
+  - {sheet: PLinput, cell: F33, kind: node, source: "other_operating_income_expense_net", period: "2024-12-31"}
   - {sheet: PLinput, cell: D34, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F34, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D35, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F35, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D36, kind: raw_label, source: "Finance costs", period: "2025-12-31", page: 7, transform: "abs"}
-  - {sheet: PLinput, cell: F36, kind: raw_label, source: "Finance costs", period: "2024-12-31", page: 7, transform: "abs"}
+  - {sheet: PLinput, cell: D36, kind: node, source: "finance_costs", period: "2025-12-31", transform: "abs"}
+  - {sheet: PLinput, cell: F36, kind: node, source: "finance_costs", period: "2024-12-31", transform: "abs"}
   - {sheet: PLinput, cell: D37, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F37, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D38, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F38, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D39, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F39, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D41, kind: raw_label, source: "Exchange differences, net", period: "2025-12-31", page: 7, transform: "positive"}
-  - {sheet: PLinput, cell: F41, kind: raw_label, source: "Exchange differences, net", period: "2024-12-31", page: 7, transform: "positive"}
-  - {sheet: PLinput, cell: D42, kind: raw_label, source: "Exchange differences, net", period: "2025-12-31", page: 7, transform: "negative_abs"}
-  - {sheet: PLinput, cell: F42, kind: raw_label, source: "Exchange differences, net", period: "2024-12-31", page: 7, transform: "negative_abs"}
+  - {sheet: PLinput, cell: D41, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "positive"}
+  - {sheet: PLinput, cell: F41, kind: node, source: "exchange_differences_net", period: "2024-12-31", transform: "positive"}
+  - {sheet: PLinput, cell: D42, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "negative_abs"}
+  - {sheet: PLinput, cell: F42, kind: node, source: "exchange_differences_net", period: "2024-12-31", transform: "negative_abs"}
   - {sheet: PLinput, cell: D43, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F43, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D44, kind: ignore, period: "2025-12-31"}
@@ -336,86 +317,86 @@ cells:
   - {sheet: PLinput, cell: F47, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D48, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F48, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D51, kind: raw_label, source: "Share of profits less losses of associates", period: "2025-12-31", page: 7}
-  - {sheet: PLinput, cell: F51, kind: raw_label, source: "Share of profits less losses of associates", period: "2024-12-31", page: 7}
+  - {sheet: PLinput, cell: D51, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31"}
+  - {sheet: PLinput, cell: F51, kind: node, source: "share_of_profit_of_associates", period: "2024-12-31"}
   - {sheet: PLinput, cell: D52, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F52, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D55, kind: raw_label, source: "Income tax expense", period: "2025-12-31", page: 7, transform: "abs"}
-  - {sheet: PLinput, cell: F55, kind: raw_label, source: "Income tax expense", period: "2024-12-31", page: 7, transform: "abs"}
+  - {sheet: PLinput, cell: D55, kind: node, source: "income_tax_expense", period: "2025-12-31", transform: "abs"}
+  - {sheet: PLinput, cell: F55, kind: node, source: "income_tax_expense", period: "2024-12-31", transform: "abs"}
   - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: "2025-12-31"}
   - {sheet: PLinput, cell: F58, kind: node, source: "net_profit_attributable", period: "2024-12-31"}
   - {sheet: PLinput, cell: D59, kind: node, source: "minority_interest", period: "2025-12-31"}
   - {sheet: PLinput, cell: F59, kind: node, source: "minority_interest", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E18, kind: raw_label, source: "Profit before tax", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G18, kind: raw_label, source: "Profit before tax", period: "2024-12-31", page: 14}
-  - {sheet: CFinput, cell: E19, kind: raw_label, source: "Loss on disposal of property, plant and equipment, net", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G19, kind: raw_label, source: "Loss on disposal of property, plant and equipment, net", period: "2024-12-31", page: 14}
+  - {sheet: CFinput, cell: E18, kind: node, source: "profit_before_tax", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G18, kind: node, source: "profit_before_tax", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E19, kind: node, source: "loss_on_disposal_of_ppe_net", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G19, kind: node, source: "loss_on_disposal_of_ppe_net", period: "2024-12-31"}
   - {sheet: CFinput, cell: E20, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_ppe + impairment_goodwill + fv_investment_properties + loss_deemed_disposal", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_ppe + impairment_goodwill + fv_investment_properties + loss_deemed_disposal", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E23, kind: raw_label, source: "Exchange (gain)/loss, net", period: "2025-12-31", page: 14, transform: "negate"}
-  - {sheet: CFinput, cell: G23, kind: raw_label, source: "Exchange (gain)/loss, net", period: "2024-12-31", page: 14, transform: "negate"}
-  - {sheet: CFinput, cell: E24, kind: raw_label, source: "Share of profits less losses of associates", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G24, kind: raw_label, source: "Share of profits less losses of associates", period: "2024-12-31", page: 14}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", transform: "negate"}
+  - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", transform: "negate"}
+  - {sheet: CFinput, cell: E24, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", transform: "negate"}
+  - {sheet: CFinput, cell: G24, kind: node, source: "share_of_profit_of_associates", period: "2024-12-31", transform: "negate"}
   - {sheet: CFinput, cell: E27, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G27, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_cf - bank_interest_income - interest_income_fellow", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_cf - bank_interest_income - interest_income_fellow", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E31, kind: formula, expr: "depreciation_ppe + depreciation_rou", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G31, kind: formula, expr: "depreciation_ppe + depreciation_rou", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E32, kind: formula, expr: "amortisation_concession + amortisation_other_intangible", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G32, kind: formula, expr: "amortisation_concession + amortisation_other_intangible", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E33, kind: raw_label, source: "Provision of impairment losses for trade receivables, net", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G33, kind: raw_label, source: "Provision of impairment losses for trade receivables, net", period: "2024-12-31", page: 14}
-  - {sheet: CFinput, cell: E35, kind: formula, expr: "receivables_prepayments + service_concession_change + inventory_change + payables_change + restricted_change + contract_liabilities_change + nci_movement + immediate_holding_movement", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G35, kind: formula, expr: "receivables_prepayments + service_concession_change + inventory_change + payables_change + restricted_change + contract_liabilities_change + nci_movement + immediate_holding_movement", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E36, kind: formula, expr: "receivables_prepayments + service_concession_change", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G36, kind: formula, expr: "receivables_prepayments + service_concession_change", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E37, kind: raw_label, source: "(Increase)/decrease in inventories", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G37, kind: raw_label, source: "(Increase)/decrease in inventories", period: "2024-12-31", page: 14}
-  - {sheet: CFinput, cell: E38, kind: raw_label, source: "Decrease in payables, accruals and other liabilities", period: "2025-12-31", page: 14}
-  - {sheet: CFinput, cell: G38, kind: raw_label, source: "Decrease in payables, accruals and other liabilities", period: "2024-12-31", page: 14}
+  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E33, kind: node, source: "provision_for_impairment_of_trade_receivables", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G33, kind: node, source: "provision_for_impairment_of_trade_receivables", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E37, kind: node, source: "change_in_inventories", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G37, kind: node, source: "change_in_inventories", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E38, kind: node, source: "change_in_payables_accruals_other_liabilities", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G38, kind: node, source: "change_in_payables_accruals_other_liabilities", period: "2024-12-31"}
   - {sheet: CFinput, cell: E39, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G39, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E41, kind: formula, expr: "contract_liabilities_change + nci_movement", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G41, kind: formula, expr: "contract_liabilities_change + nci_movement", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E45, kind: raw_label, source: "Chinese Mainland tax paid", period: "2025-12-31", page: 15}
-  - {sheet: CFinput, cell: G45, kind: raw_label, source: "Chinese Mainland tax paid", period: "2024-12-31", page: 15}
-  - {sheet: CFinput, cell: E48, kind: raw_label, source: "Interest paid", period: "2025-12-31", page: 16, transform: "abs"}
-  - {sheet: CFinput, cell: G48, kind: raw_label, source: "Interest paid", period: "2024-12-31", page: 16, transform: "abs"}
-  - {sheet: CFinput, cell: E52, kind: formula, expr: "ppe_purchases + additions_land", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G52, kind: formula, expr: "ppe_purchases + additions_land", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E53, kind: raw_label, source: "Interest received", period: "2025-12-31", page: 15}
-  - {sheet: CFinput, cell: G53, kind: raw_label, source: "Interest received", period: "2024-12-31", page: 15}
-  - {sheet: CFinput, cell: E54, kind: raw_label, source: "Dividends received from associates", period: "2025-12-31", page: 15}
-  - {sheet: CFinput, cell: G54, kind: raw_label, source: "Dividends received from associates", period: "2024-12-31", page: 15}
+  - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E48, kind: node, source: "interest_paid", period: "2025-12-31", transform: "abs"}
+  - {sheet: CFinput, cell: G48, kind: node, source: "interest_paid", period: "2024-12-31", transform: "abs"}
+  - {sheet: CFinput, cell: E52, kind: formula, expr: "-capex_abs - additions_land_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G52, kind: formula, expr: "-capex_abs - additions_land_abs", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E53, kind: node, source: "interest_received", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G53, kind: node, source: "interest_received", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E54, kind: node, source: "dividends_received_from_associates", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G54, kind: node, source: "dividends_received_from_associates", period: "2024-12-31"}
   - {sheet: CFinput, cell: E55, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G55, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E57, kind: raw_label, source: "Additions to investment properties", period: "2025-12-31", page: 15}
-  - {sheet: CFinput, cell: G57, kind: raw_label, source: "Additions to investment properties", period: "2024-12-31", page: 15}
+  - {sheet: CFinput, cell: E57, kind: formula, expr: "-additions_investment_properties_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G57, kind: formula, expr: "-additions_investment_properties_abs", period: "2024-12-31"}
   - {sheet: CFinput, cell: E58, kind: formula, expr: "business_acq", period: "2025-12-31"}
   - {sheet: CFinput, cell: G58, kind: formula, expr: "business_acq", period: "2024-12-31"}
-  - {sheet: CFinput, cell: E60, kind: raw_label, source: "Additions to service concession arrangements", period: "2025-12-31", page: 15}
-  - {sheet: CFinput, cell: G60, kind: raw_label, source: "Additions to service concession arrangements", period: "2024-12-31", page: 15}
-  - {sheet: CFinput, cell: E64, kind: formula, expr: "increase_due_fellow + interest_received_fellow", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G64, kind: formula, expr: "increase_due_fellow + interest_received_fellow", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E60, kind: formula, expr: "-additions_service_concession_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G60, kind: formula, expr: "-additions_service_concession_abs", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: "2024-12-31"}
   - {sheet: CFinput, cell: E68, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G68, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E69, kind: formula, expr: "new_borrowings + repayments_borrowings", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G69, kind: formula, expr: "new_borrowings + repayments_borrowings", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E69, kind: formula, expr: "new_borrowings - debt_repaid_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G69, kind: formula, expr: "new_borrowings - debt_repaid_abs", period: "2024-12-31"}
   - {sheet: CFinput, cell: E70, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: CFinput, cell: G70, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: CFinput, cell: E71, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G71, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E72, kind: formula, expr: "dividends_immediate", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G72, kind: formula, expr: "dividends_immediate", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E72, kind: formula, expr: "-dividends_immediate_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G72, kind: formula, expr: "-dividends_immediate_abs", period: "2024-12-31"}
   - {sheet: CFinput, cell: E73, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G73, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci + capital_reduction_nci + dividends_nci", period: "2025-12-31"}
-  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci + capital_reduction_nci + dividends_nci", period: "2024-12-31"}
+  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs", period: "2025-12-31"}
+  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs", period: "2024-12-31"}
   - {sheet: CFinput, cell: E75, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G75, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E80, kind: ignore, period: "2025-12-31"}

@@ -1,6 +1,6 @@
 template_id: rating_spreading_template_v1
 version: "0.1-draft"
-status: mapping-review
+status: superseded-by-profile-v1
 scope: populated_and_blank_input_rows
 scope_note: "rows covers populated input rows; blank_rows covers 109 blank input candidates (BS 68 / PL 30 / CF 11). Excluded blank rows are section notes, headers, and derived formula rows, not input cells."
 populated_row_counts:
