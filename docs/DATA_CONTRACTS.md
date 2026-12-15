@@ -18,7 +18,7 @@
 | `Report.to_dict()` / `forecast-input --json` | 生成物 | `finonto/models.py`、`finonto/forecast.py` | 报告与历史底座的结构化输出 |
 | `python -m finonto project --json` | 生成物 | `finonto/projection.py` | 情景表行；字段随可选参数变化 |
 
-> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，不反向修改 `ontology/credit_core.yaml`。模板 profile 的加载、覆盖检查与填表引擎已实现；当前仓库尚未内置具体模板 profile。
+> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，不反向修改 `ontology/credit_core.yaml`。模板 profile 的加载、覆盖检查与填表引擎已实现，仓库已内置两期评级公司 Spreading 模板 profile（`spreading/profiles/rating_spreading_template_v1.yaml`，广东水处理为首个验证样例）。profile 按模板/版本维护、跨公司复用，发行人差异留在 `parsed.json` 与必要覆盖项。
 
 ## 字段定义
 
@@ -135,13 +135,17 @@
 | `template_id` / `version` | string | 模板标识与版本 |
 | `period_columns` | object | 期间 → sheet → 列字母；模板布局信息，只属于 profile |
 | `required_nodes` | string[] | 填表前必须存在的 ontology `node_id` |
-| `required_raw_labels` | object[] | 模板自定义 raw label 要求；可带 `period`/`scope`/`currency` |
+| `required_raw_labels` | object[] | 模板自定义 raw label 要求；可带 `period`/`scope`/`currency`/`page`/`occurrence` |
 | `value_scale` | number | 写入模板时的数值缩放；默认 `1.0`，例如 HK$'000 模板对 HKD 基准值用 `0.001` |
+| `variables` | object | 模板公式局部变量：`kind` 为 `node`/`raw_label`，支持 `source`/`page`/`occurrence`/`transform`/`optional` |
 | `cells[]` | object[] | `sheet`/`cell`/`kind`；`kind` 为 `node`/`formula`/`raw_label`/`constant`/`ignore` |
 | `cells[].source` | string | `node` 的 node_id 或 `raw_label` 的原始 label |
-| `cells[].expr` | string | `formula` 的表达式（按同期间/口径/币种节点值求值） |
+| `cells[].expr` | string | `formula` 表达式；符号可引用 ontology node 或 `variables` 中的变量，按同期间/口径/币种求值 |
+| `cells[].page` / `occurrence` | integer | `raw_label` 消歧限定：页码与同页同名行序号（1 基） |
+| `cells[].transform` | string | 数值变换：`none`/`negate`/`abs`/`positive`/`negative_abs`，默认 `none` |
+| `cells[].optional` | boolean | 可选单元格；缺失时跳过写入且覆盖预检不报缺 |
 
-`coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；`fill_template()` 在覆盖失败时直接拒绝填表，缺字段不猜数。
+`coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；`fill_template()` 在覆盖失败时直接拒绝填表，缺字段不猜数。profile 标识的是模板和模板版本，不是某家公司。
 
 ### `Report.to_dict()` / `Report.from_dict()`
 

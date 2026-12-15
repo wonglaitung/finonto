@@ -195,7 +195,7 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 ### 2.8 模板填表：下游 profile
 
-`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。
+`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。
 
 ## 3. 四条不变量
 
@@ -237,7 +237,7 @@ FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本�
 - **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不在 `checks.py` 硬编码。
 - **新规则**：见 `extend-finonto` skill；必须有命中、不命中、缺依赖的测试。
 - **真实年报**：见 `parse-financial-report`（A）→ `analyze-cash-flow`（C）→ 可选 `fill-spreading-template`（B）技能链；导出文本、人工/脚本整理成夹具，不把 PDF 直接解析结果当 golden。
-- **Spreading 模板填表（下游；profile 加载、覆盖检查与填表引擎已实现）**：独立模板 profile 把 sheet、行号/代码、期间列和模板自定义聚合映射到标准 `node_id`/公式；模板差异留在 profile，不改 ontology；当前仓库尚未内置具体模板 profile。
+- **Spreading 模板填表（下游；profile 加载、覆盖检查与填表引擎已实现）**：独立模板 profile 把 sheet、行号/代码、期间列和模板自定义聚合映射到标准 `node_id`/公式；模板差异留在 profile，不改 ontology；当前已内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理是首个验证样例）。profile 按模板版本维护、跨公司复用；其余空白候选行暂以 `ignore` 占位，后续依据更多财报调优。
 - **LLM 映射**：目前未启用；若启用，只替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue` 并强制 page/quote，不得直接产出数值。
 
 ## 7. 失败模式速查

@@ -88,7 +88,7 @@ def test_alibaba_interim_cash_flow_aliases():
     )
 
 
-def test_icbc_annual_report_aliases():
+def test_hkex_bank_annual_report_aliases():
     index = load_ontology(ONTOLOGY).alias_index("HKEX")
     aliases = {
         "營業收入": "revenue",

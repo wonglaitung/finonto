@@ -13,7 +13,7 @@ Run from the repository root.
 
 - Do not re-parse PDFs or re-extract numbers here; consume `parsed.json` only.
 - Do not guess missing values, reuse old template numbers, or silently overwrite formulas.
-- Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology.
+- Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology. Profiles are keyed by template/version and reused across issuers; issuer differences stay in `parsed.json` and explicit coverage items.
 - Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
 - Keep existing template formulas and set full recalculation on open.
 - Stop and ask at each human gate with `question`; never infer approval from silence.
@@ -54,13 +54,20 @@ value_scale: 0.001
 required_nodes: [revenue, total_equity]
 required_raw_labels:
   - {label: "Receivables under service concession arrangements", period: "2025-12-31"}
+variables:
+  cost_of_sales: {kind: raw_label, source: "Cost of sales", page: 7, transform: "abs"}
+  other_adjustment: {kind: raw_label, source: "Other adjustments", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: node, source: revenue, period: "2025-12-31"}
-  - {sheet: BSinput, cell: D8, kind: raw_label, source: "Receivables under service concession arrangements", period: "2025-12-31"}
+  - {sheet: BSinput, cell: D8, kind: raw_label, source: "Receivables under service concession arrangements", period: "2025-12-31", page: 9, occurrence: 1}
   - {sheet: CFinput, cell: E4, kind: formula, expr: "operating_cash_flow - capex", period: "2025-12-31"}
-  - {sheet: CFinput, cell: E5, kind: constant, value: 7}
-  - {sheet: CFinput, cell: E6, kind: ignore}
+  - {sheet: CFinput, cell: E5, kind: formula, expr: "cost_of_sales + other_adjustment", period: "2025-12-31"}
+  - {sheet: CFinput, cell: E6, kind: constant, value: 7}
+  - {sheet: CFinput, cell: E7, kind: raw_label, source: "Missing line", optional: true}
+  - {sheet: CFinput, cell: E8, kind: ignore}
 ```
+
+`page`/`occurrence` disambiguate duplicate raw labels; `transform` is `none`/`negate`/`abs`/`positive`/`negative_abs`; `optional` cells skip writing when missing. Formula symbols may reference ontology nodes or profile `variables`.
 
 ## Report to the user
 

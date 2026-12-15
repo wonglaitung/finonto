@@ -8,7 +8,7 @@
 - **怎么工作**：人/AI 在环里维护资产（本体、规则、夹具、基线、模板 profile），代码确定性地执行来源校验、单位换算、勾稽、规则、评测和填表。
 - **不是什么**：全自动财报解析器、运行时 LLM 抽取平台、知识图谱、Web UI。
 - **边界**：所有数据留在本地；不修改 `../financial_analysis` 主项目。
-- **模板边界**：ontology 只对接财报科目与通用勾稽，不承载 Spreading 模板的 sheet、行号或单元格；模板是下游消费者。模板 profile 的加载、覆盖检查与填表引擎已实现；当前仓库尚未内置具体模板 profile。
+- **模板边界**：ontology 只对接财报科目与通用勾稽，不承载 Spreading 模板的 sheet、行号或单元格；模板是下游消费者。模板 profile 的加载、覆盖检查与填表引擎已实现，并已内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`；广东水处理为首个验证样例，空白候选行暂以 `ignore` 占位，后续按更多财报调优。
 
 ## 2. 快速开始
 
@@ -249,11 +249,11 @@ flowchart LR
 | [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 38 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
 | [rules/rules.yaml](rules/rules.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、误报原因、人工核查动作 | 升版本、补规则、配负例 |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 42 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线 |
-| 模板 profile YAML | 模板单元格怎么消费标准值 | `finonto/spreading.py` 支持 `node`/`raw_label`/`formula`/`constant`/`ignore`、`value_scale`、覆盖预检；尚无具体模板 profile 入库 | 按模板维护 profile；不改 ontology |
+| 模板 profile YAML | 模板单元格怎么消费标准值 | `finonto/spreading.py` 支持 `node`/`raw_label`/`formula`/`constant`/`ignore`、`value_scale`、`variables`、符号变换、重名限定、可选单元格和覆盖预检；已内置 `spreading/profiles/rating_spreading_template_v1.yaml` | 按模板版本维护、跨公司复用；不改 ontology |
 
 真实夹具的原文证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)，`verify.py` 在全新机器上也会跑 `source-check`，不是 skip。
 
-**报表与模板解耦**：ontology 不记录任何 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板只是消费标准 `node_id` 的下游。模板 profile 的加载、覆盖检查和通用填表引擎（`finonto/spreading.py`）已实现；广东水处理完整 profile 尚未入库。
+**报表与模板解耦**：ontology 不记录任何 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板只是消费标准 `node_id` 的下游。模板 profile 的加载、覆盖检查和通用填表引擎（`finonto/spreading.py`）已实现，仓库已内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理是首个验证样例，空白候选行暂以 `ignore` 占位，后续按更多财报调优）。profile 按模板/版本维护、跨公司复用，发行人差异留在 `parsed.json` 与必要覆盖项。
 
 ## 7. 门禁与基线
 

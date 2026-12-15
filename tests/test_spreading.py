@@ -202,3 +202,222 @@ def test_fill_template_refuses_failed_preflight(tmp_path):
     with pytest.raises(SpreadingFillError, match="覆盖检查失败"):
         fill_template({"nodes": {}, "raw_rows": []}, profile, template, out)
     assert not out.exists()
+
+
+def test_profile_rejects_invalid_transform_and_optional_type(tmp_path):
+    bad_transform = dict(PROFILE)
+    bad_transform["cells"] = [
+        {
+            "sheet": "BSinput",
+            "cell": "D7",
+            "kind": "node",
+            "source": "revenue",
+            "transform": "unknown",
+        }
+    ]
+    with pytest.raises(SpreadingProfileError, match="transform"):
+        load_template_profile(_write_profile(tmp_path, bad_transform))
+
+    bad_optional = dict(PROFILE)
+    bad_optional["cells"] = [
+        {
+            "sheet": "BSinput",
+            "cell": "D7",
+            "kind": "node",
+            "source": "revenue",
+            "optional": "yes",
+        }
+    ]
+    with pytest.raises(SpreadingProfileError, match="布尔值"):
+        load_template_profile(_write_profile(tmp_path, bad_optional))
+
+
+def test_fill_template_transform_qualifiers_variables_and_optional(tmp_path):
+    import openpyxl
+
+    profile_data = {
+        "template_id": "demo_advanced",
+        "version": "1",
+        "value_scale": 0.1,
+        "variables": {
+            "cost": {"kind": "raw_label", "source": "Cost of sales", "transform": "abs"},
+            "other": {"kind": "raw_label", "source": "Other adjustments", "optional": True},
+        },
+        "cells": [
+            {
+                "sheet": "Data",
+                "cell": "A1",
+                "kind": "raw_label",
+                "source": "Finance costs",
+                "page": 7,
+                "occurrence": 1,
+                "transform": "negate",
+                "period": "2025-12-31",
+            },
+            {
+                "sheet": "Data",
+                "cell": "A2",
+                "kind": "raw_label",
+                "source": "Finance costs",
+                "page": 14,
+                "occurrence": 1,
+                "period": "2025-12-31",
+            },
+            {
+                "sheet": "Data",
+                "cell": "A3",
+                "kind": "formula",
+                "expr": "cost + other",
+                "period": "2025-12-31",
+            },
+            {
+                "sheet": "Data",
+                "cell": "A4",
+                "kind": "raw_label",
+                "source": "Missing line",
+                "optional": True,
+                "period": "2025-12-31",
+            },
+        ],
+    }
+    profile = load_template_profile(_write_profile(tmp_path, profile_data))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    ws["A4"] = "keep-me"
+    wb.save(template)
+
+    base = {"periods": ["2025-12-31"], "scope": "consolidated", "currency": "HKD", "unit": 1}
+    parsed = {
+        "nodes": {},
+        "raw_rows": [
+            {**base, "label": "Finance costs", "raw_values": ["(501,206)"], "page": 7},
+            {**base, "label": "Finance costs", "raw_values": ["501,206"], "page": 14},
+            {**base, "label": "Cost of sales", "raw_values": ["(4,884,339)"], "page": 7},
+        ],
+    }
+    out = tmp_path / "filled.xlsx"
+    result = fill_template(parsed, profile, template, out)
+    assert result["filled_cells"] == ["Data!A1", "Data!A2", "Data!A3"]
+
+    filled = openpyxl.load_workbook(out, data_only=False)["Data"]
+    assert filled["A1"].value == pytest.approx(50120.6)
+    assert filled["A2"].value == pytest.approx(50120.6)
+    assert filled["A3"].value == pytest.approx(488433.9)
+    assert filled["A4"].value == "keep-me"
+
+
+def test_raw_label_duplicate_without_qualifier_is_rejected(tmp_path):
+    import openpyxl
+
+    profile_data = {
+        "template_id": "demo_duplicate",
+        "version": "1",
+        "cells": [
+            {
+                "sheet": "Data",
+                "cell": "A1",
+                "kind": "raw_label",
+                "source": "Finance costs",
+                "period": "2025-12-31",
+            }
+        ],
+    }
+    profile = load_template_profile(_write_profile(tmp_path, profile_data))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.active.title = "Data"
+    wb.save(template)
+    base = {"periods": ["2025-12-31"], "scope": "consolidated", "currency": "HKD", "unit": 1}
+    parsed = {
+        "nodes": {},
+        "raw_rows": [
+            {**base, "label": "Finance costs", "raw_values": ["(501,206)"], "page": 7},
+            {**base, "label": "Finance costs", "raw_values": ["501,206"], "page": 14},
+        ],
+    }
+    with pytest.raises(SpreadingFillError, match="不唯一"):
+        fill_template(parsed, profile, template, tmp_path / "out.xlsx")
+
+
+def test_rating_spreading_profile_loads():
+    path = (
+        Path(__file__).resolve().parents[1] / "spreading/profiles/rating_spreading_template_v1.yaml"
+    )
+    profile = load_template_profile(path)
+    assert profile.template_id == "rating_spreading_template_v1"
+    assert profile.version == "1"
+    assert profile.value_scale == 0.001
+    assert len(profile.cells) == 378
+    assert len(profile.variables) == 37
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 218
+    assert (
+        profile.variables["depreciation_ppe"].source
+        == "Depreciation of property, plant and equipment"
+    )
+
+
+def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
+    import openpyxl
+
+    path = (
+        Path(__file__).resolve().parents[1] / "spreading/profiles/rating_spreading_template_v1.yaml"
+    )
+    profile = load_template_profile(path)
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+    for sheet in sorted({cell.sheet for cell in profile.cells}):
+        wb.create_sheet(sheet)
+    wb.save(template)
+
+    nodes = {
+        node_id: [
+            {
+                "period": period,
+                "scope": "consolidated",
+                "currency": "HKD",
+                "value": 1_000_000,
+            }
+            for period in ("2025-12-31", "2024-12-31")
+        ]
+        for node_id in profile.required_nodes
+    }
+    occurrences: dict[tuple[str, int], int] = {}
+    for cell in profile.cells:
+        if cell.kind == "raw_label" and not cell.optional:
+            key = (str(cell.source), cell.page or 1)
+            occurrences[key] = max(occurrences.get(key, 0), cell.occurrence or 1)
+    for spec in profile.variables.values():
+        if spec.kind == "raw_label" and not spec.optional:
+            key = (spec.source, spec.page or 1)
+            occurrences[key] = max(occurrences.get(key, 0), spec.occurrence or 1)
+
+    raw_rows = []
+    for (label, page), count in sorted(occurrences.items()):
+        for index in range(count):
+            raw_rows.append(
+                {
+                    "label": label,
+                    "raw_values": ["1,000", "1,000"],
+                    "periods": ["2025-12-31", "2024-12-31"],
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "unit": 1,
+                    "page": page,
+                    "line_no": index + 1,
+                }
+            )
+    parsed = {"nodes": nodes, "raw_rows": raw_rows}
+    result = fill_template(parsed, profile, template, tmp_path / "filled.xlsx")
+    filled_cells = set(result["filled_cells"])
+    assert "BSinput!D13" in filled_cells
+    assert "BSinput!D101" not in filled_cells
+    assert "CFinput!E31" in filled_cells
+    assert "BSinput!D7" not in filled_cells
+
+    filled = openpyxl.load_workbook(tmp_path / "filled.xlsx", data_only=False)
+    assert filled["BSinput"]["D13"].value == pytest.approx(1.0)
+    assert filled["BSinput"]["D65"].value == pytest.approx(3.0)
+    assert filled["CFinput"]["E31"].value == pytest.approx(2.0)

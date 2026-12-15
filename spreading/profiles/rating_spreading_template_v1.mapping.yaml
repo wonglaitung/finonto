@@ -1,0 +1,232 @@
+template_id: rating_spreading_template_v1
+version: "0.1-draft"
+status: mapping-review
+scope: populated_and_blank_input_rows
+scope_note: "rows covers populated input rows; blank_rows covers 109 blank input candidates (BS 68 / PL 30 / CF 11). Excluded blank rows are section notes, headers, and derived formula rows, not input cells."
+populated_row_counts:
+  BSinput: 40
+  PLinput: 13
+  CFinput: 27
+blank_row_counts:
+  BSinput: 68
+  PLinput: 30
+  CFinput: 11
+excluded_blank_row_counts:
+  BSinput: 18
+  PLinput: 7
+  CFinput: 22
+blank_row_note: "Blank input candidates; confirm source mapping when a report provides values or mark ignore/optional."
+value_scale: 0.001
+period_scope: two_period_only
+excluded_period_columns:
+  BSinput: H
+  PLinput: H
+  CFinput: I
+period_columns:
+  "2025-12-31":
+    BSinput: D
+    PLinput: D
+    CFinput: E
+  "2024-12-31":
+    BSinput: F
+    PLinput: F
+    CFinput: G
+contract_gaps:
+  - "raw_label formula: custom sums/differences need expressions over raw labels, not only ontology nodes."
+  - "duplicate raw labels: the same label can appear in current/non-current sections or across statements; need a page/section qualifier."
+  - "sign convention: some template inputs expect positive/negative values opposite to PDF parentheses."
+  - "conditional split: some rows split one PDF line into gain/loss or similar buckets; current formula engine has no conditional transform."
+  - "optional/zero rows: absent line items need an explicit optional/zero/ignore policy; current preflight treats every mapped source as required."
+  - "P&L attribution: template rows 58+59 omit the perpetual capital instruments holder allocation, so the template net-profit total is understated (1,007,971 vs 1,037,854 in 2025) unless the template/profile handles that bucket."
+  - "Third-period columns H/I are outside this two-period v1 mapping; do not infer them from the blank-row scan."
+rows:
+  - {sheet: BSinput, row: 13, label: "Self-customization 3", cell_2025: D13, cell_2024: F13, proposed_kind: raw_label, proposed_source: "Property, plant and equipment", status: proposed, note: "Template placeholder label; PDF value matches PPE total."}
+  - {sheet: BSinput, row: 15, label: "Investment properties", cell_2025: D15, cell_2024: F15, proposed_kind: raw_label, proposed_source: "Investment properties", status: proposed, note: "Direct PDF line."}
+  - {sheet: BSinput, row: 17, label: "Investments", cell_2025: D17, cell_2024: F17, proposed_kind: raw_label, proposed_source: "Equity investments designated at fair value through other comprehensive income", status: proposed, note: "PDF label spans two lines; verify normalized label matching."}
+  - {sheet: BSinput, row: 21, label: "Investments in subsidiaries", cell_2025: D21, cell_2024: F21, proposed_kind: raw_label, proposed_source: "Right-of-use assets", status: template_label_mismatch, note: "Template label differs; PDF value matches right-of-use assets."}
+  - {sheet: BSinput, row: 22, label: "Investments in associates", cell_2025: D22, cell_2024: F22, proposed_kind: raw_label, proposed_source: "Investments in associates", status: proposed, note: "Direct PDF line."}
+  - {sheet: BSinput, row: 31, label: "Intangible assets", cell_2025: D31, cell_2024: F31, proposed_kind: raw_label, proposed_source: "Other intangible assets", status: template_label_mismatch, note: "Template label differs from PDF label."}
+  - {sheet: BSinput, row: 32, label: "Goodwill", cell_2025: D32, cell_2024: F32, proposed_kind: raw_label, proposed_source: "Goodwill", status: proposed, note: "Direct PDF line."}
+  - {sheet: BSinput, row: 38, label: "Self-customization 9", cell_2025: D38, cell_2024: F38, proposed_kind: raw_label, proposed_source: "Operating concession rights", status: template_label_mismatch, note: "Template placeholder label; PDF value matches operating concession rights."}
+  - {sheet: BSinput, row: 39, label: "Self-customization 10", cell_2025: D39, cell_2024: F39, proposed_kind: review, proposed_source: null, status: zero_absent, note: "2025 is 0 and 2024 is blank; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 40, label: "Financial Institutions deposit", cell_2025: D40, cell_2024: F40, proposed_kind: review, proposed_source: null, status: zero_absent, note: "2025 is 0 and 2024 is blank; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 43, label: "Long-term Account receivable", cell_2025: D43, cell_2024: F43, proposed_kind: raw_label, proposed_source: "Receivables under service concession arrangements", status: duplicate_label, note: "Non-current line; same label also appears under current assets. Need page/section qualifier."}
+  - {sheet: BSinput, row: 45, label: "Self-customization 13", cell_2025: D45, cell_2024: F45, proposed_kind: raw_label, proposed_source: "Prepayments and other receivables", status: template_label_mismatch, note: "Template placeholder label; PDF value matches prepayments and other receivables."}
+  - {sheet: BSinput, row: 46, label: "Tax prepayment and Deferred Tax Assets", cell_2025: D46, cell_2024: F46, proposed_kind: raw_label, proposed_source: "Deferred tax assets", status: template_label_mismatch, note: "Template label differs; PDF value matches deferred tax assets."}
+  - {sheet: BSinput, row: 52, label: "Finished goods", cell_2025: D52, cell_2024: F52, proposed_kind: node, proposed_source: "inventories", status: proposed, note: "PDF line Inventories maps to ontology node inventories; template row 52 is a component line and row 53 sums components, so this is safe only while other inventory component rows remain blank. Future component mapping must avoid double counting."}
+  - {sheet: BSinput, row: 62, label: "Due from subsidiaries ST", cell_2025: D62, cell_2024: F62, proposed_kind: raw_label, proposed_source: "Due from fellow subsidiaries", status: template_label_mismatch, note: "Template label differs; PDF value matches due from fellow subsidiaries."}
+  - {sheet: BSinput, row: 65, label: "Due from Shareholders/Directors ST", cell_2025: D65, cell_2024: F65, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of due from ultimate holding company, immediate holding company, and non-controlling equity holders; 2025 matches, but 2024 template value 473,906 does not equal PDF sum 640,410, verify. Needs raw-label formula."}
+  - {sheet: BSinput, row: 76, label: "Deposits & prepayments", cell_2025: D76, cell_2024: F76, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of Receivables, prepayments and other receivables, Tax recoverable, and Due from the ultimate holding company; matches both periods. Needs raw-label formula."}
+  - {sheet: BSinput, row: 78, label: "Self-customization 21", cell_2025: D78, cell_2024: F78, proposed_kind: node, proposed_source: "restricted_cash", status: proposed, note: "PDF line Restricted bank balances maps to restricted_cash."}
+  - {sheet: BSinput, row: 80, label: "Cash on hand / in banks", cell_2025: D80, cell_2024: F80, proposed_kind: node, proposed_source: "cash_and_equivalents", status: proposed, note: "PDF line Cash and bank balances maps to cash_and_equivalents."}
+  - {sheet: BSinput, row: 81, label: "Fixed deposits", cell_2025: D81, cell_2024: F81, proposed_kind: review, proposed_source: null, status: zero_absent, note: "2025 is 0 and 2024 is blank; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 86, label: "Contingent liabilities of bills discounted", cell_2025: D86, cell_2024: F86, proposed_kind: review, proposed_source: null, status: zero_absent, note: "Both periods are 0; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 88, label: "Due to banks", cell_2025: D88, cell_2024: F88, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of Bank and other borrowings current plus Lease liabilities current; both labels also appear non-current, requiring qualifiers and raw-label formula."}
+  - {sheet: BSinput, row: 93, label: "Trade creditors", cell_2025: D93, cell_2024: F93, proposed_kind: raw_label, proposed_source: "Payables, accruals and other liabilities", status: needs_review, note: "Template label differs; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 98, label: "Other S.T. Financial Liabilities", cell_2025: D98, cell_2024: F98, proposed_kind: review, proposed_source: null, status: zero_absent, note: "2025 is blank and 2024 is 0; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 100, label: "Other accruals", cell_2025: D100, cell_2024: F100, proposed_kind: raw_label, proposed_source: "Due to non-controlling equity holders of subsidiaries", status: needs_review, note: "Template label differs; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 101, label: "Deposit received", cell_2025: D101, cell_2024: F101, proposed_kind: raw_label, proposed_source: "Due to the ultimate holding company", status: needs_review, note: "Template label differs; PDF 2025 is blank and 2024 is parenthesized negative but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 102, label: "Self-customization 28", cell_2025: D102, cell_2024: F102, proposed_kind: raw_label, proposed_source: "Contract liabilities", status: needs_review, note: "Template placeholder label; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 104, label: "Sundry creditors", cell_2025: D104, cell_2024: F104, proposed_kind: raw_label, proposed_source: "Due to fellow subsidiaries", status: needs_review, note: "Template label differs; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 105, label: "Income taxes payable", cell_2025: D105, cell_2024: F105, proposed_kind: raw_label, proposed_source: "Tax payable", status: needs_review, note: "Template label differs; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 117, label: "Loans - long term portion", cell_2025: D117, cell_2024: F117, proposed_kind: raw_label, proposed_source: "Bank and other borrowings", status: needs_review, note: "Non-current line; same label also appears under current liabilities. PDF line is negative parenthesized but template expects positive."}
+  - {sheet: BSinput, row: 118, label: "Finance Lease - long term portion", cell_2025: D118, cell_2024: F118, proposed_kind: raw_label, proposed_source: "Lease liabilities", status: needs_review, note: "Non-current line; same label also appears under current liabilities. PDF line is negative parenthesized but template expects positive."}
+  - {sheet: BSinput, row: 121, label: "Deferred tax liabilities & deferred revenue", cell_2025: D121, cell_2024: F121, proposed_kind: raw_label, proposed_source: "Deferred tax liabilities", status: needs_review, note: "PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 123, label: "Self-customization 39", cell_2025: D123, cell_2024: F123, proposed_kind: raw_label, proposed_source: "Other liabilities and contract liabilities", status: needs_review, note: "Template placeholder label; PDF line is negative parenthesized but template expects positive. Needs sign convention."}
+  - {sheet: BSinput, row: 129, label: "Due to Shareholders/Directors LT", cell_2025: D129, cell_2024: F129, proposed_kind: review, proposed_source: null, status: zero_absent, note: "Both periods are 0; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 130, label: "Intercompany debts LT", cell_2025: D130, cell_2024: F130, proposed_kind: review, proposed_source: null, status: zero_absent, note: "Both periods are 0; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 131, label: "Self-customization 42", cell_2025: D131, cell_2024: F131, proposed_kind: review, proposed_source: null, status: zero_absent, note: "Both periods are 0; decide optional/zero/ignore policy."}
+  - {sheet: BSinput, row: 140, label: "Minority interest", cell_2025: D140, cell_2024: F140, proposed_kind: raw_label, proposed_source: "Non-controlling interests", status: duplicate_label, note: "Equity line; same label also appears in profit or loss. Need statement/page qualifier; PDF 2024 token has OCR noise."}
+  - {sheet: BSinput, row: 141, label: "Capital (fully paid up)", cell_2025: D141, cell_2024: F141, proposed_kind: raw_label, proposed_source: "Share capital", status: template_label_mismatch, note: "Template label differs from PDF label."}
+  - {sheet: BSinput, row: 142, label: "Reserves", cell_2025: D142, cell_2024: F142, proposed_kind: raw_label, proposed_source: "Reserves", status: proposed, note: "Direct PDF line."}
+  - {sheet: BSinput, row: 143, label: "Self-customization 46", cell_2025: D143, cell_2024: F143, proposed_kind: raw_label, proposed_source: "Perpetual capital instruments", status: template_label_mismatch, note: "Template placeholder label; PDF value matches perpetual capital instruments."}
+  - {sheet: PLinput, row: 7, label: "Turnover", cell_2025: D7, cell_2024: F7, proposed_kind: node, proposed_source: "revenue", status: proposed, note: "PDF line REVENUE maps to ontology node revenue."}
+  - {sheet: PLinput, row: 10, label: "Manufacturing cost", cell_2025: D10, cell_2024: F10, proposed_kind: raw_label, proposed_source: "Cost of sales", status: sign_convention, note: "Template label differs; PDF line is negative parenthesized but template expects positive."}
+  - {sheet: PLinput, row: 17, label: "Other income", cell_2025: D17, cell_2024: F17, proposed_kind: raw_label, proposed_source: "Other income", status: proposed, note: "Direct PDF line."}
+  - {sheet: PLinput, row: 25, label: "Selling and distribution expenses", cell_2025: D25, cell_2024: F25, proposed_kind: raw_label, proposed_source: "Selling and distribution expenses", status: sign_convention, note: "PDF line is negative parenthesized but template expects positive."}
+  - {sheet: PLinput, row: 28, label: "Operating, admin expenses", cell_2025: D28, cell_2024: F28, proposed_kind: raw_label, proposed_source: "Administrative expenses", status: needs_review, note: "Template label differs; PDF line is negative parenthesized but template expects positive."}
+  - {sheet: PLinput, row: 33, label: "Non-recurrent/Unusual expenditure", cell_2025: D33, cell_2024: F33, proposed_kind: raw_label, proposed_source: "Other operating (expense)/income, net", status: template_label_mismatch, note: "Template label differs; template preserves sign of PDF line."}
+  - {sheet: PLinput, row: 36, label: "Interest paid", cell_2025: D36, cell_2024: F36, proposed_kind: raw_label, proposed_source: "Finance costs", status: duplicate_label, note: "PDF line is negative parenthesized but template expects positive; the same label also appears in the cash-flow note with positive values. Needs statement/page qualifier and sign convention."}
+  - {sheet: PLinput, row: 41, label: "Exchange gain", cell_2025: D41, cell_2024: F41, proposed_kind: review, proposed_source: null, status: needs_engine_support, note: "Split of Exchange differences, net into gain/loss buckets; requires conditional sign rule."}
+  - {sheet: PLinput, row: 42, label: "(Exchange loss)", cell_2025: D42, cell_2024: F42, proposed_kind: review, proposed_source: null, status: needs_engine_support, note: "Split of Exchange differences, net into gain/loss buckets; requires conditional sign rule."}
+  - {sheet: PLinput, row: 51, label: "Share of results/(losses) of Associates", cell_2025: D51, cell_2024: F51, proposed_kind: raw_label, proposed_source: "Share of profits less losses of associates", status: duplicate_label, note: "Direct PDF line, but the same label also appears in the cash-flow note with negative values; needs statement/page qualifier."}
+  - {sheet: PLinput, row: 55, label: "Taxes for the year", cell_2025: D55, cell_2024: F55, proposed_kind: raw_label, proposed_source: "Income tax expense", status: sign_convention, note: "PDF line is negative parenthesized but template expects positive."}
+  - {sheet: PLinput, row: 58, label: "Share to Shareholders", cell_2025: D58, cell_2024: F58, proposed_kind: node, proposed_source: "net_profit_attributable", status: proposed, note: "PDF line Owner of the Company maps to net_profit_attributable."}
+  - {sheet: PLinput, row: 59, label: "Share to Minority interest", cell_2025: D59, cell_2024: F59, proposed_kind: node, proposed_source: "minority_interest", status: proposed, note: "PDF line Non-controlling interests maps to minority_interest. Note: template row 60 sums rows 58+59 and omits the perpetual capital instruments holder allocation (29,883 in 2025), so the template net-profit total is understated unless handled."}
+  - {sheet: CFinput, row: 18, label: "Profit befor Tax", cell_2025: E18, cell_2024: G18, proposed_kind: raw_label, proposed_source: "Profit before tax", status: proposed, note: "Direct PDF line."}
+  - {sheet: CFinput, row: 19, label: "Net (gain) loss on disposal of fixed assets", cell_2025: E19, cell_2024: G19, proposed_kind: raw_label, proposed_source: "Loss on disposal of property, plant and equipment, net", status: template_label_mismatch, note: "Template label differs; PDF value matches this line."}
+  - {sheet: CFinput, row: 22, label: "Others(Change in fair value/Revaluation/Net (gain)/loss on financial assets/Provisions (Not bad debt provision)", cell_2025: E22, cell_2024: G22, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Custom aggregate of several PDF adjustments; components not yet confirmed. Needs raw-label formula."}
+  - {sheet: CFinput, row: 23, label: "FX(Gain)/Loss", cell_2025: E23, cell_2024: G23, proposed_kind: raw_label, proposed_source: "Exchange (gain)/loss, net", status: sign_convention, note: "Template value is negative of PDF line: PDF -20,524/7,411; template 20,524/-7,411."}
+  - {sheet: CFinput, row: 24, label: "Share of (Profit) / Loss of Associates and JVs", cell_2025: E24, cell_2024: G24, proposed_kind: raw_label, proposed_source: "Share of profits less losses of associates", status: sign_convention, note: "Cash-flow PDF line is negative parenthesized (82,608)/(69,761); template stores positive values, but Operating Profit sums this row, so the template value appears wrong. Use the negative cash-flow value or confirm template fix; also qualify statement/page because the label appears in the P&L with positive values."}
+  - {sheet: CFinput, row: 28, label: "Net Interest Expenses/(Income)", cell_2025: E28, cell_2024: G28, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Finance costs less interest income lines; template values do not equal a simple subtraction, verify components. Needs raw-label formula."}
+  - {sheet: CFinput, row: 31, label: "Depreciation", cell_2025: E31, cell_2024: G31, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of Depreciation of property, plant and equipment plus Depreciation of right-of-use assets. Needs raw-label formula."}
+  - {sheet: CFinput, row: 32, label: "Amortization", cell_2025: E32, cell_2024: G32, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of Amortisation of operating concession rights plus Amortisation of other intangible assets. Needs raw-label formula."}
+  - {sheet: CFinput, row: 33, label: "Provisions", cell_2025: E33, cell_2024: G33, proposed_kind: raw_label, proposed_source: "Provision of impairment losses for trade receivables, net", status: proposed, note: "Direct PDF line."}
+  - {sheet: CFinput, row: 35, label: "Changes in Working Capital", cell_2025: E35, cell_2024: G35, proposed_kind: review, proposed_source: null, status: needs_research, note: "Numeric template cell differs from sum of rows 36-43; confirm whether input, derived, or ignore."}
+  - {sheet: CFinput, row: 36, label: "Change in Trade and A/R", cell_2025: E36, cell_2024: G36, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Appears to combine multiple working-capital cash-flow lines; components not yet confirmed. Needs raw-label formula."}
+  - {sheet: CFinput, row: 37, label: "Change in Inventory", cell_2025: E37, cell_2024: G37, proposed_kind: raw_label, proposed_source: "(Increase)/decrease in inventories", status: proposed, note: "Direct PDF line; template preserves sign."}
+  - {sheet: CFinput, row: 38, label: "Change in A/P", cell_2025: E38, cell_2024: G38, proposed_kind: raw_label, proposed_source: "Decrease in payables, accruals and other liabilities", status: proposed, note: "Direct PDF line; template preserves sign."}
+  - {sheet: CFinput, row: 41, label: "Change in Accruals & Other C.L.", cell_2025: E41, cell_2024: G41, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Likely combines contract liabilities and NCI movements; components not yet confirmed. Needs raw-label formula."}
+  - {sheet: CFinput, row: 45, label: "Profit Tax", cell_2025: E45, cell_2024: G45, proposed_kind: raw_label, proposed_source: "Chinese Mainland tax paid", status: proposed, note: "Direct PDF line; template preserves negative sign."}
+  - {sheet: CFinput, row: 48, label: "Interest Expenses", cell_2025: E48, cell_2024: G48, proposed_kind: raw_label, proposed_source: "Interest paid", status: sign_convention, note: "PDF line is negative parenthesized but template expects positive."}
+  - {sheet: CFinput, row: 52, label: "(Inc)/Dec in Net Plant and Equipment", cell_2025: E52, cell_2024: G52, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Purchases of property, plant and equipment plus Additions to land: signed PDF values are -638,042 + -14,837 = -652,879; template stores negative, so preserve PDF signs rather than applying another negation. Needs raw-label formula."}
+  - {sheet: CFinput, row: 53, label: "Interest Income", cell_2025: E53, cell_2024: G53, proposed_kind: raw_label, proposed_source: "Interest received", status: proposed, note: "PDF page 15 line matches template value."}
+  - {sheet: CFinput, row: 54, label: "Income from Investments", cell_2025: E54, cell_2024: G54, proposed_kind: raw_label, proposed_source: "Dividends received from associates", status: proposed, note: "Direct PDF line."}
+  - {sheet: CFinput, row: 57, label: "(Inc)/Dec in Investments (property)", cell_2025: E57, cell_2024: G57, proposed_kind: raw_label, proposed_source: "Additions to investment properties", status: proposed, note: "Direct PDF line; template preserves negative sign."}
+  - {sheet: CFinput, row: 58, label: "(Inc)/Dec in Investments in Subsi./Assoc.", cell_2025: E58, cell_2024: G58, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Template values do not directly match a single PDF line; verify components such as business combination acquisition. Needs raw-label formula."}
+  - {sheet: CFinput, row: 60, label: "(Inc)/Dec in Sundry Non-C.A.", cell_2025: E60, cell_2024: G60, proposed_kind: raw_label, proposed_source: "Additions to service concession arrangements", status: proposed, note: "Direct PDF line; template preserves negative sign."}
+  - {sheet: CFinput, row: 64, label: "(Inc)/Dec in Inter-Co. Receivalbe", cell_2025: E64, cell_2024: G64, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Verify components from intercompany cash-flow lines; no single PDF line matches. Needs raw-label formula."}
+  - {sheet: CFinput, row: 69, label: "Inc/(Dec) in Short-Term Debt", cell_2025: E69, cell_2024: G69, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Verify components from borrowings and financing cash flows; no single PDF line matches. Needs raw-label formula."}
+  - {sheet: CFinput, row: 70, label: "Inc/(Dec) in Long-Term Debt", cell_2025: E70, cell_2024: G70, proposed_kind: formula, proposed_source: null, status: needs_research, note: "Verify components from borrowings and financing cash flows; no single PDF line matches. Needs raw-label formula."}
+  - {sheet: CFinput, row: 72, label: "Dividends Paid", cell_2025: E72, cell_2024: G72, proposed_kind: raw_label, proposed_source: "Dividends paid to the immediate holding company", status: needs_review, note: "2025 matches the PDF line; 2024 PDF shows a dash while template expects 0. Needs zero/optional handling; confirm whether other dividend lines belong in a reusable profile."}
+  - {sheet: CFinput, row: 74, label: "Equity Contribution from Holders of Minority Interest / NCI", cell_2025: E74, cell_2024: G74, proposed_kind: formula, proposed_source: null, status: custom_aggregate, note: "Sum of capital contribution from NCI, capital reduction to NCI, and dividends paid to NCI, with PDF signs. This overlaps blank CFinput row 73 (Dividends Paid to Holders of Minority Interest / NCI): avoid double counting if row 73 is later mapped. Needs raw-label formula."}
+blank_rows:
+  - {sheet: BSinput, row: 7, label: "Land & buildings", cell_2025: D7, cell_2024: F7, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 8, label: "Construction in progress", cell_2025: D8, cell_2024: F8, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 9, label: "Machinery / plant", cell_2025: D9, cell_2024: F9, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 10, label: "Equipment", cell_2025: D10, cell_2024: F10, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 11, label: "Motor vehicles", cell_2025: D11, cell_2024: F11, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 12, label: "Leasehold improvement", cell_2025: D12, cell_2024: F12, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 16, label: "Self-customization 4", cell_2025: D16, cell_2024: F16, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 18, label: "Property under development", cell_2025: D18, cell_2024: F18, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 19, label: "Deposits paid for acquisition of non current assets", cell_2025: D19, cell_2024: F19, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 23, label: "Investments in joint venture", cell_2025: D23, cell_2024: F23, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 24, label: "Due from associates LT", cell_2025: D24, cell_2024: F24, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 25, label: "Due from subsidiaries LT", cell_2025: D25, cell_2024: F25, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 26, label: "Due from joint ventures LT", cell_2025: D26, cell_2024: F26, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 27, label: "Self-customization 6", cell_2025: D27, cell_2024: F27, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 28, label: "Intercompany claims LT", cell_2025: D28, cell_2024: F28, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 29, label: "Due from Shareholders/Directors LT", cell_2025: D29, cell_2024: F29, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 33, label: "Patent", cell_2025: D33, cell_2024: F33, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 34, label: "Self-customization 7", cell_2025: D34, cell_2024: F34, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 36, label: "Marketable securities", cell_2025: D36, cell_2024: F36, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 37, label: "Derivative financial assets LT", cell_2025: D37, cell_2024: F37, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 41, label: "Financial Institutions pledged deposit", cell_2025: D41, cell_2024: F41, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 44, label: "Customer loans", cell_2025: D44, cell_2024: F44, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 49, label: "Self-customization 3", cell_2025: D49, cell_2024: F49, proposed_kind: review, status: blank_in_template, note: "Placeholder label also used by populated BSinput row 13; disambiguate by row/context before mapping."}
+  - {sheet: BSinput, row: 50, label: "Raw materials", cell_2025: D50, cell_2024: F50, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 51, label: "Work in progress", cell_2025: D51, cell_2024: F51, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 54, label: "Bills receivable", cell_2025: D54, cell_2024: F54, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 55, label: "Trade debtors", cell_2025: D55, cell_2024: F55, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 56, label: "Self-customization 16", cell_2025: D56, cell_2024: F56, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 57, label: "( Provision for bad debt )", cell_2025: D57, cell_2024: F57, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 58, label: "Receivable from (loans to) customers", cell_2025: D58, cell_2024: F58, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 59, label: "Self-customization 17", cell_2025: D59, cell_2024: F59, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 61, label: "Due from associates ST", cell_2025: D61, cell_2024: F61, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 63, label: "Due from joint ventures ST", cell_2025: D63, cell_2024: F63, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 64, label: "Intercompany claims ST", cell_2025: D64, cell_2024: F64, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 66, label: "Self-customization 19", cell_2025: D66, cell_2024: F66, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 68, label: "Pledged deposit", cell_2025: D68, cell_2024: F68, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 69, label: "Derivative financial assets ST", cell_2025: D69, cell_2024: F69, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 70, label: "Securities, readily marketable", cell_2025: D70, cell_2024: F70, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 71, label: "Other investments", cell_2025: D71, cell_2024: F71, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 72, label: "Self-customization 20", cell_2025: D72, cell_2024: F72, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 74, label: "Taxation prepaid and deferred tax assets", cell_2025: D74, cell_2024: F74, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 75, label: "Self-customization 2", cell_2025: D75, cell_2024: F75, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 77, label: "Sundry debtors", cell_2025: D77, cell_2024: F77, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 89, label: "Due to banks", cell_2025: D89, cell_2024: F89, proposed_kind: review, status: blank_in_template, note: "Blank component row duplicates populated BSinput row 88 context; clarify component vs aggregate before mapping."}
+  - {sheet: BSinput, row: 90, label: "Self-customization 23", cell_2025: D90, cell_2024: F90, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 91, label: "Long term debt - current portion", cell_2025: D91, cell_2024: F91, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 94, label: "Bills payable", cell_2025: D94, cell_2024: F94, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 95, label: "Self-customization 24", cell_2025: D95, cell_2024: F95, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 97, label: "Derivative financial liabilities ST", cell_2025: D97, cell_2024: F97, proposed_kind: review, status: blank_in_template, note: "D/F are blank; third-period column H is 0 and excluded from this two-period mapping."}
+  - {sheet: BSinput, row: 103, label: "Self-customization 29", cell_2025: D103, cell_2024: F103, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 106, label: "Self-customization 31", cell_2025: D106, cell_2024: F106, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 108, label: "Due to Shareholders/Directors ST", cell_2025: D108, cell_2024: F108, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 109, label: "Intercompany debts ST", cell_2025: D109, cell_2024: F109, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 110, label: "Self-customization 32", cell_2025: D110, cell_2024: F110, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 111, label: "Self-customization 33", cell_2025: D111, cell_2024: F111, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 116, label: "Mortgages - long term portion", cell_2025: D116, cell_2024: F116, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 119, label: "Self-customization 37", cell_2025: D119, cell_2024: F119, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 122, label: "Provision for long service payment", cell_2025: D122, cell_2024: F122, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 125, label: "Derivative financial liabilities", cell_2025: D125, cell_2024: F125, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 126, label: "Self-customization 44", cell_2025: D126, cell_2024: F126, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 127, label: "Self-customization 45", cell_2025: D127, cell_2024: F127, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 138, label: "Other contingent liabilities", cell_2025: D138, cell_2024: F138, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 144, label: "Revaluation reserve", cell_2025: D144, cell_2024: F144, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 145, label: "R/E Brought forward", cell_2025: D145, cell_2024: F145, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 146, label: "Pre-tax profit/(loss)", cell_2025: D146, cell_2024: F146, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 147, label: "Less : Withdrawal for taxes", cell_2025: D147, cell_2024: F147, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 148, label: "Less : Withdrawals / dividend", cell_2025: D148, cell_2024: F148, proposed_kind: review, status: blank_in_template}
+  - {sheet: BSinput, row: 149, label: "Transfer from/(to) reserve", cell_2025: D149, cell_2024: F149, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 8, label: "Opening inventory", cell_2025: D8, cell_2024: F8, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 9, label: "Purchase for the period", cell_2025: D9, cell_2024: F9, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 11, label: "Depreciation/Amort. Charged to CGS", cell_2025: D11, cell_2024: F11, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 12, label: "Less : Closing inventory", cell_2025: D12, cell_2024: F12, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 15, label: "Interest received", cell_2025: D15, cell_2024: F15, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 16, label: "Trade discount", cell_2025: D16, cell_2024: F16, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 18, label: "Income from investments", cell_2025: D18, cell_2024: F18, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 19, label: "Rental income", cell_2025: D19, cell_2024: F19, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 20, label: "Subsidy from government", cell_2025: D20, cell_2024: F20, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 21, label: "Self-customization 52", cell_2025: D21, cell_2024: F21, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 22, label: "Self-customization 53", cell_2025: D22, cell_2024: F22, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 23, label: "Non-recurrent/Exceptional income", cell_2025: D23, cell_2024: F23, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 26, label: "Staff expenses", cell_2025: D26, cell_2024: F26, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 27, label: "Directors' remuneration", cell_2025: D27, cell_2024: F27, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 29, label: "Rent, rates & crown rent", cell_2025: D29, cell_2024: F29, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 30, label: "Research and Development", cell_2025: D30, cell_2024: F30, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 31, label: "Self-customization 49", cell_2025: D31, cell_2024: F31, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 32, label: "Impairment loss on assets", cell_2025: D32, cell_2024: F32, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 34, label: "Depreciation/Amort.", cell_2025: D34, cell_2024: F34, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 35, label: "Provision for bad debts in this year", cell_2025: D35, cell_2024: F35, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 37, label: "Self-customization 47", cell_2025: D37, cell_2024: F37, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 38, label: "Paid by shares (#48)", cell_2025: D38, cell_2024: F38, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 39, label: "Self-customization 51", cell_2025: D39, cell_2024: F39, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 43, label: "P/(L) on disposal of Subsidararies (#54)", cell_2025: D43, cell_2024: F43, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 44, label: "P/(L) on disposal of Joint Ventures / Associates (#55)", cell_2025: D44, cell_2024: F44, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 45, label: "Revaluation Profit or (Loss) of Assets", cell_2025: D45, cell_2024: F45, proposed_kind: review, status: blank_in_template, note: "No input flag in template column L; confirm input vs derived."}
+  - {sheet: PLinput, row: 46, label: "Net gain/(loss) on disposal of fixed assets", cell_2025: D46, cell_2024: F46, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 47, label: "Net gain/(loss) on disposal of investments", cell_2025: D47, cell_2024: F47, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 48, label: "Net gain/(loss) on financial assets/liabilities", cell_2025: D48, cell_2024: F48, proposed_kind: review, status: blank_in_template}
+  - {sheet: PLinput, row: 52, label: "Share of results/(losses) of Joint Ventures", cell_2025: D52, cell_2024: F52, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 20, label: "Net (gain) loss on disposal of Investments", cell_2025: E20, cell_2024: G20, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 21, label: "Net (gain) loss on disposal of Associates & JV", cell_2025: E21, cell_2024: G21, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 27, label: "Minority Interest  / NCI Share of Profit (if applicable)", cell_2025: E27, cell_2024: G27, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 39, label: "Change in Provisions (Current)", cell_2025: E39, cell_2024: G39, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 55, label: "Dividend Income from Associates and JVs", cell_2025: E55, cell_2024: G55, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 68, label: "Repurchase of Company's Shares / Treasury Shares", cell_2025: E68, cell_2024: G68, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 71, label: "Inc/(Dec) in long term debt issue", cell_2025: E71, cell_2024: G71, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 73, label: "Dividends Paid to Holders of Minority Interest / NCI", cell_2025: E73, cell_2024: G73, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 75, label: "(Inc)/Dec in Related Parties' Clains / Loans", cell_2025: E75, cell_2024: G75, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 80, label: "Effect of Exchange Rate Changes", cell_2025: E80, cell_2024: G80, proposed_kind: review, status: blank_in_template}
+  - {sheet: CFinput, row: 81, label: "Adjustment of Bank Overdraft", cell_2025: E81, cell_2024: G81, proposed_kind: review, status: blank_in_template}

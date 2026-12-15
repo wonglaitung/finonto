@@ -12,6 +12,7 @@ from .expr import ExprError, MissingSymbol, evaluate, referenced_names
 from .units import normalize_label, parse_number
 
 CELL_KINDS = {"node", "formula", "raw_label", "constant", "ignore"}
+TRANSFORMS = {"none", "negate", "abs", "positive", "negative_abs"}
 
 
 class SpreadingProfileError(ValueError):
@@ -28,6 +29,18 @@ class RawLabelRequirement:
     period: str | None = None
     scope: str | None = None
     currency: str | None = None
+    page: int | None = None
+    occurrence: int | None = None
+
+
+@dataclass(frozen=True)
+class VariableSpec:
+    kind: str
+    source: str
+    page: int | None = None
+    occurrence: int | None = None
+    transform: str = "none"
+    optional: bool = False
 
 
 @dataclass(frozen=True)
@@ -41,6 +54,10 @@ class CellMapping:
     scope: str | None = None
     currency: str | None = None
     value: Any = None
+    page: int | None = None
+    occurrence: int | None = None
+    transform: str = "none"
+    optional: bool = False
 
 
 @dataclass(frozen=True)
@@ -52,6 +69,7 @@ class TemplateProfile:
     required_nodes: tuple[str, ...] = ()
     required_raw_labels: tuple[RawLabelRequirement, ...] = ()
     value_scale: float = 1.0
+    variables: dict[str, VariableSpec] = field(default_factory=dict)
 
 
 def load_template_profile(path: str | Path) -> TemplateProfile:
@@ -86,6 +104,10 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
             scope=_optional_str(raw.get("scope")),
             currency=_optional_str(raw.get("currency")),
             value=raw.get("value"),
+            page=_optional_positive_int(raw.get("page"), "page", path, raw),
+            occurrence=_optional_positive_int(raw.get("occurrence"), "occurrence", path, raw),
+            transform=_transform(raw.get("transform"), path, raw),
+            optional=_optional_bool(raw.get("optional"), "optional", path, raw),
         )
         if cell.kind not in CELL_KINDS:
             raise SpreadingProfileError(
@@ -114,6 +136,27 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
             raise SpreadingProfileError(f"模板 profile period_columns[{period}] 必须为映射")
         period_columns[str(period)] = {str(k): str(v) for k, v in sheets.items()}
 
+    variables_raw = data.get("variables") or {}
+    if not isinstance(variables_raw, dict):
+        raise SpreadingProfileError(f"模板 profile variables 必须为映射: {path}")
+    variables: dict[str, VariableSpec] = {}
+    for name, item in variables_raw.items():
+        if not str(name).strip():
+            raise SpreadingProfileError(f"模板 profile variable 名称为空: {path}")
+        if not isinstance(item, dict):
+            raise SpreadingProfileError(f"模板 profile variable 必须为映射: {name}")
+        kind = _required_str(item, "kind", path)
+        if kind not in {"node", "raw_label"}:
+            raise SpreadingProfileError(f"模板 profile variable kind 非法: {name}={kind!r}")
+        variables[str(name)] = VariableSpec(
+            kind=kind,
+            source=_required_str(item, "source", path),
+            page=_optional_positive_int(item.get("page"), "page", path, item),
+            occurrence=_optional_positive_int(item.get("occurrence"), "occurrence", path, item),
+            transform=_transform(item.get("transform"), path, item),
+            optional=_optional_bool(item.get("optional"), "optional", path, item),
+        )
+
     required_nodes_raw = data.get("required_nodes") or []
     if not isinstance(required_nodes_raw, list):
         raise SpreadingProfileError(f"模板 profile required_nodes 必须为列表: {path}")
@@ -135,6 +178,8 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
                 period=_optional_str(raw.get("period")),
                 scope=_optional_str(raw.get("scope")),
                 currency=_optional_str(raw.get("currency")),
+                page=_optional_positive_int(raw.get("page"), "page", path, raw),
+                occurrence=_optional_positive_int(raw.get("occurrence"), "occurrence", path, raw),
             )
         )
 
@@ -153,6 +198,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
         required_nodes=required_nodes,
         required_raw_labels=tuple(required_raw_labels),
         value_scale=value_scale,
+        variables=variables,
     )
 
 
@@ -172,15 +218,20 @@ def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> d
 
     missing_cells: list[str] = []
     for cell in profile.cells:
+        if cell.kind == "ignore" or cell.kind == "constant":
+            continue
         if cell.kind == "node":
-            values = nodes.get(str(cell.source)) or []
-            if not values:
-                missing_cells.append(f"{cell.sheet}!{cell.cell}")
-                continue
-            if cell.period and not any(
-                str(value.get("period")) == cell.period
-                for value in values
-                if isinstance(value, Mapping)
+            if (
+                not cell.optional
+                and _lookup_node(
+                    parsed,
+                    str(cell.source),
+                    period=cell.period,
+                    scope=cell.scope,
+                    currency=cell.currency,
+                    optional=True,
+                )
+                is None
             ):
                 missing_cells.append(f"{cell.sheet}!{cell.cell}")
         elif cell.kind == "raw_label":
@@ -189,8 +240,42 @@ def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> d
                 period=cell.period,
                 scope=cell.scope,
                 currency=cell.currency,
+                page=cell.page,
+                occurrence=cell.occurrence,
             )
-            if not _has_raw_label(raw_rows, requirement):
+            if not _has_raw_label(raw_rows, requirement) and not cell.optional:
+                missing_cells.append(f"{cell.sheet}!{cell.cell}")
+        elif cell.kind == "formula":
+            expr = cell.expr or str(cell.source)
+            try:
+                names = referenced_names(expr)
+            except ExprError:
+                missing_cells.append(f"{cell.sheet}!{cell.cell}")
+                continue
+            missing_symbol = False
+            for name in names:
+                spec = profile.variables.get(name)
+                if spec is not None:
+                    if spec.optional:
+                        continue
+                    value = _lookup_variable(parsed, spec, cell)
+                    if value is None:
+                        missing_symbol = True
+                        break
+                elif (
+                    _lookup_node(
+                        parsed,
+                        name,
+                        period=cell.period,
+                        scope=cell.scope,
+                        currency=cell.currency,
+                        optional=True,
+                    )
+                    is None
+                ):
+                    missing_symbol = True
+                    break
+            if missing_symbol and not cell.optional:
                 missing_cells.append(f"{cell.sheet}!{cell.cell}")
 
     return {
@@ -203,23 +288,58 @@ def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> d
     }
 
 
-def _has_raw_label(raw_rows: list[Any], requirement: RawLabelRequirement) -> bool:
-    target = normalize_label(requirement.label)
+def _raw_matches(
+    raw_rows: list[Any],
+    *,
+    label: str,
+    period: str | None,
+    scope: str | None,
+    currency: str | None,
+    page: int | None,
+) -> list[Mapping[str, Any]]:
+    target = normalize_label(label)
+    matches: list[Mapping[str, Any]] = []
     for row in raw_rows:
         if not isinstance(row, Mapping):
             continue
         if normalize_label(str(row.get("label", ""))) != target:
             continue
-        if requirement.scope and row.get("scope") != requirement.scope:
+        if scope and row.get("scope") != scope:
             continue
-        if requirement.currency and row.get("currency") != requirement.currency:
+        if currency and row.get("currency") != currency:
             continue
-        if requirement.period:
-            periods = [str(period) for period in (row.get("periods") or [])]
-            if requirement.period not in periods:
+        if page is not None and _row_page(row) != page:
+            continue
+        if period:
+            periods = [str(item) for item in (row.get("periods") or [])]
+            if period not in periods:
                 continue
-        return True
-    return False
+        matches.append(row)
+    return matches
+
+
+def _has_raw_label(raw_rows: list[Any], requirement: RawLabelRequirement) -> bool:
+    matches = _raw_matches(
+        raw_rows,
+        label=requirement.label,
+        period=requirement.period,
+        scope=requirement.scope,
+        currency=requirement.currency,
+        page=requirement.page,
+    )
+    if requirement.occurrence:
+        return len(matches) >= requirement.occurrence
+    return bool(matches)
+
+
+def _row_page(row: Mapping[str, Any]) -> int | None:
+    raw = row.get("page")
+    if isinstance(raw, bool):
+        return None
+    try:
+        return int(raw) if raw is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _format_raw_requirement(requirement: RawLabelRequirement) -> str:
@@ -230,6 +350,10 @@ def _format_raw_requirement(requirement: RawLabelRequirement) -> str:
         parts.append(requirement.scope)
     if requirement.currency:
         parts.append(requirement.currency)
+    if requirement.page is not None:
+        parts.append(f"page={requirement.page}")
+    if requirement.occurrence is not None:
+        parts.append(f"occurrence={requirement.occurrence}")
     return " | ".join(parts)
 
 
@@ -245,6 +369,42 @@ def _optional_str(value: Any) -> str | None:
         return None
     text = str(value).strip()
     return text or None
+
+
+def _optional_positive_int(value: Any, key: str, path: Path, raw: Mapping[str, Any]) -> int | None:
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise SpreadingProfileError(f"模板 profile {key} 必须为正整数: {path}: {raw!r}")
+    if isinstance(value, float) and not value.is_integer():
+        raise SpreadingProfileError(f"模板 profile {key} 必须为正整数: {path}: {raw!r}")
+    try:
+        number = int(value)
+    except (TypeError, ValueError) as exc:
+        raise SpreadingProfileError(f"模板 profile {key} 必须为正整数: {path}: {raw!r}") from exc
+    if number <= 0:
+        raise SpreadingProfileError(f"模板 profile {key} 必须为正整数: {path}: {raw!r}")
+    return number
+
+
+def _optional_bool(value: Any, key: str, path: Path, raw: Mapping[str, Any]) -> bool:
+    if value is None:
+        return False
+    if not isinstance(value, bool):
+        raise SpreadingProfileError(f"模板 profile {key} 必须为布尔值: {path}: {raw!r}")
+    return value
+
+
+def _transform(value: Any, path: Path, raw: Mapping[str, Any]) -> str:
+    if value is None:
+        return "none"
+    text = str(value).strip()
+    if text not in TRANSFORMS:
+        raise SpreadingProfileError(
+            f"模板 profile 未知 transform={text!r}: {path}: sheet={raw.get('sheet')}, "
+            f"cell={raw.get('cell')}"
+        )
+    return text
 
 
 def fill_template(
@@ -276,6 +436,8 @@ def fill_template(
         if cell.sheet not in wb.sheetnames:
             raise SpreadingFillError(f"模板缺少 sheet: {cell.sheet}")
         value = _mapping_value(parsed, profile, cell)
+        if value is None:
+            continue
         wb[cell.sheet][cell.cell] = value
         filled.append(f"{cell.sheet}!{cell.cell}")
 
@@ -295,92 +457,231 @@ def fill_template(
 def _mapping_value(parsed: Mapping[str, Any], profile: TemplateProfile, cell: CellMapping) -> Any:
     if cell.kind == "constant":
         return cell.value
+    context = _cell_context(cell)
     if cell.kind == "node":
-        return _node_value(parsed, str(cell.source), cell) * profile.value_scale
+        value = _lookup_node(
+            parsed,
+            str(cell.source),
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            optional=cell.optional,
+            context=context,
+        )
+        if value is None:
+            return None
+        return _apply_transform(value, cell.transform) * profile.value_scale
     if cell.kind == "raw_label":
-        return _raw_label_value(parsed, str(cell.source), cell) * profile.value_scale
+        value = _lookup_raw(
+            parsed,
+            str(cell.source),
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            page=cell.page,
+            occurrence=cell.occurrence,
+            optional=cell.optional,
+            context=context,
+        )
+        if value is None:
+            return None
+        return _apply_transform(value, cell.transform) * profile.value_scale
     if cell.kind == "formula":
         expr = cell.expr or str(cell.source)
         env: dict[str, float] = {}
         try:
             names = referenced_names(expr)
         except ExprError as exc:
-            raise SpreadingFillError(f"公式非法 {cell.sheet}!{cell.cell}: {expr}") from exc
+            raise SpreadingFillError(f"公式非法 {context}: {expr}") from exc
         for name in names:
-            env[name] = _node_value(parsed, name, cell)
+            spec = profile.variables.get(name)
+            if spec is not None:
+                value = _lookup_variable(parsed, spec, cell, context=context)
+                if value is None:
+                    if spec.optional:
+                        env[name] = 0.0
+                        continue
+                    if cell.optional:
+                        return None
+                    raise SpreadingFillError(f"缺少 variable 值: {name} ({context})")
+                env[name] = value
+            else:
+                value = _lookup_node(
+                    parsed,
+                    name,
+                    period=cell.period,
+                    scope=cell.scope,
+                    currency=cell.currency,
+                    optional=cell.optional,
+                    context=context,
+                )
+                if value is None:
+                    return None
+                env[name] = value
         try:
             value = evaluate(expr, env)
         except (MissingSymbol, ExprError) as exc:
-            raise SpreadingFillError(f"公式求值失败 {cell.sheet}!{cell.cell}: {exc}") from exc
+            raise SpreadingFillError(f"公式求值失败 {context}: {exc}") from exc
         if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise SpreadingFillError(f"公式结果不是数值 {cell.sheet}!{cell.cell}: {value!r}")
-        return float(value) * profile.value_scale
+            raise SpreadingFillError(f"公式结果不是数值 {context}: {value!r}")
+        return _apply_transform(float(value), cell.transform) * profile.value_scale
     raise SpreadingFillError(f"未知 cell kind: {cell.kind}")
 
 
-def _node_value(parsed: Mapping[str, Any], node_id: str, cell: CellMapping) -> float:
+def _lookup_variable(
+    parsed: Mapping[str, Any],
+    spec: VariableSpec,
+    cell: CellMapping,
+    *,
+    context: str = "",
+) -> float | None:
+    if spec.kind == "node":
+        value = _lookup_node(
+            parsed,
+            spec.source,
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            optional=True,
+            context=context,
+        )
+    else:
+        value = _lookup_raw(
+            parsed,
+            spec.source,
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            page=spec.page,
+            occurrence=spec.occurrence,
+            optional=True,
+            context=context,
+        )
+    if value is None:
+        return None
+    return _apply_transform(value, spec.transform)
+
+
+def _lookup_node(
+    parsed: Mapping[str, Any],
+    node_id: str,
+    *,
+    period: str | None,
+    scope: str | None,
+    currency: str | None,
+    optional: bool,
+    context: str = "",
+) -> float | None:
     nodes = parsed.get("nodes") or {}
     values = nodes.get(node_id) or []
     matches: list[float] = []
     for entry in values:
         if not isinstance(entry, Mapping):
             continue
-        if cell.period and str(entry.get("period")) != cell.period:
+        if period and str(entry.get("period")) != period:
             continue
-        if cell.scope and entry.get("scope") != cell.scope:
+        if scope and entry.get("scope") != scope:
             continue
-        if cell.currency and entry.get("currency") != cell.currency:
+        if currency and entry.get("currency") != currency:
             continue
         value = entry.get("value")
         if value is None:
             continue
         matches.append(float(value))
     if not matches:
-        raise SpreadingFillError(f"缺少 node 值: {node_id} ({_cell_context(cell)})")
+        if optional:
+            return None
+        detail = f" ({context})" if context else ""
+        raise SpreadingFillError(f"缺少 node 值: {node_id}{detail}")
     if not _all_close(matches):
-        raise SpreadingFillError(f"node 值不唯一: {node_id} ({_cell_context(cell)})")
+        detail = f" ({context})" if context else ""
+        raise SpreadingFillError(f"node 值不唯一: {node_id}{detail}")
     return matches[0]
 
 
-def _raw_label_value(parsed: Mapping[str, Any], label: str, cell: CellMapping) -> float:
+def _lookup_raw(
+    parsed: Mapping[str, Any],
+    label: str,
+    *,
+    period: str | None,
+    scope: str | None,
+    currency: str | None,
+    page: int | None,
+    occurrence: int | None,
+    optional: bool,
+    context: str,
+) -> float | None:
     raw_rows = parsed.get("raw_rows") or []
-    target = normalize_label(label)
-    matches: list[float] = []
-    for row in raw_rows:
-        if not isinstance(row, Mapping):
-            continue
-        if normalize_label(str(row.get("label", ""))) != target:
-            continue
-        if cell.scope and row.get("scope") != cell.scope:
-            continue
-        if cell.currency and row.get("currency") != cell.currency:
-            continue
-        periods = [str(period) for period in (row.get("periods") or [])]
-        raw_values = list(row.get("raw_values") or [])
-        if cell.period:
-            if cell.period not in periods:
-                continue
-            index = periods.index(cell.period)
-        elif len(periods) == 1:
-            index = 0
-        else:
-            continue
-        if index >= len(raw_values):
-            continue
-        number = parse_number(str(raw_values[index]))
-        if number is None:
-            continue
-        unit = row.get("unit")
-        try:
-            unit_value = float(unit if unit is not None else 1.0)
-        except (TypeError, ValueError):
-            unit_value = 1.0
-        matches.append(number * unit_value)
-    if not matches:
-        raise SpreadingFillError(f"缺少 raw_label 值: {label} ({_cell_context(cell)})")
-    if not _all_close(matches):
-        raise SpreadingFillError(f"raw_label 值不唯一: {label} ({_cell_context(cell)})")
-    return matches[0]
+    matched_rows = _raw_matches(
+        raw_rows,
+        label=label,
+        period=period,
+        scope=scope,
+        currency=currency,
+        page=page,
+    )
+    if occurrence is not None:
+        if len(matched_rows) < occurrence:
+            if optional:
+                return None
+            raise SpreadingFillError(f"缺少 raw_label 第 {occurrence} 个匹配: {label} ({context})")
+        selected_rows = [matched_rows[occurrence - 1]]
+    else:
+        if not matched_rows:
+            if optional:
+                return None
+            raise SpreadingFillError(f"缺少 raw_label 值: {label} ({context})")
+        selected_rows = matched_rows
+    values: list[float] = []
+    for row in selected_rows:
+        value = _raw_row_value(row, period)
+        if value is not None:
+            values.append(value)
+    if not values:
+        if optional:
+            return None
+        raise SpreadingFillError(f"缺少 raw_label 值: {label} ({context})")
+    if not _all_close(values):
+        raise SpreadingFillError(f"raw_label 值不唯一: {label} ({context})")
+    return values[0]
+
+
+def _raw_row_value(row: Mapping[str, Any], period: str | None) -> float | None:
+    periods = [str(item) for item in (row.get("periods") or [])]
+    raw_values = list(row.get("raw_values") or [])
+    if period:
+        if period not in periods:
+            return None
+        index = periods.index(period)
+    elif len(periods) == 1:
+        index = 0
+    else:
+        return None
+    if index >= len(raw_values):
+        return None
+    number = parse_number(str(raw_values[index]))
+    if number is None:
+        return None
+    unit = row.get("unit")
+    try:
+        unit_value = float(unit if unit is not None else 1.0)
+    except (TypeError, ValueError):
+        unit_value = 1.0
+    return number * unit_value
+
+
+def _apply_transform(value: float, transform: str) -> float:
+    if transform == "none":
+        return value
+    if transform == "negate":
+        return -value
+    if transform == "abs":
+        return abs(value)
+    if transform == "positive":
+        return value if value > 0 else 0.0
+    if transform == "negative_abs":
+        return -value if value < 0 else 0.0
+    raise SpreadingFillError(f"未知 transform: {transform}")
 
 
 def _all_close(values: list[float]) -> bool:
