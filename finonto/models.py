@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -150,6 +151,46 @@ class Report:
     flags: list[str]
     raw_rows: list[RawRow] = field(default_factory=list)
 
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> Report:
+        nodes = {
+            str(node_id): [
+                _node_from_dict(str(node_id), item)
+                for item in (values or [])
+                if isinstance(item, Mapping)
+            ]
+            for node_id, values in (data.get("nodes") or {}).items()
+        }
+        return cls(
+            source=str(data.get("source", "")),
+            market=str(data.get("market", "")),
+            ontology_version=str(data.get("ontology_version", "")),
+            rules_version=str(data.get("rules_version", "")),
+            nodes=nodes,
+            derived={str(k): float(v) for k, v in (data.get("derived") or {}).items()},
+            checks=[
+                _check_from_dict(item)
+                for item in (data.get("checks") or [])
+                if isinstance(item, Mapping)
+            ],
+            findings=[
+                _finding_from_dict(item)
+                for item in (data.get("findings") or [])
+                if isinstance(item, Mapping)
+            ],
+            unmapped=[
+                _unmapped_from_dict(item)
+                for item in (data.get("unmapped") or [])
+                if isinstance(item, Mapping)
+            ],
+            flags=[str(flag) for flag in (data.get("flags") or [])],
+            raw_rows=[
+                _raw_row_from_dict(item)
+                for item in (data.get("raw_rows") or [])
+                if isinstance(item, Mapping)
+            ],
+        )
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "source": self.source,
@@ -216,3 +257,69 @@ def _raw_row_sort_key(row: RawRow) -> tuple[Any, ...]:
 def _severity_rank(severity: str) -> int:
     order = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
     return order.get(severity, 9)
+
+
+def _node_from_dict(node_id: str, item: Mapping[str, Any]) -> NodeValue:
+    value = float(item["value"])
+    return NodeValue(
+        node_id=str(item.get("node_id") or node_id),
+        label=str(item.get("label", "")),
+        value_base=value,
+        raw_value=float(item.get("raw_value", value)),
+        unit=float(item.get("unit", 1.0)),
+        currency=str(item.get("currency", "")),
+        period=str(item.get("period", "")),
+        scope=str(item.get("scope", "")),
+        page=int(item.get("page", 0)),
+        quote=str(item.get("quote", "")),
+        restated=bool(item.get("restated", False)),
+        market=str(item.get("market", "")),
+    )
+
+
+def _check_from_dict(item: Mapping[str, Any]) -> CheckResult:
+    raw_value = item.get("value")
+    return CheckResult(
+        relation_id=str(item.get("relation_id", "")),
+        kind=str(item.get("kind", "")),
+        status=str(item.get("status", "")),
+        value=None if raw_value is None else float(raw_value),
+        period=str(item.get("period", "")),
+        scope=str(item.get("scope", "")),
+        currency=str(item.get("currency", "")),
+        missing=[str(name) for name in (item.get("missing") or [])],
+        detail=str(item.get("detail", "")),
+    )
+
+
+def _finding_from_dict(item: Mapping[str, Any]) -> Finding:
+    return Finding(
+        rule_id=str(item.get("rule_id", "")),
+        title=str(item.get("title", "")),
+        severity=str(item.get("severity", "")),
+        message=str(item.get("message", "")),
+        nodes=[str(node) for node in (item.get("nodes") or [])],
+    )
+
+
+def _unmapped_from_dict(item: Mapping[str, Any]) -> UnmappedRow:
+    return UnmappedRow(
+        label=str(item.get("label", "")),
+        page=int(item.get("page", 0)),
+        quote=str(item.get("quote", "")),
+    )
+
+
+def _raw_row_from_dict(item: Mapping[str, Any]) -> RawRow:
+    return RawRow(
+        label=str(item.get("label", "")),
+        raw_values=[str(value) for value in (item.get("raw_values") or [])],
+        page=int(item.get("page", 0)),
+        unit=float(item.get("unit", 1.0)),
+        currency=str(item.get("currency", "")),
+        periods=[str(period) for period in (item.get("periods") or [])],
+        scope=str(item.get("scope", "")),
+        restated=bool(item.get("restated", False)),
+        quote=str(item.get("quote", "")),
+        line_no=int(item.get("line_no", 0)),
+    )

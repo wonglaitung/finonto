@@ -1,0 +1,30 @@
+{
+  "growth": 0.05,
+  "capex_ratio": 0.1,
+  "debt_repayment": 1000000000,
+  "years": 3,
+  "gross_margin": 0.2,
+  "ar_days": 30,
+  "inventory_days": 45,
+  "ap_days": 40,
+  "interest_rate": 0.05,
+  "opening_debt": 50000000000,
+  "min_cash": 100000000000,
+  "revolver_capacity": 50000000000,
+  "scenarios": {
+    "base": {
+      "growth": 0.05,
+      "capex_ratio": 0.1,
+      "debt_repayment": 1000000000
+    },
+    "upside": {
+      "growth": 0.1,
+      "capex_ratio": 0.08,
+      "debt_repayment": 1000000000
+    }
+  },
+  "sensitivity": {
+    "growth": [0.03, 0.05, 0.07],
+    "capex_ratio": [0.08, 0.1, 0.12]
+  }
+}

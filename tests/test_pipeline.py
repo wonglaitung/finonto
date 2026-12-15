@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from finonto.document import load_document
-from finonto.models import NodeValue
+from finonto.models import NodeValue, Report
 from finonto.ontology import load_ontology
 from finonto.pipeline import analyze
 from finonto.rules import RuleContext, apply_rules, load_rules
@@ -73,6 +73,13 @@ def test_report_is_deterministic():
     assert json.dumps(first.to_dict(), ensure_ascii=False, sort_keys=True) == json.dumps(
         second.to_dict(), ensure_ascii=False, sort_keys=True
     )
+
+
+def test_report_round_trips_from_dict():
+    report = analyze(load_document(FIXTURES / "standard_a.txt"), ONTOLOGY, RULES)
+    payload = report.to_dict()
+    round_trip = Report.from_dict(payload).to_dict()
+    assert round_trip == payload
 
 
 def test_report_exposes_raw_rows_and_period_coverage():

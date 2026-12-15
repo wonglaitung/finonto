@@ -1,0 +1,67 @@
+---
+name: fill-spreading-template
+description: "消费 FinOnto parsed.json、模板 profile 与空 Excel 模板，填写 Spreading 工作簿并做覆盖/公式检查。Use when 已经有解析后的财报 JSON，需要填充模板、检查缺失字段或自定义模板映射。"
+---
+
+# Fill a Spreading Template
+
+Goal: **parsed.json + template profile + empty workbook → filled workbook + fill report**. This skill never parses PDFs and never modifies ontology.
+
+Run from the repository root.
+
+## Hard rules
+
+- Do not re-parse PDFs or re-extract numbers here; consume `parsed.json` only.
+- Do not guess missing values, reuse old template numbers, or silently overwrite formulas.
+- Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology.
+- Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
+- Keep existing template formulas and set full recalculation on open.
+- Stop and ask at each human gate with `question`; never infer approval from silence.
+
+## Mandatory human gates
+
+1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; ask the user to confirm the template/profile pair.
+2. **Coverage gate** — run preflight and show `missing_nodes`, `missing_raw_labels`, `missing_cells`. Ask: `back to A / edit profile / cancel`. If missing fields are real gaps, return to `parse-financial-report`; do not fill blanks or old values.
+3. **Output gate** — after filling, show output path and filled cell count; ask the user to inspect template formulas/checking rows and confirm whether any formula failure is a profile mapping issue or a source-data issue.
+
+## Main flow
+
+1. Confirm three inputs: `reports/<issuer>_parsed/parsed.json`, template profile YAML, and empty `.xlsx` template. Run **Profile gate**.
+2. Check coverage without writing:
+   ```bash
+   python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
+     --profile spreading/profiles/<template>.yaml --check --json
+   ```
+   If `ok=false`, run **Coverage gate** and stop.
+3. Fill the workbook:
+   ```bash
+   mkdir -p reports/<issuer>_spread
+   python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
+     --profile spreading/profiles/<template>.yaml \
+     --template <template.xlsx> \
+     --out reports/<issuer>_spread/filled.xlsx
+   ```
+   The engine writes `node` / `raw_label` / `formula` / `constant` cells, skips `ignore`, applies `value_scale`, and refuses when preflight fails.
+4. Inspect the output workbook and template checking rows. If a missing field caused blanks, return to `parse-financial-report` or fix the profile mapping; never patch ontology for a template-only row.
+5. Write `fill-report.md` recording template/profile IDs, value_scale, preflight result, filled cells, manual inspections and unresolved formula checks.
+
+## Profile shape reminder
+
+```yaml
+template_id: example
+version: "1"
+value_scale: 0.001
+required_nodes: [revenue, total_equity]
+required_raw_labels:
+  - {label: "Receivables under service concession arrangements", period: "2025-12-31"}
+cells:
+  - {sheet: BSinput, cell: D7, kind: node, source: revenue, period: "2025-12-31"}
+  - {sheet: BSinput, cell: D8, kind: raw_label, source: "Receivables under service concession arrangements", period: "2025-12-31"}
+  - {sheet: CFinput, cell: E4, kind: formula, expr: "operating_cash_flow - capex", period: "2025-12-31"}
+  - {sheet: CFinput, cell: E5, kind: constant, value: 7}
+  - {sheet: CFinput, cell: E6, kind: ignore}
+```
+
+## Report to the user
+
+State: parsed input, template/profile IDs, preflight result, output workbook path, filled cells, gate confirmations, and any missing fields/formula issues. Do not claim ontology changes.

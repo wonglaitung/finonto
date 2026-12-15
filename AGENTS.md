@@ -65,20 +65,26 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
      → G001 来源闸门
      → 分组勾稽 (period, scope, currency)
      → 规则路由 (只激活命中条件的规则)
-     → Report{nodes, checks, findings, unmapped, flags}
-     → eval / attribution
+     → Report{nodes, checks, findings, unmapped, flags, raw_rows}
+     ├─ to_dict() → parsed.json
+     │    ├─ C: forecast-report + 显式假设 → report.md
+     │    └─ B: coverage_preflight + fill_template + template profile → filled.xlsx
+     └─ eval / attribution
 ```
 
-细节见 `docs/ARCHITECTURE.md`。模板填表是 `Report` 的下游：template profile 的加载、覆盖检查与填表引擎已实现；模板差异不反向影响 ontology。
+细节见 `docs/ARCHITECTURE.md`。模板填表是 `Report`/`parsed.json` 的下游：template profile 的加载、覆盖检查与填表引擎已实现；模板差异不反向影响 ontology。
 
 ## 变更流程
 
 - 通用：先读 `docs/ARCHITECTURE.md` 与相关模块，再改；改完跑 `python scripts/verify.py`。
 - 新增/修改本体节点、关系、规则、夹具：使用 `.opencode/skills/extend-finonto/SKILL.md` 的工作流。
 - 提交前验证与回退定位：使用 `.opencode/skills/verify-finonto/SKILL.md`。
-- 分析不在测试案例中的真实年报：使用 `.opencode/skills/analyze-new-report/SKILL.md`。
+- 解析真实年报为 `parsed.json`：使用 `.opencode/skills/parse-financial-report/SKILL.md`。
+- 用 `parsed.json` + template profile 填 Spreading：使用 `.opencode/skills/fill-spreading-template/SKILL.md`。
+- 用 `parsed.json` + 显式假设做现金流预测：使用 `.opencode/skills/analyze-cash-flow/SKILL.md`。
+- 既有现金流预测报告流程：使用 `.opencode/skills/analyze-new-report/SKILL.md`。
 - 错题回流：新报告暴露的别名缺口补本体、新陷阱补 规则并升版本，报告本身变成 `fixtures/real/` 夹具；详见 `docs/ARCHITECTURE.md`「闭环迭代」。
-- 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`、`/new-report <pdf路径>`、`/review`。`/review` 调用只读 `reviewer` agent 在提交前证伪改动，不改代码、不重建基线。技能与命令不是热加载，新增后需重启 opencode。提交前直接跑 `python scripts/verify.py`。
+- 可用命令：`/check`、`/eval`、`/baseline`、`/change <描述>`、`/new-report <pdf路径>`、`/parse-report <pdf路径>`、`/forecast-report`、`/fill-template`、`/review`。`/review` 调用只读 `reviewer` agent 在提交前证伪改动，不改代码、不重建基线。技能与命令不是热加载，新增后需重启 opencode。提交前直接跑 `python scripts/verify.py`。
 
 ### 必须同时更新的地方
 

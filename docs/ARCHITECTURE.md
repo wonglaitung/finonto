@@ -100,21 +100,28 @@ traps: [S001]
 ```mermaid
 flowchart TD
     SRC[".txt / .pdf"] --> DOC["document.py<br/>RawRow[]"]
-    DOC --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
+    ONT["ontology/credit_core.yaml"] --> MAP["mapper.py<br/>NodeValue[] + unmapped + conflicts"]
+    DOC --> MAP
     MAP --> PIPE["pipeline<br/>G001 source guard"]
     PIPE --> CHK["checks.py<br/>公式 / 约束"]
-    PIPE --> RULE["rules.py<br/>规则路由"]
-    CHK --> REPORT["Report"]
+    RULES["rules/rules.yaml"] --> RULE["rules.py<br/>规则路由"]
+    PIPE --> RULE
+    CHK --> REPORT["Report / parsed.json<br/>raw_rows + nodes + checks + findings"]
     RULE --> REPORT
     REPORT --> EVAL["evaluation.py"]
     REPORT --> ATTR["attribution.py"]
+    REPORT --> FC["forecast.py + projection.py + reporting.py<br/>C: forecast-report"]
+    FC --> RPT["report.md"]
+    PROFILE["template profile"] --> FILL["spreading.py<br/>B: coverage_preflight + fill_template"]
+    REPORT --> FILL
+    FILL --> XLSX["filled.xlsx"]
 ```
 
 ### 2.2 数据模型
 
 - `RawRow`：解析原样。`raw_values` 与 `periods` 等长；`unit` 是换算到基准单位的乘数；`quote` 是原文行。
 - `NodeValue`：`value_base = raw_value × unit`，并保留原始 `unit`、`currency`、`period`、`scope`、`page`、`quote`、`restated`。
-- `Report`：`nodes`、`derived`、`checks`、`findings`、`unmapped`、`flags`；序列化全部显式排序。
+- `Report`：`nodes`、`derived`、`checks`、`findings`、`unmapped`、`flags`、`raw_rows`；支持 `to_dict()` / `from_dict()`，序列化全部显式排序。
 
 基准单位：金额折算为各自币种的基准单位（CNY 元、HKD 港币元等），不做汇率换算。
 
@@ -184,7 +191,11 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 归因结果写入 `eval/error_log.json`（生成物，不提交）。
 
-`forecast.py` 从 `Report` 抽取现金流预测所需的最小字段集（期间、口径、币种、CFO、capex、FCF、经营/投资/筹资现金流、净变动、期初期末现金、偿债支付、短期刚性债务等），缺失字段为 `null`。它只提供历史底座，不产生预测假设。`projection.py` 在此基础上按显式参数生成情景表：增速、capex 率、偿债支付、年数，以及可选的毛利率/应收/存货/应付天数、利率、期初债务、最低现金与循环贷额度；还能输出多情景与敏感性矩阵。参数必须由调用方给出，代码不做隐含预测。
+`forecast.py` 从 `Report` 抽取现金流预测所需的最小字段集（期间、口径、币种、CFO、capex、FCF、经营/投资/筹资现金流、净变动、期初期末现金、偿债支付、短期刚性债务等），缺失字段为 `null`。它只提供历史底座，不产生预测假设。`projection.py` 在此基础上按显式参数生成情景表：增速、capex 率、偿债支付、年数，以及可选的毛利率/应收/存货/应付天数、利率、期初债务、最低现金与循环贷额度；还能输出多情景与敏感性矩阵。参数必须由调用方给出，代码不做隐含预测。**`forecast-report`（C）只消费 A 的 `parsed.json` + 显式假设，不重新解析 PDF、不读取模板。**
+
+### 2.8 模板填表：下游 profile
+
+`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。
 
 ## 3. 四条不变量
 
@@ -225,7 +236,7 @@ FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本�
 - **新市场**：在 `markets` 与每个节点的 `aliases` 加键；更新测试。
 - **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不在 `checks.py` 硬编码。
 - **新规则**：见 `extend-finonto` skill；必须有命中、不命中、缺依赖的测试。
-- **真实年报**：见 `analyze-new-report` skill；导出文本、人工/脚本整理成夹具，不把 PDF 直接解析结果当 golden。
+- **真实年报**：见 `parse-financial-report`（A）→ `analyze-cash-flow`（C）→ 可选 `fill-spreading-template`（B）技能链；导出文本、人工/脚本整理成夹具，不把 PDF 直接解析结果当 golden。
 - **Spreading 模板填表（下游；profile 加载、覆盖检查与填表引擎已实现）**：独立模板 profile 把 sheet、行号/代码、期间列和模板自定义聚合映射到标准 `node_id`/公式；模板差异留在 profile，不改 ontology；当前仓库尚未内置具体模板 profile。
 - **LLM 映射**：目前未启用；若启用，只替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue` 并强制 page/quote，不得直接产出数值。
 

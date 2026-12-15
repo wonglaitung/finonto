@@ -10,7 +10,7 @@
 | `rules/rules.yaml` | 输入 | `finonto/rules.py` | 规则条件与 flag 提示语；只支持 `do.action: flag` |
 | `fixtures/**/*.txt` | 输入 | `finonto/document.py` | 带 `@page`/原文行的文本夹具；每行一个数或 `\|` 分隔的多期数 |
 | `fixtures/**/*.golden.yaml` | 期望 | `finonto/evaluation.py` | 节点期望值、口径、页码与必须触发的规则 |
-| 假设 JSON（如 `.opencode/skills/analyze-new-report/assumptions.example.json`） | 输入 | `finonto/projection.py` | 显式情景参数；代码不替用户生成假设 |
+| 假设 JSON（如 `.opencode/skills/analyze-cash-flow/assumptions.example.json`） | 输入 | `finonto/projection.py` | 显式情景参数；代码不替用户生成假设 |
 | `--spec` JSON | 输入 | `finonto/cli.py`、`finonto/candidate.py` | PDF 候选抽取时的 `currency`/`unit`/`market`/`period` 覆盖 |
 | `eval/gate.yaml` | 输入 | `finonto/evaluation.py` | 评测阈值 |
 | 模板 profile YAML（如 `spreading/profiles/*.yaml`） | 输入 | `finonto/spreading.py` | 模板特有 cell 映射与必需字段；不改 ontology |
@@ -143,7 +143,7 @@
 
 `coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；`fill_template()` 在覆盖失败时直接拒绝填表，缺字段不猜数。
 
-### `Report.to_dict()`
+### `Report.to_dict()` / `Report.from_dict()`
 
 | 字段 | 说明 |
 | :--- | :--- |
@@ -158,7 +158,7 @@
 | `unmapped` | `label`/`page`/`quote` |
 | `summary` | 节点/值/原始行计数、`periods`/`scopes`/`currencies` 覆盖、finding ID，供 A 覆盖检查与门禁消费 |
 
-所有列表/字典显式排序；`status` 见「枚举与取值」。
+`Report.from_dict()` 可把该结构读回用于 `forecast-report`（C）与模板填表（B）；所有列表/字典显式排序；`status` 见「枚举与取值」。
 
 ## 枚举与取值
 

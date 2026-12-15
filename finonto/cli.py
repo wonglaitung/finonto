@@ -15,6 +15,7 @@ from .candidate import best_candidate
 from .document import dump_pdf_text, load_document
 from .evaluation import baseline_payload, evaluate_all, write_json
 from .forecast import forecast_input
+from .models import Report
 from .ontology import load_ontology
 from .pipeline import analyze
 from .projection import ProjectionParams, project, project_scenarios, sensitivity
@@ -23,6 +24,7 @@ from .rules import load_rules
 from .spreading import (
     SpreadingFillError,
     SpreadingProfileError,
+    coverage_preflight,
     fill_template,
     load_template_profile,
 )
@@ -112,11 +114,21 @@ def build_parser() -> argparse.ArgumentParser:
     check_source.add_argument("--dump", required=True, help="dump-pdf 导出的文本路径")
     check_source.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
+    forecast_report = sub.add_parser(
+        "forecast-report", help="基于 parsed.json 与显式假设生成现金流预测报告"
+    )
+    forecast_report.add_argument("parsed", help="A 产出的 parsed.json")
+    forecast_report.add_argument("--assumptions", required=True, help="显式假设 JSON")
+    forecast_report.add_argument("--out", help="输出目录，默认 reports/<issuer>_forecast")
+    forecast_report.add_argument("--source-check", help="可选 check-source --json 输出")
+    forecast_report.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
     fill = sub.add_parser("fill-template", help="用解析结果与模板 profile 填写 Excel 模板")
     fill.add_argument("parsed", help="run --json --out 生成的解析 JSON")
     fill.add_argument("--profile", required=True, help="模板 profile YAML")
-    fill.add_argument("--template", required=True, help="空模板 xlsx")
-    fill.add_argument("--out", required=True, help="输出填充后的 xlsx")
+    fill.add_argument("--template", help="空模板 xlsx（实际填表时必填）")
+    fill.add_argument("--out", help="输出填充后的 xlsx（实际填表时必填）")
+    fill.add_argument("--check", action="store_true", help="只做覆盖预检，不写文件")
     fill.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
     return parser
@@ -144,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_forecast_input(args)
     if args.command == "fill-template":
         return _cmd_fill_template(args)
+    if args.command == "forecast-report":
+        return _cmd_forecast_report(args)
     return 2
 
 
@@ -192,12 +206,83 @@ def _cmd_attribute(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_forecast_report(args: argparse.Namespace) -> int:
+    data = json.loads(Path(args.assumptions).read_text(encoding="utf-8"))
+    parsed = json.loads(Path(args.parsed).read_text(encoding="utf-8"))
+    report = Report.from_dict(parsed)
+    source_check = None
+    if args.source_check:
+        source_check = json.loads(Path(args.source_check).read_text(encoding="utf-8"))
+    params, base, rows, scenarios, sensitivity_rows = _forecast_payload(report, data)
+    out_dir = (
+        Path(args.out)
+        if args.out
+        else Path("reports")
+        / (f"{Path(args.parsed).parent.name or Path(args.parsed).stem}_forecast")
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    text = render_forecast_report(
+        source=report.source or str(args.parsed),
+        market=report.market,
+        period=base["period"],
+        currency=base["currency"],
+        base=base,
+        params=params,
+        rows=rows,
+        findings=report.findings,
+        source_check=source_check,
+        checks=report.checks,
+        scenarios=scenarios or None,
+        sensitivity_rows=sensitivity_rows,
+    )
+    report_path = out_dir / "report.md"
+    report_path.write_text(text, encoding="utf-8")
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "report": text,
+                    "source_check": source_check,
+                    "base": base,
+                    "rows": rows,
+                    "scenarios": scenarios,
+                    "sensitivity": sensitivity_rows,
+                },
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            )
+        )
+    else:
+        print(f"report: {report_path}")
+    return 0
+
+
 def _cmd_fill_template(args: argparse.Namespace) -> int:
     parsed = json.loads(Path(args.parsed).read_text(encoding="utf-8"))
     try:
         profile = load_template_profile(args.profile)
+    except SpreadingProfileError as exc:
+        print(f"fill-template FAIL: {exc}", file=sys.stderr)
+        return 1
+    if args.check:
+        preflight = coverage_preflight(parsed, profile)
+        if args.json:
+            print(json.dumps(preflight, ensure_ascii=False, indent=2, sort_keys=True))
+        else:
+            print(
+                f"template={preflight['template_id']} gate={'PASS' if preflight['ok'] else 'FAIL'}"
+            )
+            print(f"missing_nodes={preflight['missing_nodes']}")
+            print(f"missing_raw_labels={preflight['missing_raw_labels']}")
+            print(f"missing_cells={preflight['missing_cells']}")
+        return 0 if preflight["ok"] else 1
+    if not args.template or not args.out:
+        print("fill-template FAIL: 实际填表需要 --template 和 --out", file=sys.stderr)
+        return 2
+    try:
         result = fill_template(parsed, profile, args.template, args.out)
-    except (SpreadingProfileError, SpreadingFillError) as exc:
+    except SpreadingFillError as exc:
         print(f"fill-template FAIL: {exc}", file=sys.stderr)
         return 1
     if args.json:
@@ -344,14 +429,42 @@ def _cmd_project(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_report(args: argparse.Namespace) -> int:
-    data = json.loads(Path(args.assumptions).read_text(encoding="utf-8"))
+def _forecast_payload(
+    report: Report, data: dict[str, Any]
+) -> tuple[
+    ProjectionParams,
+    dict[str, Any],
+    list[dict[str, Any]],
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]] | None,
+]:
     scenarios_cfg = data.get("scenarios") or {}
     sensitivity_cfg = data.get("sensitivity") or {}
     params_data = {
         key: value for key, value in data.items() if key not in {"scenarios", "sensitivity"}
     }
     params = ProjectionParams(**params_data)
+    base = forecast_input(report)
+    rows = project(report, params)
+    scenarios = {
+        str(name): project(report, ProjectionParams(**{**params_data, **values}))
+        for name, values in sorted(scenarios_cfg.items())
+    }
+    sensitivity_rows = (
+        sensitivity(
+            report,
+            params,
+            sensitivity_cfg.get("growth", []),
+            sensitivity_cfg.get("capex_ratio", []),
+        )
+        if sensitivity_cfg
+        else None
+    )
+    return params, base, rows, scenarios, sensitivity_rows
+
+
+def _cmd_report(args: argparse.Namespace) -> int:
+    data = json.loads(Path(args.assumptions).read_text(encoding="utf-8"))
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else {}
     out_dir = Path(args.out) if args.out else Path("reports") / Path(args.pdf).stem
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -379,22 +492,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
             print(f"source-check FAIL: {failure}", file=sys.stderr)
         return 1
     report = analyze(load_document(fixture), ontology, rules)
-    base = forecast_input(report)
-    rows = project(report, params)
-    scenarios = {
-        str(name): project(report, ProjectionParams(**{**params_data, **values}))
-        for name, values in sorted(scenarios_cfg.items())
-    }
-    sensitivity_rows = (
-        sensitivity(
-            report,
-            params,
-            sensitivity_cfg.get("growth", []),
-            sensitivity_cfg.get("capex_ratio", []),
-        )
-        if sensitivity_cfg
-        else None
-    )
+    params, base, rows, scenarios, sensitivity_rows = _forecast_payload(report, data)
     text = render_forecast_report(
         source=str(args.pdf),
         market=report.market,

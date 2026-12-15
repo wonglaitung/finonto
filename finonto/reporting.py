@@ -64,7 +64,7 @@ def _analyst_checklist(
     base: dict[str, Any],
     rows: list[dict[str, Any]],
     findings: list[Finding],
-    source_check: dict[str, Any],
+    source_check: dict[str, Any] | None,
     checks: list[CheckResult] | None,
 ) -> list[str]:
     status = {check.relation_id: check.status for check in checks or []}
@@ -87,12 +87,16 @@ def _analyst_checklist(
         else "未生成情景"
     )
     rule_ids = sorted({finding.rule_id for finding in findings})
+    if source_check is None:
+        source_state = "未附带（由 A 的 check-source 单独确认）"
+    elif source_check.get("passed"):
+        source_state = f"{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过"
+    else:
+        source_state = "失败"
     items = [
         (
             "原文核验",
-            f"{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过"
-            if source_check.get("passed")
-            else "失败",
+            source_state,
             "check-source",
         ),
         (
@@ -129,7 +133,7 @@ def render_forecast_report(
     params: ProjectionParams,
     rows: list[dict[str, Any]],
     findings: list[Finding],
-    source_check: dict[str, Any],
+    source_check: dict[str, Any] | None,
     checks: list[CheckResult] | None = None,
     scenarios: dict[str, list[dict[str, Any]]] | None = None,
     sensitivity_rows: list[dict[str, Any]] | None = None,
@@ -140,7 +144,11 @@ def render_forecast_report(
         f"- 来源：`{source}`",
         f"- 市场：{market}；期间：{period}；口径：{base.get('scope', '')}；币种：{currency}",
         "- 单位：基准单位（元/港币元）；假设由调用方显式给出，代码不做隐含预测。",
-        f"- 原文校验：{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过 check-source。",
+        (
+            f"- 原文校验：{source_check.get('ok', 0)}/{source_check.get('rows', 0)} 行通过 check-source。"
+            if source_check is not None
+            else "- 原文校验：未附带（由 A 的 check-source 单独确认）。"
+        ),
         "",
         "## 1. 历史底座",
         "",
