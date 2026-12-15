@@ -43,7 +43,7 @@ relations:
 
 `ontology.py` 只做配置加载与校验，不持有运行时状态。
 
-**模板不是本体的一部分**：ontology 只面对财报科目名与通用勾稽，不知道任何 Spreading 模板的 sheet、行号、单元格或公司自定义行。模板是标准 `NodeValue`/`Report` 的下游消费者；若实现自动填表，新增独立 template profile 映射层，不反向修改 ontology。当前填表仅为手工原型。
+**模板不是本体的一部分**：ontology 只面对财报科目名与通用勾稽，不知道任何 Spreading 模板的 sheet、行号、单元格或公司自定义行。模板是标准 `NodeValue`/`Report` 的下游消费者；template profile 的加载与覆盖检查已实现，填表引擎未实现，不反向修改 ontology。
 
 ### 1.2 rules：可触发、可核对的规则
 
@@ -226,7 +226,7 @@ FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本�
 - **新科目/关系**：见 `extend-finonto` skill；关系优先声明化，不在 `checks.py` 硬编码。
 - **新规则**：见 `extend-finonto` skill；必须有命中、不命中、缺依赖的测试。
 - **真实年报**：见 `analyze-new-report` skill；导出文本、人工/脚本整理成夹具，不把 PDF 直接解析结果当 golden。
-- **Spreading 模板填表（下游，当前未实现）**：若自动化，新增独立模板 profile：把 sheet、行号/代码、期间列和模板自定义聚合映射到标准 `node_id`/公式；模板差异留在 profile，不改 ontology。
+- **Spreading 模板填表（下游；profile 加载/覆盖检查已实现，填表引擎未实现）**：独立模板 profile 把 sheet、行号/代码、期间列和模板自定义聚合映射到标准 `node_id`/公式；模板差异留在 profile，不改 ontology。
 - **LLM 映射**：目前未启用；若启用，只替换 `mapper.map_rows` 的匹配步骤，输出仍必须是 `NodeValue` 并强制 page/quote，不得直接产出数值。
 
 ## 7. 失败模式速查

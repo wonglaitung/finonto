@@ -13,11 +13,12 @@
 | 假设 JSON（如 `.opencode/skills/analyze-new-report/assumptions.example.json`） | 输入 | `finonto/projection.py` | 显式情景参数；代码不替用户生成假设 |
 | `--spec` JSON | 输入 | `finonto/cli.py`、`finonto/candidate.py` | PDF 候选抽取时的 `currency`/`unit`/`market`/`period` 覆盖 |
 | `eval/gate.yaml` | 输入 | `finonto/evaluation.py` | 评测阈值 |
+| 模板 profile YAML（如 `spreading/profiles/*.yaml`） | 输入 | `finonto/spreading.py` | 模板特有 cell 映射与必需字段；不改 ontology |
 | `eval/baseline.json` | 生成物 | `finonto/evaluation.py` | 门禁参照；只能由 `eval --write-baseline` 重建 |
 | `Report.to_dict()` / `forecast-input --json` | 生成物 | `finonto/models.py`、`finonto/forecast.py` | 报告与历史底座的结构化输出 |
 | `python -m finonto project --json` | 生成物 | `finonto/projection.py` | 情景表行；字段随可选参数变化 |
 
-> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，当前仅手工原型、尚未实现。若后续实现，独立定义模板 profile 契约，不反向修改 `ontology/credit_core.yaml`。
+> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，不反向修改 `ontology/credit_core.yaml`。模板 profile 的加载与覆盖检查已实现；填表引擎尚未实现。
 
 ## 字段定义
 
@@ -126,6 +127,20 @@
 | `metrics` | 五项指标与计数 |
 | `samples.<name>.passed` | 样本是否通过 |
 | `samples.<name>.extraction_accuracy` | 样本抽取准确率 |
+
+### 模板 profile YAML
+
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| `template_id` / `version` | string | 模板标识与版本 |
+| `period_columns` | object | 期间 → sheet → 列字母；模板布局信息，只属于 profile |
+| `required_nodes` | string[] | 填表前必须存在的 ontology `node_id` |
+| `required_raw_labels` | object[] | 模板自定义 raw label 要求；可带 `period`/`scope`/`currency` |
+| `cells[]` | object[] | `sheet`/`cell`/`kind`；`kind` 为 `node`/`formula`/`raw_label`/`constant`/`ignore` |
+| `cells[].source` | string | `node` 的 node_id 或 `raw_label` 的原始 label |
+| `cells[].expr` | string | `formula` 的表达式（当前仅声明，填表引擎未实现） |
+
+`coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；B 填表前必须 `ok=true`，缺字段不猜数。
 
 ### `Report.to_dict()`
 
