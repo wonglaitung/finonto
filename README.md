@@ -8,7 +8,7 @@
 - **怎么工作**：人/AI 在环里维护资产（本体、规则、夹具、基线），代码确定性地执行来源校验、单位换算、勾稽、规则与评测。
 - **不是什么**：全自动财报解析器、运行时 LLM 抽取平台、知识图谱、Web UI。
 - **边界**：所有数据留在本地；不修改 `../financial_analysis` 主项目。
-- **模板边界**：ontology 只对接财报科目与通用勾稽，不承载 Spreading 模板的 sheet、行号或单元格；模板是下游消费者。模板 profile 的加载与覆盖检查已实现；填表引擎尚未实现，当前仅手工原型。
+- **模板边界**：ontology 只对接财报科目与通用勾稽，不承载 Spreading 模板的 sheet、行号或单元格；模板是下游消费者。模板 profile 的加载、覆盖检查与通用填表引擎已实现；广东水处理完整 profile 尚未入库。
 
 ## 2. 快速开始
 
@@ -189,7 +189,7 @@ flowchart LR
 
 真实夹具的原文证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)，`verify.py` 在全新机器上也会跑 `source-check`，不是 skip。
 
-**报表与模板解耦**：ontology 不记录任何 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板只是消费标准 `node_id` 的下游。模板 profile 的加载和覆盖检查（`finonto/spreading.py`）已实现；填表引擎尚未实现，广东水处理等填表仍是手工原型。
+**报表与模板解耦**：ontology 不记录任何 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板只是消费标准 `node_id` 的下游。模板 profile 的加载、覆盖检查和通用填表引擎（`finonto/spreading.py`）已实现；广东水处理完整 profile 尚未入库。
 
 ## 7. 门禁与基线
 

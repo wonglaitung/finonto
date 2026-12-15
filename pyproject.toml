@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Financial ontology + versioned rule library MVP for credit analysis"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["PyYAML>=6.0", "pdfplumber>=0.11"]
+dependencies = ["PyYAML>=6.0", "pdfplumber>=0.11", "openpyxl>=3.1"]
 
 [project.optional-dependencies]
 dev = [
@@ -17,6 +17,7 @@ dev = [
   "ruff>=0.15",
   "mypy>=1.11",
   "types-PyYAML>=6.0",
+  "types-openpyxl>=3.1",
   "pre-commit>=3.7",
 ]
 

@@ -23,7 +23,7 @@ finonto/                 包：document → mapper → checks → rules → pipe
   pipeline.py            来源闸门 + 编排
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
-  spreading.py           模板 profile 加载、校验与覆盖检查（填表引擎未实现）
+  spreading.py            模板 profile 加载、覆盖检查与填表引擎
 ontology/credit_core.yaml  38 个节点（含现金流桥接、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
@@ -69,7 +69,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
      → eval / attribution
 ```
 
-细节见 `docs/ARCHITECTURE.md`。模板填表是 `Report` 的下游：template profile 的加载与覆盖检查已实现，填表引擎未实现；模板差异不反向影响 ontology。
+细节见 `docs/ARCHITECTURE.md`。模板填表是 `Report` 的下游：template profile 的加载、覆盖检查与填表引擎已实现；模板差异不反向影响 ontology。
 
 ## 变更流程
 

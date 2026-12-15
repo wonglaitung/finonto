@@ -20,6 +20,12 @@ from .pipeline import analyze
 from .projection import ProjectionParams, project, project_scenarios, sensitivity
 from .reporting import render_forecast_report
 from .rules import load_rules
+from .spreading import (
+    SpreadingFillError,
+    SpreadingProfileError,
+    fill_template,
+    load_template_profile,
+)
 from .transcription import verify_transcription
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,6 +112,13 @@ def build_parser() -> argparse.ArgumentParser:
     check_source.add_argument("--dump", required=True, help="dump-pdf 导出的文本路径")
     check_source.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
+    fill = sub.add_parser("fill-template", help="用解析结果与模板 profile 填写 Excel 模板")
+    fill.add_argument("parsed", help="run --json --out 生成的解析 JSON")
+    fill.add_argument("--profile", required=True, help="模板 profile YAML")
+    fill.add_argument("--template", required=True, help="空模板 xlsx")
+    fill.add_argument("--out", required=True, help="输出填充后的 xlsx")
+    fill.add_argument("--json", action="store_true", help="stdout 输出 JSON")
+
     return parser
 
 
@@ -129,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_project(args)
     if args.command == "forecast-input":
         return _cmd_forecast_input(args)
+    if args.command == "fill-template":
+        return _cmd_fill_template(args)
     return 2
 
 
@@ -174,6 +189,23 @@ def _cmd_attribute(args: argparse.Namespace) -> int:
     payload = attribute_all(args.fixtures, ontology, rules)
     write_json(args.out, payload)
     print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+def _cmd_fill_template(args: argparse.Namespace) -> int:
+    parsed = json.loads(Path(args.parsed).read_text(encoding="utf-8"))
+    try:
+        profile = load_template_profile(args.profile)
+        result = fill_template(parsed, profile, args.template, args.out)
+    except (SpreadingProfileError, SpreadingFillError) as exc:
+        print(f"fill-template FAIL: {exc}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    else:
+        print(f"template: {result['template_id']}")
+        print(f"output: {result['output']}")
+        print(f"filled: {len(result['filled_cells'])} cells")
     return 0
 
 

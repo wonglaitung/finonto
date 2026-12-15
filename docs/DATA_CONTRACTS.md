@@ -18,7 +18,7 @@
 | `Report.to_dict()` / `forecast-input --json` | 生成物 | `finonto/models.py`、`finonto/forecast.py` | 报告与历史底座的结构化输出 |
 | `python -m finonto project --json` | 生成物 | `finonto/projection.py` | 情景表行；字段随可选参数变化 |
 
-> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，不反向修改 `ontology/credit_core.yaml`。模板 profile 的加载与覆盖检查已实现；填表引擎尚未实现。
+> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，不反向修改 `ontology/credit_core.yaml`。模板 profile 的加载、覆盖检查与填表引擎已实现；当前仓库尚未内置具体模板 profile。
 
 ## 字段定义
 
@@ -136,11 +136,12 @@
 | `period_columns` | object | 期间 → sheet → 列字母；模板布局信息，只属于 profile |
 | `required_nodes` | string[] | 填表前必须存在的 ontology `node_id` |
 | `required_raw_labels` | object[] | 模板自定义 raw label 要求；可带 `period`/`scope`/`currency` |
+| `value_scale` | number | 写入模板时的数值缩放；默认 `1.0`，例如 HK$'000 模板对 HKD 基准值用 `0.001` |
 | `cells[]` | object[] | `sheet`/`cell`/`kind`；`kind` 为 `node`/`formula`/`raw_label`/`constant`/`ignore` |
 | `cells[].source` | string | `node` 的 node_id 或 `raw_label` 的原始 label |
-| `cells[].expr` | string | `formula` 的表达式（当前仅声明，填表引擎未实现） |
+| `cells[].expr` | string | `formula` 的表达式（按同期间/口径/币种节点值求值） |
 
-`coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；B 填表前必须 `ok=true`，缺字段不猜数。
+`coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；`fill_template()` 在覆盖失败时直接拒绝填表，缺字段不猜数。
 
 ### `Report.to_dict()`
 
