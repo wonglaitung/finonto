@@ -17,6 +17,20 @@ class RawRow:
     quote: str
     line_no: int = 0
 
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "label": self.label,
+            "raw_values": list(self.raw_values),
+            "periods": list(self.periods),
+            "unit": self.unit,
+            "currency": self.currency,
+            "scope": self.scope,
+            "restated": self.restated,
+            "page": self.page,
+            "quote": self.quote,
+            "line_no": self.line_no,
+        }
+
 
 @dataclass
 class NodeValue:
@@ -134,6 +148,7 @@ class Report:
     findings: list[Finding]
     unmapped: list[UnmappedRow]
     flags: list[str]
+    raw_rows: list[RawRow] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -142,6 +157,7 @@ class Report:
             "ontology_version": self.ontology_version,
             "rules_version": self.rules_version,
             "flags": sorted(self.flags),
+            "raw_rows": [row.to_dict() for row in sorted(self.raw_rows, key=_raw_row_sort_key)],
             "nodes": {
                 node_id: [v.to_dict() for v in sorted(values, key=_node_sort_key)]
                 for node_id, values in sorted(self.nodes.items())
@@ -168,11 +184,21 @@ class Report:
     def summary(self) -> dict[str, Any]:
         non_null = [v for values in self.nodes.values() for v in values if v.value_base is not None]
         sourced = [v for v in non_null if v.page and v.quote]
+        all_values = [v for values in self.nodes.values() for v in values]
+        periods = {v.period for v in all_values} | {
+            period for row in self.raw_rows for period in row.periods
+        }
+        scopes = {v.scope for v in all_values} | {row.scope for row in self.raw_rows}
+        currencies = {v.currency for v in all_values} | {row.currency for row in self.raw_rows}
         return {
             "node_count": len(self.nodes),
             "value_count": len(non_null),
             "sourced_count": len(sourced),
+            "raw_row_count": len(self.raw_rows),
             "unmapped_count": len(self.unmapped),
+            "periods": sorted(periods),
+            "scopes": sorted(scopes),
+            "currencies": sorted(currencies),
             "discrepancy_count": sum(1 for c in self.checks if c.status == "discrepancy"),
             "finding_count": len(self.findings),
             "finding_ids": sorted(f.rule_id for f in self.findings),
@@ -181,6 +207,10 @@ class Report:
 
 def _node_sort_key(v: NodeValue) -> tuple[Any, ...]:
     return (v.period, v.scope, v.currency, v.page, v.label)
+
+
+def _raw_row_sort_key(row: RawRow) -> tuple[Any, ...]:
+    return (row.page, row.line_no, row.label, tuple(row.periods), row.quote)
 
 
 def _severity_rank(severity: str) -> int:

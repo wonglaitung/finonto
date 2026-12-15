@@ -33,6 +33,7 @@ def analyze(doc: Document, ontology: Ontology, rules: RuleLibrary) -> Report:
         findings=guard_findings + rule_findings,
         unmapped=mapped.unmapped,
         flags=sorted(doc.flags),
+        raw_rows=doc.rows,
     )
 
 

@@ -73,3 +73,18 @@ def test_report_is_deterministic():
     assert json.dumps(first.to_dict(), ensure_ascii=False, sort_keys=True) == json.dumps(
         second.to_dict(), ensure_ascii=False, sort_keys=True
     )
+
+
+def test_report_exposes_raw_rows_and_period_coverage():
+    report = analyze(load_document(FIXTURES / "standard_a.txt"), ONTOLOGY, RULES)
+    payload = report.to_dict()
+    assert payload["summary"]["raw_row_count"] == 17
+    assert payload["summary"]["periods"] == ["2024-12-31"]
+    assert payload["summary"]["scopes"] == ["consolidated"]
+    assert payload["summary"]["currencies"] == ["CNY"]
+    first = payload["raw_rows"][0]
+    assert first["label"] == "货币资金"
+    assert first["raw_values"] == ["1,000,000"]
+    assert first["page"] == 42
+    assert first["quote"] == "货币资金 | 1,000,000"
+    assert first["unit"] == 1000

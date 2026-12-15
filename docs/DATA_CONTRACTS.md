@@ -134,12 +134,13 @@
 | `source` / `market` | 来源与市场 |
 | `ontology_version` / `rules_version` | 资产版本 |
 | `flags` | 文档标记，排序后输出 |
+| `raw_rows` | 夹具原始行：`label`/`raw_values`/`periods`/`unit`/`currency`/`scope`/`restated`/`page`/`quote`/`line_no`，按页/行号排序 |
 | `nodes` | `node_id -> NodeValue[]`；每个值含 `value`/`raw_value`/`unit`/`currency`/`period`/`scope`/`page`/`quote`/`restated`/`market` |
 | `derived` | 派生值，键形如 `name@period@scope@currency` |
 | `checks` | `relation_id`/`kind`/`status`/`value`/`missing`/`detail` 及分组元数据 |
 | `findings` | `rule_id`/`title`/`severity`/`message`/`nodes` |
 | `unmapped` | `label`/`page`/`quote` |
-| `summary` | 计数与 finding ID，供门禁消费 |
+| `summary` | 节点/值/原始行计数、`periods`/`scopes`/`currencies` 覆盖、finding ID，供 A 覆盖检查与门禁消费 |
 
 所有列表/字典显式排序；`status` 见「枚举与取值」。
 
