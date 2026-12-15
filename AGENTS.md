@@ -7,6 +7,7 @@ FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本�
 - **确定性优先**：解析、单位换算、勾稽、规则匹配、评测全部用代码完成；LLM 只适合做「千变万化的科目名 → 本体节点」的语义映射，且输出必须可校验。
 - **无依据不产出**：数值必须带 `source_page` 与 `quote`；缺一即由 `G001` 强制置空，禁止猜数。
 - **本体是骨架，规则是动作，夹具是事实，评测是门禁**：改错层会污染整个系统。
+- **财报与模板解耦**：ontology 只映射财报科目与通用勾稽，不承载某张 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板是下游消费者。若自动化填表，新增独立模板 profile 映射层，不反向修改 ontology。
 - **不做向后兼容**：接口/字段重构时同步更新所有调用点、测试、文档、配置，不保留兼容层和废弃分支。
 
 ## 目录
@@ -67,7 +68,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
      → eval / attribution
 ```
 
-细节见 `docs/ARCHITECTURE.md`。
+细节见 `docs/ARCHITECTURE.md`。模板填表（若实现）是 `Report` 的下游：由独立 template profile 把标准 `node_id` 映射到模板单元格；当前未实现，也不反向影响 ontology。
 
 ## 变更流程
 

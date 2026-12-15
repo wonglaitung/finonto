@@ -17,6 +17,8 @@
 | `Report.to_dict()` / `forecast-input --json` | 生成物 | `finonto/models.py`、`finonto/forecast.py` | 报告与历史底座的结构化输出 |
 | `python -m finonto project --json` | 生成物 | `finonto/projection.py` | 情景表行；字段随可选参数变化 |
 
+> 模板填表不在当前 ontology 契约内：Spreading 模板的 sheet、行号、单元格和公司自定义行属于下游 template profile，当前仅手工原型、尚未实现。若后续实现，独立定义模板 profile 契约，不反向修改 `ontology/credit_core.yaml`。
+
 ## 字段定义
 
 ### `ontology/credit_core.yaml`

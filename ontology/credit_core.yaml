@@ -236,6 +236,7 @@ nodes:
     - 經營收入
     common:
     - Revenue
+    - REVENUE
     - Revenues
     - Total revenue
     - Turnover
@@ -265,6 +266,7 @@ nodes:
     - Profit attributable to equity holders of the Company
     - Net profit attributable to shareholders
     - Profit attributable to shareholders of company
+    - Owner of the Company
 - id: net_profit_total
   name_zh: 净利润（全口径）
   statement: IS
@@ -284,6 +286,7 @@ nodes:
     - 本年利潤
     - 淨利潤
     - 年度溢利
+    - PROFIT FOR THE YEAR
     common:
     - Profit for the year
     - Net profit
@@ -383,6 +386,7 @@ nodes:
     common:
     - Net cash used in financing activities
     - Net cash from financing activities
+    - Net cash flows used in financing activities
     - Net cash provided by financing activities
     - 融資活動耗用現金流量淨額
     - Net cash flows generated from/(used in) financing activities
@@ -401,6 +405,7 @@ nodes:
     - 匯率變更的影響
     common:
     - Effect of foreign exchange rate changes
+    - Effect of foreign exchange rate changes, net
     - Exchange differences on cash and cash equivalents
     - Exchange differences in respect of cash and cash equivalents
     - 現金及現金等價物的滙兌（虧損）╱收益
@@ -426,6 +431,7 @@ nodes:
     - Net increase in cash and cash equivalents
     - Net decrease in cash and cash equivalents
     - Net increase/(decrease) in cash and cash equivalents
+    - NET INCREASE/(DECREASE) IN CASH AND CASH EQUIVALENTS
     - 現金及現金等價物增加╱（減少）淨額
     - Decrease Increase in cash and cash equivalents, restricted cash and escrow receivables
     - (Decrease) Increase in cash and cash equivalents, restricted cash and escrow
@@ -445,6 +451,7 @@ nodes:
     common:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
+    - Cash and cash equivalents at the beginning of year
     - Cash and cash equivalents at 1 Jan
     - 年初的現金及現金等價物
     - Cash and cash equivalents at beginning of the period
@@ -466,6 +473,7 @@ nodes:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
     - Cash and cash equivalents at 31 Dec
+    - CASH AND CASH EQUIVALENTS AT THE END OF YEAR
     - 年末的現金及現金等價物
     - Cash and cash equivalents at end of the period
     - Cash and cash equivalents, restricted cash and escrow receivables at end of
@@ -499,6 +507,7 @@ nodes:
     common:
     - Repayment of borrowings
     - Repayment of bank loans
+    - Repayments of bank and other borrowings
     - Repayment of debt securities
     - Subordinated loan capital repaid
 - id: deposits_from_customers

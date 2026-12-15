@@ -194,6 +194,23 @@ def test_hsbc_annual_report_aliases():
         assert index[normalize_label(label)] == node_id
 
 
+def test_guangdong_water_report_aliases():
+    index = load_ontology(ONTOLOGY).alias_index("HKEX")
+    aliases = {
+        "REVENUE": "revenue",
+        "PROFIT FOR THE YEAR": "net_profit_total",
+        "Owner of the Company": "net_profit_attributable",
+        "Net cash flows used in financing activities": "financing_cash_flow",
+        "NET INCREASE/(DECREASE) IN CASH AND CASH EQUIVALENTS": "net_change_in_cash",
+        "Cash and cash equivalents at the beginning of year": "beginning_cash",
+        "CASH AND CASH EQUIVALENTS AT THE END OF YEAR": "ending_cash",
+        "Effect of foreign exchange rate changes, net": "fx_effect",
+        "Repayments of bank and other borrowings": "debt_repaid",
+    }
+    for label, node_id in aliases.items():
+        assert index[normalize_label(label)] == node_id
+
+
 def test_duplicate_alias_rejected(tmp_path):
     data = _base_doc([_node("a", ["货币资金"]), _node("b", ["货币资金"])])
     with pytest.raises(OntologyError, match="别名冲突"):

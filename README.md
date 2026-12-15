@@ -8,6 +8,7 @@
 - **怎么工作**：人/AI 在环里维护资产（本体、规则、夹具、基线），代码确定性地执行来源校验、单位换算、勾稽、规则与评测。
 - **不是什么**：全自动财报解析器、运行时 LLM 抽取平台、知识图谱、Web UI。
 - **边界**：所有数据留在本地；不修改 `../financial_analysis` 主项目。
+- **模板边界**：ontology 只对接财报科目与通用勾稽，不承载 Spreading 模板的 sheet、行号或单元格；模板是下游消费者。若自动化填表，应新增独立的模板 profile 映射层；当前仅手工原型，尚未实现。
 
 ## 2. 快速开始
 
@@ -187,6 +188,8 @@ flowchart LR
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 42 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线；评测器见 [evaluation.py: evaluate_all](finonto/evaluation.py#L178) |
 
 真实夹具的原文证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)，`verify.py` 在全新机器上也会跑 `source-check`，不是 skip。
+
+**报表与模板解耦**：ontology 不记录任何 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板只是消费标准 `node_id` 的下游。若以后做自动填表，新增独立的模板 profile 映射层，不改 ontology。当前广东水处理等填表仅是手工原型，尚未进入代码路径。
 
 ## 7. 门禁与基线
 
