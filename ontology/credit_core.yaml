@@ -1,4 +1,4 @@
-version: '0.41'
+version: '0.42'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -302,6 +302,7 @@ nodes:
     - 本公司股東
     - 股東應佔利潤
     - Shareholders of the Company
+    - Owners of the Company
     common:
     - Profit attributable to owners of the Company
     - Profit attributable to equity holders of the Company
@@ -311,6 +312,7 @@ nodes:
     - Shareholders
     - Profit attributable to shareholders
     - Shareholders of the Company
+    - Owners of the Company
 - id: net_profit_total
   name_zh: 净利润（全口径）
   statement: IS
