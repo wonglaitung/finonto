@@ -1,4 +1,4 @@
-version: '0.28'
+version: '0.29'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1374,6 +1374,7 @@ nodes:
     - 已收利息
     HKEX:
     - 已收利息
+    - 已收利息及其他金融投資收入
     common:
     - Interest received
 - id: dividends_received_from_associates
