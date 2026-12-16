@@ -281,9 +281,10 @@ python scripts/verify.py --determinism
 | [fill-spreading-template](.opencode/skills/fill-spreading-template/SKILL.md) | B：消费 `parsed.json` + 模板 profile 填 Spreading，做覆盖预检；不解析 PDF、不改 ontology |
 | [analyze-new-report](.opencode/skills/analyze-new-report/SKILL.md) | 旧现金流预测流程：PDF + 显式假设 → 现金流报告（保留） |
 | [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 仅当报告暴露通用本体缺口时，最小改动补别名/节点/规则并加测试 |
+| [verify-spreading-template](.opencode/skills/verify-spreading-template/SKILL.md) | 独立验证 filled Spreading 模板的公式、checking 行和公式保留；只读不改文件 |
 | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 仅改共享资产时跑的全量门禁；单份解析由 `check-source` 自验 |
 | [AGENTS.md](AGENTS.md) | AI 必须遵守的项目规则、不变量与变更清单 |
-| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/parse-report`、`/forecast-report`、`/fill-template`、`/new-report`、`/review` |
+| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/parse-report`、`/forecast-report`、`/fill-template`、`/verify-template`、`/new-report`、`/review` |
 | [finonto/transcription.py](finonto/transcription.py) | 独立校验：夹具每行科目名和数值必须在指定页原文中找到 |
 
 低层命令按需使用：
