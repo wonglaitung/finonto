@@ -1,4 +1,4 @@
-version: '0.29'
+version: '0.30'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -2586,6 +2586,7 @@ nodes:
     - 出售和注销固定资产等非流动资产所得款项
     HKEX:
     - 出售和註銷固定資產等非流動資產所得款項
+    - Net sale proceeds from disposal of property, plant and equipment
     common: []
 - id: share_repurchase_cash_flow
   name_zh: 股份回购支付现金

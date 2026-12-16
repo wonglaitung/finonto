@@ -77,6 +77,9 @@ Net cash generated from operating activities | 5,864 | 4,956
 Payment for investment properties | (148) | (872)
 Payment for investment properties under development | (1,960) | (2,210)
 Payment for property, plant and equipment | (248) | (170)
+Net sale proceeds from disposal of property, plant and equipment | – | 23
+Net sale proceeds from disposal of investment properties | 148 | –
+Increase in cash restricted for use | (246) | –
 Interest received | 33 | 42
 Dividend received from a joint venture | 31 | 38
 Increase in bank deposits with maturity greater than 3 months | (31) | (24)
