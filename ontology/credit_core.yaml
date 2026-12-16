@@ -1,4 +1,4 @@
-version: '0.35'
+version: '0.36'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -790,6 +790,7 @@ nodes:
     A_SHARE:
     - 对联营企业的投资
     - 联营企业投资
+    - 长期股权投资
     HKEX:
     - 於聯營公司的投資
     - 于联营公司的投资
@@ -2912,6 +2913,86 @@ nodes:
       - 以公允價值計量且其變動計入其他綜合收益的金融資產
       common:
       - Financial assets at FVOCI - current
+- id: non_current_assets_due_within_one_year
+  name_zh: 一年内到期的非流动资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 一年内到期的非流动资产
+    HKEX:
+    - 一年內到期的非流動資產
+    common:
+    - Non-current assets due within one year
+- id: other_current_assets
+  name_zh: 其他流动资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他流动资产
+    HKEX:
+    - 其他流動資產
+    common:
+    - Other current assets
+- id: long_term_receivables
+  name_zh: 长期应收款
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 长期应收款
+    HKEX:
+    - 長期應收款
+    common:
+    - Long-term receivables
+- id: long_term_prepaid_expenses
+  name_zh: 长期待摊费用
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 长期待摊费用
+    HKEX:
+    - 長期待攤費用
+    common:
+    - Long-term prepaid expenses
+- id: other_non_current_financial_assets
+  name_zh: 其他非流动金融资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他非流动金融资产
+    HKEX:
+    - 其他非流動金融資產
+    common:
+    - Other non-current financial assets
+- id: derivative_financial_liabilities
+  name_zh: 衍生金融负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 衍生金融负债
+    HKEX:
+    - 衍生金融負債
+    common:
+    - Derivative financial liabilities
+- id: provisions
+  name_zh: 预计负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 预计负债
+    HKEX:
+    - 預計負債
+    common:
+    - Provisions
+- id: other_current_liabilities
+  name_zh: 其他流动负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他流动负债
+    HKEX:
+    - 其他流動負債
+    common:
+    - Other current liabilities
 relations:
 - id: usable_cash
   kind: formula
