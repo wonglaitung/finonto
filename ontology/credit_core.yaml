@@ -1,4 +1,4 @@
-version: '0.12'
+version: '0.15'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -853,6 +853,7 @@ nodes:
     HKEX:
     - 其他權益工具投資
     - 以公允價值計量且其變動計入其他綜合收益的權益投資
+    - 以公允價值計量且其變動計入其他綜合收益的金融資產
     common:
     - Equity investments designated at fair value through other comprehensive income
     - Equity investments at FVOCI
@@ -1924,6 +1925,243 @@ nodes:
     common:
     - Credit impairment losses
     - Impairment losses on financial assets
+- id: construction_in_progress
+  name_zh: 在建工程
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 在建工程
+    HKEX:
+    - 在建工程
+    - 在建工程
+    common:
+    - Construction in progress
+    - Construction work in progress
+- id: development_costs
+  name_zh: 开发支出
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 开发支出
+    HKEX:
+    - 開發支出
+    - 开发支出
+    common:
+    - Development costs
+    - Development expenditure
+- id: land_use_rights
+  name_zh: 土地使用权
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 土地使用权
+    HKEX:
+    - 土地使用權
+    common:
+    - Land use rights
+    - Land use right
+- id: other_payables
+  name_zh: 其他应付款
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他应付款
+    HKEX:
+    - 其他應付款
+    - 其他应付款
+    common:
+    - Other payables
+    - Other accruals
+    - Sundry creditors
+- id: employee_benefits_payable
+  name_zh: 应付职工薪酬
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应付职工薪酬
+    HKEX:
+    - 應付職工薪酬
+    - 应付职工薪酬
+    common:
+    - Employee benefits payable
+    - Accrued payroll
+    - Salaries payable
+- id: employee_benefit_liabilities_non_current
+  name_zh: 设定受益计划及其他职工福利负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 设定受益计划及其他职工福利负债
+    HKEX:
+    - 設定受益計劃及其他職工福利負債
+    common:
+    - Defined benefit plan and other employee benefit liabilities
+    - Provision for long service payment
+- id: other_non_current_liabilities
+  name_zh: 其他非流动负债
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他非流动负债
+    HKEX:
+    - 其他非流動負債
+    common:
+    - Other non-current liabilities
+    - Other long-term liabilities
+- id: advances_from_customers
+  name_zh: 预收款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 预收款项
+    - 预收账款
+    HKEX:
+    - 預收款項
+    - 預收賬款
+    common:
+    - Advances from customers
+    - Receipts in advance
+    - Contract liabilities - advances
+- id: financial_assets_fvtp_non_current
+  name_zh: 以公允价值计量且变动计入损益的金融资产（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Financial assets at FVTPL - non-current
+  section_aliases:
+    non_current_assets:
+      A_SHARE:
+      - 以公允价值计量且其变动计入当期损益的金融资产
+      HKEX:
+      - 以公允價值計量且其變動計入當期損益的金融資產
+      common: []
+- id: financial_assets_fvtp_current
+  name_zh: 以公允价值计量且变动计入损益的金融资产（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Financial assets at FVTPL - current
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 以公允价值计量且其变动计入当期损益的金融资产
+      HKEX:
+      - 以公允價值計量且其變動計入當期損益的金融資產
+      common: []
+- id: bank_deposits_non_current
+  name_zh: 银行存款（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Bank deposits - non-current
+  section_aliases:
+    non_current_assets:
+      A_SHARE:
+      - 银行存款
+      HKEX:
+      - 銀行存款
+      common: []
+- id: bank_deposits_current
+  name_zh: 银行存款（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Bank deposits - current
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 银行存款
+      HKEX:
+      - 銀行存款
+      common: []
+- id: other_non_financial_assets
+  name_zh: 其他非金融资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他非金融资产
+    HKEX:
+    - 其他非金融資產
+    common:
+    - Other non-financial assets
+- id: contract_assets
+  name_zh: 合同资产
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 合同资产
+      HKEX:
+      - 合同資產
+      common:
+      - Contract assets
+- id: notes_receivable
+  name_zh: 应收票据
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 应收票据
+      HKEX:
+      - 應收票據
+      common:
+      - Bills receivable
+- id: prepaid_income_tax
+  name_zh: 预付所得税
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 预付所得税
+    HKEX:
+    - 預付所得稅
+    common:
+    - Prepaid income tax
+- id: amortized_cost_financial_assets_non_current
+  name_zh: 以摊余成本计量的其他金融资产（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Financial assets at amortized cost - non-current
+  section_aliases:
+    non_current_assets:
+      A_SHARE:
+      - 以摊余成本计量的其他金融资产
+      HKEX:
+      - 以攤餘成本計量的其他金融資產
+      common: []
+- id: amortized_cost_financial_assets_current
+  name_zh: 以摊余成本计量的其他金融资产（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common:
+    - Financial assets at amortized cost - current
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 以摊余成本计量的其他金融资产
+      HKEX:
+      - 以攤餘成本計量的其他金融資產
+      common: []
 relations:
 - id: usable_cash
   kind: formula
