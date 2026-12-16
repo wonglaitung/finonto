@@ -47,6 +47,28 @@ variables:
   other_non_current_liabilities_opt: {kind: node, source: "other_non_current_liabilities", optional: true}
   other_receivables_opt: {kind: node, source: "other_receivables", optional: true}
   other_non_financial_assets_opt: {kind: node, source: "other_non_financial_assets", optional: true}
+  amortisation_of_operating_concession_rights: {kind: node, source: "amortisation_of_operating_concession_rights", optional: true}
+  amortisation_of_other_intangible_assets: {kind: node, source: "amortisation_of_other_intangible_assets", optional: true}
+  change_in_contract_liabilities: {kind: node, source: "change_in_contract_liabilities", optional: true}
+  change_in_inventories: {kind: node, source: "change_in_inventories", optional: true}
+  change_in_payables_accruals_other_liabilities: {kind: node, source: "change_in_payables_accruals_other_liabilities", optional: true}
+  change_in_receivables_prepayments: {kind: node, source: "change_in_receivables_prepayments", optional: true}
+  change_in_restricted_cash: {kind: node, source: "change_in_restricted_cash", optional: true}
+  change_in_service_concession_receivables: {kind: node, source: "change_in_service_concession_receivables", optional: true}
+  changes_in_fair_value_of_investment_properties: {kind: node, source: "changes_in_fair_value_of_investment_properties", optional: true}
+  depreciation_of_property_plant_and_equipment: {kind: node, source: "depreciation_of_property_plant_and_equipment", optional: true}
+  depreciation_of_right_of_use_assets: {kind: node, source: "depreciation_of_right_of_use_assets", optional: true}
+  due_from_immediate_holding_company: {kind: node, source: "due_from_immediate_holding_company", optional: true}
+  due_from_non_controlling_interest_holders: {kind: node, source: "due_from_non_controlling_interest_holders", optional: true}
+  due_from_ultimate_holding_company: {kind: node, source: "due_from_ultimate_holding_company", optional: true}
+  impairment_of_goodwill: {kind: node, source: "impairment_of_goodwill", optional: true}
+  impairment_of_property_plant_and_equipment: {kind: node, source: "impairment_of_property_plant_and_equipment", optional: true}
+  increase_in_due_from_fellow_subsidiaries: {kind: node, source: "increase_in_due_from_fellow_subsidiaries", optional: true}
+  movement_in_immediate_holding_company_balances: {kind: node, source: "movement_in_immediate_holding_company_balances", optional: true}
+  movement_in_nci_balances: {kind: node, source: "movement_in_nci_balances", optional: true}
+  new_borrowings: {kind: node, source: "new_borrowings", optional: true}
+  receivables_prepayments_and_other_receivables: {kind: node, source: "receivables_prepayments_and_other_receivables", optional: true}
+  tax_recoverable: {kind: node, source: "tax_recoverable", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
