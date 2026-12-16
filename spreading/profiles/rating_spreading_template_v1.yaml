@@ -28,6 +28,13 @@ variables:
   other_assets_opt: {kind: node, source: "other_assets", optional: true}
   other_operating_income_expense_net_opt: {kind: node, source: "other_operating_income_expense_net", optional: true}
   fair_value_decrease_properties_opt: {kind: node, source: "decrease_in_fair_value_of_properties", transform: "abs", optional: true}
+  reserves_opt: {kind: node, source: "reserves", optional: true}
+  capital_reserve_opt: {kind: node, source: "capital_reserve", optional: true}
+  treasury_stock_abs: {kind: node, source: "treasury_stock", transform: "abs", optional: true}
+  other_comprehensive_income_opt: {kind: node, source: "other_comprehensive_income", optional: true}
+  special_reserve_opt: {kind: node, source: "special_reserve", optional: true}
+  surplus_reserve_opt: {kind: node, source: "surplus_reserve", optional: true}
+  retained_earnings_opt: {kind: node, source: "retained_earnings", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -229,8 +236,8 @@ cells:
   - {sheet: BSinput, cell: F140, kind: node, source: "non_controlling_interests_equity", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D141, kind: node, source: "share_capital", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F141, kind: node, source: "share_capital", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D142, kind: node, source: "reserves", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F142, kind: node, source: "reserves", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D143, kind: node, source: "perpetual_capital_instruments", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F143, kind: node, source: "perpetual_capital_instruments", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D144, kind: ignore, period: "2025-12-31"}

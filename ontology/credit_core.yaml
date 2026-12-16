@@ -1,4 +1,4 @@
-version: '0.9'
+version: '0.10'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1719,6 +1719,93 @@ nodes:
     - 投资物业公允价值减少
     common:
     - Decrease in fair value of properties
+- id: equity_attributable_to_parent
+  name_zh: 归属于母公司股东权益
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 归属于母公司股东权益合计
+    - 归属于母公司所有者权益合计
+    HKEX:
+    - 歸屬於本公司股東權益
+    - 歸屬於母公司股東權益
+    - 本公司擁有人應佔權益
+    common:
+    - Equity attributable to owners of the parent
+    - Equity attributable to shareholders
+    - Shareholders' equity
+    - Shareholders’ equity
+- id: capital_reserve
+  name_zh: 资本公积
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 资本公积
+    HKEX:
+    - 資本公積
+    - 资本公积
+    common:
+    - Capital reserve
+    - Share premium
+- id: treasury_stock
+  name_zh: 库存股
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 库存股
+    HKEX:
+    - 庫存股
+    - 库存股
+    common:
+    - Treasury stock
+    - Treasury shares
+- id: other_comprehensive_income
+  name_zh: 其他综合收益
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他综合收益
+    HKEX:
+    - 其他綜合收益
+    - 其他综合收益
+    common:
+    - Other comprehensive income
+- id: special_reserve
+  name_zh: 专项储备
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 专项储备
+    HKEX:
+    - 專項儲備
+    - 专项储备
+    common:
+    - Special reserve
+- id: surplus_reserve
+  name_zh: 盈余公积
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 盈余公积
+    HKEX:
+    - 盈餘公積
+    - 盈余公积
+    common:
+    - Surplus reserve
+    - Statutory reserve
+- id: retained_earnings
+  name_zh: 未分配利润
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 未分配利润
+    HKEX:
+    - 未分配利潤
+    - 留存收益
+    - 未分配利润
+    common:
+    - Retained earnings
+    - Retained profits
 relations:
 - id: usable_cash
   kind: formula
