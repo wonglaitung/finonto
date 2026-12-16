@@ -64,6 +64,14 @@ python scripts/verify_spreadsheet.py reports/<issuer>_spread/filled.xlsx \
 
 `repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板，不能改已填写工作簿来消灭检查行。
 
+批量审计真实夹具（只对覆盖预检通过的夹具填表验证）：
+
+```bash
+python scripts/audit_real_fixtures.py \
+  --template reports/audit/rating_spreading_template_v2.xlsx \
+  --out reports/audit/summary.json
+```
+
 也可用技能 `/fill-template`。B 先做覆盖预检，缺字段时停下回到 A 补覆盖，不用模板旧值或猜数。
 
 旧入口 `finonto report` / `/new-report` / `analyze-new-report` 暂时保留用于既有 PDF→现金流流程；新主流程使用 A/C/B。技能与命令**不是热加载**，改完 `.opencode/` 要重启 opencode。
