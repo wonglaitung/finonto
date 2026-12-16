@@ -159,8 +159,8 @@ cells:
   - {sheet: BSinput, cell: F89, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D90, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F90, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D91, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F91, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D91, kind: node, source: "non_current_liab_due_1y", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F91, kind: node, source: "non_current_liab_due_1y", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: D93, kind: node, source: "notes_and_accounts_payable", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: F93, kind: node, source: "notes_and_accounts_payable", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: D94, kind: ignore, period: "2025-12-31"}
@@ -253,8 +253,8 @@ cells:
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D15, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F15, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D15, kind: node, source: "interest_income", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F15, kind: node, source: "interest_income", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D17, kind: node, source: "other_income", period: "2025-12-31", optional: true}
@@ -281,8 +281,8 @@ cells:
   - {sheet: PLinput, cell: F28, kind: node, source: "administrative_expenses", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D29, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F29, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D30, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F30, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D30, kind: node, source: "research_and_development_expenses", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F30, kind: node, source: "research_and_development_expenses", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D31, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D32, kind: ignore, period: "2025-12-31"}

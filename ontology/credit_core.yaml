@@ -1,4 +1,4 @@
-version: '0.5'
+version: '0.6'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1058,6 +1058,7 @@ nodes:
     - 銷售成本
     - 營業成本
     - 销售成本
+    - 銷售產品成本
     common:
     - Cost of sales
     - Cost of goods sold
@@ -1613,6 +1614,21 @@ nodes:
     - Interests in joint ventures
     - Investments in joint ventures
     - Investments in joint venture
+- id: research_and_development_expenses
+  name_zh: 研发费用
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 研发费用
+    - 研究及开发费用
+    HKEX:
+    - 研發費用
+    - 研究及開發費用
+    - 研发费用
+    common:
+    - Research and development expenses
+    - Research and development costs
+    - R&D expenses
 relations:
 - id: usable_cash
   kind: formula
