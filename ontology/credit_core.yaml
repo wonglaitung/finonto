@@ -1,4 +1,4 @@
-version: '0.52'
+version: '0.55'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -200,6 +200,7 @@ nodes:
       - 銀行及其他借款
       - after one year
       - 銀行借款
+      - 借款
       common:
       - Bank and other borrowings
       - Bank loans and other borrowings
@@ -298,6 +299,7 @@ nodes:
     - 归母净利润
     - 本行股东的净利润
     - 归属于本行股东的净利润
+    - 净利润及综合收益总额
     HKEX:
     - 本公司拥有人应占溢利
     - 母公司拥有人应占年内溢利
@@ -312,6 +314,7 @@ nodes:
     - 股東應佔利潤
     - Shareholders of the Company
     - Owners of the Company
+    - 本公司擁有人
     common:
     - Profit attributable to owners of the Company
     - Profit attributable to equity holders of the Company
@@ -322,6 +325,7 @@ nodes:
     - Profit attributable to shareholders
     - Shareholders of the Company
     - Owners of the Company
+    - 本公司擁有人
 - id: net_profit_total
   name_zh: 净利润（全口径）
   statement: IS
@@ -473,6 +477,7 @@ nodes:
     - Effect of exchange rate changes on cash and cash equivalents, restricted cash and escrow receivables
     - Effect of change of foreign exchange rates
     - 外幣兌換率變動之影響
+    - 匯率變動對現金及現金等價物的影響
 - id: net_change_in_cash
   name_zh: 现金及现金等价物净变动
   statement: CF
@@ -514,6 +519,7 @@ nodes:
     - 年初現金及現金等價物餘額
     - Cash and cash equivalents at 1 January
     - 於一月一日之現金及現金等價物
+    - 年初之現金及現金等價物
     common:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
@@ -524,6 +530,7 @@ nodes:
     - Cash and cash equivalents, restricted cash and escrow receivables at beginning of period
     - Cash and cash equivalents at January
     - 於一月一日之現金及現金等價物
+    - 年初之現金及現金等價物
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
@@ -540,6 +547,7 @@ nodes:
     - 年末現金及現金等價物
     - Cash and cash equivalents at 31 December
     - 於十二月三十一日之現金及現金等價物
+    - 年終之現金及現金等價物
     common:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
@@ -550,6 +558,7 @@ nodes:
     - Cash and cash equivalents, restricted cash and escrow receivables at end of period
     - Cash and cash equivalents at December 31
     - 於十二月三十一日之現金及現金等價物
+    - 年終之現金及現金等價物
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS
@@ -837,11 +846,13 @@ nodes:
     - Interests in associates and joint ventures
     - Investments in associates
     - 聯營公司權益
+    - 按權益法入賬之投資
     common:
     - Investments in associates
     - Interests in associates
     - Investment in associates
     - 聯營公司權益
+    - 按權益法入賬之投資
 - id: other_intangible_assets
   name_zh: 其他无形资产
   statement: BS
@@ -1026,8 +1037,10 @@ nodes:
     HKEX:
     - 合同負債
     - 合同负债
+    - 合約負債
     common:
     - Contract liabilities
+    - 合約負債
 - id: tax_payable
   name_zh: 应交税费
   statement: BS
@@ -1042,12 +1055,14 @@ nodes:
     - 應付所得稅
     - Current taxation
     - Taxation payable
+    - 即期所得稅負債
     common:
     - Tax payable
     - Income taxes payable
     - Current tax payable
     - Taxation payable
     - 應付稅項
+    - 即期所得稅負債
 - id: deferred_tax_liabilities
   name_zh: 递延所得税负债
   statement: BS
@@ -1125,9 +1140,11 @@ nodes:
     - 股本
     - 實收資本
     - Share capital
+    - 股本及股份溢價
     common:
     - Share capital
     - Capital (fully paid up)
+    - 股本及股份溢價
 - id: reserves
   name_zh: 储备
   statement: BS
@@ -1190,11 +1207,13 @@ nodes:
     - 其他(損失)/利得
     - Other income, other gains and losses
     - 其他收入淨額
+    - 其他收入及收益╱（虧損）淨額
     common:
     - Other income
     - Other net income
     - Other income, other gains and losses
     - 其他收入淨額
+    - 其他收入及收益╱（虧損）淨額
 - id: selling_and_distribution_expenses
   name_zh: 销售及分销费用
   statement: IS
@@ -1208,11 +1227,13 @@ nodes:
     - 銷售費用
     - Selling and marketing expenses
     - 分銷及推廣費用
+    - 分銷開支
     common:
     - Selling and distribution expenses
     - Selling and distribution costs
     - Selling and marketing expenses
     - 分銷及推廣費用
+    - 分銷開支
 - id: administrative_expenses
   name_zh: 行政费用
   statement: IS
@@ -1225,9 +1246,11 @@ nodes:
     - 管理費用
     - 行政费用
     - General and administrative expenses
+    - 行政開支
     common:
     - Administrative expenses
     - General and administrative expenses
+    - 行政開支
 - id: other_operating_income_expense_net
   name_zh: 其他经营收入/支出净额
   statement: IS
@@ -1252,9 +1275,11 @@ nodes:
     - 融資成本
     - 财务费用
     - Interest and finance charges
+    - 財務開支
     common:
     - Finance costs
     - Finance expenses
+    - 財務開支
 - id: exchange_differences_net
   name_zh: 汇兑差额净额
   statement: IS
@@ -1295,6 +1320,7 @@ nodes:
     - Share of profit of associates and joint ventures
     - in associates
     - 應佔聯營公司盈利減虧損
+    - 分佔按權益法入賬之投資之業績
     common:
     - Share of profits less losses of associates
     - Share of results of associates
@@ -1302,6 +1328,7 @@ nodes:
     - Share of profits of associates and joint ventures
     - in associates
     - 應佔聯營公司盈利減虧損
+    - 分佔按權益法入賬之投資之業績
 - id: income_tax_expense
   name_zh: 所得税费用
   statement: IS
@@ -1315,11 +1342,13 @@ nodes:
     - Income tax
     - Income tax expenses
     - 所得稅撥回（/ 支出）
+    - 所得稅抵免╱（開支）
     common:
     - Income tax expense
     - Taxation
     - Income tax expenses
     - 所得稅撥回（/ 支出）
+    - 所得稅抵免╱（開支）
 - id: profit_before_tax
   name_zh: 除税前利润
   statement: IS
@@ -1334,10 +1363,12 @@ nodes:
     - 除稅前利潤
     - Profit before taxation
     - 除稅前盈利
+    - 除所得稅前（虧損）╱盈利
     common:
     - Profit before tax
     - Profit before taxation
     - 除稅前盈利
+    - 除所得稅前（虧損）╱盈利
 - id: loss_on_disposal_of_ppe_net
   name_zh: 处置物业、厂房及设备净亏损
   statement: CF
@@ -1913,9 +1944,11 @@ nodes:
     - 庫存股
     - 库存股
     - Shares held for Executive Share Incentive Scheme
+    - 僱員股份獎勵計劃所持股份
     common:
     - Treasury stock
     - Treasury shares
+    - 僱員股份獎勵計劃所持股份
 - id: other_comprehensive_income
   name_zh: 其他综合收益
   statement: BS
@@ -2069,9 +2102,11 @@ nodes:
     HKEX:
     - 信用減值損失
     - 信用减值损失
+    - 金融資產減值虧損（包括減值虧損或減值收益撥回）
     common:
     - Credit impairment losses
     - Impairment losses on financial assets
+    - 金融資產減值虧損（包括減值虧損或減值收益撥回）
 - id: construction_in_progress
   name_zh: 在建工程
   statement: BS
@@ -2117,10 +2152,12 @@ nodes:
     HKEX:
     - 其他應付款
     - 其他应付款
+    - 預提費用及其他應付款項
     common:
     - Other payables
     - Other accruals
     - Sundry creditors
+    - 預提費用及其他應付款項
 - id: employee_benefits_payable
   name_zh: 应付职工薪酬
   statement: BS
@@ -2185,6 +2222,7 @@ nodes:
       HKEX:
       - 以公允價值計量且其變動計入當期損益的金融資產
       - Financial assets at FVPL
+      - 按公允價值透過損益列賬之金融資產
       common: []
 - id: financial_assets_fvtp_current
   name_zh: 以公允价值计量且变动计入损益的金融资产（流动）
@@ -2201,6 +2239,7 @@ nodes:
       HKEX:
       - 以公允價值計量且其變動計入當期損益的金融資產
       - Financial assets at FVPL
+      - 按公允價值透過損益列賬之金融資產
       common: []
 - id: bank_deposits_non_current
   name_zh: 银行存款（非流动）
@@ -2300,6 +2339,7 @@ nodes:
       - 以摊余成本计量的其他金融资产
       HKEX:
       - 以攤餘成本計量的其他金融資產
+      - 按攤銷成本計量的其他金融資產
       common: []
 - id: amortized_cost_financial_assets_current
   name_zh: 以摊余成本计量的其他金融资产（流动）
@@ -2315,6 +2355,7 @@ nodes:
       - 以摊余成本计量的其他金融资产
       HKEX:
       - 以攤餘成本計量的其他金融資產
+      - 按攤銷成本計量的其他金融資產
       common: []
 - id: income_taxes_paid_hong_kong
   name_zh: 香港利得税已付
@@ -3002,8 +3043,12 @@ nodes:
   aliases:
     A_SHARE:
     - 递延收入
+    - 递延收益
+    - 遞延收益
     HKEX:
     - 遞延收入
+    - 递延收益
+    - 遞延收益
     common:
     - Deferred income
     - Deferred revenue
@@ -3057,6 +3102,12 @@ nodes:
     - 其他流動資產
     common:
     - Other current assets
+  section_aliases:
+    current_assets:
+      HKEX:
+      - 其他資產
+      common:
+      - 其他資產
 - id: long_term_receivables
   name_zh: 长期应收款
   statement: BS
@@ -3103,6 +3154,10 @@ nodes:
     - Derivative financial liabilities
     common:
     - Derivative financial liabilities
+  section_aliases:
+    current_liabilities:
+      HKEX:
+      - 衍生工具
 - id: provisions
   name_zh: 预计负债
   statement: BS
@@ -3243,6 +3298,7 @@ nodes:
     current_assets:
       HKEX:
       - Time deposits
+      - 初始期限超過三個月且於一年內的定期存款
       common:
       - Time deposits
 - id: financial_liabilities_fvtp_current
@@ -3525,6 +3581,26 @@ nodes:
       - Receivables under service concession arrangements
       common:
       - Receivables under service concession arrangements
+- id: finance_income
+  name_zh: 财务收入
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 财务收入
+    HKEX:
+    - 財務收入
+    common:
+    - Finance income
+- id: assets_held_for_sale
+  name_zh: 分类为持作出售的资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 分类为持作出售的资产
+    HKEX:
+    - 分類為持作出售的資產
+    common:
+    - Assets classified as held for sale
 relations:
 - id: usable_cash
   kind: formula
