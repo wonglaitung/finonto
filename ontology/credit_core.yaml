@@ -1,4 +1,4 @@
-version: '0.24'
+version: '0.26'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -508,6 +508,8 @@ nodes:
     - 現金及現金等價物的年末餘額
     - 於12月31日的現金及現金等價物
     - 於12月31日之現金及等同現金項目
+    - Cash and cash equivalents at December 31
+    - 年末現金及現金等價物
     common:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
@@ -516,6 +518,7 @@ nodes:
     - 年末的現金及現金等價物
     - Cash and cash equivalents at end of the period
     - Cash and cash equivalents, restricted cash and escrow receivables at end of period
+    - Cash and cash equivalents at December 31
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS
@@ -2363,6 +2366,37 @@ nodes:
     - 應付賬款及應計費用（減少）/增加
     common:
     - Decrease in trade payables and accruals in cash flow
+- id: dividends_paid_common
+  name_zh: 已付股息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已付股息
+    - 分配股利、利润或偿付利息支付的现金
+    HKEX:
+    - Dividends paid
+    common:
+    - Dividends paid
+- id: increase_in_restricted_cash
+  name_zh: 受限制现金增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 受限制现金增加
+    HKEX:
+    - Increase in cash restricted for use
+    common:
+    - Increase in restricted cash
+- id: proceeds_from_disposal_of_investment_properties
+  name_zh: 出售投资物业所得款
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 出售投资物业所得款
+    HKEX:
+    - Net sale proceeds from disposal of investment properties
+    common:
+    - Net sale proceeds from disposal of investment properties
 relations:
 - id: usable_cash
   kind: formula
