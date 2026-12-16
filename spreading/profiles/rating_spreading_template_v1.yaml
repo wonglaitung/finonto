@@ -177,6 +177,7 @@ variables:
   other_income_opt: {kind: node, source: "other_income", optional: true}
   share_of_profit_of_associates: {kind: node, source: "share_of_profit_of_associates", optional: true}
   asset_disposal_gain_byd_opt: {kind: raw_label, source: "资产处置收益", page: 127, occurrence: 1, optional: true}
+  derivative_financial_assets_opt: {kind: node, source: "derivative_financial_assets", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -280,10 +281,10 @@ cells:
   - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D68, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F68, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D69, kind: node, source: "other_current_assets", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F69, kind: node, source: "other_current_assets", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D68, kind: node, source: "reverse_repo_assets", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F68, kind: node, source: "reverse_repo_assets", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D69, kind: formula, expr: "other_current_assets_opt + derivative_financial_assets_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F69, kind: formula, expr: "other_current_assets_opt + derivative_financial_assets_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D70, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F70, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D71, kind: node, source: "amortized_cost_financial_assets_current", period: "2025-12-31", optional: true}

@@ -1,4 +1,4 @@
-version: '0.36'
+version: '0.37'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -2993,6 +2993,32 @@ nodes:
     - 其他流動負債
     common:
     - Other current liabilities
+- id: derivative_financial_assets
+  name_zh: 衍生金融资产
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 衍生金融资产
+      HKEX:
+      - 衍生金融資產
+      common:
+      - Derivative financial assets
+- id: reverse_repo_assets
+  name_zh: 买入返售金融资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 买入返售金融资产
+    HKEX:
+    - 買入返售金融資產
+    common:
+    - Reverse repo assets
+    - Financial assets purchased under resale agreements
 relations:
 - id: usable_cash
   kind: formula
