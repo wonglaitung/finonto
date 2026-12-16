@@ -1,4 +1,4 @@
-version: '0.26'
+version: '0.27'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -641,7 +641,6 @@ nodes:
   aliases:
     A_SHARE:
     - 利息收入
-    - 利息及其他收入
     HKEX:
     - 利息收入
     - 利息及其他收入
@@ -2397,6 +2396,16 @@ nodes:
     - Net sale proceeds from disposal of investment properties
     common:
     - Net sale proceeds from disposal of investment properties
+- id: interest_income_other
+  name_zh: 利息及其他收入
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 利息及其他收入
+    HKEX:
+    - －利息及其他收入
+    common:
+    - Interest and other income
 relations:
 - id: usable_cash
   kind: formula
