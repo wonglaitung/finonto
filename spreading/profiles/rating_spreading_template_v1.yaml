@@ -6,24 +6,24 @@ period_columns:
   "2024-12-31": {BSinput: F, PLinput: F, CFinput: G}
 required_nodes: [revenue, cash_and_equivalents, net_profit_attributable]
 variables:
-  bank_borrowings_current_abs: {kind: node, source: "short_term_borrowings", transform: "abs"}
-  lease_liabilities_current_abs: {kind: node, source: "lease_liabilities_current", transform: "abs"}
+  bank_borrowings_current_abs: {kind: node, source: "short_term_borrowings", transform: "abs", optional: true}
+  lease_liabilities_current_abs: {kind: node, source: "lease_liabilities_current", transform: "abs", optional: true}
   loss_deemed_disposal: {kind: node, source: "loss_on_deemed_disposal_of_associates", optional: true}
-  finance_costs_abs: {kind: node, source: "finance_costs", transform: "abs"}
-  bank_interest_income_abs: {kind: node, source: "bank_interest_income", transform: "abs"}
-  interest_income_fellow_abs: {kind: node, source: "interest_income_from_fellow_subsidiaries", transform: "abs"}
-  capex_abs: {kind: node, source: "capex", transform: "abs"}
+  finance_costs_abs: {kind: node, source: "finance_costs", transform: "abs", optional: true}
+  bank_interest_income_abs: {kind: node, source: "bank_interest_income", transform: "abs", optional: true}
+  interest_income_fellow_abs: {kind: node, source: "interest_income_from_fellow_subsidiaries", transform: "abs", optional: true}
+  capex_abs: {kind: node, source: "capex", transform: "abs", optional: true}
   additions_land_abs: {kind: node, source: "additions_to_land", transform: "abs", optional: true}
-  interest_received_fellow_abs: {kind: node, source: "interest_received_from_fellow_subsidiaries", transform: "abs"}
-  debt_repaid_abs: {kind: node, source: "debt_repaid", transform: "abs"}
-  additions_investment_properties_abs: {kind: node, source: "additions_to_investment_properties", transform: "abs"}
-  additions_service_concession_abs: {kind: node, source: "additions_to_service_concession_arrangements", transform: "abs"}
+  interest_received_fellow_abs: {kind: node, source: "interest_received_from_fellow_subsidiaries", transform: "abs", optional: true}
+  debt_repaid_abs: {kind: node, source: "debt_repaid", transform: "abs", optional: true}
+  additions_investment_properties_abs: {kind: node, source: "additions_to_investment_properties", transform: "abs", optional: true}
+  additions_service_concession_abs: {kind: node, source: "additions_to_service_concession_arrangements", transform: "abs", optional: true}
   business_acq: {kind: node, source: "business_acquisitions", optional: true}
   dividends_immediate_abs: {kind: node, source: "dividends_paid_to_immediate_holding_company", transform: "abs", optional: true}
   capital_contribution_nci_abs: {kind: node, source: "capital_contribution_from_nci", transform: "abs", optional: true}
   capital_reduction_nci_abs: {kind: node, source: "capital_reduction_to_nci", transform: "abs", optional: true}
-  dividends_nci_abs: {kind: node, source: "dividends_paid_to_nci", transform: "abs"}
-  income_taxes_paid_abs: {kind: node, source: "income_taxes_paid", transform: "abs"}
+  dividends_nci_abs: {kind: node, source: "dividends_paid_to_nci", transform: "abs", optional: true}
+  income_taxes_paid_abs: {kind: node, source: "income_taxes_paid", transform: "abs", optional: true}
   prepayments_and_other_receivables_opt: {kind: node, source: "prepayments_and_other_receivables", optional: true}
   other_assets_opt: {kind: node, source: "other_assets", optional: true}
   other_operating_income_expense_net_opt: {kind: node, source: "other_operating_income_expense_net", optional: true}
@@ -69,6 +69,9 @@ variables:
   new_borrowings: {kind: node, source: "new_borrowings", optional: true}
   receivables_prepayments_and_other_receivables: {kind: node, source: "receivables_prepayments_and_other_receivables", optional: true}
   tax_recoverable: {kind: node, source: "tax_recoverable", optional: true}
+  decrease_in_fair_value_properties_opt: {kind: node, source: "decrease_in_fair_value_of_properties", transform: "abs", optional: true}
+  income_taxes_hk_abs: {kind: node, source: "income_taxes_paid_hong_kong", transform: "abs", optional: true}
+  income_taxes_cn_abs: {kind: node, source: "income_taxes_paid_china_mainland", transform: "abs", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -380,8 +383,8 @@ cells:
   - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: E24, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", transform: "negate", optional: true}
@@ -408,8 +411,8 @@ cells:
   - {sheet: CFinput, cell: G39, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances", period: "2025-12-31", optional: true}
   - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E48, kind: node, source: "interest_paid", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: CFinput, cell: G48, kind: node, source: "interest_paid", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: CFinput, cell: E52, kind: formula, expr: "-capex_abs - additions_land_abs", period: "2025-12-31", optional: true}

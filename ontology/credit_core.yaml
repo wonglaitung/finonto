@@ -1,4 +1,4 @@
-version: '0.16'
+version: '0.20'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1255,8 +1255,10 @@ nodes:
     HKEX:
     - 物業、廠房及設備折舊
     - 物业、厂房及设备折旧
+    - Depreciation
     common:
     - Depreciation of property, plant and equipment
+    - Depreciation
 - id: depreciation_of_right_of_use_assets
   name_zh: 使用权资产折旧
   statement: CF
@@ -1533,8 +1535,10 @@ nodes:
     - 存貨減少
     - 存貨（增加）/減少
     - 存貨的（增加）/減少
+    - (Increase)/decrease in properties for sale
     common:
     - (Increase)/decrease in inventories
+    - (Increase)/decrease in properties for sale
 - id: change_in_receivables_prepayments
   name_zh: 应收款项及预付款项变动
   statement: CF
@@ -1543,8 +1547,10 @@ nodes:
     - 应收款项、预付款项及其他应收款变动
     HKEX:
     - 應收款項、預付款項及其他應收款項變動
+    - Decrease in trade and other receivables
     common:
     - (Increase)/decrease in receivables, prepayments, and other receivables
+    - Decrease in trade and other receivables
 - id: change_in_service_concession_receivables
   name_zh: 应收特许经营权款项变动
   statement: CF
@@ -1563,8 +1569,10 @@ nodes:
     - 应付款项、应计费用及其他负债变动
     HKEX:
     - 應付款項、應計費用及其他負債變動
+    - Increase/(decrease) in creditors and accrued expenses
     common:
     - Decrease in payables, accruals and other liabilities
+    - Increase/(decrease) in creditors and accrued expenses
 - id: change_in_restricted_cash
   name_zh: 受限资金变动
   statement: CF
@@ -1583,8 +1591,10 @@ nodes:
     - 合同负债变动
     HKEX:
     - 合同負債變動
+    - Increase in deposits received
     common:
     - (Decrease)/increase in contract liabilities
+    - Increase in deposits received
 - id: movement_in_nci_balances
   name_zh: 非控股权益往来款变动
   statement: CF
@@ -1613,6 +1623,7 @@ nodes:
     - 银行利息收入
     HKEX:
     - 銀行利息收入
+    - Interest income on bank deposits
     common:
     - Bank interest income
 - id: interest_income_from_fellow_subsidiaries
@@ -2166,6 +2177,24 @@ nodes:
       HKEX:
       - 以攤餘成本計量的其他金融資產
       common: []
+- id: income_taxes_paid_hong_kong
+  name_zh: 香港利得税已付
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - Hong Kong Profits Tax paid
+    common:
+    - Hong Kong profits tax paid
+- id: income_taxes_paid_china_mainland
+  name_zh: 中国大陆所得税已付
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - Chinese Mainland Income Tax paid
+    common:
+    - Chinese Mainland income tax paid
 relations:
 - id: usable_cash
   kind: formula
