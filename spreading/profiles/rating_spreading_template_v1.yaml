@@ -26,6 +26,8 @@ variables:
   income_taxes_paid_abs: {kind: node, source: "income_taxes_paid", transform: "abs"}
   prepayments_and_other_receivables_opt: {kind: node, source: "prepayments_and_other_receivables", optional: true}
   other_assets_opt: {kind: node, source: "other_assets", optional: true}
+  other_operating_income_expense_net_opt: {kind: node, source: "other_operating_income_expense_net", optional: true}
+  fair_value_decrease_properties_opt: {kind: node, source: "decrease_in_fair_value_of_properties", transform: "abs", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -289,8 +291,8 @@ cells:
   - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D32, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F32, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D33, kind: node, source: "other_operating_income_expense_net", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F33, kind: node, source: "other_operating_income_expense_net", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D34, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F34, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D35, kind: ignore, period: "2025-12-31"}

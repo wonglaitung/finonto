@@ -1,4 +1,4 @@
-version: '0.8'
+version: '0.9'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1708,6 +1708,17 @@ nodes:
     - 其他资产
     common:
     - Other assets
+- id: decrease_in_fair_value_of_properties
+  name_zh: 投资物业公允价值减少
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 投资性房地产公允价值减少
+    HKEX:
+    - 投資物業公允價值減少
+    - 投资物业公允价值减少
+    common:
+    - Decrease in fair value of properties
 relations:
 - id: usable_cash
   kind: formula
