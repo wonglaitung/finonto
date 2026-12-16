@@ -1,0 +1,106 @@
+@market HKEX
+@unit 1000000
+@currency HKD
+@columns 2025-12-31 2024-12-31
+@scope consolidated
+@page 144
+For information purpose only | 2025 | 2024
+Revenue | 9,950 | 11,242
+Direct costs and operating expenses | (3,423) | (4,787)
+Note HK$ Million HK$ Million RMB Million RMB Million | 6,527 | 6,455
+Other net income | 54 | 35
+Administrative expenses | (652) | (650)
+Profit from operations before changes in fair value of properties | 5,929 | 5,840
+Decrease in fair value of properties | (1,051) | (937)
+Profit from operations after changes in fair value of properties | 4,878 | 4,903
+Interest income | 34 | 42
+Finance costs | (954) | (926)
+Net interest expense | (920) | (884)
+Share of profits of joint ventures | 3 | 26
+Profit before taxation | 3,961 | 4,045
+Taxation | (1,633) | (1,388)
+Profit for the year | 2,328 | 2,657
+Shareholders | 1,806 | 2,153
+Non-controlling interests | 522 | 504
+Basic HK$ | 0.37 | 0.46
+Diluted HK$ | 0.37 | 0.46
+@page 145
+For information purpose only | 2025 | 2024
+Profit for the year | 2,328 | 2,657
+Exchange difference arising from translation to presentation currency | 2,706 | (2,295)
+Effective portion of changes in fair value | (143) | 120
+Net amount transferred to profit or loss | 20 | (60)
+Deferred tax | 20 | (9)
+Other comprehensive income for the year, net of tax | 2,261 | (2,096)
+Total comprehensive income for the year | 4,589 | 561
+Shareholders | 3,815 | 269
+Non-controlling interests | 774 | 292
+@page 146
+For information purpose only | 2025 | 2024
+Investment properties | 167,897 | 166,519
+Investment properties under development | 27,359 | 24,001
+Property, plant and equipment | 3,055 | 2,833
+Interests in joint ventures | 1,076 | 1,104
+Other assets | 73 | 76
+Deferred tax assets | 153 | 140
+Non-current assets | 199,613 | 194,673
+Cash and deposits with banks | 6,335 | 10,303
+Trade and other receivables | 2,692 | 3,183
+Properties for sale | 14,272 | 13,489
+Current assets | 23,299 | 26,975
+@section current_liabilities
+Bank loans and other borrowings | 4,913 | 9,340
+Trade and other payables | 10,167 | 9,291
+Lease liabilities | 26 | 23
+Current tax payable | 318 | 294
+Current liabilities | 15,424 | 18,948
+Net current assets | 7,875 | 8,027
+Total assets less current liabilities | 207,488 | 202,700
+@section non_current_liabilities
+Bank loans and other borrowings | 48,676 | 48,036
+Lease liabilities | 254 | 240
+Deferred tax liabilities | 14,092 | 13,374
+Non-current liabilities | 63,022 | 61,650
+NET ASSETS | 144,466 | 141,050
+@section equity
+Share capital | 43,837 | 42,051
+Reserves | 90,892 | 89,536
+Shareholders’ equity | 134,729 | 131,587
+Non-controlling interests | 9,737 | 9,463
+TOTAL EQUITY | 144,466 | 141,050
+@page 149
+For information purpose only | 2025 | 2024
+Cash generated from operations | 7,074 | 6,387
+Hong Kong Profits Tax paid | (225) | (385)
+Chinese Mainland Income Tax paid | (985) | (1,046)
+Net cash generated from operating activities | 5,864 | 4,956
+Payment for investment properties | (148) | (872)
+Payment for investment properties under development | (1,960) | (2,210)
+Payment for property, plant and equipment | (248) | (170)
+Interest received | 33 | 42
+Dividend received from a joint venture | 31 | 38
+Increase in bank deposits with maturity greater than 3 months | (31) | (24)
+Net cash used in investing activities | (2,421) | (3,173)
+Proceeds from new bank loans and other borrowings | 40,805 | 44,599
+Repayment of bank loans and other borrowings | (45,419) | (37,647)
+Capital element of lease rentals paid | (13) | (17)
+Interest and other borrowing costs paid | (1,881) | (2,009)
+Interest element of lease rentals paid | (13) | (13)
+Dividends paid | (727) | (1,164)
+Dividends paid to non-controlling interests | (500) | (544)
+Net cash (used in) / generated from financing activities | (7,748) | 3,205
+(Decrease) / increase in cash and cash equivalents | (4,305) | 4,988
+Effect of foreign exchange rate changes | 59 | (61)
+Cash and cash equivalents at January | 10,198 | 5,271
+Cash and cash equivalents at December 31 | 5,952 | 10,198
+@page 186
+Gain on disposal of investment properties | (28) | 0
+Loss/(gain) on disposal of property, plant and equipment | 1 | (17)
+Employee share-based payments | 54 | 74
+Provision for properties for sale | 0 | 384
+Depreciation | 150 | 117
+(Increase)/decrease in properties for sale | (346) | 159
+Interest income on bank deposits | (34) | (42)
+Decrease in trade and other receivables | 501 | 221
+Increase/(decrease) in creditors and accrued expenses | 777 | (421)
+Increase in deposits received | 38 | 32

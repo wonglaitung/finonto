@@ -1,25 +1,29 @@
 {
   "meta": {
-    "dataset_digest": "12d551321a4d24b4",
+    "dataset_digest": "015340ff0c6ba08f",
     "ontology_version": "0.24",
     "rules_version": "0.7",
-    "sample_count": 51
+    "sample_count": 54
   },
   "metrics": {
-    "correct_values": 640,
+    "correct_values": 1060,
     "expected_nulls": 5,
     "expected_traps": 23,
-    "expected_values": 640,
+    "expected_values": 1060,
     "extraction_accuracy": 1.0,
     "hallucination_rate": 0.0,
     "hallucinations": 0,
     "missed_traps": 0,
-    "passed_samples": 51,
+    "passed_samples": 54,
     "traceability": 1.0,
     "trap_recall": 1.0
   },
   "samples": {
     "HLP_2025_Annual_Report": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "HLP_2025_Annual_Report_complete": {
       "extraction_accuracy": 1.0,
       "passed": true
     },
@@ -39,7 +43,15 @@
       "extraction_accuracy": 1.0,
       "passed": true
     },
+    "byd_2025_complete": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
     "china_mobile_2025": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "china_mobile_2025_complete": {
       "extraction_accuracy": 1.0,
       "passed": true
     },
