@@ -265,8 +265,8 @@ cells:
   - {sheet: BSinput, cell: F70, kind: node, source: "financial_assets_fvtp_current", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D71, kind: node, source: "amortized_cost_financial_assets_current", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F71, kind: node, source: "amortized_cost_financial_assets_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D72, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F72, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D72, kind: node, source: "financial_assets_fvoci_current", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F72, kind: node, source: "financial_assets_fvoci_current", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D74, kind: node, source: "prepaid_income_tax", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F74, kind: node, source: "prepaid_income_tax", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D75, kind: ignore, period: "2025-12-31"}
@@ -335,8 +335,8 @@ cells:
   - {sheet: BSinput, cell: F121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D123, kind: node, source: "other_liabilities_and_contract_liabilities", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F123, kind: node, source: "other_liabilities_and_contract_liabilities", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D125, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F125, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D126, kind: ignore, period: "2025-12-31"}

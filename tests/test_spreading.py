@@ -352,7 +352,7 @@ def test_rating_spreading_profile_loads():
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
     assert len(profile.variables) == 148
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 166
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 164
     import re
 
     for cell in profile.cells:

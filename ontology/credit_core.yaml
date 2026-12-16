@@ -1,4 +1,4 @@
-version: '0.34'
+version: '0.35'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -2897,6 +2897,21 @@ nodes:
       - 應付票據
       common:
       - Bills payable
+- id: financial_assets_fvoci_current
+  name_zh: 以公允价值计量且其变动计入其他综合收益的金融资产（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      A_SHARE:
+      - 以公允价值计量且其变动计入其他综合收益的金融资产
+      HKEX:
+      - 以公允價值計量且其變動計入其他綜合收益的金融資產
+      common:
+      - Financial assets at FVOCI - current
 relations:
 - id: usable_cash
   kind: formula
