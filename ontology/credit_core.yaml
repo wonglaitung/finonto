@@ -1,4 +1,4 @@
-version: '0.23'
+version: '0.24'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1552,8 +1552,6 @@ nodes:
     HKEX:
     - 應收款項、預付款項及其他應收款項變動
     - Decrease in trade and other receivables
-    - 應收賬款增加
-    - －應收賬款增加
     common:
     - (Increase)/decrease in receivables, prepayments, and other receivables
     - Decrease in trade and other receivables
@@ -1576,7 +1574,6 @@ nodes:
     HKEX:
     - 應付款項、應計費用及其他負債變動
     - Increase/(decrease) in creditors and accrued expenses
-    - 應付賬款及應計費用（減少）/增加
     common:
     - Decrease in payables, accruals and other liabilities
     - Increase/(decrease) in creditors and accrued expenses
@@ -2347,6 +2344,25 @@ nodes:
     - 預期信用減值損失
     common:
     - Expected credit impairment losses in cash flow
+- id: change_in_trade_receivables
+  name_zh: 应收账款变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - 應收賬款增加
+    - －應收賬款增加
+    common:
+    - Increase in trade receivables in cash flow
+- id: change_in_trade_payables
+  name_zh: 应付账款及应计费用变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - 應付賬款及應計費用（減少）/增加
+    common:
+    - Decrease in trade payables and accruals in cash flow
 relations:
 - id: usable_cash
   kind: formula
