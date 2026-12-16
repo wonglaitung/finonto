@@ -32,7 +32,7 @@ overrides:
   formula: =IF(-G$48-G$49+BSinput!F$148=0,0,G$30/(-G$48-G$49+BSinput!F$148))
 - sheet: CFinput
   cell: G49
-  formula: =-(BSinput!F90+BSinput!F91)
+  formula: =0
 - sheet: CFinput
   range: I1:I87
   formula: null
@@ -42,3 +42,12 @@ overrides:
 - sheet: BSinput
   cell: H153
   formula: null
+- sheet: CFinput
+  cell: E49
+  formula: =0
+- sheet: CFinput
+  cell: E11
+  formula: =IF(-E48-E49=0,0,E30/(-E48-E49))
+- sheet: CFinput
+  cell: E13
+  formula: =IF(-E$48-E$49+BSinput!D$148=0,0,E$30/(-E$48-E$49+BSinput!D$148))
