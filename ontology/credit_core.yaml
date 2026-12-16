@@ -1,4 +1,4 @@
-version: '0.38'
+version: '0.39'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -29,6 +29,7 @@ nodes:
     - 現金及銀行結存
     - 現金及銀行結餘
     - 現金及等同現金項目
+    - Cash, bank balances and deposits
     common:
     - Cash and cash equivalents
     - Cash and bank balances
@@ -36,6 +37,7 @@ nodes:
     - Cash at banks and in hand
     - Cash and bank deposits
     - Cash and deposits with banks
+    - Cash, bank balances and deposits
 - id: restricted_cash
   name_zh: 受限资金
   statement: BS
@@ -86,6 +88,7 @@ nodes:
     - 短期貸款
     - 银行贷款（即期）
     - 计息银行及其他借款（流动部分）
+    - Short-term loans
     common:
     - Short-term borrowings
     - Bank borrowings
@@ -245,6 +248,8 @@ nodes:
     - 存貨及供應物
     - 发展中物业
     - 持作出售物业
+    - Properties held for sale
+    - Stores and spares
     common:
     - Inventories
     - Stocks
@@ -294,6 +299,7 @@ nodes:
     - 本銀行股東 Equity holders of the Bank
     - 本公司股東
     - 股東應佔利潤
+    - Shareholders of the Company
     common:
     - Profit attributable to owners of the Company
     - Profit attributable to equity holders of the Company
@@ -302,6 +308,7 @@ nodes:
     - Owner of the Company
     - Shareholders
     - Profit attributable to shareholders
+    - Shareholders of the Company
 - id: net_profit_total
   name_zh: 净利润（全口径）
   statement: IS
@@ -441,6 +448,7 @@ nodes:
     - 匯率變更的影響
     - 外幣匯率變動的影響
     - 外幣匯率變動影響
+    - Effect of exchange rate changes
     common:
     - Effect of foreign exchange rate changes
     - Effect of foreign exchange rate changes, net
@@ -487,6 +495,7 @@ nodes:
     - 年初現金及現金等價物
     - Cash and cash equivalents at January
     - 年初現金及現金等價物餘額
+    - Cash and cash equivalents at 1 January
     common:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
@@ -510,6 +519,7 @@ nodes:
     - 於12月31日之現金及等同現金項目
     - Cash and cash equivalents at December 31
     - 年末現金及現金等價物
+    - Cash and cash equivalents at 31 December
     common:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
@@ -548,6 +558,7 @@ nodes:
     - 贖回後償負債所付款項
     - 償還銀行及其他借款
     - 偿还债务支付的现金
+    - Repayment of loans, capital market instruments and others
     common:
     - Repayment of borrowings
     - Repayment of bank loans
@@ -754,6 +765,7 @@ nodes:
     - 物業、廠房及設備
     - 物业、厂房及设备
     - 固定資產
+    - Other property, plant and equipment
     common:
     - Property, plant and equipment
     - Property, plant & equipment
@@ -797,6 +809,7 @@ nodes:
     - 對聯營公司的投資
     - 对联营公司的投资
     - 按權益法核算的投資
+    - Interests in associates and joint ventures
     common:
     - Investments in associates
     - Interests in associates
@@ -837,6 +850,7 @@ nodes:
     - 特許經營權
     - 經營特許權
     - 特许经营权
+    - Service concession assets
     common:
     - Operating concession rights
     - Service concession rights
@@ -986,6 +1000,7 @@ nodes:
     - 應交稅費
     - 应交税费
     - 應付所得稅
+    - Current taxation
     common:
     - Tax payable
     - Income taxes payable
@@ -1058,6 +1073,7 @@ nodes:
     HKEX:
     - 股本
     - 實收資本
+    - Share capital
     common:
     - Share capital
     - Capital (fully paid up)
@@ -1070,6 +1086,7 @@ nodes:
     HKEX:
     - 儲備
     - 储备
+    - Other reserves
     common:
     - Reserves
 - id: perpetual_capital_instruments
@@ -1082,6 +1099,7 @@ nodes:
     HKEX:
     - 永續資本工具
     - 其他權益工具
+    - Perpetual capital securities
     common:
     - Perpetual capital instruments
 - id: cost_of_sales
@@ -1168,6 +1186,7 @@ nodes:
     - 財務費用
     - 融資成本
     - 财务费用
+    - Interest and finance charges
     common:
     - Finance costs
     - Finance expenses
@@ -1208,6 +1227,7 @@ nodes:
     - 应占联营公司损益
     - 按 權益法核算的投資的收益
     - 按權益法核算的投資的收益
+    - Share of profit of associates and joint ventures
     common:
     - Share of profits less losses of associates
     - Share of results of associates
@@ -1223,6 +1243,7 @@ nodes:
     - 所得稅費用
     - 稅項
     - 所得税费用
+    - Income tax
     common:
     - Income tax expense
     - Taxation
@@ -1423,6 +1444,7 @@ nodes:
     - 新增銀行及其他借款
     - 取得借款收到的现金
     - 取得銀行及其他借款
+    - Proceeds from loans and capital market instruments
     common:
     - New bank and other borrowings
     - Proceeds from new bank loans and other borrowings
@@ -1515,6 +1537,7 @@ nodes:
     - 向非控股權益持有人支付股息
     - 向非控股權益股東支付股息
     - 已付附屬公司非控股股東股息
+    - Dividends paid to holders of non-controlling interests
     common:
     - Dividends paid to non-controlling equity holders of subsidiaries
     - Dividends paid to non-controlling interests
@@ -1773,6 +1796,7 @@ nodes:
     - 歸屬於本公司股東權益
     - 歸屬於母公司股東權益
     - 本公司擁有人應佔權益
+    - Total equity attributable to shareholders of the Company
     common:
     - Equity attributable to owners of the parent
     - Equity attributable to shareholders
@@ -1799,6 +1823,7 @@ nodes:
     HKEX:
     - 庫存股
     - 库存股
+    - Shares held for Executive Share Incentive Scheme
     common:
     - Treasury stock
     - Treasury shares
@@ -1966,6 +1991,7 @@ nodes:
     HKEX:
     - 在建工程
     - 在建工程
+    - Railway construction in progress
     common:
     - Construction in progress
     - Construction work in progress
@@ -2252,6 +2278,7 @@ nodes:
     - 已付借款利息
     HKEX:
     - Interest and other borrowing costs paid
+    - Interest and finance charges paid
     common:
     - Interest and other borrowing costs paid
 - id: lease_interest_paid
@@ -2384,6 +2411,7 @@ nodes:
     - 分配股利、利润或偿付利息支付的现金
     HKEX:
     - Dividends paid
+    - Dividends paid to equity shareholders of the Company
     common:
     - Dividends paid
 - id: increase_in_restricted_cash
@@ -2971,6 +2999,7 @@ nodes:
     - 衍生金融负债
     HKEX:
     - 衍生金融負債
+    - Derivative financial liabilities
     common:
     - Derivative financial liabilities
 - id: provisions
@@ -2998,8 +3027,10 @@ nodes:
   statement: BS
   aliases:
     A_SHARE: []
-    HKEX: []
-    common: []
+    HKEX:
+    - Derivative financial assets
+    common:
+    - Derivative financial assets
   section_aliases:
     current_assets:
       A_SHARE:
