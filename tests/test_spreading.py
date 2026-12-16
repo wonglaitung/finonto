@@ -351,8 +351,8 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 378
-    assert len(profile.variables) == 29
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 206
+    assert len(profile.variables) == 33
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 194
     assert sum(1 for cell in profile.cells if cell.kind == "raw_label") == 0
     assert profile.variables["capex_abs"].source == "capex"
     assert profile.variables["capex_abs"].transform == "abs"

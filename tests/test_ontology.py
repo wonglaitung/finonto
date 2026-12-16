@@ -41,7 +41,7 @@ def _node(node_id, aliases):
 
 def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
-    assert ontology.version == "0.10"
+    assert ontology.version == "0.11"
     assert "cash_and_equivalents" in ontology.nodes
     assert ontology.result_node_ids() == [
         "cash_conversion",
@@ -112,7 +112,7 @@ def test_standard_statement_line_aliases():
     assert a_share[normalize_label("在建投资性房地产")] == "investment_properties_under_development"
     assert a_share[normalize_label("合营企业投资")] == "investments_in_joint_ventures"
     assert a_share[normalize_label("研发费用")] == "research_and_development_expenses"
-    assert hkex[normalize_label("銷售產品成本")] == "cost_of_sales"
+    assert hkex[normalize_label("銷售產品成本")] == "cost_of_products_sold"
     assert a_share[normalize_label("其他资产")] == "other_assets"
     assert hkex[normalize_label("Other assets")] == "other_assets"
     assert (

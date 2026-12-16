@@ -1,4 +1,4 @@
-version: '0.10'
+version: '0.11'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -632,8 +632,10 @@ nodes:
   aliases:
     A_SHARE:
     - 利息收入
+    - 利息及其他收入
     HKEX:
     - 利息收入
+    - 利息及其他收入
     common:
     - Interest income
 - id: interest_expense
@@ -1082,7 +1084,6 @@ nodes:
     - 銷售成本
     - 營業成本
     - 销售成本
-    - 銷售產品成本
     common:
     - Cost of sales
     - Cost of goods sold
@@ -1094,9 +1095,13 @@ nodes:
     A_SHARE:
     - 其他收益
     - 其他收入
+    - 其他（损失）/利得
+    - 其他(损失)/利得
     HKEX:
     - 其他收入
     - 其他收益
+    - 其他（損失）/利得
+    - 其他(損失)/利得
     common:
     - Other income
     - Other net income
@@ -1183,10 +1188,13 @@ nodes:
     A_SHARE:
     - 对联营企业和合营企业的投资收益
     - 应占联营公司损益
+    - 按权益法核算的投资的收益
     HKEX:
     - 應佔聯營公司損益
     - 分佔聯營公司溢利減虧損
     - 应占联营公司损益
+    - 按 權益法核算的投資的收益
+    - 按權益法核算的投資的收益
     common:
     - Share of profits less losses of associates
     - Share of results of associates
@@ -1806,6 +1814,114 @@ nodes:
     common:
     - Retained earnings
     - Retained profits
+- id: cost_of_products_sold
+  name_zh: 销售产品成本
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 产品销售成本
+    - 销售产品成本
+    HKEX:
+    - 銷售產品成本
+    - 销售产品成本
+    common:
+    - Cost of products sold
+    - Cost of goods sold - products
+- id: network_operating_costs
+  name_zh: 网络运营及支撑成本
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 网络运营及支撑成本
+    HKEX:
+    - 網絡運營及支撐成本
+    common:
+    - Network operating and support costs
+- id: employee_benefits_expenses
+  name_zh: 雇员薪酬及相关成本
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 雇员薪酬及相关成本
+    - 职工薪酬
+    HKEX:
+    - 僱員薪酬及相關成本
+    - 雇員薪酬及相關成本
+    - 員工薪酬
+    common:
+    - Employee benefits expenses
+    - Staff costs
+    - Employee benefit expenses
+- id: depreciation_and_amortisation
+  name_zh: 折旧及摊销
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 折旧及摊销
+    HKEX:
+    - 折舊及攤銷
+    - 折旧及摊销
+    common:
+    - Depreciation and amortisation
+    - Depreciation and amortization
+    - Depreciation & amortisation
+- id: other_operating_expenses
+  name_zh: 其他营运支出
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 其他营运支出
+    HKEX:
+    - 其他營運支出
+    common:
+    - Other operating expenses
+- id: taxes_and_surcharges
+  name_zh: 税金及附加
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 税金及附加
+    HKEX:
+    - 稅金及附加
+    - 税金及附加
+    common:
+    - Taxes and surcharges
+- id: investment_income
+  name_zh: 投资收益
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 投资收益
+    HKEX:
+    - 投資收益
+    - 投资收益
+    common:
+    - Investment income
+    - Investment gains
+- id: asset_impairment_losses
+  name_zh: 资产减值损失
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 资产减值损失
+    HKEX:
+    - 資產減值損失
+    - 资产减值损失
+    common:
+    - Impairment loss on assets
+    - Asset impairment losses
+- id: credit_impairment_losses
+  name_zh: 信用减值损失
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 信用减值损失
+    HKEX:
+    - 信用減值損失
+    - 信用减值损失
+    common:
+    - Credit impairment losses
+    - Impairment losses on financial assets
 relations:
 - id: usable_cash
   kind: formula

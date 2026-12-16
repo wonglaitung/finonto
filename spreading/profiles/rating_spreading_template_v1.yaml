@@ -35,6 +35,10 @@ variables:
   special_reserve_opt: {kind: node, source: "special_reserve", optional: true}
   surplus_reserve_opt: {kind: node, source: "surplus_reserve", optional: true}
   retained_earnings_opt: {kind: node, source: "retained_earnings", optional: true}
+  cost_of_products_sold_opt: {kind: node, source: "cost_of_products_sold", optional: true}
+  network_operating_costs_opt: {kind: node, source: "network_operating_costs", optional: true}
+  other_operating_expenses_opt: {kind: node, source: "other_operating_expenses", optional: true}
+  cost_of_sales_abs: {kind: node, source: "cost_of_sales", transform: "abs", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -258,8 +262,8 @@ cells:
   - {sheet: PLinput, cell: F8, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D9, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F9, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D10, kind: node, source: "cost_of_sales", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F10, kind: node, source: "cost_of_sales", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D11, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
@@ -270,8 +274,8 @@ cells:
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D17, kind: node, source: "other_income", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F17, kind: node, source: "other_income", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D18, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F18, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F19, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D20, kind: ignore, period: "2025-12-31"}
@@ -284,8 +288,8 @@ cells:
   - {sheet: PLinput, cell: F23, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D25, kind: node, source: "selling_and_distribution_expenses", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F25, kind: node, source: "selling_and_distribution_expenses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D26, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F26, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D26, kind: node, source: "employee_benefits_expenses", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F26, kind: node, source: "employee_benefits_expenses", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D27, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F27, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D28, kind: node, source: "administrative_expenses", period: "2025-12-31", transform: "abs", optional: true}
@@ -296,22 +300,22 @@ cells:
   - {sheet: PLinput, cell: F30, kind: node, source: "research_and_development_expenses", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D31, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D32, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F32, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D34, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F34, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D35, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F35, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D32, kind: node, source: "asset_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F32, kind: node, source: "asset_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D34, kind: node, source: "depreciation_and_amortisation", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D35, kind: node, source: "credit_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F35, kind: node, source: "credit_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D36, kind: node, source: "finance_costs", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F36, kind: node, source: "finance_costs", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D37, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F37, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D38, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F38, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D39, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F39, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D39, kind: node, source: "taxes_and_surcharges", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F39, kind: node, source: "taxes_and_surcharges", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D41, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "positive", optional: true}
   - {sheet: PLinput, cell: F41, kind: node, source: "exchange_differences_net", period: "2024-12-31", transform: "positive", optional: true}
   - {sheet: PLinput, cell: D42, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "negative_abs", optional: true}
