@@ -142,7 +142,7 @@
 | `cells[].source` | string | `node` 的 node_id 或 `raw_label` 的原始 label |
 | `cells[].expr` | string | `formula` 表达式；符号可引用 ontology node 或 `variables` 中的变量，按同期间/口径/币种求值 |
 | `cells[].page` / `occurrence` | integer | `raw_label` 消歧限定：页码与同页同名行序号（1 基） |
-| `cells[].transform` | string | 数值变换：`none`/`negate`/`abs`/`positive`/`negative_abs`，默认 `none` |
+| `cells[].transform` | string | 数值变换：`none`/`negate`/`abs`/`positive`/`negative`/`negative_abs`，默认 `none` |
 | `cells[].optional` | boolean | 可选单元格；缺失时跳过写入且覆盖预检不报缺 |
 
 `coverage_preflight(parsed, profile)` 返回 `missing_nodes` / `missing_raw_labels` / `missing_cells` 和 `ok`；`fill_template()` 在覆盖失败时直接拒绝填表，缺字段不猜数。profile 标识的是模板和模板版本，不是某家公司。标准财报科目必须通过 `kind: node` 消费 ontology（多语言由 aliases 归一化）；`raw_label` 仅用于模板自定义行或模板特有聚合，禁止用它绕过 ontology 缺口。

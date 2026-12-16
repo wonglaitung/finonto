@@ -205,6 +205,81 @@ def test_fill_template_refuses_failed_preflight(tmp_path):
     assert not out.exists()
 
 
+def test_fill_template_negative_transform_filters_signs(tmp_path):
+    import openpyxl
+
+    from finonto.spreading import fill_template
+
+    profile_path = tmp_path / "profile.yaml"
+    profile_path.write_text(
+        """template_id: t
+version: "1"
+value_scale: 1
+period_columns:
+  "2025-12-31": {S: A}
+required_nodes: [v]
+variables:
+  v_neg: {kind: node, source: "v", transform: "negative"}
+cells:
+  - {sheet: S, cell: A1, kind: formula, expr: "v_neg", period: "2025-12-31"}
+""",
+        encoding="utf-8",
+    )
+    parsed = {
+        "nodes": {
+            "v": [
+                {"period": "2025-12-31", "scope": "consolidated", "currency": "HKD", "value": -5.0}
+            ]
+        },
+        "raw_rows": [],
+    }
+    wb = openpyxl.Workbook()
+    wb.active.title = "S"
+    template = tmp_path / "t.xlsx"
+    wb.save(template)
+    out = tmp_path / "out.xlsx"
+    fill_template(parsed, load_template_profile(profile_path), template, out)
+    assert openpyxl.load_workbook(out)["S"]["A1"].value == -5.0
+
+
+@pytest.mark.parametrize("value,expected", [(-5.0, -5.0), (5.0, 0.0)])
+def test_fill_template_negative_transform_excludes_positive(tmp_path, value, expected):
+    import openpyxl
+
+    from finonto.spreading import fill_template
+
+    profile_path = tmp_path / "profile.yaml"
+    profile_path.write_text(
+        """template_id: t
+version: "1"
+value_scale: 1
+period_columns:
+  "2025-12-31": {S: A}
+required_nodes: [v]
+variables:
+  v_neg: {kind: node, source: "v", transform: "negative"}
+cells:
+  - {sheet: S, cell: A1, kind: formula, expr: "v_neg", period: "2025-12-31"}
+""",
+        encoding="utf-8",
+    )
+    parsed = {
+        "nodes": {
+            "v": [
+                {"period": "2025-12-31", "scope": "consolidated", "currency": "HKD", "value": value}
+            ]
+        },
+        "raw_rows": [],
+    }
+    wb = openpyxl.Workbook()
+    wb.active.title = "S"
+    template = tmp_path / "t.xlsx"
+    wb.save(template)
+    out = tmp_path / "out.xlsx"
+    fill_template(parsed, load_template_profile(profile_path), template, out)
+    assert openpyxl.load_workbook(out)["S"]["A1"].value == expected
+
+
 def test_profile_rejects_invalid_transform_and_optional_type(tmp_path):
     bad_transform = dict(PROFILE)
     bad_transform["cells"] = [
@@ -351,7 +426,7 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 347
+    assert len(profile.variables) == 355
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 144
     import re
 

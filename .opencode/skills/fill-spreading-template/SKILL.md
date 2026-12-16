@@ -68,7 +68,7 @@ cells:
   - {sheet: CFinput, cell: E8, kind: ignore}
 ```
 
-`page`/`occurrence` disambiguate duplicate raw labels; `transform` is `none`/`negate`/`abs`/`positive`/`negative_abs`; `optional` cells skip writing when missing. Formula symbols may reference ontology nodes or profile `variables`.
+`page`/`occurrence` disambiguate duplicate raw labels; `transform` is `none`/`negate`/`abs`/`positive`/`negative`/`negative_abs`; `optional` cells skip writing when missing. Formula symbols may reference ontology nodes or profile `variables`.
 
 ## Report to the user
 

@@ -12,7 +12,7 @@ from .expr import ExprError, MissingSymbol, evaluate, referenced_names
 from .units import normalize_label, parse_number
 
 CELL_KINDS = {"node", "formula", "raw_label", "constant", "ignore"}
-TRANSFORMS = {"none", "negate", "abs", "positive", "negative_abs"}
+TRANSFORMS = {"none", "negate", "abs", "positive", "negative", "negative_abs"}
 
 
 class SpreadingProfileError(ValueError):
@@ -679,6 +679,8 @@ def _apply_transform(value: float, transform: str) -> float:
         return abs(value)
     if transform == "positive":
         return value if value > 0 else 0.0
+    if transform == "negative":
+        return value if value < 0 else 0.0
     if transform == "negative_abs":
         return -value if value < 0 else 0.0
     raise SpreadingFillError(f"未知 transform: {transform}")
