@@ -171,7 +171,40 @@ def load_pdf(
     )
 
 
-def dump_pdf_text(path: str | Path, max_pages: int | None = None) -> list[tuple[int, str]]:
+def _ocr_page_texts(path: str | Path, page_numbers: list[int]) -> dict[int, str]:
+    try:
+        import fitz
+        import numpy as np
+        from PIL import Image
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError as exc:
+        raise RuntimeError(
+            "PDF OCR 需要 PyMuPDF、Pillow、numpy 和 rapidocr-onnxruntime，"
+            "请先 pip install -r requirements.txt"
+        ) from exc
+
+    if not page_numbers:
+        return {}
+    import io
+
+    engine = RapidOCR()
+    result: dict[int, str] = {}
+    with fitz.open(str(path)) as pdf:
+        for page_number in sorted(set(page_numbers)):
+            if page_number < 1 or page_number > pdf.page_count:
+                continue
+            pixmap = pdf[page_number - 1].get_pixmap(dpi=220, colorspace=fitz.csRGB)
+            image = Image.open(io.BytesIO(pixmap.tobytes("png")))
+            lines, _ = engine(np.array(image))
+            result[page_number] = "\n".join(str(line[1]) for line in (lines or []))
+    return result
+
+
+def dump_pdf_text(
+    path: str | Path, max_pages: int | None = None, *, ocr: str = "auto"
+) -> list[tuple[int, str]]:
+    if ocr not in {"auto", "force", "off"}:
+        raise ValueError(f"未知 OCR 模式: {ocr!r}，可选 auto/force/off")
     import pdfplumber
 
     out: list[tuple[int, str]] = []
@@ -179,6 +212,16 @@ def dump_pdf_text(path: str | Path, max_pages: int | None = None) -> list[tuple[
         pages = pdf.pages[:max_pages] if max_pages else pdf.pages
         for page_index, page in enumerate(pages, start=1):
             out.append((page_index, page.extract_text() or ""))
+    if ocr == "off":
+        return out
+    targets = (
+        [page_index for page_index, _ in out]
+        if ocr == "force"
+        else [page_index for page_index, text in out if not text.strip()]
+    )
+    if targets:
+        ocr_texts = _ocr_page_texts(path, targets)
+        out = [(page_index, ocr_texts.get(page_index, text)) for page_index, text in out]
     return out
 
 

@@ -67,6 +67,12 @@ def build_parser() -> argparse.ArgumentParser:
     dump = sub.add_parser("dump-pdf", help="导出 PDF 每页文本，便于人工制作夹具")
     dump.add_argument("pdf")
     dump.add_argument("--pages", type=int, help="最多导出页数")
+    dump.add_argument(
+        "--ocr",
+        choices=("auto", "force", "off"),
+        default="auto",
+        help="无文本页自动 OCR（auto，默认）；force 强制全部 OCR；off 关闭",
+    )
     dump.add_argument("--out")
 
     projection = sub.add_parser("project", help="用显式参数生成 3 年现金流情景表")
@@ -295,7 +301,7 @@ def _cmd_fill_template(args: argparse.Namespace) -> int:
 
 
 def _cmd_dump_pdf(args: argparse.Namespace) -> int:
-    pages = dump_pdf_text(args.pdf, max_pages=args.pages)
+    pages = dump_pdf_text(args.pdf, max_pages=args.pages, ocr=args.ocr)
     chunks = [[f"===== PAGE {page} =====", text, ""] for page, text in pages]
     output = "\n".join(chunk for group in chunks for chunk in group)
     if args.out:

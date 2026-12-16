@@ -65,3 +65,37 @@ def test_unknown_directive(tmp_path):
     path.write_text("@bogus x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="未知指令"):
         load_text(path)
+
+
+def test_dump_pdf_text_ocr_fallback_for_scanned_pages(tmp_path, monkeypatch):
+    import pdfplumber
+
+    from finonto import document
+
+    class FakePage:
+        def extract_text(self):
+            return ""
+
+    class FakePdf:
+        def __init__(self):
+            self.pages = [FakePage()]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+    path = tmp_path / "scan.pdf"
+    path.write_bytes(b"%PDF")
+    monkeypatch.setattr(pdfplumber, "open", lambda _: FakePdf())
+    monkeypatch.setattr(document, "_ocr_page_texts", lambda _p, pages: {1: "OCR line"})
+    assert document.dump_pdf_text(path) == [(1, "OCR line")]
+    assert document.dump_pdf_text(path, ocr="off") == [(1, "")]
+
+
+def test_dump_pdf_text_rejects_unknown_ocr_mode(tmp_path):
+    from finonto import document
+
+    with pytest.raises(ValueError, match="未知 OCR 模式"):
+        document.dump_pdf_text(tmp_path / "x.pdf", ocr="bogus")

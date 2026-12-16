@@ -29,7 +29,7 @@ If the user is unavailable, stop and leave the draft; do not continue to templat
 
 ## Main flow
 
-1. Create the output folder and export the PDF text:
+1. Create the output folder and export the PDF text (scanned pages are auto-OCR with RapidOCR; use `--ocr auto|force|off` if needed):
    ```bash
    mkdir -p reports/<issuer>_parsed
    python -m finonto dump-pdf <pdf> --out reports/<issuer>_parsed/dump.txt

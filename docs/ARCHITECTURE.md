@@ -146,7 +146,7 @@ flowchart TD
 
 自动标记：`restatement`、`cross_page`、`multi_period`、`unit_switch`、`scope_mix`、`ocr_noise`。
 
-PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 个数字」的行；页级单位声明优先。它是 best-effort，不保证列对齐；**评测只用文本夹具**。
+PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 个数字」的行；页级单位声明优先。`dump-pdf` 对无文本层的扫描页默认用 RapidOCR + PyMuPDF 220 DPI 自动 OCR（`--ocr auto|force|off`），OCR 文本仍用于人工抄录夹具与 `check-source`，不自动产出数值。它是 best-effort，不保证列对齐；**评测只用文本夹具**。
 
 ### 2.4 映射与来源闸门
 
