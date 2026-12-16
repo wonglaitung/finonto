@@ -1,4 +1,4 @@
-version: '0.46'
+version: '0.48'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -459,6 +459,7 @@ nodes:
     - 外幣匯率變動的影響
     - 外幣匯率變動影響
     - Effect of exchange rate changes
+    - Effect of change of foreign exchange rates
     common:
     - Effect of foreign exchange rate changes
     - Effect of foreign exchange rate changes, net
@@ -466,6 +467,7 @@ nodes:
     - Exchange differences in respect of cash and cash equivalents
     - 現金及現金等價物的滙兌（虧損）╱收益
     - Effect of exchange rate changes on cash and cash equivalents, restricted cash and escrow receivables
+    - Effect of change of foreign exchange rates
 - id: net_change_in_cash
   name_zh: 现金及现金等价物净变动
   statement: CF
@@ -1324,6 +1326,7 @@ nodes:
     - 物業、廠房及設備折舊
     - 物业、厂房及设备折旧
     - Depreciation
+    - Depreciation of property, plant and equipment
     common:
     - Depreciation of property, plant and equipment
     - Depreciation
@@ -1336,6 +1339,7 @@ nodes:
     HKEX:
     - 使用權資產折舊
     - 使用权资产折旧
+    - Depreciation of right-of-use assets
     common:
     - Depreciation of right-of-use assets
 - id: amortisation_of_operating_concession_rights
@@ -1360,6 +1364,7 @@ nodes:
     - 其他無形資產攤銷
     - 無形資產攤銷
     - 其他无形资产摊销
+    - Amortisation of intangible assets
     common:
     - Amortisation of other intangible assets
 - id: impairment_of_property_plant_and_equipment
@@ -1468,6 +1473,7 @@ nodes:
     - 已付所得稅
     - 支付的各項稅費
     - 中國內地稅項付款
+    - Income tax paid
     common:
     - Chinese Mainland tax paid
     - Income taxes paid
@@ -1670,6 +1676,7 @@ nodes:
     - Increase in deposits received
     - 合同負債減少
     - －合同負債減少
+    - Decrease in contract liabilities
     common:
     - (Decrease)/increase in contract liabilities
     - Increase in deposits received
