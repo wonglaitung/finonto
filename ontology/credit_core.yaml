@@ -1,4 +1,4 @@
-version: '0.51'
+version: '0.52'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -3511,6 +3511,20 @@ nodes:
     - 保管賬存款
     common:
     - 保管賬存款
+- id: service_concession_receivables_current
+  name_zh: 应收特许经营权款项（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      A_SHARE: []
+      HKEX:
+      - Receivables under service concession arrangements
+      common:
+      - Receivables under service concession arrangements
 relations:
 - id: usable_cash
   kind: formula
