@@ -1,4 +1,4 @@
-version: '0.33'
+version: '0.34'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -2861,6 +2861,42 @@ nodes:
     - 经营性应付项目的（减少）/增加
     common:
     - Change in operating payables
+- id: other_non_current_assets
+  name_zh: 其他非流动资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他非流动资产
+    HKEX:
+    - 其他非流動資產
+    common:
+    - Other non-current assets
+- id: deferred_income
+  name_zh: 递延收入
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 递延收入
+    HKEX:
+    - 遞延收入
+    common:
+    - Deferred income
+    - Deferred revenue
+- id: notes_payable
+  name_zh: 应付票据
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_liabilities:
+      A_SHARE:
+      - 应付票据
+      HKEX:
+      - 應付票據
+      common:
+      - Bills payable
 relations:
 - id: usable_cash
   kind: formula

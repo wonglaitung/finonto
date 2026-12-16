@@ -517,13 +517,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 125
-- node: notes_and_accounts_payable
+- node: notes_payable
   value: 2383996000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 125
-- node: notes_and_accounts_payable
+- node: notes_payable
   value: 22463883000.0
   currency: CNY
   period: '2025-12-31'
