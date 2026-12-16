@@ -1,4 +1,4 @@
-version: '0.11'
+version: '0.12'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -439,6 +439,8 @@ nodes:
     - 匯率變動對現金及等同現金項目的
     - 外幣折算差異影響，淨值
     - 匯率變更的影響
+    - 外幣匯率變動的影響
+    - 外幣匯率變動影響
     common:
     - Effect of foreign exchange rate changes
     - Effect of foreign exchange rate changes, net

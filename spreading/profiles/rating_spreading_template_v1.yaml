@@ -414,7 +414,7 @@ cells:
   - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E75, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G75, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E80, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G80, kind: ignore, period: "2024-12-31"}
+  - {sheet: CFinput, cell: E80, kind: node, source: "fx_effect", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G80, kind: node, source: "fx_effect", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E81, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G81, kind: ignore, period: "2024-12-31"}
