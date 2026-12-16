@@ -169,6 +169,14 @@ variables:
   trading_financial_assets_opt: {kind: node, source: "trading_financial_assets", optional: true}
   service_concession_receivables_opt: {kind: node, source: "service_concession_receivables", optional: true}
   long_term_borrowings_abs: {kind: node, source: "long_term_borrowings", transform: "abs", optional: true}
+  interest_income_byd_detail_opt: {kind: raw_label, source: "利息收入", page: 127, occurrence: 1, optional: true}
+  finance_costs_byd_signed_opt: {kind: raw_label, source: "财务费用", page: 127, occurrence: 1, optional: true}
+  fair_value_gain_pl_byd_opt: {kind: raw_label, source: "公允价值变动收益", page: 127, occurrence: 1, optional: true}
+  non_operating_income_byd_opt: {kind: raw_label, source: "营业外收入", page: 127, occurrence: 1, optional: true}
+  non_operating_expense_byd_opt: {kind: raw_label, source: "营业外支出", page: 127, occurrence: 1, optional: true}
+  other_income_opt: {kind: node, source: "other_income", optional: true}
+  share_of_profit_of_associates: {kind: node, source: "share_of_profit_of_associates", optional: true}
+  asset_disposal_gain_byd_opt: {kind: raw_label, source: "资产处置收益", page: 127, occurrence: 1, optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -398,12 +406,12 @@ cells:
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: node, source: "other_income", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F17, kind: node, source: "other_income", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
@@ -438,8 +446,8 @@ cells:
   - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D35, kind: node, source: "credit_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F35, kind: node, source: "credit_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D36, kind: node, source: "finance_costs", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F36, kind: node, source: "finance_costs", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D36, kind: formula, expr: "finance_costs_abs - finance_costs_byd_pnl_abs + finance_costs_byd_signed_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F36, kind: formula, expr: "finance_costs_abs - finance_costs_byd_pnl_abs + finance_costs_byd_signed_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D37, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F37, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D38, kind: ignore, period: "2025-12-31"}
@@ -456,14 +464,14 @@ cells:
   - {sheet: PLinput, cell: F44, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D45, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F45, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D46, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F46, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D46, kind: formula, expr: "asset_disposal_gain_byd_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F46, kind: formula, expr: "asset_disposal_gain_byd_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D47, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F47, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D48, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F48, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D51, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F51, kind: node, source: "share_of_profit_of_associates", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D51, kind: formula, expr: "share_of_profit_of_associates - share_of_profit_byd_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F51, kind: formula, expr: "share_of_profit_of_associates - share_of_profit_byd_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D52, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F52, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D55, kind: node, source: "income_tax_expense", period: "2025-12-31", transform: "abs", optional: true}
