@@ -1,4 +1,4 @@
-version: '0.32'
+version: '0.33'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1246,6 +1246,7 @@ nodes:
   aliases:
     A_SHARE:
     - 处置固定资产净损失
+    - 处置固定资产和其他长期资产的损失
     HKEX:
     - 處置物業、廠房及設備淨虧損
     - Loss/(gain) on disposal of property, plant and equipment
@@ -1543,6 +1544,7 @@ nodes:
     A_SHARE:
     - 存货的减少/（增加）
     - 存货减少
+    - 存货的增加
     HKEX:
     - 存貨減少
     - 存貨（增加）/減少
@@ -2769,6 +2771,96 @@ nodes:
     - 支付其他与筹资活动有关的现金
     common:
     - Other financing cash outflows
+- id: credit_impairment_provision_cf
+  name_zh: 信用减值准备
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 信用减值准备
+    HKEX:
+    - 信用减值准备
+    common:
+    - Credit impairment provision - cash flow reconciliation
+- id: asset_impairment_provision_cf
+  name_zh: 资产减值准备
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 资产减值准备
+    HKEX:
+    - 资产减值准备
+    common:
+    - Asset impairment provision - cash flow reconciliation
+- id: investment_property_depreciation
+  name_zh: 投资性房地产折旧
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 投资性房地产折旧
+    HKEX:
+    - 投资性房地产折旧
+    common:
+    - Depreciation of investment properties
+- id: long_term_prepaid_expense_amortisation
+  name_zh: 长期待摊费用摊销
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 长期待摊费用摊销
+    HKEX:
+    - 长期待摊费用摊销
+    common:
+    - Amortisation of long-term prepaid expenses
+- id: fair_value_gain_reconciliation
+  name_zh: 公允价值变动收益
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 公允价值变动收益
+    HKEX:
+    - 公允价值变动收益
+    common:
+    - Fair value gain - cash flow reconciliation
+- id: deferred_tax_asset_increase
+  name_zh: 递延所得税资产增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 递延所得税资产增加
+    HKEX:
+    - 递延所得税资产增加
+    common:
+    - Increase in deferred tax assets
+- id: deferred_tax_liability_decrease
+  name_zh: 递延所得税负债减少
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 递延所得税负债减少
+    HKEX:
+    - 递延所得税负债减少
+    common:
+    - Decrease in deferred tax liabilities
+- id: change_in_operating_receivables
+  name_zh: 经营性应收项目的减少/（增加）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 经营性应收项目的减少/（增加）
+    HKEX:
+    - 经营性应收项目的减少/（增加）
+    common:
+    - Change in operating receivables
+- id: change_in_operating_payables
+  name_zh: 经营性应付项目的（减少）/增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 经营性应付项目的（减少）/增加
+    HKEX:
+    - 经营性应付项目的（减少）/增加
+    common:
+    - Change in operating payables
 relations:
 - id: usable_cash
   kind: formula
