@@ -1,4 +1,4 @@
-version: '0.40'
+version: '0.41'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -252,7 +252,6 @@ nodes:
     - 发展中物业
     - 持作出售物业
     - Properties held for sale
-    - Stores and spares
     common:
     - Inventories
     - Stocks
@@ -3098,6 +3097,16 @@ nodes:
     - Obligations under service concession
     common:
     - Obligations under service concession
+- id: stores_and_spares
+  name_zh: 存货及备用件
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 存货及备用件
+    HKEX:
+    - Stores and spares
+    common:
+    - Stores and spares
 relations:
 - id: usable_cash
   kind: formula

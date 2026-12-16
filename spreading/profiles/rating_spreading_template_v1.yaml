@@ -269,8 +269,8 @@ cells:
   - {sheet: BSinput, cell: F49, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D50, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F50, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D51, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F51, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D51, kind: node, source: "stores_and_spares", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F51, kind: node, source: "stores_and_spares", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D52, kind: node, source: "inventories", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F52, kind: node, source: "inventories", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D54, kind: node, source: "notes_receivable", period: "2025-12-31", optional: true}
