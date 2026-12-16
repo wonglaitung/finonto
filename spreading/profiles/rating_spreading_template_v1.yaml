@@ -179,6 +179,9 @@ variables:
   asset_disposal_gain_byd_opt: {kind: raw_label, source: "资产处置收益", page: 127, occurrence: 1, optional: true}
   derivative_financial_assets_opt: {kind: node, source: "derivative_financial_assets", optional: true}
   dividend_income_fvtoci_cf_opt: {kind: node, source: "dividend_income_fvtoci_cf", optional: true}
+  related_party_receivables_opt: {kind: node, source: "related_party_receivables", optional: true}
+  related_party_payables_opt: {kind: node, source: "related_party_payables", optional: true}
+  service_concession_obligations_opt: {kind: node, source: "service_concession_obligations", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -278,8 +281,8 @@ cells:
   - {sheet: BSinput, cell: F63, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D64, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F64, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D68, kind: node, source: "reverse_repo_assets", period: "2025-12-31", optional: true}
@@ -328,8 +331,8 @@ cells:
   - {sheet: BSinput, cell: F98, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D100, kind: formula, expr: "due_to_nci_opt + other_payables_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F100, kind: formula, expr: "due_to_nci_opt + other_payables_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D101, kind: formula, expr: "due_to_ultimate_opt + advances_from_customers_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F101, kind: formula, expr: "due_to_ultimate_opt + advances_from_customers_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D101, kind: formula, expr: "due_to_ultimate_opt + advances_from_customers_opt + related_party_payables_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F101, kind: formula, expr: "due_to_ultimate_opt + advances_from_customers_opt + related_party_payables_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D102, kind: node, source: "contract_liabilities", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: F102, kind: node, source: "contract_liabilities", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: D103, kind: node, source: "employee_benefits_payable", period: "2025-12-31", optional: true}
@@ -360,8 +363,8 @@ cells:
   - {sheet: BSinput, cell: F121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D125, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F125, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D126, kind: ignore, period: "2025-12-31"}

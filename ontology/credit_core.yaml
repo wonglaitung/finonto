@@ -1,4 +1,4 @@
-version: '0.39'
+version: '0.40'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -164,6 +164,7 @@ nodes:
     - 應付賬款及應計費用
     - 應付賬款及其他應付款
     - 應付及暫估賬款
+    - Creditors, other payables and provisions
     common:
     - Trade payables
     - Accounts payable
@@ -182,6 +183,7 @@ nodes:
     - 長期貸款
     - 应付债券
     - 计息银行及其他借款（非流动部分）
+    - Loans and other obligations
     common:
     - Long-term borrowings
     - Bonds payable
@@ -213,6 +215,7 @@ nodes:
     - 應收賬款
     - 應收賬款及其他應收款
     - 應收賬款淨額
+    - Debtors and other receivables
     common:
     - Trade receivables
     - Accounts receivable
@@ -825,6 +828,7 @@ nodes:
     - 其他無形資產
     - 無形資產
     - 其他无形资产
+    - Property management rights
     common:
     - Other intangible assets
     - Intangible assets
@@ -877,6 +881,7 @@ nodes:
     - 其他權益工具投資
     - 以公允價值計量且其變動計入其他綜合收益的權益投資
     - 以公允價值計量且其變動計入其他綜合收益的金融資產
+    - Investments in securities
     common:
     - Equity investments designated at fair value through other comprehensive income
     - Equity investments at FVOCI
@@ -1049,6 +1054,7 @@ nodes:
     HKEX:
     - 應付非控股權益持有人款項
     - 应付非控股权益持有人款项
+    - Loans from holders of non-controlling interests
     common:
     - Due to non-controlling equity holders of subsidiaries
     - Due to non-controlling interest holders
@@ -1687,6 +1693,7 @@ nodes:
     - 投資物業在建
     - 在建投資物業
     - 投资性房地产在建
+    - Property development in progress
     common:
     - Investment properties under development
     - Property under development
@@ -2979,6 +2986,7 @@ nodes:
     - 长期待摊费用
     HKEX:
     - 長期待攤費用
+    - Deferred expenditure
     common:
     - Long-term prepaid expenses
 - id: other_non_current_financial_assets
@@ -3060,6 +3068,36 @@ nodes:
     - Dividend income from equity investments measured at FVTOCI
     common:
     - Dividend income from equity investments measured at FVTOCI
+- id: related_party_receivables
+  name_zh: 应收关联方款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应收关联方款项
+    HKEX:
+    - Amounts due from related parties
+    common:
+    - Amounts due from related parties
+- id: related_party_payables
+  name_zh: 应付关联方款项
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 应付关联方款项
+    HKEX:
+    - Amounts due to related parties
+    common:
+    - Amounts due to related parties
+- id: service_concession_obligations
+  name_zh: 服务特许经营义务
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 服务特许经营义务
+    HKEX:
+    - Obligations under service concession
+    common:
+    - Obligations under service concession
 relations:
 - id: usable_cash
   kind: formula
