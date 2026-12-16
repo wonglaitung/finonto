@@ -139,7 +139,7 @@ variables:
   asset_impairment_provision_cf_opt: {kind: node, source: "asset_impairment_provision_cf", optional: true}
   investment_property_depreciation_opt: {kind: node, source: "investment_property_depreciation", optional: true}
   long_term_prepaid_expense_amortisation_opt: {kind: node, source: "long_term_prepaid_expense_amortisation", optional: true}
-  fair_value_gain_reconciliation_opt: {kind: node, source: "fair_value_gain_reconciliation", optional: true}
+  fair_value_gain_reconciliation_opt: {kind: node, source: "fair_value_gain_reconciliation", transform: "negate", optional: true}
   deferred_tax_asset_increase_opt: {kind: node, source: "deferred_tax_asset_increase", optional: true}
   deferred_tax_liability_decrease_opt: {kind: node, source: "deferred_tax_liability_decrease", optional: true}
   change_in_operating_receivables_opt: {kind: node, source: "change_in_operating_receivables", optional: true}
@@ -147,6 +147,10 @@ variables:
   other_working_capital_reconciliation_opt: {kind: raw_label, source: "其他", page: 220, occurrence: 1, optional: true}
   byd_taxes_paid_direct_opt: {kind: raw_label, source: "支付的各项税费", page: 131, occurrence: 1, optional: true}
   byd_income_tax_expense_opt: {kind: raw_label, source: "所得税费用", page: 127, occurrence: 1, optional: true}
+  finance_costs_byd_pnl_abs: {kind: raw_label, source: "财务费用", page: 127, occurrence: 1, transform: "abs", optional: true}
+  finance_costs_reconciliation_opt: {kind: raw_label, source: "财务费用", page: 220, occurrence: 1, optional: true}
+  investment_income_recon_opt: {kind: raw_label, source: "投资收益", page: 220, occurrence: 1, optional: true}
+  share_of_profit_byd_opt: {kind: raw_label, source: "对联营企业和合营企业的投资收益", page: 127, occurrence: 1, optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -458,16 +462,16 @@ cells:
   - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: E24, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: G24, kind: node, source: "share_of_profit_of_associates", period: "2024-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: E27, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G27, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs - interest_income_other_opt", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs - interest_income_other_opt", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs - interest_income_other_opt - finance_costs_byd_pnl_abs + finance_costs_reconciliation_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_abs - bank_interest_income_abs - interest_income_fellow_abs - interest_income_other_opt - finance_costs_byd_pnl_abs + finance_costs_reconciliation_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt", period: "2025-12-31", optional: true}
   - {sheet: CFinput, cell: G31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets + long_term_prepaid_expense_amortisation_opt", period: "2025-12-31", optional: true}
