@@ -289,6 +289,11 @@ variables:
   crl_partial_disposal_opt: {kind: raw_label, source: "Proceeds from partial disposal of subsidiaries", page: 168, occurrence: 1, optional: true}
   crl_common_control_payment_opt: {kind: raw_label, source: "Payments for consideration of acquisition of", page: 168, occurrence: 1, optional: true}
   share_of_profit_of_joint_ventures: {kind: node, source: "share_of_profit_of_joint_ventures", optional: true}
+  hld_interest_income_total_abs: {kind: raw_label, source: "利息收入", page: 198, occurrence: 1, transform: "abs", optional: true}
+  hld_bank_interest_income_opt: {kind: raw_label, source: "銀行利息收入", page: 192, occurrence: 1, optional: true}
+  hld_fv_increase_opt: {kind: raw_label, source: "投資物業及發展中投資物業之公允價值增加（/ 減少）", page: 192, occurrence: 1, optional: true}
+  income_tax_expense_abs: {kind: node, source: "income_tax_expense", transform: "abs", optional: true}
+  hld_tax_credit_opt: {kind: raw_label, source: "所得稅撥回（/ 支出）", page: 192, occurrence: 1, transform: "positive", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -518,12 +523,12 @@ cells:
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt - hld_interest_income_total_abs + hld_bank_interest_income_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt - hld_interest_income_total_abs + hld_bank_interest_income_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt + hld_fv_increase_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt + hld_fv_increase_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
@@ -586,8 +591,8 @@ cells:
   - {sheet: PLinput, cell: F51, kind: formula, expr: "share_of_profit_of_associates - share_of_profit_byd_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D55, kind: node, source: "income_tax_expense", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F55, kind: node, source: "income_tax_expense", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D55, kind: formula, expr: "income_tax_expense_abs - 2 * hld_tax_credit_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F55, kind: formula, expr: "income_tax_expense_abs - 2 * hld_tax_credit_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: "2025-12-31"}
   - {sheet: PLinput, cell: F58, kind: node, source: "net_profit_attributable", period: "2024-12-31"}
   - {sheet: PLinput, cell: D59, kind: formula, expr: "minority_interest_opt + mtr_perpetual_holders_opt", period: "2025-12-31", optional: true}
