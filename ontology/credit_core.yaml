@@ -1,4 +1,4 @@
-version: '0.15'
+version: '0.16'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -484,6 +484,9 @@ nodes:
     - 現金及現金等價物的年初餘額
     - 於1月1日的現金及現金等價物
     - 於1月1日之現金及等同現金項目
+    - 年初現金及現金等價物
+    - Cash and cash equivalents at January
+    - 年初現金及現金等價物餘額
     common:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
@@ -492,6 +495,7 @@ nodes:
     - 年初的現金及現金等價物
     - Cash and cash equivalents at beginning of the period
     - Cash and cash equivalents, restricted cash and escrow receivables at beginning of period
+    - Cash and cash equivalents at January
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
