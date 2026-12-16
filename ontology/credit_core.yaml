@@ -1,4 +1,4 @@
-version: '0.22'
+version: '0.23'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1385,6 +1385,7 @@ nodes:
     - 收到聯營公司股息
     - 已收联营公司股息
     - Dividend received from a joint venture
+    - 已收按權益法核算的投資之股息
     common:
     - Dividends received from associates
     - Dividend received from associates
@@ -1503,6 +1504,7 @@ nodes:
     HKEX:
     - 向非控股權益持有人支付股息
     - 向非控股權益股東支付股息
+    - 已付附屬公司非控股股東股息
     common:
     - Dividends paid to non-controlling equity holders of subsidiaries
     - Dividends paid to non-controlling interests
@@ -1550,6 +1552,8 @@ nodes:
     HKEX:
     - 應收款項、預付款項及其他應收款項變動
     - Decrease in trade and other receivables
+    - 應收賬款增加
+    - －應收賬款增加
     common:
     - (Increase)/decrease in receivables, prepayments, and other receivables
     - Decrease in trade and other receivables
@@ -1572,6 +1576,7 @@ nodes:
     HKEX:
     - 應付款項、應計費用及其他負債變動
     - Increase/(decrease) in creditors and accrued expenses
+    - 應付賬款及應計費用（減少）/增加
     common:
     - Decrease in payables, accruals and other liabilities
     - Increase/(decrease) in creditors and accrued expenses
@@ -1594,6 +1599,8 @@ nodes:
     HKEX:
     - 合同負債變動
     - Increase in deposits received
+    - 合同負債減少
+    - －合同負債減少
     common:
     - (Decrease)/increase in contract liabilities
     - Increase in deposits received
@@ -2186,6 +2193,7 @@ nodes:
     A_SHARE: []
     HKEX:
     - Hong Kong Profits Tax paid
+    - －已付香港利得稅
     common:
     - Hong Kong profits tax paid
 - id: income_taxes_paid_china_mainland
@@ -2195,6 +2203,7 @@ nodes:
     A_SHARE: []
     HKEX:
     - Chinese Mainland Income Tax paid
+    - －已付中國內地和其他國家及地區企業所得稅
     common:
     - Chinese Mainland income tax paid
 - id: additions_to_investment_properties_under_development
@@ -2278,6 +2287,66 @@ nodes:
     - Provision for properties for sale
     common:
     - Provision for inventories
+- id: dividends_paid_to_shareholders
+  name_zh: 已付股东股息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已付股東股息
+    HKEX:
+    - 已付本公司股東股息
+    common:
+    - Dividends paid to shareholders
+- id: lease_principal_and_interest_paid
+  name_zh: 偿还租赁负债本金及利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 償還租賃負債本金及利息
+    HKEX:
+    - 償還租賃負債本金及利息
+    common:
+    - Repayment of lease liabilities principal and interest
+- id: proceeds_from_share_options
+  name_zh: 股票期权行权款
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已收股票期權行權款
+    HKEX:
+    - 已收股票期權行權款
+    common:
+    - Proceeds from share options exercised
+- id: net_receipts_from_group_deposits
+  name_zh: 集团短期存款净增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 淨收到的中國移動集團短期存款
+    HKEX:
+    - 淨收到的中國移動集團短期存款
+    common:
+    - Net receipts of short-term deposits from group
+- id: change_in_advances_from_customers
+  name_zh: 预收款项变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 預收款項增加
+    HKEX:
+    - 預收款項增加
+    common:
+    - Increase in receipts in advance
+- id: credit_impairment_losses_cash_flow
+  name_zh: 现金流量表信用减值损失
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - －預期信用減值損失
+    - 預期信用減值損失
+    common:
+    - Expected credit impairment losses in cash flow
 relations:
 - id: usable_cash
   kind: formula

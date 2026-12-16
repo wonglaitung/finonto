@@ -350,8 +350,8 @@ def test_rating_spreading_profile_loads():
     assert profile.template_id == "rating_spreading_template_v1"
     assert profile.version == "1"
     assert profile.value_scale == 0.001
-    assert len(profile.cells) == 380
-    assert len(profile.variables) == 75
+    assert len(profile.cells) == 382
+    assert len(profile.variables) == 85
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 168
     import re
 
@@ -442,4 +442,4 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
     filled = openpyxl.load_workbook(tmp_path / "filled.xlsx", data_only=False)
     assert filled["BSinput"]["D13"].value == pytest.approx(1000.0)
     assert filled["BSinput"]["D65"].value == pytest.approx(3000.0)
-    assert filled["CFinput"]["E31"].value == pytest.approx(2000.0)
+    assert filled["CFinput"]["E31"].value == pytest.approx(3000.0)
