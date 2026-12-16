@@ -1,4 +1,4 @@
-version: '0.49'
+version: '0.50'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1078,8 +1078,10 @@ nodes:
     HKEX:
     - 應付同系子公司款項
     - 应付同系子公司款项
+    - 同母系附屬公司借款
     common:
     - Due to fellow subsidiaries
+    - 同母系附屬公司借款
 - id: due_to_non_controlling_interest_holders
   name_zh: 应付非控股权益持有人款项
   statement: BS
@@ -3103,8 +3105,10 @@ nodes:
     - 预计负债
     HKEX:
     - 預計負債
+    - 重置成本撥備
     common:
     - Provisions
+    - 重置成本撥備
 - id: other_current_liabilities
   name_zh: 其他流动负债
   statement: BS
@@ -3171,8 +3175,10 @@ nodes:
     - 应付关联方款项
     HKEX:
     - Amounts due to related parties
+    - 關連公司借款
     common:
     - Amounts due to related parties
+    - 關連公司借款
 - id: service_concession_obligations
   name_zh: 服务特许经营义务
   statement: BS
@@ -3322,6 +3328,7 @@ nodes:
     non_current_liabilities:
       HKEX:
       - Derivative financial instruments
+      - 衍生金融工具
       common:
       - Derivative financial instruments
 - id: long_term_payables
@@ -3428,6 +3435,76 @@ nodes:
       - Amounts due from non-controlling interests
       common:
       - Amounts due from non-controlling interests
+- id: secured_notes_current
+  name_zh: 擔保票據（流動）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_liabilities:
+      HKEX:
+      - 擔保票據
+      common:
+      - 擔保票據
+- id: secured_notes_non_current
+  name_zh: 擔保票據（非流動）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - 擔保票據
+      common:
+      - 擔保票據
+- id: convertible_bonds_non_current
+  name_zh: 可換股債券
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - 可換股債券
+      common:
+      - 可換股債券
+- id: related_party_borrowings_non_current
+  name_zh: 關連公司借款（非流動）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - 關連公司借款
+      common:
+      - 關連公司借款
+- id: purchase_deposits
+  name_zh: 購買物業訂金
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - 購買物業訂金
+    common:
+    - 購買物業訂金
+- id: escrow_deposits
+  name_zh: 保管賬存款
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX:
+    - 保管賬存款
+    common:
+    - 保管賬存款
 relations:
 - id: usable_cash
   kind: formula
