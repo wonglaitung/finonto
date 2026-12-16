@@ -41,7 +41,7 @@ def _node(node_id, aliases):
 
 def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
-    assert ontology.version == "0.44"
+    assert ontology.version == "0.45"
     assert "cash_and_equivalents" in ontology.nodes
     assert ontology.result_node_ids() == [
         "cash_conversion",

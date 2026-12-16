@@ -1,4 +1,4 @@
-version: '0.44'
+version: '0.45'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -101,6 +101,7 @@ nodes:
       - 银行及其他借款
       HKEX:
       - 銀行及其他借款
+      - within one year
       common:
       - Bank and other borrowings
       - Bank loans and other borrowings
@@ -195,6 +196,7 @@ nodes:
       - 银行及其他借款
       HKEX:
       - 銀行及其他借款
+      - after one year
       common:
       - Bank and other borrowings
       - Bank loans and other borrowings
@@ -889,9 +891,11 @@ nodes:
     - 以公允價值計量且其變動計入其他綜合收益的權益投資
     - 以公允價值計量且其變動計入其他綜合收益的金融資產
     - Investments in securities
+    - Equity instruments designated
     common:
     - Equity investments designated at fair value through other comprehensive income
     - Equity investments at FVOCI
+    - Equity instruments designated
 - id: deferred_tax_assets
   name_zh: 递延所得税资产
   statement: BS
@@ -2133,6 +2137,7 @@ nodes:
       - 以公允价值计量且其变动计入当期损益的金融资产
       HKEX:
       - 以公允價值計量且其變動計入當期損益的金融資產
+      - Financial assets at FVPL
       common: []
 - id: financial_assets_fvtp_current
   name_zh: 以公允价值计量且变动计入损益的金融资产（流动）
@@ -2148,6 +2153,7 @@ nodes:
       - 以公允价值计量且其变动计入当期损益的金融资产
       HKEX:
       - 以公允價值計量且其變動計入當期損益的金融資產
+      - Financial assets at FVPL
       common: []
 - id: bank_deposits_non_current
   name_zh: 银行存款（非流动）
@@ -3023,8 +3029,10 @@ nodes:
     HKEX:
     - 長期待攤費用
     - Deferred expenditure
+    - Prepayments for non-current assets
     common:
     - Long-term prepaid expenses
+    - Prepayments for non-current assets
 - id: other_non_current_financial_assets
   name_zh: 其他非流动金融资产
   statement: BS
@@ -3142,8 +3150,10 @@ nodes:
     - 存货及备用件
     HKEX:
     - Stores and spares
+    - Other inventories
     common:
     - Stores and spares
+    - Other inventories
 - id: share_of_profit_of_joint_ventures
   name_zh: 应占合营企业利润
   statement: IS
@@ -3154,6 +3164,175 @@ nodes:
     - in joint ventures
     common:
     - Share of profits less losses of joint ventures
+- id: time_deposits_non_current
+  name_zh: 定期存款（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_assets:
+      HKEX:
+      - Time deposits
+      common:
+      - Time deposits
+- id: time_deposits_current
+  name_zh: 定期存款（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      HKEX:
+      - Time deposits
+      common:
+      - Time deposits
+- id: financial_liabilities_fvtp_current
+  name_zh: 以公允价值计量且其变动计入当期损益的金融负债（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_liabilities:
+      HKEX:
+      - Financial liabilities at FVPL
+      common:
+      - Financial liabilities at FVPL
+- id: financial_liabilities_fvtp_non_current
+  name_zh: 以公允价值计量且其变动计入当期损益的金融负债（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Financial liabilities at FVPL
+      common:
+      - Financial liabilities at FVPL
+- id: super_short_term_commercial_papers
+  name_zh: 超短期融资券
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_liabilities:
+      HKEX:
+      - Super short-term commercial papers
+      common:
+      - Super short-term commercial papers
+- id: medium_term_notes_current
+  name_zh: 中期票据（一年内到期）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_liabilities:
+      HKEX:
+      - Medium-term notes — due within one year
+      common:
+      - Medium-term notes — due within one year
+- id: senior_notes_non_current
+  name_zh: 优先票据（一年后到期）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Senior notes — due after one year
+      common:
+      - Senior notes — due after one year
+- id: medium_term_notes_non_current
+  name_zh: 中期票据（一年后到期）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Medium-term notes — due after one year
+      common:
+      - Medium-term notes — due after one year
+- id: derivative_financial_instruments
+  name_zh: 衍生金融工具
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Derivative financial instruments
+      common:
+      - Derivative financial instruments
+- id: long_term_payables
+  name_zh: 长期应付款项
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Long-term payables
+      common:
+      - Long-term payables
+- id: contract_liabilities_non_current
+  name_zh: 合同负债（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Contract liabilities
+      common:
+      - Contract liabilities
+- id: related_party_payables_non_current
+  name_zh: 应付关联方款项（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Amounts due to related parties
+      common:
+      - Amounts due to related parties
+- id: due_to_nci_non_current
+  name_zh: 应付非控股权益款项（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_liabilities:
+      HKEX:
+      - Amounts due to non-controlling interests
+      common:
+      - Amounts due to non-controlling interests
 relations:
 - id: usable_cash
   kind: formula
