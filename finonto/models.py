@@ -17,6 +17,7 @@ class RawRow:
     restated: bool
     quote: str
     line_no: int = 0
+    section: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -30,6 +31,7 @@ class RawRow:
             "page": self.page,
             "quote": self.quote,
             "line_no": self.line_no,
+            "section": self.section,
         }
 
 
@@ -322,4 +324,5 @@ def _raw_row_from_dict(item: Mapping[str, Any]) -> RawRow:
         restated=bool(item.get("restated", False)),
         quote=str(item.get("quote", "")),
         line_no=int(item.get("line_no", 0)),
+        section=str(item["section"]) if item.get("section") is not None else None,
     )

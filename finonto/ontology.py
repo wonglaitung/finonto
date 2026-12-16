@@ -30,6 +30,7 @@ class NodeDef:
     name_zh: str
     statement: str
     aliases: dict[str, list[str]] = field(default_factory=dict)
+    section_aliases: dict[str, dict[str, list[str]]] = field(default_factory=dict)
 
 
 @dataclass
@@ -92,6 +93,40 @@ class Ontology:
         _validate_relations(self)
         for market in self.markets:
             self.alias_index(market)
+            self.section_alias_index(market)
+
+    def section_alias_index(self, market: str) -> dict[tuple[str, str], str]:
+        if market not in self.markets:
+            raise OntologyError(f"未知市场 {market!r}，可选: {self.markets}")
+        index: dict[tuple[str, str], str] = {}
+        conflicts: dict[tuple[str, str], set[str]] = {}
+        for node in self.nodes.values():
+            for section, markets in node.section_aliases.items():
+                for alias in self._section_aliases_for(markets, market):
+                    key = (normalize_label(section), normalize_label(alias))
+                    if not key[0] or not key[1]:
+                        continue
+                    existing = index.get(key)
+                    if existing is not None and existing != node.id:
+                        conflicts.setdefault(key, {existing}).add(node.id)
+                        continue
+                    index[key] = node.id
+        if conflicts:
+            detail = "; ".join(
+                f"{section}/{alias} -> {sorted(nodes)}"
+                for (section, alias), nodes in sorted(conflicts.items())
+            )
+            raise OntologyError(f"本体 section 别名冲突: {detail}")
+        return index
+
+    def _section_aliases_for(self, markets: dict[str, list[str]], market: str) -> list[str]:
+        aliases = list(markets.get(market, []))
+        aliases.extend(markets.get("common", []))
+        if not aliases:
+            aliases.extend(
+                alias for key, values in markets.items() if key != "common" for alias in values
+            )
+        return aliases
 
     def _aliases_for(self, node: NodeDef, market: str) -> list[str]:
         aliases = list(node.aliases.get(market, []))
@@ -123,6 +158,10 @@ def load_ontology(path: str | Path) -> Ontology:
             name_zh=str(raw["name_zh"]),
             statement=str(raw.get("statement", "")),
             aliases={str(k): [str(a) for a in v] for k, v in (raw.get("aliases") or {}).items()},
+            section_aliases={
+                str(section): {str(k): [str(a) for a in v] for k, v in (markets or {}).items()}
+                for section, markets in (raw.get("section_aliases") or {}).items()
+            },
         )
         if node.id in nodes:
             raise OntologyError(f"重复节点 id: {node.id}")

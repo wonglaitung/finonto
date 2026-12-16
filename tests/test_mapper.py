@@ -85,3 +85,21 @@ def test_duplicate_values_record_conflict(tmp_path):
     result = map_rows(load_document(path), ONTOLOGY)
     assert result.nodes["cash_and_equivalents"][0].value_base == 100
     assert result.conflicts
+
+
+def test_section_aliases_disambiguate_same_label(tmp_path):
+    path = tmp_path / "sections.txt"
+    path.write_text(
+        "@market HKEX\n@page 10\n@unit 千元\n@currency HKD\n@period 2025-12-31\n"
+        "@section current_liabilities\n"
+        "Bank and other borrowings | 100\n"
+        "@section non_current_liabilities\n"
+        "Bank and other borrowings | 900\n"
+        "@section equity\n"
+        "Non-controlling interests | 50\n",
+        encoding="utf-8",
+    )
+    result = map_rows(load_document(path), ONTOLOGY)
+    assert result.nodes["short_term_borrowings"][0].value_base == 100_000
+    assert result.nodes["long_term_borrowings"][0].value_base == 900_000
+    assert result.nodes["non_controlling_interests_equity"][0].value_base == 50_000

@@ -39,6 +39,7 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
     scope = "consolidated"
     restated = False
     strip_source = False
+    section: str | None = None
     units_used: set[float] = set()
     scopes_used: set[str] = set()
 
@@ -75,7 +76,7 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
             elif name == "strip_source":
                 strip_source = True
             elif name == "section":
-                continue
+                section = arg or None
             else:
                 raise ValueError(f"{path}:{line_no} 未知指令 @{name}")
             continue
@@ -105,6 +106,7 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
                 restated=restated,
                 quote="" if strip_source else line,
                 line_no=line_no,
+                section=section,
             )
         )
 

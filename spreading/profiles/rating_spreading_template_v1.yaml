@@ -24,6 +24,8 @@ variables:
   capital_reduction_nci_abs: {kind: node, source: "capital_reduction_to_nci", transform: "abs", optional: true}
   dividends_nci_abs: {kind: node, source: "dividends_paid_to_nci", transform: "abs"}
   income_taxes_paid_abs: {kind: node, source: "income_taxes_paid", transform: "abs"}
+  prepayments_and_other_receivables_opt: {kind: node, source: "prepayments_and_other_receivables", optional: true}
+  other_assets_opt: {kind: node, source: "other_assets", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -91,8 +93,8 @@ cells:
   - {sheet: BSinput, cell: F43, kind: node, source: "service_concession_receivables", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D44, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F44, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D45, kind: node, source: "prepayments_and_other_receivables", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F45, kind: node, source: "prepayments_and_other_receivables", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F46, kind: node, source: "deferred_tax_assets", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D49, kind: ignore, period: "2025-12-31"}
@@ -195,10 +197,10 @@ cells:
   - {sheet: BSinput, cell: F111, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D116, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F116, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D117, kind: raw_label, source: "Bank and other borrowings", period: "2025-12-31", occurrence: 2, transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F117, kind: raw_label, source: "Bank and other borrowings", period: "2024-12-31", occurrence: 2, transform: "abs", optional: true}
-  - {sheet: BSinput, cell: D118, kind: raw_label, source: "Lease liabilities", period: "2025-12-31", occurrence: 2, transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F118, kind: raw_label, source: "Lease liabilities", period: "2024-12-31", occurrence: 2, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D117, kind: node, source: "long_term_borrowings", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F117, kind: node, source: "long_term_borrowings", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D118, kind: node, source: "lease_liabilities_non_current", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F118, kind: node, source: "lease_liabilities_non_current", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: D119, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F119, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D121, kind: node, source: "deferred_tax_liabilities", period: "2025-12-31", transform: "abs", optional: true}
@@ -221,8 +223,8 @@ cells:
   - {sheet: BSinput, cell: F131, kind: constant, period: "2024-12-31", value: 0}
   - {sheet: BSinput, cell: D138, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F138, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D140, kind: raw_label, source: "Non-controlling interests", period: "2025-12-31", occurrence: 3, optional: true}
-  - {sheet: BSinput, cell: F140, kind: raw_label, source: "Non-controlling interests", period: "2024-12-31", occurrence: 3, optional: true}
+  - {sheet: BSinput, cell: D140, kind: node, source: "non_controlling_interests_equity", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F140, kind: node, source: "non_controlling_interests_equity", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D141, kind: node, source: "share_capital", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F141, kind: node, source: "share_capital", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D142, kind: node, source: "reserves", period: "2025-12-31", optional: true}

@@ -1,4 +1,4 @@
-version: '0.6'
+version: '0.8'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -81,19 +81,25 @@ nodes:
     A_SHARE:
     - 短期借款
     - 拆入资金
-    - 银行及其他借款
     HKEX:
     - 短期借款
     - 短期貸款
     - 银行贷款（即期）
     - 计息银行及其他借款（流动部分）
-    - 銀行及其他借款
     common:
     - Short-term borrowings
     - Bank borrowings
     - Short-term loans
     - Loans and borrowings
-    - Bank and other borrowings
+  section_aliases:
+    current_liabilities:
+      A_SHARE:
+      - 银行及其他借款
+      HKEX:
+      - 銀行及其他借款
+      common:
+      - Bank and other borrowings
+      - Bank loans and other borrowings
 - id: non_current_liab_due_1y
   name_zh: 一年内到期的非流动负债
   statement: BS
@@ -126,6 +132,15 @@ nodes:
     common:
     - Lease liabilities
     - Current lease liabilities
+  section_aliases:
+    current_liabilities:
+      A_SHARE:
+      - 租赁负债
+      HKEX:
+      - 租賃負債
+      - Lease liabilities
+      common:
+      - Lease liabilities
 - id: notes_and_accounts_payable
   name_zh: 应付票据及应付账款
   statement: BS
@@ -167,6 +182,15 @@ nodes:
     common:
     - Long-term borrowings
     - Bonds payable
+  section_aliases:
+    non_current_liabilities:
+      A_SHARE:
+      - 银行及其他借款
+      HKEX:
+      - 銀行及其他借款
+      common:
+      - Bank and other borrowings
+      - Bank loans and other borrowings
 - id: notes_and_accounts_receivable
   name_zh: 应收票据及应收账款
   statement: BS
@@ -1629,6 +1653,61 @@ nodes:
     - Research and development expenses
     - Research and development costs
     - R&D expenses
+- id: lease_liabilities_non_current
+  name_zh: 租赁负债（非流动）
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 非流动租赁负债
+    - 租赁负债（非流动）
+    HKEX:
+    - 非流動租賃負債
+    - 租賃負債（非流動）
+    common:
+    - Non-current lease liabilities
+    - Lease liabilities (non-current)
+  section_aliases:
+    non_current_liabilities:
+      A_SHARE:
+      - 租赁负债
+      HKEX:
+      - 租賃負債
+      - Lease liabilities
+      common:
+      - Lease liabilities
+- id: non_controlling_interests_equity
+  name_zh: 少数股东权益
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 少数股东权益
+    HKEX:
+    - 少數股東權益
+    common:
+    - Non-controlling interests (equity)
+    - Minority interests (equity)
+  section_aliases:
+    equity:
+      A_SHARE:
+      - 少数股东权益
+      HKEX:
+      - 少數股東權益
+      - 非控股權益
+      - 非控制性權益
+      common:
+      - Non-controlling interests
+      - Minority interests
+- id: other_assets
+  name_zh: 其他资产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 其他资产
+    HKEX:
+    - 其他資產
+    - 其他资产
+    common:
+    - Other assets
 relations:
 - id: usable_cash
   kind: formula

@@ -74,7 +74,7 @@
 | `@restated` | 该块为调整后口径 |
 | `@flag <name>` | 显式文档标记 |
 | `@strip_source` | 清空 quote，用于验证 `G001` |
-| `@section <name>` | 注释性分组，解析时忽略 |
+| `@section <name>` | 分组上下文，写入 `RawRow.section`；用于同名科目的 section-specific aliases 消歧（如 current/non-current liabilities、equity） |
 
 数据行格式：`科目名 | 数值1 | 数值2 ...`。`quote` 默认是整行原文；`raw_value × unit = value_base`。自动标记：`restatement`、`cross_page`、`multi_period`、`unit_switch`、`scope_mix`、`ocr_noise`。
 
@@ -154,7 +154,7 @@
 | `source` / `market` | 来源与市场 |
 | `ontology_version` / `rules_version` | 资产版本 |
 | `flags` | 文档标记，排序后输出 |
-| `raw_rows` | 夹具原始行：`label`/`raw_values`/`periods`/`unit`/`currency`/`scope`/`restated`/`page`/`quote`/`line_no`，按页/行号排序 |
+| `raw_rows` | 夹具原始行：`label`/`raw_values`/`periods`/`unit`/`currency`/`scope`/`restated`/`page`/`quote`/`line_no`/`section`，按页/行号排序 |
 | `nodes` | `node_id -> NodeValue[]`；每个值含 `value`/`raw_value`/`unit`/`currency`/`period`/`scope`/`page`/`quote`/`restated`/`market` |
 | `derived` | 派生值，键形如 `name@period@scope@currency` |
 | `checks` | `relation_id`/`kind`/`status`/`value`/`missing`/`detail` 及分组元数据 |

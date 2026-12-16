@@ -41,7 +41,7 @@ relations:
 - `formula` 必须有 `result_node`；派生节点不得与本体节点重名；引用符号必须存在。
 - 公式先于约束求值，约束因此可引用 `usable_cash`、`free_cash_flow` 等派生值。
 
-`ontology.py` 只做配置加载与校验，不持有运行时状态。
+节点支持 `section_aliases`（如 `current_liabilities` / `non_current_liabilities` / `equity`），用于同名跨分组的科目；A fixture 通过 `@section` 写入 `RawRow.section`，mapper 优先用 section 上下文消歧，再回退普通 aliases。`ontology.py` 只做配置加载与校验，不持有运行时状态。
 
 **模板不是本体的一部分**：ontology 只面对财报科目名与通用勾稽，不知道任何 Spreading 模板的 sheet、行号、单元格或公司自定义行。模板是标准 `NodeValue`/`Report` 的下游消费者；template profile 的加载、覆盖检查与填表引擎已实现，不反向修改 ontology。
 

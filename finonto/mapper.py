@@ -16,6 +16,7 @@ class MapResult:
 
 def map_rows(doc: Document, ontology: Ontology) -> MapResult:
     index = ontology.alias_index(doc.market)
+    section_index = ontology.section_alias_index(doc.market)
     result = MapResult()
     chosen: dict[tuple[str, str, str, str], NodeValue] = {}
     seen_unmapped: set[tuple[str, int]] = set()
@@ -23,6 +24,8 @@ def map_rows(doc: Document, ontology: Ontology) -> MapResult:
     for row in doc.rows:
         normalized = normalize_label(row.label)
         node_id = index.get(normalized)
+        if row.section:
+            node_id = section_index.get((normalize_label(row.section), normalized), node_id)
         if node_id is None:
             unmapped_key = (row.label, row.page)
             if unmapped_key not in seen_unmapped:
