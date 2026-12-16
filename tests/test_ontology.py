@@ -41,7 +41,7 @@ def _node(node_id, aliases):
 
 def test_load_real_ontology():
     ontology = load_ontology(ONTOLOGY)
-    assert ontology.version == "0.4"
+    assert ontology.version == "0.5"
     assert "cash_and_equivalents" in ontology.nodes
     assert ontology.result_node_ids() == [
         "cash_conversion",
@@ -93,6 +93,13 @@ def test_standard_statement_line_aliases():
     assert hkex[normalize_label("非控制性權益")] == "minority_interest"
     assert hkex[normalize_label("按權益法核算的投資")] == "investments_in_associates"
     assert hkex[normalize_label("Properties for sale")] == "inventories"
+    assert (
+        hkex[normalize_label("Investment properties under development")]
+        == "investment_properties_under_development"
+    )
+    assert hkex[normalize_label("Interests in joint ventures")] == "investments_in_joint_ventures"
+    assert a_share[normalize_label("在建投资性房地产")] == "investment_properties_under_development"
+    assert a_share[normalize_label("合营企业投资")] == "investments_in_joint_ventures"
 
 
 def test_alibaba_interim_cash_flow_aliases():

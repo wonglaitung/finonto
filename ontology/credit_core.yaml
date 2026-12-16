@@ -1,4 +1,4 @@
-version: '0.4'
+version: '0.5'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -951,6 +951,7 @@ nodes:
     common:
     - Tax payable
     - Income taxes payable
+    - Current tax payable
 - id: deferred_tax_liabilities
   name_zh: 递延所得税负债
   statement: BS
@@ -1060,6 +1061,7 @@ nodes:
     common:
     - Cost of sales
     - Cost of goods sold
+    - Direct costs and operating expenses
 - id: other_income
   name_zh: 其他收入
   statement: IS
@@ -1583,6 +1585,34 @@ nodes:
     - 同系子公司利息收入
     common:
     - Interest income from fellow subsidiaries
+- id: investment_properties_under_development
+  name_zh: 在建投资性房地产
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 在建投资性房地产
+    - 投资性房地产在建
+    HKEX:
+    - 投資物業在建
+    - 在建投資物業
+    - 投资性房地产在建
+    common:
+    - Investment properties under development
+    - Property under development
+- id: investments_in_joint_ventures
+  name_zh: 于合营企业的投资
+  statement: BS
+  aliases:
+    A_SHARE:
+    - 于合营企业的投资
+    - 合营企业投资
+    HKEX:
+    - 於合營企業的投資
+    - 于合营企业的投资
+    common:
+    - Interests in joint ventures
+    - Investments in joint ventures
+    - Investments in joint venture
 relations:
 - id: usable_cash
   kind: formula

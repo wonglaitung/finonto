@@ -45,16 +45,16 @@ cells:
   - {sheet: BSinput, cell: F16, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D17, kind: node, source: "equity_investments_fvoci", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F17, kind: node, source: "equity_investments_fvoci", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D18, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F18, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D18, kind: node, source: "investment_properties_under_development", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F18, kind: node, source: "investment_properties_under_development", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D19, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F19, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D21, kind: node, source: "right_of_use_assets", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F21, kind: node, source: "right_of_use_assets", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D22, kind: node, source: "investments_in_associates", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F22, kind: node, source: "investments_in_associates", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D23, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F23, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D23, kind: node, source: "investments_in_joint_ventures", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F23, kind: node, source: "investments_in_joint_ventures", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D24, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F24, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D25, kind: ignore, period: "2025-12-31"}
@@ -105,8 +105,8 @@ cells:
   - {sheet: BSinput, cell: F52, kind: node, source: "inventories", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D54, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F54, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D55, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F55, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D55, kind: node, source: "notes_and_accounts_receivable", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F55, kind: node, source: "notes_and_accounts_receivable", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D56, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F56, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D57, kind: ignore, period: "2025-12-31"}
