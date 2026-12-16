@@ -1,4 +1,4 @@
-version: '0.30'
+version: '0.31'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -546,6 +546,7 @@ nodes:
     - 償還債務證券所支付的現金
     - 償付已發行債務證券支付的現金
     - 贖回後償負債所付款項
+    - 償還銀行及其他借款
     common:
     - Repayment of borrowings
     - Repayment of bank loans
@@ -1188,6 +1189,7 @@ nodes:
     - 汇兑（收益）/亏损净额
     HKEX:
     - 匯兌（收益）/虧損淨額
+    - －匯兌淨損失（/ 收益）
     common:
     - Exchange (gain)/loss, net
 - id: share_of_profit_of_associates
@@ -1246,6 +1248,7 @@ nodes:
     HKEX:
     - 處置物業、廠房及設備淨虧損
     - Loss/(gain) on disposal of property, plant and equipment
+    - －固定資產及其他無形資產出售和註銷淨虧損
     common:
     - Loss on disposal of property, plant and equipment, net
 - id: depreciation_of_property_plant_and_equipment
@@ -1416,6 +1419,7 @@ nodes:
     HKEX:
     - 新增銀行及其他借款
     - 取得借款收到的现金
+    - 取得銀行及其他借款
     common:
     - New bank and other borrowings
     - Proceeds from new bank loans and other borrowings
@@ -2264,6 +2268,7 @@ nodes:
     - 股份支付
     HKEX:
     - Employee share-based payments
+    - －股票期權相關成本
     common:
     - Employee share-based payments
     - Share-based payment expense
@@ -2597,6 +2602,46 @@ nodes:
     HKEX:
     - 股份回購支付的現金
     common: []
+- id: impairment_of_contract_assets
+  name_zh: 合同资产减值损失
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 合同资产减值损失
+    HKEX:
+    - －合同資產減值（轉回）/損失
+    common:
+    - Impairment of contract assets
+- id: impairment_of_inventories
+  name_zh: 存货减值损失
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 存货减值损失
+    HKEX:
+    - －存貨減值損失
+    common:
+    - Impairment of inventories
+- id: change_in_contract_assets
+  name_zh: 合同资产变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 合同资产增加
+    HKEX:
+    - 合同資產增加
+    common:
+    - Increase in contract assets
+- id: acquisition_of_non_controlling_interests
+  name_zh: 收购非控制性权益
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收购非控制性权益
+    HKEX:
+    - 收購非控制性權益
+    common:
+    - Acquisition of non-controlling interests
 relations:
 - id: usable_cash
   kind: formula

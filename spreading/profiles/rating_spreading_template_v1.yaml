@@ -118,6 +118,10 @@ variables:
   share_repurchase_cash_flow_opt: {kind: node, source: "share_repurchase_cash_flow", optional: true}
   other_operating_wc_cf_opt: {kind: raw_label, source: "其 他", page: 86, occurrence: 1, optional: true}
   other_financing_cf_opt: {kind: raw_label, source: "其 他", page: 88, occurrence: 1, optional: true}
+  impairment_of_contract_assets_opt: {kind: node, source: "impairment_of_contract_assets", optional: true}
+  impairment_of_inventories_opt: {kind: node, source: "impairment_of_inventories", optional: true}
+  change_in_contract_assets_opt: {kind: node, source: "change_in_contract_assets", optional: true}
+  acquisition_nci_abs: {kind: node, source: "acquisition_of_non_controlling_interests", transform: "abs", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -429,8 +433,8 @@ cells:
   - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: E24, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", transform: "negate", optional: true}
@@ -455,8 +459,8 @@ cells:
   - {sheet: CFinput, cell: G38, kind: formula, expr: "change_in_payables_accruals_other_liabilities + change_in_trade_payables_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E39, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G39, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + other_operating_wc_cf_opt", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + other_operating_wc_cf_opt", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + other_operating_wc_cf_opt + change_in_contract_assets_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + other_operating_wc_cf_opt + change_in_contract_assets_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs", period: "2025-12-31", optional: true}
   - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E48, kind: node, source: "interest_paid", period: "2025-12-31", optional: true}
@@ -489,8 +493,8 @@ cells:
   - {sheet: CFinput, cell: G72, kind: formula, expr: "-dividends_immediate_abs - dividends_shareholders_abs - dividends_paid_common_abs", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E73, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G73, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E75, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G75, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E80, kind: node, source: "fx_effect", period: "2025-12-31", optional: true}
