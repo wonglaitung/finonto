@@ -15,6 +15,7 @@ Run from the repository root.
 - Do not guess missing values, reuse old template numbers, or silently overwrite formulas.
 - Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology. Profiles are keyed by template/version and reused across issuers; issuer differences stay in `parsed.json` and explicit coverage items.
 - Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
+- `optional` is only for genuinely absent industry-specific/optional rows; never mark unmapped standard statement rows optional just to pass coverage. After filling, run `verify-spreading-template`; coverage passing is not proof that the template balances.
 - Keep existing template formulas and set full recalculation on open.
 - Stop and ask at each human gate with `question`; never infer approval from silence.
 

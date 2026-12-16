@@ -48,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
             status = "PASS" if check.passed else "FAIL"
             print(f"  [{status}] {check.sheet}!{check.cell}: {check.detail}")
         for issue in result.formula_issues:
-            print(f"  [FORMULA] {issue.sheet}!{issue.cell}: {issue.formula} -> {issue.error}")
+            print(
+                f"  [FORMULA:{issue.category}] {issue.sheet}!{issue.cell}: {issue.formula} -> {issue.error}"
+            )
         for diff in result.formula_diffs:
             print(
                 f"  [DIFF] {diff.sheet}!{diff.cell}: {diff.template_formula!r} -> "

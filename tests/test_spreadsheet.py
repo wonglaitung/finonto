@@ -4,6 +4,7 @@ import openpyxl
 import pytest
 
 from finonto.spreadsheet import (
+    WorkbookEvaluator,
     auto_check_cells,
     parse_check_spec,
     validate_workbook,
@@ -58,7 +59,8 @@ def test_validate_reports_formula_issue_and_formula_diff(tmp_path):
     )
     assert result.ok is False
     assert any(diff.sheet == "BSinput" and diff.cell == "D1" for diff in result.formula_diffs)
-    assert any(issue.sheet == "BSinput" and issue.cell == "D5" for issue in result.formula_issues)
+    issues = {issue.cell: issue for issue in result.formula_issues}
+    assert issues["D5"].category == "ref_error"
 
 
 def test_parse_check_spec():
@@ -66,3 +68,16 @@ def test_parse_check_spec():
     assert parse_check_spec("BSinput!$D$1=0.5") == ("BSinput", "D1", 0.5)
     with pytest.raises(ValueError, match="check 格式"):
         parse_check_spec("D1")
+
+
+def test_formula_string_placeholder_is_not_treated_as_cell(tmp_path):
+    path = tmp_path / "strings.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    ws["B2"] = 15
+    ws["H2"] = '=IF(B2=15,"ok","bad")'
+    wb.save(path)
+    evaluator = WorkbookEvaluator(path)
+    assert evaluator.value("Data", "H2") == "ok"
+    assert evaluator.formula_issues == []

@@ -21,6 +21,7 @@ class FormulaIssue:
     cell: str
     formula: str
     error: str
+    category: str
 
     def to_dict(self) -> dict[str, str]:
         return {
@@ -28,6 +29,7 @@ class FormulaIssue:
             "cell": self.cell,
             "formula": self.formula,
             "error": self.error,
+            "category": self.category,
         }
 
 
@@ -142,7 +144,7 @@ class WorkbookEvaluator:
 
         def protect(match: re.Match[str]) -> str:
             strings.append(match.group(0))
-            return f"__STR{len(strings) - 1}__"
+            return f"__STR_{len(strings) - 1}__"
 
         expression = _STRING_RE.sub(protect, expression)
 
@@ -155,7 +157,7 @@ class WorkbookEvaluator:
 
         expression = _CELL_RE.sub(replace_ref, expression)
         for index, text in enumerate(strings):
-            expression = expression.replace(f"__STR{index}__", text)
+            expression = expression.replace(f"__STR_{index}__", text)
         expression = expression.replace("^", "**")
         expression = expression.replace("<>", "!=")
         expression = re.sub(r"(?<![<>!=])=(?!=)", "==", expression)
@@ -186,7 +188,9 @@ class WorkbookEvaluator:
         if key in self._issue_keys:
             return
         self._issue_keys.add(key)
-        self.formula_issues.append(FormulaIssue(sheet, cell, formula, error))
+        self.formula_issues.append(
+            FormulaIssue(sheet, cell, formula, error, _classify_formula_issue(formula, error))
+        )
 
 
 def _formula_env(evaluator: WorkbookEvaluator) -> dict[str, Any]:
@@ -222,6 +226,21 @@ def _formula_env(evaluator: WorkbookEvaluator) -> dict[str, Any]:
         "DAY": lambda _value: 0,
         "__builtins__": {},
     }
+
+
+def _classify_formula_issue(formula: str, error: str) -> str:
+    lowered = error.lower()
+    if any(token in formula for token in ("#REF!", "#VALUE!", "#DIV/0!", "#NAME?", "#N/A")):
+        return "ref_error"
+    if "[" in formula:
+        return "external_ref"
+    if "not defined" in lowered:
+        return "unsupported_name"
+    if "division by zero" in lowered:
+        return "division_zero"
+    if "invalid syntax" in lowered or "unsupported operand" in lowered:
+        return "unsupported_formula"
+    return "formula_eval"
 
 
 def _normalize_coord(cell: str) -> str:

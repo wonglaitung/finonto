@@ -51,6 +51,7 @@ Exit code `0` only when all checks pass, no formula issues occur, and no templat
 
 - Recursive formula evaluation for the template formula subset: cell/range references, arithmetic, comparisons, `SUM`, `IF`, `ISBLANK`, `CONCATENATE`, `CONCAT`, `LEN`, `LEFT`, `ROUND`, `MAX`, `MIN`, and basic date functions.
 - External workbook prefix handling: `[1]` is treated as a local sheet reference when possible; formulas that still fail are reported.
+- Formula issue categories: `ref_error`, `external_ref`, `unsupported_name`, `division_zero`, `unsupported_formula`, `formula_eval`.
 - Formula cells count and evaluated count.
 - Formula diffs against `--template`: any template formula missing or changed in the filled workbook.
 - Checking cell results against expected values.

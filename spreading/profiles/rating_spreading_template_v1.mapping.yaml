@@ -230,3 +230,8 @@ blank_rows:
   - {sheet: CFinput, row: 75, label: "(Inc)/Dec in Related Parties' Clains / Loans", cell_2025: E75, cell_2024: G75, proposed_kind: review, status: blank_in_template}
   - {sheet: CFinput, row: 80, label: "Effect of Exchange Rate Changes", cell_2025: E80, cell_2024: G80, proposed_kind: review, status: blank_in_template}
   - {sheet: CFinput, row: 81, label: "Adjustment of Bank Overdraft", cell_2025: E81, cell_2024: G81, proposed_kind: review, status: blank_in_template}
+
+known_template_issues:
+  - "CFinput!E1/G1 checking formulas reference external [1]BSinput!H80/J80 (third-period columns); local two-period columns are D/F, so CF checking cannot validate correctly as-is."
+  - "CFinput contains legacy [1] external references and #REF! formulas (e.g. E8/G8/I8 and column I formulas), producing formula errors in independent verification."
+  - "Template has 114 formula issues under the independent verifier: division_zero=44, unsupported_formula=32, external_ref=19, unsupported_name=14, ref_error=4, formula_eval=1; separate template formula fixes from fill/profile fixes."
