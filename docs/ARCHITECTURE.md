@@ -197,7 +197,7 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 ### 2.8 模板填表：下游 profile
 
-`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。空白模板中的旧外部链接、`#REF!` 与未使用的第三期/比率列公式由 `spreading/template_repairs/rating_spreading_template_v2.yaml` 声明式修复；`scripts/repair_spreadsheet_template.py` 在填表前生成修复版模板，填表与 `verify_spreadsheet.py` 必须用同一份修复版模板。
+`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。空白模板中的旧外部链接、`#REF!` 与未使用的第三期/比率列公式由 `spreading/template_repairs/rating_spreading_template_v2.yaml` 声明式修复；`scripts/repair_spreadsheet_template.py` 在填表前生成修复版模板，填表与 `verify_spreadsheet.py` 必须用同一份修复版模板。仓库 `fixtures/spreading/rating_spreading_template_v1_blank.xlsx` 作为空白模板回归夹具；pytest 会对所有已验收完整夹具自动执行修复→填表→独立验证，断言 checking 行全 0、公式问题 0、公式 diff 0。
 
 ## 3. 四条不变量
 
@@ -229,7 +229,7 @@ FinOnto 强的地方不是模型更聪明，而是**错题会沉淀成可版本�
 1. 新年报出现没见过的科目名 → 补别名或节点；同一市场别名冲突在加载时硬失败。
 2. 出现新陷阱或旧规则误触发 → 规则库升版本，补规则/条件，并配负例证明不过度触发。
 3. 这份年报本身变成 `fixtures/real/` 的夹具 + golden，进入评测集。
-4. 跑 `python scripts/verify.py`：新行为有测试，老样本不能退化；夹具变更导致 digest 变化时显式重建基线。
+4. 跑 `python scripts/verify.py`：新行为有测试，老样本不能退化；所有 `fixtures/real/*_complete.txt` 会通过 pytest 自动重填修复版模板并断言 BS/PL/CF 全 0/0；夹具变更导致 digest 变化时显式重建基线。
 
 这里的「迭代」是人/AI 在动手改本体和规则，**不是系统自己学会**；但每次改动都留下可追溯的资产与测试，所以本体越用越全、规则越用越准。与一次性提示词相比，资产可以 diff、可以回归、可以回退；换个公司换个说法，不需要重写提示词。
 

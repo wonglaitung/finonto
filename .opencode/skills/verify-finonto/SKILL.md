@@ -15,14 +15,14 @@ For a single report, `finonto report` already verifies every row with `check-sou
 python scripts/verify.py --determinism
 ```
 
-It runs ruff, format check, mypy, pytest, the eval gate, source-check against committed evidence, and cross-process determinism.
+It runs ruff, format check, mypy, pytest (including the completed-template fill regression over every `fixtures/real/*_complete.txt`: BS/PL/CF checking rows 0/0, formula issues 0, formula diffs 0), the eval gate, source-check against committed evidence, and cross-process determinism.
 
 Expected current state:
 
 - ruff / format / mypy: pass
 - pytest: all tests pass
-- eval: 9/9, all metrics 1.0, gate PASS
-- source-check: 46/46 verified, skipped 0
+- eval: 57/57, all metrics 1.0, gate PASS
+- source-check: 48/48 verified, skipped 0
 - determinism: three identical hashes
 
 ## Failure shortcuts
