@@ -1,4 +1,4 @@
-version: '0.27'
+version: '0.28'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -2406,6 +2406,195 @@ nodes:
     - －利息及其他收入
     common:
     - Interest and other income
+- id: change_in_contract_costs
+  name_zh: 合同成本变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 合同成本（增加）/减少
+    HKEX:
+    - 合同成本（增加）/減少
+    common: []
+- id: change_in_other_receivables_cf
+  name_zh: 其他应收款变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 其他应收款减少（/ 增加）
+    HKEX:
+    - 其他應收款減少（/ 增加）
+    common: []
+- id: change_in_other_non_financial_assets
+  name_zh: 其他非金融资产变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 其他非金融资产减少（/ 增加）
+    HKEX:
+    - 其他非金融資產減少（/ 增加）
+    common: []
+- id: change_in_prepayments_cf
+  name_zh: 预付款项变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 预付款项减少（/ 增加）
+    HKEX:
+    - 預付款項減少（/ 增加）
+    common: []
+- id: change_in_notes_receivable
+  name_zh: 应收票据变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应收票据（增加）/减少
+    HKEX:
+    - 應收票據（增加）/減少
+    common: []
+- id: change_in_notes_payable
+  name_zh: 应付票据变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 应付票据（减少）/增加
+    HKEX:
+    - 應付票據（減少）/增加
+    common: []
+- id: change_in_other_payables_cf
+  name_zh: 其他应付款变动（现金流量表）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 其他应付款减少
+    HKEX:
+    - 其他應付款減少
+    common: []
+- id: change_in_deferred_income
+  name_zh: 递延收入变动
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 递延收入减少
+    HKEX:
+    - 遞延收入減少
+    common: []
+- id: purchase_of_time_deposits
+  name_zh: 购买定期存款
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购买定期存款
+    HKEX:
+    - 購買定期存款
+    common: []
+- id: maturity_of_time_deposits
+  name_zh: 定期存款到期
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置定期存款
+    HKEX:
+    - 處置定期存款
+    common: []
+- id: purchase_of_financial_assets_fvoci
+  name_zh: 购买FVOCI金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购买以公允价值计量且其变动计入其他综合收益的金融资产
+    HKEX:
+    - 購買以公允價值計量且其變動計入其他綜合收益的金融資產
+    common: []
+- id: sale_of_financial_assets_fvoci
+  name_zh: 出售FVOCI金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置以公允价值计量且其变动计入其他综合收益的金融资产
+    HKEX:
+    - 處置以公允價值計量且其變動計入其他綜合收益的金融資產
+    common: []
+- id: purchase_of_financial_assets_fvtpl
+  name_zh: 购买FVTPL金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购买以公允价值计量且其变动计入当期损益的金融资产
+    HKEX:
+    - 購買以公允價值計量且其變動計入當期損益的金融資產
+    common: []
+- id: sale_of_financial_assets_fvtpl
+  name_zh: 出售FVTPL金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置以公允价值计量且其变动计入当期损益的金融资产
+    HKEX:
+    - 處置以公允價值計量且其變動計入當期損益的金融資產
+    common: []
+- id: purchase_of_amortized_cost_assets
+  name_zh: 购买摊余成本金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购买以摊余成本计量的其他金融资产
+    HKEX:
+    - 購買以攤餘成本計量的其他金融資產
+    common: []
+- id: sale_of_amortized_cost_assets
+  name_zh: 出售摊余成本金融资产
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置以摊余成本计量的其他金融资产
+    HKEX:
+    - 處置以攤餘成本計量的其他金融資產
+    common: []
+- id: purchase_of_associates
+  name_zh: 购买联营公司投资
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 购买按权益法核算的投资所付款项
+    HKEX:
+    - 購買按權益法核算的投資所付款項
+    common: []
+- id: sale_of_associates
+  name_zh: 出售联营公司投资
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 出售部分按权益法核算的投资所得款项
+    HKEX:
+    - 出售部分按權益法核算的投資所得款項
+    common: []
+- id: increase_in_statutory_reserve_deposits
+  name_zh: 法定存款准备金增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 中国移动财务公司的法定存款准备金增加
+    HKEX:
+    - 中國移動財務公司的法定存款準備金增加
+    common: []
+- id: proceeds_from_disposal_of_ppe_and_intangibles
+  name_zh: 处置固定资产及无形资产所得
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 出售和注销固定资产等非流动资产所得款项
+    HKEX:
+    - 出售和註銷固定資產等非流動資產所得款項
+    common: []
+- id: share_repurchase_cash_flow
+  name_zh: 股份回购支付现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 股份回购支付的现金
+    HKEX:
+    - 股份回購支付的現金
+    common: []
 relations:
 - id: usable_cash
   kind: formula
