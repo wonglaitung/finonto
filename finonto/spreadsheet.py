@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,12 @@ _STRING_RE = re.compile(r'"(?:[^"]|"")*"')
 _CELL_RE = re.compile(
     r"(?:(?:'([^']+)'|([A-Za-z0-9_]+))!)?(\$?[A-Z]{1,3}\$?\d+(?::\$?[A-Z]{1,3}\$?\d+)?)"
 )
+_EXCEL_EPOCH = date(1899, 12, 30)
+
+
+class _Blank(float):
+    def __new__(cls) -> _Blank:
+        return super().__new__(cls, 0.0)
 
 
 @dataclass(frozen=True)
@@ -102,6 +109,9 @@ class WorkbookEvaluator:
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
         self.workbook = openpyxl.load_workbook(self.path, data_only=False)
+        self.defined_names: dict[str, str] = {
+            name: str(item.attr_text) for name, item in self.workbook.defined_names.items()
+        }
         self._cache: dict[tuple[str, str], Any] = {}
         self.formula_issues: list[FormulaIssue] = []
         self.formula_count = 0
@@ -155,9 +165,11 @@ class WorkbookEvaluator:
                 return f"RANGE({sheet!r}, {ref!r})"
             return f"CELL({sheet!r}, {ref!r})"
 
+        expression = _transform_lazy_if(expression)
         expression = _CELL_RE.sub(replace_ref, expression)
         for index, text in enumerate(strings):
             expression = expression.replace(f"__STR_{index}__", text)
+        expression = expression.replace("_xlfn.", "")
         expression = expression.replace("^", "**")
         expression = expression.replace("<>", "!=")
         expression = re.sub(r"(?<![<>!=])=(?!=)", "==", expression)
@@ -193,6 +205,54 @@ class WorkbookEvaluator:
         )
 
 
+def _split_arguments(text: str) -> list[str]:
+    parts: list[str] = []
+    depth = 0
+    start = 0
+    for index, char in enumerate(text):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parts.append(text[start:index])
+            start = index + 1
+    parts.append(text[start:])
+    return parts
+
+
+def _transform_lazy_if(expression: str) -> str:
+    marker = "IF("
+    result: list[str] = []
+    cursor = 0
+    while True:
+        position = expression.find(marker, cursor)
+        if position < 0:
+            result.append(expression[cursor:])
+            return "".join(result)
+        start = position + len(marker)
+        depth = 1
+        end = start
+        while end < len(expression) and depth:
+            if expression[end] == "(":
+                depth += 1
+            elif expression[end] == ")":
+                depth -= 1
+            end += 1
+        if depth:
+            result.append(expression[cursor:])
+            return "".join(result)
+        args = _split_arguments(expression[start : end - 1])
+        if len(args) != 3:
+            result.append(expression[cursor:end])
+            cursor = end
+            continue
+        condition, when_true, when_false = (_transform_lazy_if(arg) for arg in args)
+        result.append(expression[cursor:position])
+        result.append(f"({when_true} if {condition} else {when_false})")
+        cursor = end
+
+
 def _formula_env(evaluator: WorkbookEvaluator) -> dict[str, Any]:
     def flatten(items: tuple[Any, ...]) -> list[float]:
         result: list[float] = []
@@ -208,12 +268,23 @@ def _formula_env(evaluator: WorkbookEvaluator) -> dict[str, Any]:
     def sum_values(*items: Any) -> float:
         return sum(flatten(items))
 
-    return {
+    def defined_value(reference: str) -> Any:
+        cleaned = reference.replace("$", "")
+        match = _CELL_RE.fullmatch(cleaned)
+        if match is None:
+            return _Blank()
+        sheet = match.group(1) or match.group(2) or ""
+        coordinate = match.group(3)
+        if ":" in coordinate:
+            return evaluator._range_values(sheet, coordinate)
+        return evaluator.value(sheet, coordinate)
+
+    env: dict[str, Any] = {
         "CELL": evaluator.value,
         "RANGE": evaluator._range_values,
         "SUM": sum_values,
         "IF": lambda condition, when_true, when_false: when_true if condition else when_false,
-        "ISBLANK": lambda _value: False,
+        "ISBLANK": lambda value: isinstance(value, _Blank),
         "CONCATENATE": lambda *items: "".join(str(item) for item in items),
         "CONCAT": lambda *items: "".join(str(item) for item in items),
         "LEN": lambda value: len(str(value)),
@@ -226,6 +297,10 @@ def _formula_env(evaluator: WorkbookEvaluator) -> dict[str, Any]:
         "DAY": lambda _value: 0,
         "__builtins__": {},
     }
+    env["_xlfn.CONCAT"] = env["CONCAT"]
+    for name, reference in evaluator.defined_names.items():
+        env[name] = defined_value(reference)
+    return env
 
 
 def _classify_formula_issue(formula: str, error: str) -> str:
@@ -249,7 +324,18 @@ def _normalize_coord(cell: str) -> str:
 
 def _as_number(raw: Any) -> Any:
     if raw is None:
-        return 0.0
+        return _Blank()
+    if isinstance(raw, datetime):
+        return (
+            float((raw.date() - _EXCEL_EPOCH).days)
+            + (raw.hour * 3600 + raw.minute * 60 + raw.second) / 86400.0
+        )
+    if isinstance(raw, date):
+        return float((raw - _EXCEL_EPOCH).days)
+    if isinstance(raw, time):
+        return float(raw.hour * 3600 + raw.minute * 60 + raw.second) / 86400.0
+    if isinstance(raw, timedelta):
+        return raw.total_seconds() / 86400.0
     if isinstance(raw, bool):
         return 1.0 if raw else 0.0
     if isinstance(raw, (int, float)):

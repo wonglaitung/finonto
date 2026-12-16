@@ -81,3 +81,21 @@ def test_formula_string_placeholder_is_not_treated_as_cell(tmp_path):
     evaluator = WorkbookEvaluator(path)
     assert evaluator.value("Data", "H2") == "ok"
     assert evaluator.formula_issues == []
+
+
+def test_lazy_if_blank_and_defined_name(tmp_path):
+    path = tmp_path / "named.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    ws["B4"] = "abc"
+    ws["D2"] = "=IF(ISBLANK(B3),0,1/0)"
+    ws["D3"] = "=CIName"
+    from openpyxl.workbook.defined_name import DefinedName
+
+    wb.defined_names.add(DefinedName("CIName", attr_text="'Data'!$B$4"))
+    wb.save(path)
+    evaluator = WorkbookEvaluator(path)
+    assert evaluator.value("Data", "D2") == 0
+    assert evaluator.value("Data", "D3") == "abc"
+    assert evaluator.formula_issues == []
