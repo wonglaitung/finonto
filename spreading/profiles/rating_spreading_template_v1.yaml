@@ -239,6 +239,10 @@ variables:
   due_to_nci_non_current_opt: {kind: node, source: "due_to_nci_non_current", optional: true}
   bank_deposits_non_current_opt: {kind: node, source: "bank_deposits_non_current", optional: true}
   bank_deposits_current_opt: {kind: node, source: "bank_deposits_current", optional: true}
+  related_party_receivables_current_opt: {kind: node, source: "related_party_receivables_current", optional: true}
+  related_party_receivables_non_current_opt: {kind: node, source: "related_party_receivables_non_current", optional: true}
+  due_from_non_controlling_interest_holders_current_opt: {kind: node, source: "due_from_non_controlling_interest_holders_current", optional: true}
+  due_from_non_controlling_interest_holders_non_current_opt: {kind: node, source: "due_from_non_controlling_interest_holders_non_current", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -304,8 +308,8 @@ cells:
   - {sheet: BSinput, cell: F41, kind: node, source: "amortized_cost_financial_assets_non_current", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D44, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F44, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D44, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F44, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: "2025-12-31", optional: true}
@@ -338,8 +342,8 @@ cells:
   - {sheet: BSinput, cell: F63, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D64, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F64, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt + related_party_receivables_current_opt + due_from_non_controlling_interest_holders_current_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt + related_party_receivables_current_opt + due_from_non_controlling_interest_holders_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D68, kind: node, source: "reverse_repo_assets", period: "2025-12-31", optional: true}

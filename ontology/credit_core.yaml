@@ -1,4 +1,4 @@
-version: '0.45'
+version: '0.46'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -3333,6 +3333,58 @@ nodes:
       - Amounts due to non-controlling interests
       common:
       - Amounts due to non-controlling interests
+- id: related_party_receivables_current
+  name_zh: 应收关联方款项（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      HKEX:
+      - Amounts due from related parties
+      common:
+      - Amounts due from related parties
+- id: related_party_receivables_non_current
+  name_zh: 应收关联方款项（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_assets:
+      HKEX:
+      - Amounts due from related parties
+      common:
+      - Amounts due from related parties
+- id: due_from_non_controlling_interest_holders_current
+  name_zh: 应收非控股权益款项（流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    current_assets:
+      HKEX:
+      - Amounts due from non-controlling interests
+      common:
+      - Amounts due from non-controlling interests
+- id: due_from_non_controlling_interest_holders_non_current
+  name_zh: 应收非控股权益款项（非流动）
+  statement: BS
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    non_current_assets:
+      HKEX:
+      - Amounts due from non-controlling interests
+      common:
+      - Amounts due from non-controlling interests
 relations:
 - id: usable_cash
   kind: formula
