@@ -1,4 +1,4 @@
-version: '0.43'
+version: '0.44'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1257,11 +1257,13 @@ nodes:
     - 按 權益法核算的投資的收益
     - 按權益法核算的投資的收益
     - Share of profit of associates and joint ventures
+    - in associates
     common:
     - Share of profits less losses of associates
     - Share of results of associates
     - Share of profits of joint ventures
     - Share of profits of associates and joint ventures
+    - in associates
 - id: income_tax_expense
   name_zh: 所得税费用
   statement: IS
@@ -3142,6 +3144,16 @@ nodes:
     - Stores and spares
     common:
     - Stores and spares
+- id: share_of_profit_of_joint_ventures
+  name_zh: 应占合营企业利润
+  statement: IS
+  aliases:
+    A_SHARE:
+    - 应占合营企业利润
+    HKEX:
+    - in joint ventures
+    common:
+    - Share of profits less losses of joint ventures
 relations:
 - id: usable_cash
   kind: formula

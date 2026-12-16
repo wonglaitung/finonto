@@ -222,6 +222,8 @@ variables:
   mtr_perpetual_dist_opt: {kind: raw_label, source: "Distributions paid to perpetual capital securities holders", page: 178, occurrence: 1, optional: true}
   mtr_share_purchase_opt: {kind: raw_label, source: "Purchase of shares for Executive Share Incentive Scheme", page: 178, occurrence: 1, optional: true}
   mtr_nci_loan_repayment_opt: {kind: raw_label, source: "Repayment of loan from holders of non-controlling interests", page: 178, occurrence: 1, optional: true}
+  crl_gain_changes_fv_ip_opt: {kind: raw_label, source: "Gain on changes in fair value of investment properties", page: 159, occurrence: 1, optional: true}
+  crl_net_fvpl_gain_opt: {kind: raw_label, source: "Net (loss)/gain on changes in fair value", page: 159, occurrence: 1, optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -455,8 +457,8 @@ cells:
   - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt + crl_gain_changes_fv_ip_opt + crl_net_fvpl_gain_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
@@ -517,8 +519,8 @@ cells:
   - {sheet: PLinput, cell: F48, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D51, kind: formula, expr: "share_of_profit_of_associates - share_of_profit_byd_opt", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F51, kind: formula, expr: "share_of_profit_of_associates - share_of_profit_byd_opt", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D52, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F52, kind: ignore, period: "2024-12-31"}
+  - {sheet: PLinput, cell: D52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D55, kind: node, source: "income_tax_expense", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F55, kind: node, source: "income_tax_expense", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: "2025-12-31"}
