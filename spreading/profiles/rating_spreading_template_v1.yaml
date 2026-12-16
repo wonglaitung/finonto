@@ -178,6 +178,7 @@ variables:
   share_of_profit_of_associates: {kind: node, source: "share_of_profit_of_associates", optional: true}
   asset_disposal_gain_byd_opt: {kind: raw_label, source: "资产处置收益", page: 127, occurrence: 1, optional: true}
   derivative_financial_assets_opt: {kind: node, source: "derivative_financial_assets", optional: true}
+  dividend_income_fvtoci_cf_opt: {kind: node, source: "dividend_income_fvtoci_cf", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -489,10 +490,10 @@ cells:
   - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
   - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
   - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", transform: "negate", optional: true}
-  - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", transform: "negate", optional: true}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt + dividend_income_fvtoci_cf_opt", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + investment_income_recon_opt + share_of_profit_byd_opt + dividend_income_fvtoci_cf_opt", period: "2024-12-31", optional: true}
+  - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", optional: true}
+  - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E24, kind: node, source: "share_of_profit_of_associates", period: "2025-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: G24, kind: node, source: "share_of_profit_of_associates", period: "2024-12-31", transform: "negate", optional: true}
   - {sheet: CFinput, cell: E27, kind: ignore, period: "2025-12-31"}

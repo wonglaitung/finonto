@@ -97,6 +97,7 @@ Effect of foreign exchange rate changes | 59 | (61)
 Cash and cash equivalents at January | 10,198 | 5,271
 Cash and cash equivalents at December 31 | 5,952 | 10,198
 @page 186
+Dividend income from equity investments measured at FVTOCI | (2) | (2)
 Gain on disposal of investment properties | (28) | 0
 Loss/(gain) on disposal of property, plant and equipment | 1 | (17)
 Employee share-based payments | 54 | 74

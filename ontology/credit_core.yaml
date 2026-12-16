@@ -1,4 +1,4 @@
-version: '0.37'
+version: '0.38'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -3019,6 +3019,16 @@ nodes:
     common:
     - Reverse repo assets
     - Financial assets purchased under resale agreements
+- id: dividend_income_fvtoci_cf
+  name_zh: 以公允价值计量且其变动计入其他综合收益的股权投资股利收入
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 以公允价值计量且其变动计入其他综合收益的股权投资股利收入
+    HKEX:
+    - Dividend income from equity investments measured at FVTOCI
+    common:
+    - Dividend income from equity investments measured at FVTOCI
 relations:
 - id: usable_cash
   kind: formula
