@@ -1,4 +1,4 @@
-version: '0.20'
+version: '0.22'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -1243,6 +1243,7 @@ nodes:
     - 处置固定资产净损失
     HKEX:
     - 處置物業、廠房及設備淨虧損
+    - Loss/(gain) on disposal of property, plant and equipment
     common:
     - Loss on disposal of property, plant and equipment, net
 - id: depreciation_of_property_plant_and_equipment
@@ -1383,6 +1384,7 @@ nodes:
     - 已收聯營公司股息
     - 收到聯營公司股息
     - 已收联营公司股息
+    - Dividend received from a joint venture
     common:
     - Dividends received from associates
     - Dividend received from associates
@@ -2195,6 +2197,87 @@ nodes:
     - Chinese Mainland Income Tax paid
     common:
     - Chinese Mainland income tax paid
+- id: additions_to_investment_properties_under_development
+  name_zh: 投资物业发展中支出
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 投资性房地产开发中支出
+    HKEX:
+    - Payment for investment properties under development
+    common:
+    - Payments for investment properties under development
+- id: increase_in_term_deposits
+  name_zh: 定期存款增加
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 定期存款增加
+    HKEX:
+    - Increase in bank deposits with maturity greater than 3 months
+    common:
+    - Increase in bank deposits with maturity greater than three months
+- id: lease_principal_paid
+  name_zh: 租赁本金付款
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 租赁本金付款
+    HKEX:
+    - Capital element of lease rentals paid
+    common:
+    - Principal element of lease payments
+- id: interest_borrowing_costs_paid
+  name_zh: 已付借款利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已付借款利息
+    HKEX:
+    - Interest and other borrowing costs paid
+    common:
+    - Interest and other borrowing costs paid
+- id: lease_interest_paid
+  name_zh: 已付租赁利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 已付租赁利息
+    HKEX:
+    - Interest element of lease rentals paid
+    common:
+    - Interest element of lease payments
+- id: employee_share_based_payments
+  name_zh: 股份支付
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 股份支付
+    HKEX:
+    - Employee share-based payments
+    common:
+    - Employee share-based payments
+    - Share-based payment expense
+- id: gain_on_disposal_investment_properties
+  name_zh: 出售投资物业收益
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 出售投资物业收益
+    HKEX:
+    - Gain on disposal of investment properties
+    common:
+    - Gain on disposal of investment properties
+- id: provision_for_inventories
+  name_zh: 存货减值准备
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 存货减值准备
+    HKEX:
+    - Provision for properties for sale
+    common:
+    - Provision for inventories
 relations:
 - id: usable_cash
   kind: formula
