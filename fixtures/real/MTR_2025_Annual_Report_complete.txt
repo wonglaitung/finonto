@@ -1,0 +1,110 @@
+@market HKEX
+@unit 1000000
+@currency HKD
+@columns 2025-12-31 2024-12-31
+@scope consolidated
+@page 174
+Revenue from Hong Kong transport operations | 23,595 | 23,013
+Revenue from Hong Kong station commercial businesses | 5,345 | 5,343
+Revenue from Hong Kong property rental and management businesses | 5,067 | 5,379
+Revenue from Chinese Mainland and international railway, property rental and management subsidiaries | 20,686 | 25,467
+Revenue from other businesses | 758 | 809
+Revenue from Chinese Mainland property development | 14 | –
+Total revenue | 55,465 | 60,011
+Expenses relating to Hong Kong transport operations | (15,691) | (15,319)
+Expenses relating to Hong Kong station commercial businesses | (761) | (685)
+Expenses relating to Hong Kong property rental and management businesses | (1,212) | (1,184)
+Expenses relating to Chinese Mainland and international railway, property rental and management subsidiaries | (18,952) | (23,811)
+Expenses relating to other businesses | (682) | (702)
+Project study and business development expenses | (452) | (403)
+Expenses relating to Chinese Mainland property development | (5) | (3)
+Operating expenses before depreciation, amortisation and variable annual payment | (37,755) | (42,107)
+Hong Kong property development profit from share of surplus, income and interest in unsold properties | 13,212 | 12,185
+Loss from fair value measurement of investment properties | (2,060) | (1,703)
+Depreciation and amortisation | (6,396) | (6,144)
+Variable annual payment | (3,330) | (3,025)
+Share of profit of associates and joint ventures | 787 | 1,340
+Interest and finance charges | (1,006) | (1,032)
+Profit before taxation | 18,917 | 19,525
+Income tax | (3,359) | (3,458)
+Profit for the year | 15,558 | 16,067
+Shareholders of the Company | 14,677 | 15,772
+Perpetual capital securities holders | 636 | –
+Non-controlling interests | 245 | 295
+@page 176
+Investment properties | 93,188 | 96,322
+Other property, plant and equipment | 110,862 | 107,223
+Service concession assets | 41,654 | 39,645
+Property management rights | 7 | 9
+Railway construction in progress | 17,879 | 11,375
+Property development in progress | 43,054 | 42,300
+Deferred expenditure | 138 | 64
+Interests in associates and joint ventures | 13,614 | 13,039
+Deferred tax assets | 509 | 521
+Investments in securities | 7,276 | 1,952
+Properties held for sale | 2,862 | 2,422
+Derivative financial assets | 1,691 | 342
+Stores and spares | 3,021 | 2,421
+Debtors and other receivables | 13,562 | 15,780
+Amounts due from related parties | 5,379 | 6,198
+Cash, bank balances and deposits | 44,242 | 27,886
+Short-term loans | 49 | 847
+Creditors, other payables and provisions | 58,824 | 69,417
+Current taxation | 1,850 | 2,909
+Amounts due to related parties | 3,655 | 3,207
+Loans and other obligations | 88,874 | 76,721
+Obligations under service concession | 9,886 | 9,969
+Derivative financial liabilities | 2,401 | 2,014
+Loans from holders of non-controlling interests | 125 | 116
+Deferred tax liabilities | 16,879 | 16,166
+Net assets | 216,395 | 186,133
+@section equity
+Share capital | 61,287 | 61,287
+Shares held for Executive Share Incentive Scheme | (298) | (299)
+Other reserves | 131,226 | 124,637
+Total equity attributable to shareholders of the Company | 192,215 | 185,625
+Perpetual capital securities | 23,496 | –
+Non-controlling interests | 684 | 508
+Total equity | 216,395 | 186,133
+@page 178
+Cash generated from operations | 15,887 | 19,741
+Purchase of tax reserve certificates | (571) | (60)
+Hong Kong Profits Tax paid | (3,118) | (762)
+Tax paid outside Hong Kong | (324) | (428)
+Net cash generated from operating activities | 11,874 | 18,491
+Purchase of assets for Hong Kong transport and related operations | (10,115) | (11,486)
+Hong Kong railway extension projects | (8,191) | (5,817)
+Investment property projects and fitting out work | (341) | (666)
+Shenzhen Metro Line 13 Phase 1 project | (833) | (1,310)
+Other capital projects | (114) | (137)
+Fixed and variable annual payments | (3,775) | (3,105)
+Receipts in respect of property development | 13,729 | 3,007
+Payments in respect of property development | (2,896) | (1,259)
+Decrease in bank deposits with more than three months to maturity when placed or pledged, and structured bank deposits | 416 | 750
+Dividends and distributions received from associates | 699 | 639
+Net capital recouped from/(investments in) associates and joint ventures | 126 | (73)
+Net increase in investments in securities | (5,282) | (1,154)
+Others | 5 | 344
+Net cash used in investing activities | (16,572) | (20,267)
+Purchase of shares for Executive Share Incentive Scheme | (113) | (207)
+Proceeds from loans and capital market instruments | 63,087 | 45,842
+Repayment of loans, capital market instruments and others | (55,464) | (27,405)
+Interest and finance charges paid | (2,556) | (2,497)
+Interest received | 1,613 | 1,177
+Capital element of lease rentals paid | (255) | (189)
+Equity contributions from holders of non-controlling interests | 136 | 6
+Repayment of loan from holders of non-controlling interests | – | (13)
+Net proceeds from issuance of perpetual capital securities | 23,472 | –
+Distributions paid to perpetual capital securities holders | (612) | –
+Dividends paid to equity shareholders of the Company | (8,155) | (7,946)
+Dividends paid to holders of non-controlling interests | (242) | (265)
+Net cash generated from financing activities | 20,911 | 8,503
+Net increase in cash and cash equivalents | 16,213 | 6,727
+Cash and cash equivalents at 1 January | 21,836 | 15,575
+Effect of exchange rate changes | 559 | (466)
+Cash and cash equivalents at 31 December | 38,608 | 21,836
+@page 240
+Adjustments for non-cash items | 119 | 414
+Decrease in debtors and other receivables | 935 | 565
+Increase in stores and spares | (547) | (11)
+(Decrease)/increase in creditors, other payables and provision | (2,321) | 866

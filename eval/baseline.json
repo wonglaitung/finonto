@@ -1,20 +1,20 @@
 {
   "meta": {
-    "dataset_digest": "18b37beada3a7ae8",
+    "dataset_digest": "c89eaae49b67891a",
     "ontology_version": "0.41",
     "rules_version": "0.7",
-    "sample_count": 54
+    "sample_count": 55
   },
   "metrics": {
-    "correct_values": 1060,
+    "correct_values": 1169,
     "expected_nulls": 5,
     "expected_traps": 23,
-    "expected_values": 1060,
+    "expected_values": 1169,
     "extraction_accuracy": 1.0,
     "hallucination_rate": 0.0,
     "hallucinations": 0,
     "missed_traps": 0,
-    "passed_samples": 54,
+    "passed_samples": 55,
     "traceability": 1.0,
     "trap_recall": 1.0
   },
@@ -32,6 +32,10 @@
       "passed": true
     },
     "MTR_2025_Annual_Report": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "MTR_2025_Annual_Report_complete": {
       "extraction_accuracy": 1.0,
       "passed": true
     },
