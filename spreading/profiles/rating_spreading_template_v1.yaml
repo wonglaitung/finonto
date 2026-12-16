@@ -182,6 +182,18 @@ variables:
   related_party_receivables_opt: {kind: node, source: "related_party_receivables", optional: true}
   related_party_payables_opt: {kind: node, source: "related_party_payables", optional: true}
   service_concession_obligations_opt: {kind: node, source: "service_concession_obligations", optional: true}
+  mtr_expenses_hk_transport_abs: {kind: raw_label, source: "Expenses relating to Hong Kong transport operations", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_expenses_hk_station_abs: {kind: raw_label, source: "Expenses relating to Hong Kong station commercial businesses", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_expenses_hk_property_abs: {kind: raw_label, source: "Expenses relating to Hong Kong property rental and management businesses", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_expenses_mainland_intl_abs: {kind: raw_label, source: "Expenses relating to Chinese Mainland and international railway, property rental and management subsidiaries", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_expenses_other_businesses_abs: {kind: raw_label, source: "Expenses relating to other businesses", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_project_study_abs: {kind: raw_label, source: "Project study and business development expenses", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_expenses_mainland_property_abs: {kind: raw_label, source: "Expenses relating to Chinese Mainland property development", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_property_development_profit_opt: {kind: raw_label, source: "Hong Kong property development profit from share of surplus, income and interest in unsold properties", page: 174, occurrence: 1, transform: "none", optional: true}
+  mtr_fair_value_loss_abs: {kind: raw_label, source: "Loss from fair value measurement of investment properties", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_variable_payment_abs: {kind: raw_label, source: "Variable annual payment", page: 174, occurrence: 1, transform: "abs", optional: true}
+  mtr_perpetual_holders_opt: {kind: raw_label, source: "Perpetual capital securities holders", page: 174, occurrence: 1, optional: true}
+  minority_interest_opt: {kind: node, source: "minority_interest", optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -405,8 +417,8 @@ cells:
   - {sheet: PLinput, cell: F8, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D9, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F9, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + mtr_expenses_hk_transport_abs + mtr_expenses_hk_station_abs + mtr_expenses_hk_property_abs + mtr_expenses_mainland_intl_abs + mtr_expenses_other_businesses_abs + mtr_project_study_abs + mtr_expenses_mainland_property_abs", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + mtr_expenses_hk_transport_abs + mtr_expenses_hk_station_abs + mtr_expenses_hk_property_abs + mtr_expenses_mainland_intl_abs + mtr_expenses_other_businesses_abs + mtr_project_study_abs + mtr_expenses_mainland_property_abs", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D11, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
@@ -415,8 +427,8 @@ cells:
   - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt - interest_income_byd_detail_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
   - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + fair_value_gain_pl_byd_opt + non_operating_income_byd_opt - non_operating_expense_byd_opt + mtr_property_development_profit_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
   - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
@@ -445,10 +457,10 @@ cells:
   - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
   - {sheet: PLinput, cell: D32, kind: node, source: "asset_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F32, kind: node, source: "asset_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D34, kind: node, source: "depreciation_and_amortisation", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + mtr_fair_value_loss_abs + mtr_variable_payment_abs", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + mtr_fair_value_loss_abs + mtr_variable_payment_abs", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D34, kind: node, source: "depreciation_and_amortisation", period: "2025-12-31", transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D35, kind: node, source: "credit_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: F35, kind: node, source: "credit_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D36, kind: formula, expr: "finance_costs_abs - finance_costs_byd_pnl_abs + finance_costs_byd_signed_opt", period: "2025-12-31", optional: true}
@@ -483,8 +495,8 @@ cells:
   - {sheet: PLinput, cell: F55, kind: node, source: "income_tax_expense", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: "2025-12-31"}
   - {sheet: PLinput, cell: F58, kind: node, source: "net_profit_attributable", period: "2024-12-31"}
-  - {sheet: PLinput, cell: D59, kind: node, source: "minority_interest", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F59, kind: node, source: "minority_interest", period: "2024-12-31", optional: true}
+  - {sheet: PLinput, cell: D59, kind: formula, expr: "minority_interest_opt + mtr_perpetual_holders_opt", period: "2025-12-31", optional: true}
+  - {sheet: PLinput, cell: F59, kind: formula, expr: "minority_interest_opt + mtr_perpetual_holders_opt", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E18, kind: node, source: "profit_before_tax", period: "2025-12-31", optional: true}
   - {sheet: CFinput, cell: G18, kind: node, source: "profit_before_tax", period: "2024-12-31", optional: true}
   - {sheet: CFinput, cell: E19, kind: node, source: "loss_on_disposal_of_ppe_net", period: "2025-12-31", optional: true}
