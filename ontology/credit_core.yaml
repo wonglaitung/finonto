@@ -1,4 +1,4 @@
-version: '0.50'
+version: '0.51'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -463,6 +463,7 @@ nodes:
     - 外幣匯率變動影響
     - Effect of exchange rate changes
     - Effect of change of foreign exchange rates
+    - 外幣兌換率變動之影響
     common:
     - Effect of foreign exchange rate changes
     - Effect of foreign exchange rate changes, net
@@ -471,6 +472,7 @@ nodes:
     - 現金及現金等價物的滙兌（虧損）╱收益
     - Effect of exchange rate changes on cash and cash equivalents, restricted cash and escrow receivables
     - Effect of change of foreign exchange rates
+    - 外幣兌換率變動之影響
 - id: net_change_in_cash
   name_zh: 现金及现金等价物净变动
   statement: CF
@@ -511,6 +513,7 @@ nodes:
     - Cash and cash equivalents at January
     - 年初現金及現金等價物餘額
     - Cash and cash equivalents at 1 January
+    - 於一月一日之現金及現金等價物
     common:
     - Cash and cash equivalents at the beginning of the year
     - Cash and cash equivalents at beginning of year
@@ -520,6 +523,7 @@ nodes:
     - Cash and cash equivalents at beginning of the period
     - Cash and cash equivalents, restricted cash and escrow receivables at beginning of period
     - Cash and cash equivalents at January
+    - 於一月一日之現金及現金等價物
 - id: ending_cash
   name_zh: 期末现金及现金等价物余额
   statement: CF
@@ -535,6 +539,7 @@ nodes:
     - Cash and cash equivalents at December 31
     - 年末現金及現金等價物
     - Cash and cash equivalents at 31 December
+    - 於十二月三十一日之現金及現金等價物
     common:
     - Cash and cash equivalents at the end of the year
     - Cash and cash equivalents at year end
@@ -544,6 +549,7 @@ nodes:
     - Cash and cash equivalents at end of the period
     - Cash and cash equivalents, restricted cash and escrow receivables at end of period
     - Cash and cash equivalents at December 31
+    - 於十二月三十一日之現金及現金等價物
 - id: minority_interest
   name_zh: 少数股东损益
   statement: IS

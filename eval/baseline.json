@@ -1,20 +1,20 @@
 {
   "meta": {
-    "dataset_digest": "6c609bf3084a78a3",
-    "ontology_version": "0.50",
+    "dataset_digest": "192503e7bdfb599b",
+    "ontology_version": "0.51",
     "rules_version": "0.7",
-    "sample_count": 56
+    "sample_count": 57
   },
   "metrics": {
-    "correct_values": 1316,
+    "correct_values": 1433,
     "expected_nulls": 5,
     "expected_traps": 23,
-    "expected_values": 1316,
+    "expected_values": 1433,
     "extraction_accuracy": 1.0,
     "hallucination_rate": 0.0,
     "hallucinations": 0,
     "missed_traps": 0,
-    "passed_samples": 56,
+    "passed_samples": 57,
     "traceability": 1.0,
     "trap_recall": 1.0
   },
@@ -76,6 +76,10 @@
       "passed": true
     },
     "cross_page_alias": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "henderson_land_2025_complete": {
       "extraction_accuracy": 1.0,
       "passed": true
     },

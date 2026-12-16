@@ -21,7 +21,7 @@ RULES = load_rules(ROOT / "rules" / "rules.yaml")
 
 def test_eval_all_passes():
     report = evaluate_all(FIXTURES, ONTOLOGY, RULES)
-    assert report["meta"]["sample_count"] == 56
+    assert report["meta"]["sample_count"] == 57
     assert report["metrics"]["extraction_accuracy"] == 1.0
     assert report["metrics"]["hallucination_rate"] == 0.0
     assert report["metrics"]["traceability"] == 1.0

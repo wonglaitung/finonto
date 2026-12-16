@@ -123,7 +123,7 @@
 | :--- | :--- |
 | `meta.dataset_digest` | `fixtures/**/*.txt` + `*.golden.yaml` 的递归摘要（排除 `evidence/`）；改动后失效 |
 | `meta.ontology_version` / `meta.rules_version` | 生成时的资产版本；与当前不一致时门禁失败 |
-| `meta.sample_count` | 样本数；当前 9 份合成 + 47 份真实 = 56 |
+| `meta.sample_count` | 样本数；当前 9 份合成 + 48 份真实 = 57 |
 | `metrics` | 五项指标与计数 |
 | `samples.<name>.passed` | 样本是否通过 |
 | `samples.<name>.extraction_accuracy` | 样本抽取准确率 |
