@@ -1,4 +1,4 @@
-version: '0.48'
+version: '0.49'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -102,6 +102,7 @@ nodes:
       HKEX:
       - 銀行及其他借款
       - within one year
+      - 銀行借款
       common:
       - Bank and other borrowings
       - Bank loans and other borrowings
@@ -174,6 +175,7 @@ nodes:
     - Trade and other payables
     - Payables
     - Payables, accruals and other liabilities
+    - 應付賬款及其他應付款
 - id: long_term_borrowings
   name_zh: 长期借款及应付债券
   statement: BS
@@ -197,6 +199,7 @@ nodes:
       HKEX:
       - 銀行及其他借款
       - after one year
+      - 銀行借款
       common:
       - Bank and other borrowings
       - Bank loans and other borrowings
@@ -552,9 +555,11 @@ nodes:
     - 非控股權益應佔盈利
     - 非控制性權益股東應佔利潤
     - 非控制性權益
+    - 非控股權益
     common:
     - Non-controlling interests
     - Minority interests
+    - 非控股權益
 - id: debt_repaid
   name_zh: 偿还债务支付的现金
   statement: CF
@@ -778,10 +783,12 @@ nodes:
     - 物业、厂房及设备
     - 固定資產
     - Other property, plant and equipment
+    - 其他物業、廠房及設備
     common:
     - Property, plant and equipment
     - Property, plant & equipment
     - PPE
+    - 其他物業、廠房及設備
 - id: investment_properties
   name_zh: 投资性房地产
   statement: BS
@@ -823,10 +830,12 @@ nodes:
     - 按權益法核算的投資
     - Interests in associates and joint ventures
     - Investments in associates
+    - 聯營公司權益
     common:
     - Investments in associates
     - Interests in associates
     - Investment in associates
+    - 聯營公司權益
 - id: other_intangible_assets
   name_zh: 其他无形资产
   statement: BS
@@ -840,9 +849,11 @@ nodes:
     - 其他无形资产
     - Property management rights
     - Intangible assets
+    - 商標
     common:
     - Other intangible assets
     - Intangible assets
+    - 商標
 - id: goodwill
   name_zh: 商誉
   statement: BS
@@ -912,6 +923,7 @@ nodes:
     common:
     - Deferred tax assets
     - Deferred taxation assets
+    - 遞延稅項資產
 - id: tax_recoverable
   name_zh: 应收税费
   statement: BS
@@ -1029,6 +1041,7 @@ nodes:
     - Income taxes payable
     - Current tax payable
     - Taxation payable
+    - 應付稅項
 - id: deferred_tax_liabilities
   name_zh: 递延所得税负债
   statement: BS
@@ -1043,6 +1056,7 @@ nodes:
     common:
     - Deferred tax liabilities
     - Deferred taxation liabilities
+    - 遞延稅項負債
 - id: due_to_ultimate_holding_company
   name_zh: 应付最终控股公司款项
   statement: BS
@@ -1116,8 +1130,10 @@ nodes:
     - 儲備
     - 储备
     - Other reserves
+    - 其他儲備
     common:
     - Reserves
+    - 其他儲備
 - id: perpetual_capital_instruments
   name_zh: 永续资本工具
   statement: BS
@@ -1144,10 +1160,12 @@ nodes:
     - 營業成本
     - 销售成本
     - Cost of sales
+    - 直接成本
     common:
     - Cost of sales
     - Cost of goods sold
     - Direct costs and operating expenses
+    - 直接成本
 - id: other_income
   name_zh: 其他收入
   statement: IS
@@ -1163,10 +1181,12 @@ nodes:
     - 其他（損失）/利得
     - 其他(損失)/利得
     - Other income, other gains and losses
+    - 其他收入淨額
     common:
     - Other income
     - Other net income
     - Other income, other gains and losses
+    - 其他收入淨額
 - id: selling_and_distribution_expenses
   name_zh: 销售及分销费用
   statement: IS
@@ -1179,10 +1199,12 @@ nodes:
     - 销售及分销费用
     - 銷售費用
     - Selling and marketing expenses
+    - 分銷及推廣費用
     common:
     - Selling and distribution expenses
     - Selling and distribution costs
     - Selling and marketing expenses
+    - 分銷及推廣費用
 - id: administrative_expenses
   name_zh: 行政费用
   statement: IS
@@ -1264,12 +1286,14 @@ nodes:
     - 按權益法核算的投資的收益
     - Share of profit of associates and joint ventures
     - in associates
+    - 應佔聯營公司盈利減虧損
     common:
     - Share of profits less losses of associates
     - Share of results of associates
     - Share of profits of joint ventures
     - Share of profits of associates and joint ventures
     - in associates
+    - 應佔聯營公司盈利減虧損
 - id: income_tax_expense
   name_zh: 所得税费用
   statement: IS
@@ -1282,10 +1306,12 @@ nodes:
     - 所得税费用
     - Income tax
     - Income tax expenses
+    - 所得稅撥回（/ 支出）
     common:
     - Income tax expense
     - Taxation
     - Income tax expenses
+    - 所得稅撥回（/ 支出）
 - id: profit_before_tax
   name_zh: 除税前利润
   statement: IS
@@ -1299,9 +1325,11 @@ nodes:
     - 稅前溢利
     - 除稅前利潤
     - Profit before taxation
+    - 除稅前盈利
     common:
     - Profit before tax
     - Profit before taxation
+    - 除稅前盈利
 - id: loss_on_disposal_of_ppe_net
   name_zh: 处置物业、厂房及设备净亏损
   statement: CF
@@ -1747,10 +1775,12 @@ nodes:
     - 於合營企業的投資
     - 于合营企业的投资
     - Investments in joint ventures
+    - 合營企業權益
     common:
     - Interests in joint ventures
     - Investments in joint ventures
     - Investments in joint venture
+    - 合營企業權益
 - id: research_and_development_expenses
   name_zh: 研发费用
   statement: IS
@@ -1845,12 +1875,14 @@ nodes:
     - 本公司擁有人應佔權益
     - Total equity attributable to shareholders of the Company
     - Equity attributable to owners of the Company
+    - 本公司股東應佔權益總額
     common:
     - Equity attributable to owners of the parent
     - Equity attributable to shareholders
     - Shareholders' equity
     - Shareholders’ equity
     - Equity attributable to owners of the Company
+    - 本公司股東應佔權益總額
 - id: capital_reserve
   name_zh: 资本公积
   statement: BS
@@ -3048,8 +3080,10 @@ nodes:
     - 其他非流动金融资产
     HKEX:
     - 其他非流動金融資產
+    - 其他金融資產
     common:
     - Other non-current financial assets
+    - 其他金融資產
 - id: derivative_financial_liabilities
   name_zh: 衍生金融负债
   statement: BS
@@ -3169,8 +3203,10 @@ nodes:
     - 应占合营企业利润
     HKEX:
     - in joint ventures
+    - 應佔合營企業盈利減虧損
     common:
     - Share of profits less losses of joint ventures
+    - 應佔合營企業盈利減虧損
 - id: time_deposits_non_current
   name_zh: 定期存款（非流动）
   statement: BS
