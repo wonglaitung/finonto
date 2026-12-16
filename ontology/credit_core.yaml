@@ -1,4 +1,4 @@
-version: '0.3'
+version: '0.4'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -225,6 +225,7 @@ nodes:
     - Inventories
     - Stocks
     - Stock
+    - Properties for sale
 - id: revenue
   name_zh: 营业收入
   statement: IS
@@ -267,12 +268,16 @@ nodes:
     - 歸屬於母公司股東的淨利潤
     - 歸屬於本行股東的淨利潤
     - 本銀行股東 Equity holders of the Bank
+    - 本公司股東
+    - 股東應佔利潤
     common:
     - Profit attributable to owners of the Company
     - Profit attributable to equity holders of the Company
     - Net profit attributable to shareholders
     - Profit attributable to shareholders of company
     - Owner of the Company
+    - Shareholders
+    - Profit attributable to shareholders
 - id: net_profit_total
   name_zh: 净利润（全口径）
   statement: IS
@@ -491,6 +496,7 @@ nodes:
     - 少數股東損益
     - 非控股權益應佔盈利
     - 非控制性權益股東應佔利潤
+    - 非控制性權益
     common:
     - Non-controlling interests
     - Minority interests
@@ -753,6 +759,7 @@ nodes:
     - 于联营公司的投资
     - 對聯營公司的投資
     - 对联营公司的投资
+    - 按權益法核算的投資
     common:
     - Investments in associates
     - Interests in associates
@@ -830,6 +837,7 @@ nodes:
     HKEX:
     - 遞延所得稅資產
     - 递延所得税资产
+    - 遞延稅項資產
     common:
     - Deferred tax assets
 - id: tax_recoverable
@@ -855,6 +863,7 @@ nodes:
     HKEX:
     - 預付款項及其他應收款項
     - 预付款项及其他应收款
+    - 預付款項
     common:
     - Prepayments and other receivables
     - Prepayments, deposits and other receivables
@@ -938,6 +947,7 @@ nodes:
     - 應付稅項
     - 應交稅費
     - 应交税费
+    - 應付所得稅
     common:
     - Tax payable
     - Income taxes payable
@@ -950,6 +960,7 @@ nodes:
     HKEX:
     - 遞延所得稅負債
     - 递延所得税负债
+    - 遞延稅項負債
     common:
     - Deferred tax liabilities
 - id: due_to_ultimate_holding_company
@@ -1061,6 +1072,7 @@ nodes:
     - 其他收益
     common:
     - Other income
+    - Other net income
 - id: selling_and_distribution_expenses
   name_zh: 销售及分销费用
   statement: IS
@@ -1071,6 +1083,7 @@ nodes:
     HKEX:
     - 銷售及分銷費用
     - 销售及分销费用
+    - 銷售費用
     common:
     - Selling and distribution expenses
     - Selling and distribution costs
@@ -1150,6 +1163,8 @@ nodes:
     common:
     - Share of profits less losses of associates
     - Share of results of associates
+    - Share of profits of joint ventures
+    - Share of profits of associates and joint ventures
 - id: income_tax_expense
   name_zh: 所得税费用
   statement: IS
@@ -1174,6 +1189,7 @@ nodes:
     - 除稅前溢利
     - 除税前利润
     - 稅前溢利
+    - 除稅前利潤
     common:
     - Profit before tax
     - Profit before taxation

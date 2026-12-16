@@ -113,6 +113,7 @@ def normalize_label(label: str) -> str:
     text = unicodedata.normalize("NFKC", str(label)).strip()
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"[（(]注[^）)]*[）)]$", "", text)
+    text = re.sub(r"^(?:[（(][一二三四五六七八九十]+[）)]|[一二三四五六七八九十]+、)", "", text)
     for prefix in ("其中:", "其中：", "减:", "减：", "加:", "加："):
         if text.startswith(prefix):
             text = text[len(prefix) :]
