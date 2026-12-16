@@ -1,4 +1,4 @@
-version: '0.31'
+version: '0.32'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -547,6 +547,7 @@ nodes:
     - 償付已發行債務證券支付的現金
     - 贖回後償負債所付款項
     - 償還銀行及其他借款
+    - 偿还债务支付的现金
     common:
     - Repayment of borrowings
     - Repayment of bank loans
@@ -2571,8 +2572,10 @@ nodes:
   aliases:
     A_SHARE:
     - 出售部分按权益法核算的投资所得款项
+    - 处置合营或联营公司所收到的现金
     HKEX:
     - 出售部分按權益法核算的投資所得款項
+    - 处置合营或联营公司所收到的现金
     common: []
 - id: increase_in_statutory_reserve_deposits
   name_zh: 法定存款准备金增加
@@ -2589,9 +2592,11 @@ nodes:
   aliases:
     A_SHARE:
     - 出售和注销固定资产等非流动资产所得款项
+    - 处置固定资产、无形资产和其他长期资产收回的现金净额
     HKEX:
     - 出售和註銷固定資產等非流動資產所得款項
     - Net sale proceeds from disposal of property, plant and equipment
+    - 处置固定资产、无形资产和其他长期资产收回的现金净额
     common: []
 - id: share_repurchase_cash_flow
   name_zh: 股份回购支付现金
@@ -2642,6 +2647,128 @@ nodes:
     - 收購非控制性權益
     common:
     - Acquisition of non-controlling interests
+- id: proceeds_from_investment_recovery
+  name_zh: 收回投资收到的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收回投资收到的现金
+    HKEX:
+    - 收回投资收到的现金
+    common:
+    - Proceeds from recovery of investments
+- id: proceeds_from_disposal_of_subsidiaries
+  name_zh: 处置子公司及其他营业单位收到的现金净额
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 处置子公司及其他营业单位收到的现金净额
+    HKEX:
+    - 处置子公司及其他营业单位收到的现金净额
+    common:
+    - Net cash received from disposal of subsidiaries
+- id: other_investing_cash_inflow
+  name_zh: 收到其他与投资活动有关的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收到其他与投资活动有关的现金
+    HKEX:
+    - 收到其他与投资活动有关的现金
+    common:
+    - Other investing cash inflows
+- id: other_investing_cash_outflow
+  name_zh: 支付其他与投资活动有关的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 支付其他与投资活动有关的现金
+    HKEX:
+    - 支付其他与投资活动有关的现金
+    common:
+    - Other investing cash outflows
+- id: payment_for_investments
+  name_zh: 投资支付的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 投资支付的现金
+    HKEX:
+    - 投资支付的现金
+    common:
+    - Cash paid for investments
+- id: proceeds_from_equity_issuance
+  name_zh: 吸收投资收到的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 吸收投资收到的现金
+    HKEX:
+    - 吸收投资收到的现金
+    common:
+    - Proceeds from issuance of equity
+- id: proceeds_from_bond_issuance
+  name_zh: 发行债券收到的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 发行债券收到的现金
+    HKEX:
+    - 发行债券收到的现金
+    common:
+    - Proceeds from issuance of bonds
+- id: proceeds_from_other_equity_instruments
+  name_zh: 其他权益工具持有者投入的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 其他权益工具持有者投入的现金
+    HKEX:
+    - 其他权益工具持有者投入的现金
+    common:
+    - Proceeds from other equity instruments
+- id: interest_paid_to_other_equity_holders
+  name_zh: 支付给其他权益所有者利息
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 支付给其他权益所有者利息
+    HKEX:
+    - 支付给其他权益所有者利息
+    common:
+    - Interest paid to other equity holders
+- id: redemption_of_other_equity_instruments
+  name_zh: 其他权益工具持有者赎回支付的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 其他权益工具持有者赎回支付的现金
+    HKEX:
+    - 其他权益工具持有者赎回支付的现金
+    common:
+    - Redemption of other equity instruments
+- id: other_financing_cash_inflow
+  name_zh: 收到其他与筹资活动有关的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 收到其他与筹资活动有关的现金
+    - 收到的其他与筹资活动有关的现金
+    HKEX:
+    - 收到其他与筹资活动有关的现金
+    - 收到的其他与筹资活动有关的现金
+    common:
+    - Other financing cash inflows
+- id: other_financing_cash_outflow
+  name_zh: 支付其他与筹资活动有关的现金
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 支付其他与筹资活动有关的现金
+    HKEX:
+    - 支付其他与筹资活动有关的现金
+    common:
+    - Other financing cash outflows
 relations:
 - id: usable_cash
   kind: formula
