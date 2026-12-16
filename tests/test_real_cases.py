@@ -31,7 +31,7 @@ def test_real_goldens_are_not_vacuously_empty():
 
 def test_real_cases_pass_gate():
     report = evaluate_all(REAL, ONTOLOGY, RULES)
-    assert report["meta"]["sample_count"] == 46
+    assert report["meta"]["sample_count"] == 47
     assert report["metrics"]["extraction_accuracy"] == 1.0
     assert report["metrics"]["traceability"] == 1.0
     assert report["metrics"]["trap_recall"] == 1.0

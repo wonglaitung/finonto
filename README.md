@@ -263,7 +263,7 @@ flowchart LR
 |---|---|---|---|
 | [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 257 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
 | [rules/rules.yaml](rules/rules.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、误报原因、人工核查动作 | 升版本、补规则、配负例 |
-| [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 46 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线 |
+| [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 47 份[真实年报夹具](fixtures/real/)，golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线 |
 | 模板 profile YAML | 模板单元格怎么消费标准值 | `finonto/spreading.py` 支持 `node`/`raw_label`/`formula`/`constant`/`ignore`、`value_scale`、`variables`、符号变换、重名限定、可选单元格和覆盖预检；已内置 `spreading/profiles/rating_spreading_template_v1.yaml` | 按模板版本维护、跨公司复用；不改 ontology |
 
 真实夹具的原文证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)，`verify.py` 在全新机器上也会跑 `source-check`，不是 skip。

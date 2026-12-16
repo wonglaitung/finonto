@@ -1,0 +1,143 @@
+@market HKEX
+@unit 1000
+@currency CNY
+@scope consolidated
+@columns 2025-12-31 2024-12-31
+@page 159
+Revenue | 281,437,885 | 278,905,492
+Cost of sales | (221,693,502) | (218,549,467)
+Gain on changes in fair value of investment properties | 5,886,775 | 7,632,228
+Net (loss)/gain on changes in fair value | (13,883) | 159,774
+Other income, other gains and losses | 3,387,252 | 6,696,477
+Selling and marketing expenses | (9,333,881) | (7,808,397)
+General and administrative expenses | (5,194,615) | (6,031,800)
+in joint ventures | 1,553,744 | (604)
+in associates | 406,114 | 388,836
+Finance costs | (3,083,383) | (3,201,828)
+Profit before taxation | 53,352,506 | 58,190,711
+Income tax expenses | (20,533,131) | (24,556,875)
+Profit for the year | 32,819,375 | 33,633,836
+Owners of the Company | 25,417,534 | 25,532,747
+Non-controlling interests | 7,401,841 | 8,101,089
+@page 161
+@section non_current_assets
+Property, plant and equipment | 14,738,039 | 15,014,716
+Investment properties | 294,812,083 | 272,010,703
+Intangible assets | 1,071,642 | 1,249,541
+Right-of-use assets | 4,723,062 | 5,022,224
+Goodwill | 1,640,603 | 1,809,503
+Investments in joint ventures | 53,412,187 | 57,709,737
+Investments in associates | 40,602,481 | 27,382,573
+Equity instruments designated | 899,314 | 1,011,287
+Time deposits | 4,674,416 | 4,513,706
+Financial assets at FVPL | 1,301,133 | –
+Prepayments for non-current assets | 879,733 | 6,153,980
+Deferred taxation assets | 4,682,498 | 5,132,372
+Amounts due from related parties | 4,956,600 | 16,534,957
+Amounts due from non-controlling interests | 4,523,092 | 5,268,986
+@section current_assets
+Properties for sale | 397,713,700 | 440,828,754
+Other inventories | 373,160 | 422,667
+Trade receivables, other receivables | 41,673,516 | 52,937,639
+Contract assets and contract costs | 2,469,759 | 3,270,890
+Time deposits | 647,450 | 350,017
+Financial assets at FVPL | 4,990,766 | 5,384,771
+Amounts due from related parties | 22,317,006 | 18,163,396
+Amounts due from non-controlling interests | 42,442,167 | 39,603,554
+Prepaid taxation | 16,166,820 | 16,430,598
+Restricted bank deposits | 1,540,111 | 1,913,728
+Cash and cash equivalents | 115,449,212 | 131,380,988
+@page 162
+@section current_liabilities
+Trade and other payables | 121,968,760 | 133,809,277
+Lease liabilities | 785,895 | 887,004
+Contract liabilities | 143,567,782 | 215,504,946
+Financial liabilities at FVPL | – | 34,793
+Amounts due to related parties | 34,204,105 | 38,754,486
+Amounts due to non-controlling interests | 13,878,885 | 14,491,371
+Taxation payable | 23,782,140 | 30,990,067
+within one year | 41,322,150 | 48,972,198
+Super short-term commercial papers | – | 6,000,000
+Medium-term notes — due within one year | 9,183,837 | 14,473,386
+@section equity
+Share capital | 673,829 | 673,829
+Reserves | 288,809,898 | 272,046,228
+Equity attributable to owners of the Company | 289,483,727 | 272,720,057
+Non-controlling interests | 129,831,954 | 124,232,249
+@page 163
+@section non_current_liabilities
+after one year | 167,145,127 | 148,399,471
+Senior notes — due after one year | 13,149,080 | 6,896,503
+Medium-term notes — due after one year | 50,669,290 | 35,377,035
+Contract liabilities | 24,390 | 25,379
+Lease liabilities | 5,339,749 | 5,627,060
+Financial liabilities at FVPL | – | 151,209
+Derivative financial instruments | 37,812 | –
+Amounts due to related parties | 469,746 | 626,418
+Amounts due to non-controlling interests | 972,580 | 998,769
+Long-term payables | 57,293 | 2,676,330
+Deferred taxation liabilities | 32,826,248 | 27,853,279
+@page 167
+Cash generated from operating activities | 61,194,906 | 69,678,038
+Income tax paid | (22,401,755) | (23,137,853)
+Payment for property, plant and equipment | (888,797) | (893,637)
+Proceeds from disposal of property | 44,468 | 314,192
+Payment for intangible assets | (10,497) | (73,242)
+Payment for investment properties | (5,888,382) | (14,973,366)
+Net capital injections to joint ventures | (13,103,164) | (4,932,229)
+Subscription of additional interest in an associate | (382,882) | –
+Dividends received from joint ventures | 1,053,149 | 664,502
+Repayment from related parties | 6,403,637 | 3,096,468
+Advances to non-controlling interests | (14,773,813) | (10,490,696)
+Interest received | 2,557,675 | 3,532,603
+Net cash arising from disposal of | 1,483,433 | 8,633,137
+Net cash paid for acquisitions of | (28,566,903) | (441,916)
+Payments for considerations of | (1,549,780) | (3,635,246)
+Proceeds from disposal of subsidiaries | 3,173,674 | –
+Net (purchase)/redemption of wealth | (2,919,123) | 768,087
+Net withdrawal/(purchase) of structured | 2,023,000 | (3,145,000)
+Acquisition of equity instruments | (117) | –
+Placement of time deposits | (1,125,500) | (9,219,670)
+Withdrawal of time deposits | 789,500 | 8,470,670
+Withdrawal/(placement) of restricted | 371,338 | (250,338)
+@page 168
+Proceeds from bank and other borrowings | 91,855,311 | 134,349,026
+Repayments of bank and other borrowings | (83,529,095) | (93,952,004)
+Proceeds from issuance of super short-term commercial papers | – | 12,000,000
+Repayments of super short-term commercial papers | (6,000,000) | (12,000,000)
+Proceeds from issuance of senior notes | 6,405,105 | –
+Repayments of senior notes | – | (7,111,320)
+Proceeds from issuance of medium-term notes | 23,800,000 | 2,000,000
+Repayments of medium-term notes | (14,300,000) | (8,500,000)
+Distribution to the owners of perpetual | – | (292,768)
+Redemption of perpetual capital instrument | – | (7,535,031)
+Payment for principal portion of lease liabilities | (929,664) | (846,164)
+Finance costs paid | (8,351,772) | (10,371,310)
+Repayment to related parties | (4,739,204) | (5,248,889)
+Repayment to non-controlling interests | (4,148,138) | (501,250)
+Net capital contribution from non-controlling interests | 8,224,897 | 3,906,143
+Dividends paid to owners of the Company | (9,389,662) | (10,283,076)
+Dividends paid to non-controlling interests | (3,604,587) | (1,664,173)
+Proceeds from partial disposal of subsidiaries | 1,878,438 | 354,470
+Payments for consideration of acquisition of | (181,276) | –
+@page 169
+Net (decrease)/increase in cash and cash | (15,525,580) | 18,268,158
+Cash and cash equivalents at the beginning of the year | 131,380,988 | 112,966,350
+Effect of change of foreign exchange rates | (406,196) | 146,480
+Cash and cash equivalents at the end of the year | 115,449,212 | 131,380,988
+@page 271
+Net exchange loss | 90,106 | 33,181
+Write-down of properties for | 4,965,052 | 7,834,361
+Net gain on disposal of subsidiaries | (803,574) | (2,642,165)
+利息收入 Interest income | (1,976,512) | (2,969,224)
+Depreciation of property, plant and equipment | 1,066,033 | 913,390
+Depreciation of right-of-use assets | 368,108 | 488,690
+Amortisation of intangible assets | 97,243 | 133,652
+Others | 176,917 | 167,718
+Decrease in properties for sale | 96,817,863 | 84,197,005
+Decrease/(increase) in other | 42,549 | (15,196)
+Decrease in trade receivables, | 8,478,841 | 1,608,539
+Decrease/(increase) in contract | 656,650 | (329,822)
+Decrease/(Increase) in long-term | (2,716) | 382,932
+Decrease in contract liabilities | (74,178,046) | (52,106,137)
+Decrease in trade and other | (23,206,747) | (21,231,191)

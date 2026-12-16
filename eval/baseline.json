@@ -1,20 +1,20 @@
 {
   "meta": {
-    "dataset_digest": "c89eaae49b67891a",
+    "dataset_digest": "6c609bf3084a78a3",
     "ontology_version": "0.48",
     "rules_version": "0.7",
-    "sample_count": 55
+    "sample_count": 56
   },
   "metrics": {
-    "correct_values": 1169,
+    "correct_values": 1316,
     "expected_nulls": 5,
     "expected_traps": 23,
-    "expected_values": 1169,
+    "expected_values": 1316,
     "extraction_accuracy": 1.0,
     "hallucination_rate": 0.0,
     "hallucinations": 0,
     "missed_traps": 0,
-    "passed_samples": 55,
+    "passed_samples": 56,
     "traceability": 1.0,
     "trap_recall": 1.0
   },
@@ -56,6 +56,10 @@
       "passed": true
     },
     "china_mobile_2025_complete": {
+      "extraction_accuracy": 1.0,
+      "passed": true
+    },
+    "china_resources_land_2025_complete": {
       "extraction_accuracy": 1.0,
       "passed": true
     },
