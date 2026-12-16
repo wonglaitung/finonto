@@ -49,13 +49,20 @@ python -m finonto forecast-report reports/<issuer>_parsed/parsed.json \
 ### B. 填写模板：`parsed.json` + profile → `filled.xlsx`
 
 ```bash
+python scripts/repair_spreadsheet_template.py <blank.xlsx> \
+  --repair spreading/template_repairs/rating_spreading_template_v2.yaml \
+  --out <repaired.xlsx>
 python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
   --profile spreading/profiles/<template>.yaml --check --json
 python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
   --profile spreading/profiles/<template>.yaml \
-  --template <template.xlsx> \
+  --template <repaired.xlsx> \
   --out reports/<issuer>_spread/filled.xlsx
+python scripts/verify_spreadsheet.py reports/<issuer>_spread/filled.xlsx \
+  --template <repaired.xlsx> --auto-check --json
 ```
+
+`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板，不能改已填写工作簿来消灭检查行。
 
 也可用技能 `/fill-template`。B 先做覆盖预检，缺字段时停下回到 A 补覆盖，不用模板旧值或猜数。
 

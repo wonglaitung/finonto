@@ -1,0 +1,17 @@
+template_id: rating_spreading_template_v2
+base_template_id: rating_spreading_template_v1
+description: Remove legacy external links and unused ratio/third-period formulas while preserving used E/G column formulas.
+overrides:
+  - {sheet: CFinput, cell: E1, formula: "=E82-BSinput!D80"}
+  - {sheet: CFinput, cell: G1, formula: "=G82-BSinput!F80"}
+  - {sheet: CFinput, cell: E8, formula: "=E30"}
+  - {sheet: CFinput, cell: G8, formula: "=G30"}
+  - {sheet: CFinput, cell: E79, formula: null}
+  - {sheet: CFinput, cell: G79, formula: null}
+  - {sheet: CFinput, cell: G11, formula: "=IF(-G48-G49=0,0,G30/(-G48-G49))"}
+  - {sheet: CFinput, cell: G12, formula: "=G$10-BSinput!F$148"}
+  - {sheet: CFinput, cell: G13, formula: "=IF(-G$48-G$49+BSinput!F$148=0,0,G$30/(-G$48-G$49+BSinput!F$148))"}
+  - {sheet: CFinput, cell: G49, formula: "=-(BSinput!F90+BSinput!F91)"}
+  - {sheet: CFinput, range: "I1:I87", formula: null}
+  - {sheet: KeyRatio, range: "A1:Z120", formula: null}
+  - {sheet: BSinput, cell: H153, formula: null}

@@ -27,7 +27,7 @@ Run from the repository root.
 
 ## Main flow
 
-1. Confirm three inputs: `reports/<issuer>_parsed/parsed.json`, template profile YAML, and empty `.xlsx` template. Run **Profile gate**.
+1. Confirm three inputs: `reports/<issuer>_parsed/parsed.json`, template profile YAML, and empty `.xlsx` template. If the blank workbook has legacy external links, `#REF!`, unused third-period or ratio-sheet formulas, generate a repaired copy first with `python scripts/repair_spreadsheet_template.py <blank.xlsx> --repair spreading/template_repairs/rating_spreading_template_v2.yaml --out <repaired.xlsx>` and use that copy as the template for both fill and verification. Run **Profile gate**.
 2. Check coverage without writing:
    ```bash
    python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
