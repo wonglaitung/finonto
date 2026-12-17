@@ -15,7 +15,9 @@ For a single report, `finonto report` already verifies every row with `check-sou
 python scripts/verify.py --determinism
 ```
 
-It runs ruff, format check, mypy, pytest (including template semantic rules loaded by `load_template_profile` and the completed-template fill regression over every `fixtures/real/*_complete.txt`: BS/PL/CF checking rows 0/0, formula issues 0, formula diffs 0, reconciliation and source checks pass), the eval gate, source-check against committed evidence, and cross-process determinism.
+It runs ruff, format check, mypy, pytest (including template taxonomy + semantic rules loaded by `load_template_profile` and the completed-template fill regression over every `fixtures/real/*_complete.txt`: BS/PL/CF checking rows 0/0, formula issues 0, formula diffs 0, reconciliation and source checks pass), the eval gate, source-check against committed evidence, and cross-process determinism.
+
+Important: a passing gate proves the profile conforms to the checked-in taxonomy/rules; it does **not** prove an AI-drafted taxonomy is semantically correct. During review, sample section/row mappings against template labels or colleague golden before treating taxonomy as approved.
 
 Expected current state:
 

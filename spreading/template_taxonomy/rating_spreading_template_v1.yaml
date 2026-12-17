@@ -1,0 +1,1473 @@
+template_id: rating_spreading_template_v1
+version: '1'
+sections:
+- id: bs.ppe
+  sheet: BSinput
+  label: Property, Plant and Equipment
+  rows:
+  - 7
+  - 14
+- id: bs.tangible_investment
+  sheet: BSinput
+  label: Tangible Investment
+  rows:
+  - 15
+  - 20
+- id: bs.related_party_lt
+  sheet: BSinput
+  label: Investment in entity & L.T. Related Parties Assets
+  rows:
+  - 21
+  - 30
+- id: bs.intangible
+  sheet: BSinput
+  label: Intangible Assets (Sub-total)
+  rows:
+  - 31
+  - 35
+- id: bs.financial_lt
+  sheet: BSinput
+  label: L.T. Financial Assets & Deposits
+  rows:
+  - 36
+  - 42
+- id: bs.sundry_lt
+  sheet: BSinput
+  label: L.T. Sundry Assets
+  rows:
+  - 43
+  - 47
+- id: bs.inventory
+  sheet: BSinput
+  label: Inventory
+  rows:
+  - 49
+  - 53
+- id: bs.receivables_st
+  sheet: BSinput
+  label: S.T. Accounts and Loans Receivables
+  rows:
+  - 54
+  - 60
+- id: bs.related_party_st
+  sheet: BSinput
+  label: S.T. Related Parties Assets
+  rows:
+  - 61
+  - 67
+- id: bs.financial_st
+  sheet: BSinput
+  label: S.T. Financial Assets
+  rows:
+  - 68
+  - 73
+- id: bs.tax_prepaid
+  sheet: BSinput
+  label: S.T. Tax Items & Prepaid
+  rows:
+  - 74
+  - 79
+- id: bs.cash
+  sheet: BSinput
+  label: Cash and Cash Equivalents
+  rows:
+  - 80
+  - 82
+- id: bs.memo
+  sheet: BSinput
+  label: Memo / Contingent Liabilities
+  rows:
+  - 86
+  - 86
+- id: bs.current_funded_debt
+  sheet: BSinput
+  label: Funded Debts - Current Portion
+  rows:
+  - 88
+  - 92
+- id: bs.creditors
+  sheet: BSinput
+  label: Creditors
+  rows:
+  - 93
+  - 96
+- id: bs.st_fin_liabilities
+  sheet: BSinput
+  label: S.T. Financial Liabilities
+  rows:
+  - 97
+  - 99
+- id: bs.st_sundry_liabilities
+  sheet: BSinput
+  label: S.T. Sundry Liabilities
+  rows:
+  - 100
+  - 107
+- id: bs.st_related_liabilities
+  sheet: BSinput
+  label: S.T. Related Parties Liabilities
+  rows:
+  - 108
+  - 112
+- id: bs.lt_funded_debt
+  sheet: BSinput
+  label: Funded Debts - L.T. Portion
+  rows:
+  - 116
+  - 120
+- id: bs.lt_other_liabilities
+  sheet: BSinput
+  label: Other L.T. Liabilities
+  rows:
+  - 121
+  - 124
+- id: bs.lt_fin_liabilities
+  sheet: BSinput
+  label: Other L.T. Financial Liabilities
+  rows:
+  - 125
+  - 128
+- id: bs.lt_related_liabilities
+  sheet: BSinput
+  label: L.T. Related Parties Liabilities
+  rows:
+  - 129
+  - 132
+- id: bs.equity
+  sheet: BSinput
+  label: Equity
+  rows:
+  - 139
+  - 151
+- id: plinput.statement
+  sheet: PLinput
+  label: Statement
+  rows:
+  - 1
+  - 260
+- id: cfinput.statement
+  sheet: CFinput
+  label: Statement
+  rows:
+  - 1
+  - 260
+rows:
+  PLinput!7:
+    row: 7
+    section: plinput.statement
+    label: Turnover
+    kind: standard
+    accepts:
+    - revenue
+    note_required: false
+  BSinput!8:
+    row: 8
+    section: bs.ppe
+    label: Construction in progress
+    kind: standard
+    accepts:
+    - construction_in_progress
+    note_required: false
+  PLinput!10:
+    row: 10
+    section: plinput.statement
+    label: Manufacturing cost
+    kind: standard
+    accepts:
+    - Expenses relating to Chinese Mainland and international railway, property rental and management subsidiaries
+    - Expenses relating to Chinese Mainland property development
+    - Expenses relating to Hong Kong property rental and management businesses
+    - Expenses relating to Hong Kong station commercial businesses
+    - Expenses relating to Hong Kong transport operations
+    - Expenses relating to other businesses
+    - Project study and business development expenses
+    - cost_of_products_sold
+    - cost_of_sales
+    - network_operating_costs
+    note_required: false
+  BSinput!13:
+    row: 13
+    section: bs.ppe
+    label: Self-customization 3
+    kind: custom
+    accepts:
+    - property_plant_and_equipment
+    - right_of_use_assets
+    note_required: true
+  BSinput!15:
+    row: 15
+    section: bs.tangible_investment
+    label: Investment properties
+    kind: standard
+    accepts:
+    - investment_properties
+    note_required: false
+  PLinput!15:
+    row: 15
+    section: plinput.statement
+    label: Interest received
+    kind: standard
+    accepts:
+    - interest_income
+    - 利息收入
+    - 銀行利息收入
+    note_required: false
+  PLinput!17:
+    row: 17
+    section: plinput.statement
+    label: Other income
+    kind: standard
+    accepts:
+    - Gain on changes in fair value of investment properties
+    - Hong Kong property development profit from share of surplus, income and interest in unsold properties
+    - Net (loss)/gain on changes in fair value
+    - finance_income
+    - other_income
+    - 公允价值变动收益
+    - 加：营业外收入
+    - 投資物業及發展中投資物業之公允價值增加（/ 減少）
+    - 营业外支出
+    - 营业外收入
+    note_required: false
+  BSinput!18:
+    row: 18
+    section: bs.tangible_investment
+    label: Property under development
+    kind: standard
+    accepts:
+    - investment_properties_under_development
+    note_required: false
+  CFinput!18:
+    row: 18
+    section: cfinput.statement
+    label: Profit befor Tax
+    kind: standard
+    accepts:
+    - profit_before_tax
+    note_required: false
+  PLinput!18:
+    row: 18
+    section: plinput.statement
+    label: Income from investments
+    kind: standard
+    accepts:
+    - investment_income
+    note_required: false
+  CFinput!19:
+    row: 19
+    section: cfinput.statement
+    label: Net (gain) loss on disposal of fixed assets
+    kind: standard
+    accepts:
+    - loss_on_disposal_of_ppe_net
+    note_required: false
+  BSinput!22:
+    row: 22
+    section: bs.related_party_lt
+    label: Investments in associates
+    kind: standard
+    accepts:
+    - investments_in_associates
+    note_required: false
+  CFinput!22:
+    row: 22
+    section: cfinput.statement
+    label: Others(Change in fair value/Revaluation/Net (gain)/loss on financial assets/Provisions (Not bad debt provision)
+    kind: standard
+    accepts:
+    - Adjustments for non-cash items
+    - Expenses relating to Chinese Mainland property development
+    - Gain on changes in fair value of investment properties
+    - Hong Kong property development profit from share of surplus, income and interest in unsold properties
+    - Loss from fair value measurement of investment properties
+    - Net (loss)/gain on changes in fair value
+    - Net exchange loss
+    - Net gain on disposal of subsidiaries
+    - Others
+    - Revenue from Chinese Mainland property development
+    - Variable annual payment
+    - Write-down of properties for
+    - changes_in_fair_value_of_investment_properties
+    - decrease_in_fair_value_of_properties
+    - dividend_income_fvtoci_cf
+    - employee_share_based_payments
+    - fair_value_gain_reconciliation
+    - gain_on_disposal_investment_properties
+    - impairment_of_contract_assets
+    - impairment_of_goodwill
+    - impairment_of_inventories
+    - impairment_of_property_plant_and_equipment
+    - loss_on_deemed_disposal_of_associates
+    - 人壽保險合約的投資收入
+    - 以股份為基礎的薪酬開支
+    - 來自應收貸款及按攤銷成本計量的其他投資的投資收入
+    - 借款之利息開支
+    - 公允價值（收益）/虧損淨額
+    - 其他營運活動現金流量
+    - 出售投資物業收益淨額
+    - 匯兌虧損╱（收益）淨額
+    - 固定资产报废损失
+    - 外幣兌換收益淨額
+    - 存貨撥備淨額
+    - 对联营企业和合营企业的投资收益
+    - 應收貿易賬款之減值虧損淨額
+    - 投資物業及發展中投資物業之公允價值（增加）/減少
+    - 投资收益
+    - 按公允價值計量且其變動計入損益之金融資產之投資之公允價值收益淨額
+    - 按公允價值透過損益列賬之金融工具公允價值變動
+    - 按公允價值透過損益列賬之金融資產的股息收入
+    - 提前終止租賃收益淨額
+    - 租賃負債之利息開支
+    - 股息收入
+    - 處置一間合營企業及聯營公司投資之收益
+    - 處置物業、廠房及設備虧損
+    - 轉讓附屬公司權益之（收益）/虧損淨額
+    - 銀行及定期存款利息收入
+    note_required: false
+  BSinput!23:
+    row: 23
+    section: bs.related_party_lt
+    label: Investments in joint venture
+    kind: standard
+    accepts:
+    - investments_in_joint_ventures
+    note_required: false
+  CFinput!23:
+    row: 23
+    section: cfinput.statement
+    label: FX(Gain)/Loss
+    kind: standard
+    accepts:
+    - exchange_gain_loss_cash_flow
+    note_required: false
+  CFinput!24:
+    row: 24
+    section: cfinput.statement
+    label: Share of (Profit) / Loss of Associates and JVs
+    kind: standard
+    accepts:
+    - share_of_profit_of_associates
+    - share_of_profit_of_joint_ventures
+    note_required: false
+  PLinput!25:
+    row: 25
+    section: plinput.statement
+    label: Selling and distribution expenses
+    kind: standard
+    accepts:
+    - selling_and_distribution_expenses
+    note_required: false
+  PLinput!26:
+    row: 26
+    section: plinput.statement
+    label: Staff expenses
+    kind: standard
+    accepts:
+    - employee_benefits_expenses
+    note_required: false
+  BSinput!27:
+    row: 27
+    section: bs.related_party_lt
+    label: Self-customization 6
+    kind: custom
+    accepts:
+    - due_from_non_controlling_interest_holders_non_current
+    - related_party_receivables_non_current
+    note_required: true
+  CFinput!28:
+    row: 28
+    section: cfinput.statement
+    label: Net Interest Expenses/(Income)
+    kind: standard
+    accepts:
+    - bank_interest_income
+    - finance_costs
+    - interest_income_from_fellow_subsidiaries
+    - interest_income_other
+    - 利息收入
+    - 利息收入 Interest income
+    - 財務開支
+    - 财务费用
+    - 銀行利息收入
+    note_required: false
+  PLinput!28:
+    row: 28
+    section: plinput.statement
+    label: Operating, admin expenses
+    kind: standard
+    accepts:
+    - administrative_expenses
+    note_required: false
+  PLinput!30:
+    row: 30
+    section: plinput.statement
+    label: Research and Development
+    kind: standard
+    accepts:
+    - research_and_development_expenses
+    note_required: false
+  BSinput!31:
+    row: 31
+    section: bs.intangible
+    label: Intangible assets
+    kind: standard
+    accepts:
+    - other_intangible_assets
+    note_required: false
+  CFinput!31:
+    row: 31
+    section: cfinput.statement
+    label: Depreciation
+    kind: standard
+    accepts:
+    - depreciation_and_amortisation
+    - depreciation_of_property_plant_and_equipment
+    - depreciation_of_right_of_use_assets
+    - investment_property_depreciation
+    - 使用權資產
+    - 其他物業、廠房及設備
+    - 投資性房地產折舊
+    note_required: false
+  BSinput!32:
+    row: 32
+    section: bs.intangible
+    label: Goodwill
+    kind: standard
+    accepts:
+    - goodwill
+    note_required: false
+  CFinput!32:
+    row: 32
+    section: cfinput.statement
+    label: Amortization
+    kind: standard
+    accepts:
+    - amortisation_of_operating_concession_rights
+    - amortisation_of_other_intangible_assets
+    - long_term_prepaid_expense_amortisation
+    - 商標攤銷
+    note_required: false
+  PLinput!32:
+    row: 32
+    section: plinput.statement
+    label: Impairment loss on assets
+    kind: standard
+    accepts:
+    - asset_impairment_losses
+    note_required: false
+  CFinput!33:
+    row: 33
+    section: cfinput.statement
+    label: Provisions
+    kind: standard
+    accepts:
+    - asset_impairment_provision_cf
+    - credit_impairment_losses_cash_flow
+    - credit_impairment_provision_cf
+    - provision_for_impairment_of_trade_receivables
+    - provision_for_inventories
+    - 使用權資產之減值虧損
+    - 存貨撥備變動
+    - 投資性房地產之減值虧損
+    - 物業、廠房及設備之減值虧損
+    - 金融資產減值虧損（包括減值虧損或減值收益撥回）
+    note_required: false
+  PLinput!33:
+    row: 33
+    section: plinput.statement
+    label: Non-recurrent/Unusual expenditure
+    kind: standard
+    accepts:
+    - Loss from fair value measurement of investment properties
+    - Variable annual payment
+    - decrease_in_fair_value_of_properties
+    - other_operating_expenses
+    - other_operating_income_expense_net
+    - 信用减值转回/（损失）
+    - 减：营业外支出
+    note_required: false
+  BSinput!34:
+    row: 34
+    section: bs.intangible
+    label: Self-customization 7
+    kind: custom
+    accepts:
+    - development_costs
+    - land_use_rights
+    - operating_concession_rights
+    note_required: true
+  PLinput!34:
+    row: 34
+    section: plinput.statement
+    label: Depreciation/Amort.
+    kind: standard
+    accepts:
+    - depreciation_and_amortisation
+    note_required: false
+  CFinput!35:
+    row: 35
+    section: cfinput.statement
+    label: Changes in Working Capital
+    kind: standard
+    accepts:
+    - change_in_contract_liabilities
+    - change_in_inventories
+    - change_in_payables_accruals_other_liabilities
+    - change_in_receivables_prepayments
+    - change_in_restricted_cash
+    - change_in_service_concession_receivables
+    - movement_in_immediate_holding_company_balances
+    - movement_in_nci_balances
+    note_required: false
+  PLinput!35:
+    row: 35
+    section: plinput.statement
+    label: Provision for bad debts in this year
+    kind: standard
+    accepts:
+    - credit_impairment_losses
+    note_required: false
+  BSinput!36:
+    row: 36
+    section: bs.financial_lt
+    label: Marketable securities
+    kind: standard
+    accepts:
+    - financial_assets_fvtp_non_current
+    note_required: false
+  CFinput!36:
+    row: 36
+    section: cfinput.statement
+    label: Change in Trade and A/R
+    kind: standard
+    accepts:
+    - Decrease in debtors and other receivables
+    - Decrease in trade receivables,
+    - Decrease/(increase) in contract
+    - Dividends received from associates
+    - Interest received
+    - change_in_operating_receivables
+    - change_in_receivables_prepayments
+    - change_in_restricted_cash
+    - change_in_service_concession_receivables
+    - change_in_trade_receivables
+    - movement_in_immediate_holding_company_balances
+    - 增加已收租約及其他按金
+    - 增加（/ 減少）應付客戶合約工程款
+    - 增加（/ 減少）應付賬款及應付費用
+    - 減少存貨
+    - 減少應收分期款及應收貸款
+    - 減少應收客戶合約工程款
+    - 減少應收賬款、預付費用及按金
+    - 減少被限制使用的現金
+    - 经营性应收项目的增加
+    - 貿易應收款項、其他資產及其他應收款項（增加）╱減少
+    - （增加）/減少保管賬存款
+    - （增加）/減少購買物業訂金
+    - （減少）/增加已收預售樓宇訂金及其他合約負債
+    note_required: false
+  PLinput!36:
+    row: 36
+    section: plinput.statement
+    label: Interest paid
+    kind: standard
+    accepts:
+    - finance_costs
+    - 财务费用
+    note_required: false
+  CFinput!37:
+    row: 37
+    section: cfinput.statement
+    label: Change in Inventory
+    kind: standard
+    accepts:
+    - Decrease in properties for sale
+    - Decrease/(increase) in other
+    - Increase in stores and spares
+    - change_in_inventories
+    - 存貨減少╱（增加）
+    - 存货的减少
+    note_required: false
+  BSinput!38:
+    row: 38
+    section: bs.financial_lt
+    label: Self-customization 9
+    kind: custom
+    accepts:
+    - equity_investments_fvoci
+    note_required: true
+  CFinput!38:
+    row: 38
+    section: cfinput.statement
+    label: Change in A/P
+    kind: standard
+    accepts:
+    - (Decrease)/increase in creditors, other payables and provision
+    - Decrease in trade and other
+    - change_in_payables_accruals_other_liabilities
+    - change_in_trade_payables
+    - 经营性应付项目的减少
+    - 貿易應付款項、應付票據、合約負債、預提費用及其他應付款項（減少）╱增加
+    note_required: false
+  BSinput!39:
+    row: 39
+    section: bs.financial_lt
+    label: Self-customization 10
+    kind: custom
+    accepts:
+    - amortized_cost_financial_assets_non_current
+    note_required: true
+  PLinput!39:
+    row: 39
+    section: plinput.statement
+    label: Self-customization 51
+    kind: custom
+    accepts:
+    - taxes_and_surcharges
+    note_required: true
+  BSinput!40:
+    row: 40
+    section: bs.financial_lt
+    label: Financial Institutions deposit
+    kind: standard
+    accepts:
+    - bank_deposits_non_current
+    - time_deposits_non_current
+    note_required: false
+  CFinput!41:
+    row: 41
+    section: cfinput.statement
+    label: Change in Accruals & Other C.L.
+    kind: standard
+    accepts:
+    - Decrease/(Increase) in long-term
+    - change_in_advances_from_customers
+    - change_in_contract_assets
+    - change_in_contract_costs
+    - change_in_contract_liabilities
+    - change_in_deferred_income
+    - change_in_notes_payable
+    - change_in_notes_receivable
+    - change_in_operating_payables
+    - change_in_other_non_financial_assets
+    - change_in_other_payables_cf
+    - change_in_other_receivables_cf
+    - change_in_prepayments_cf
+    - deferred_tax_asset_increase
+    - deferred_tax_liability_decrease
+    - movement_in_nci_balances
+    - 其 他
+    - 其他
+    - 受限制現金減少
+    - 递延所得税负债的减少
+    - 递延所得税资产的增加
+    note_required: false
+  PLinput!41:
+    row: 41
+    section: plinput.statement
+    label: Exchange gain
+    kind: standard
+    accepts:
+    - exchange_differences_net
+    note_required: false
+  PLinput!42:
+    row: 42
+    section: plinput.statement
+    label: (Exchange loss)
+    kind: standard
+    accepts:
+    - exchange_differences_net
+    note_required: false
+  BSinput!43:
+    row: 43
+    section: bs.sundry_lt
+    label: Long-term Account receivable
+    kind: standard
+    accepts:
+    - long_term_receivables
+    - service_concession_receivables
+    note_required: false
+  BSinput!44:
+    row: 44
+    section: bs.sundry_lt
+    label: Customer loans
+    kind: standard
+    accepts:
+    - loans_and_advances
+    note_required: false
+  BSinput!45:
+    row: 45
+    section: bs.sundry_lt
+    label: Self-customization 13
+    kind: custom
+    accepts:
+    - long_term_prepaid_expenses
+    - other_assets
+    - other_non_current_assets
+    - other_non_current_financial_assets
+    - prepayments_and_other_receivables
+    note_required: true
+  CFinput!45:
+    row: 45
+    section: cfinput.statement
+    label: Profit Tax
+    kind: standard
+    accepts:
+    - Purchase of tax reserve certificates
+    - Tax paid outside Hong Kong
+    - income_taxes_paid
+    - income_taxes_paid_china_mainland
+    - income_taxes_paid_hong_kong
+    - 已付稅款
+    - 所得税费用
+    - 支付的各项税费
+    - 香港以外
+    note_required: false
+  BSinput!46:
+    row: 46
+    section: bs.sundry_lt
+    label: Tax prepayment and Deferred Tax Assets
+    kind: standard
+    accepts:
+    - deferred_tax_assets
+    note_required: false
+  PLinput!46:
+    row: 46
+    section: plinput.statement
+    label: Net gain/(loss) on disposal of fixed assets
+    kind: standard
+    accepts:
+    - 资产处置收益
+    note_required: false
+  CFinput!48:
+    row: 48
+    section: cfinput.statement
+    label: Interest Expenses
+    kind: standard
+    accepts:
+    - interest_paid
+    note_required: false
+  BSinput!49:
+    row: 49
+    section: bs.inventory
+    label: Self-customization 3
+    kind: custom
+    accepts:
+    - stores_and_spares
+    note_required: true
+  PLinput!51:
+    row: 51
+    section: plinput.statement
+    label: Share of results/(losses) of Associates
+    kind: standard
+    accepts:
+    - share_of_profit_of_associates
+    - 对联营企业和合营企业的投资收益
+    note_required: false
+  BSinput!52:
+    row: 52
+    section: bs.inventory
+    label: Finished goods
+    kind: standard
+    accepts:
+    - inventories
+    note_required: false
+  CFinput!52:
+    row: 52
+    section: cfinput.statement
+    label: (Inc)/Dec in Net Plant and Equipment
+    kind: standard
+    accepts:
+    - additions_to_land
+    - capex
+    - proceeds_from_disposal_of_ppe_and_intangibles
+    note_required: false
+  PLinput!52:
+    row: 52
+    section: plinput.statement
+    label: Share of results/(losses) of Joint Ventures
+    kind: standard
+    accepts:
+    - share_of_profit_of_joint_ventures
+    note_required: false
+  CFinput!53:
+    row: 53
+    section: cfinput.statement
+    label: Interest Income
+    kind: standard
+    accepts:
+    - Interest received
+    - interest_received
+    - 已收利息
+    note_required: false
+  BSinput!54:
+    row: 54
+    section: bs.receivables_st
+    label: Bills receivable
+    kind: standard
+    accepts:
+    - notes_receivable
+    note_required: false
+  CFinput!54:
+    row: 54
+    section: cfinput.statement
+    label: Income from Investments
+    kind: standard
+    accepts:
+    - Dividends received from associates
+    - dividends_received_from_associates
+    note_required: false
+  BSinput!55:
+    row: 55
+    section: bs.receivables_st
+    label: Trade debtors
+    kind: standard
+    accepts:
+    - notes_and_accounts_receivable
+    note_required: false
+  PLinput!55:
+    row: 55
+    section: plinput.statement
+    label: Taxes for the year
+    kind: standard
+    accepts:
+    - income_tax_expense
+    - 所得稅抵免╱（開支）
+    - 所得稅撥回（/ 支出）
+    note_required: false
+  BSinput!56:
+    row: 56
+    section: bs.receivables_st
+    label: Self-customization 16
+    kind: custom
+    accepts:
+    - contract_assets
+    - 应收款项融资
+    note_required: true
+  CFinput!57:
+    row: 57
+    section: cfinput.statement
+    label: (Inc)/Dec in Investments (property)
+    kind: standard
+    accepts:
+    - additions_to_investment_properties
+    - additions_to_investment_properties_under_development
+    note_required: false
+  CFinput!58:
+    row: 58
+    section: cfinput.statement
+    label: (Inc)/Dec in Investments in Subsi./Assoc.
+    kind: standard
+    accepts:
+    - Acquisition of equity instruments
+    - Advances to non-controlling interests
+    - Business combinations through acquisition of subsidiaries
+    - Decrease in bank deposits with more than three months to maturity when placed or pledged, and structured bank deposits
+    - Decrease in non-pledged time deposits with original maturity of more than three months when acquired
+    - Dividends and distributions received from associates
+    - Dividends received from joint ventures
+    - Fixed and variable annual payments
+    - Hong Kong railway extension projects
+    - Investment property projects and fitting out work
+    - Net (purchase)/redemption of wealth
+    - Net capital injections to joint ventures
+    - Net capital recouped from/(investments in) associates and joint ventures
+    - Net cash arising from disposal of
+    - Net cash paid for acquisitions of
+    - Net increase in investments in securities
+    - Net withdrawal/(purchase) of structured
+    - Other capital projects
+    - Others
+    - Payment for intangible assets
+    - Payments for considerations of
+    - Payments in respect of property development
+    - Placement of time deposits
+    - Proceeds from disposal of property
+    - Proceeds from disposal of property, plant and equipment
+    - Proceeds from disposal of subsidiaries
+    - Proceeds from disposal of subsidiaries in prior year
+    - Purchase of assets for Hong Kong transport and related operations
+    - Receipts in respect of property development
+    - Repayment from related parties
+    - Settlement of consideration payable for acquisition of subsidiaries in the prior years
+    - Shenzhen Metro Line 13 Phase 1 project
+    - Subscription of additional interest in an associate
+    - Withdrawal of time deposits
+    - Withdrawal/(placement) of restricted
+    - business_acquisitions
+    - increase_in_statutory_reserve_deposits
+    - maturity_of_time_deposits
+    - other_investing_cash_inflow
+    - other_investing_cash_outflow
+    - payment_for_investments
+    - proceeds_from_disposal_of_investment_properties
+    - proceeds_from_disposal_of_subsidiaries
+    - proceeds_from_investment_recovery
+    - purchase_of_amortized_cost_assets
+    - purchase_of_associates
+    - purchase_of_financial_assets_fvoci
+    - purchase_of_financial_assets_fvtpl
+    - purchase_of_time_deposits
+    - sale_of_amortized_cost_assets
+    - sale_of_associates
+    - sale_of_financial_assets_fvoci
+    - sale_of_financial_assets_fvtpl
+    - 人壽保險合約之投資
+    - 使用權資產預付款項
+    - 借款予合營企業淨額
+    - 償還自（/ 借款予）聯營公司淨額
+    - 出售投資物業及其他物業、廠房及設備所得款項
+    - 向聯營公司注資
+    - 增加投資合營企業
+    - 增加投資聯營公司
+    - 已收來自初始期限超過三個月且於一年內的定期存款利息
+    - 已收來自應收貸款利息
+    - 已收來自按攤銷成本計量的其他金融資產利息
+    - 已收合營企業股息
+    - 應收貸款增加
+    - 應收貸款的償還
+    - 所支付款項
+    - 投資之股息
+    - 投資所得款項
+    - 投資按公允價值透過損益列賬之金融資產
+    - 投資收入及來自處置按公允價值透過損益列賬之金融資產所得款項
+    - 提取╱（存放）初始期限超過三個月且於一年內的定期存款
+    - 收購附屬公司之現金流出淨額
+    - 減少合營企業資本
+    - 減少聯營公司資本
+    - 處置於聯營公司及合營企業投資之所得款項
+    - 處置物業、廠房及設備所得款項
+    - 處置附屬公司所得款項
+    - 財務機構定期存款
+    - 購買無形資產
+    - 購買物業、廠房及設備
+    - 轉讓附屬公司之現金流入淨額
+    note_required: false
+  PLinput!58:
+    row: 58
+    section: plinput.statement
+    label: Share to Shareholders
+    kind: standard
+    accepts:
+    - net_profit_attributable
+    note_required: false
+  BSinput!59:
+    row: 59
+    section: bs.receivables_st
+    label: Self-customization 17
+    kind: custom
+    accepts:
+    - service_concession_receivables_current
+    note_required: true
+  PLinput!59:
+    row: 59
+    section: plinput.statement
+    label: Share to Minority interest
+    kind: standard
+    accepts:
+    - Perpetual capital instruments holder
+    - Perpetual capital securities holders
+    - minority_interest
+    note_required: false
+  CFinput!60:
+    row: 60
+    section: cfinput.statement
+    label: (Inc)/Dec in Sundry Non-C.A.
+    kind: standard
+    accepts:
+    - additions_to_service_concession_arrangements
+    - increase_in_restricted_cash
+    - increase_in_term_deposits
+    note_required: false
+  CFinput!64:
+    row: 64
+    section: cfinput.statement
+    label: (Inc)/Dec in Inter-Co. Receivalbe
+    kind: standard
+    accepts:
+    - increase_in_due_from_fellow_subsidiaries
+    - interest_received_from_fellow_subsidiaries
+    note_required: false
+  BSinput!65:
+    row: 65
+    section: bs.related_party_st
+    label: Due from Shareholders/Directors ST
+    kind: standard
+    accepts:
+    - due_from_immediate_holding_company
+    - due_from_non_controlling_interest_holders
+    - due_from_non_controlling_interest_holders_current
+    - due_from_ultimate_holding_company
+    - related_party_receivables
+    - related_party_receivables_current
+    note_required: false
+  BSinput!66:
+    row: 66
+    section: bs.related_party_st
+    label: Self-customization 19
+    kind: custom
+    accepts:
+    - due_from_fellow_subsidiaries
+    note_required: true
+  BSinput!68:
+    row: 68
+    section: bs.financial_st
+    label: Pledged deposit
+    kind: standard
+    accepts:
+    - restricted_cash
+    note_required: false
+  BSinput!69:
+    row: 69
+    section: bs.financial_st
+    label: Derivative financial assets ST
+    kind: standard
+    accepts:
+    - derivative_financial_assets
+    note_required: false
+  CFinput!69:
+    row: 69
+    section: cfinput.statement
+    label: Inc/(Dec) in Short-Term Debt
+    kind: standard
+    accepts:
+    - Proceeds from bank and other borrowings
+    - debt_repaid
+    - new_borrowings
+    note_required: false
+  BSinput!70:
+    row: 70
+    section: bs.financial_st
+    label: Securities, readily marketable
+    kind: standard
+    accepts:
+    - financial_assets_fvtp_current
+    - trading_financial_assets
+    note_required: false
+  CFinput!70:
+    row: 70
+    section: cfinput.statement
+    label: Inc/(Dec) in Long-Term Debt
+    kind: standard
+    accepts: []
+    note_required: false
+  BSinput!71:
+    row: 71
+    section: bs.financial_st
+    label: Other investments
+    kind: standard
+    accepts:
+    - amortized_cost_financial_assets_current
+    note_required: false
+  BSinput!72:
+    row: 72
+    section: bs.financial_st
+    label: Self-customization 20
+    kind: custom
+    accepts:
+    - financial_assets_fvoci_current
+    - reverse_repo_assets
+    note_required: true
+  CFinput!72:
+    row: 72
+    section: cfinput.statement
+    label: Dividends Paid
+    kind: standard
+    accepts:
+    - dividends_paid_common
+    - dividends_paid_to_immediate_holding_company
+    - dividends_paid_to_shareholders
+    note_required: false
+  BSinput!74:
+    row: 74
+    section: bs.tax_prepaid
+    label: Taxation prepaid and deferred tax assets
+    kind: standard
+    accepts:
+    - prepaid_income_tax
+    - tax_recoverable
+    note_required: false
+  CFinput!74:
+    row: 74
+    section: cfinput.statement
+    label: Equity Contribution from Holders of Minority Interest / NCI
+    kind: standard
+    accepts:
+    - acquisition_of_non_controlling_interests
+    - capital_contribution_from_nci
+    - capital_reduction_to_nci
+    - dividends_paid_to_nci
+    note_required: false
+  BSinput!75:
+    row: 75
+    section: bs.tax_prepaid
+    label: Self-customization 2
+    kind: custom
+    accepts:
+    - assets_held_for_sale
+    - escrow_deposits
+    - non_current_assets_due_within_one_year
+    - other_current_assets
+    - purchase_deposits
+    note_required: true
+  BSinput!76:
+    row: 76
+    section: bs.tax_prepaid
+    label: Deposits & prepayments
+    kind: standard
+    accepts:
+    - other_non_financial_assets
+    - other_receivables
+    note_required: false
+  CFinput!76:
+    row: 76
+    section: cfinput.statement
+    label: Other Net Financing Cash Flows
+    kind: standard
+    accepts:
+    - Distribution to the owners of perpetual
+    - Distributions paid to perpetual capital securities holders
+    - Dividends paid to owners of the Company
+    - Equity contributions from holders of non-controlling interests
+    - Finance costs paid
+    - Movements in balances with fellow subsidiaries
+    - Movements in balances with the ultimate holding company
+    - Net capital contribution from non-controlling interests
+    - Net proceeds from issuance of perpetual capital securities
+    - Payment for principal portion of lease liabilities
+    - Payments for consideration of acquisition of
+    - Proceeds from issuance of medium-term notes
+    - Proceeds from issuance of senior notes
+    - Proceeds from issuance of super short-term commercial papers
+    - Proceeds from partial disposal of subsidiaries
+    - Purchase of shares for Executive Share Incentive Scheme
+    - Redemption of perpetual capital instrument
+    - Repayment of loan from holders of non-controlling interests
+    - Repayment of perpetual capital instruments
+    - Repayment to non-controlling interests
+    - Repayment to related parties
+    - Repayments of medium-term notes
+    - Repayments of senior notes
+    - Repayments of super short-term commercial papers
+    - interest_borrowing_costs_paid
+    - lease_interest_paid
+    - lease_principal_and_interest_paid
+    - lease_principal_paid
+    - net_receipts_from_group_deposits
+    - other_financing_cash_inflow
+    - other_financing_cash_outflow
+    - proceeds_from_bond_issuance
+    - proceeds_from_equity_issuance
+    - proceeds_from_other_equity_instruments
+    - proceeds_from_share_options
+    - redemption_of_other_equity_instruments
+    - share_repurchase_cash_flow
+    - 償還予（/ 借入自）非控股權益淨額
+    - 償還擔保票據
+    - 償還銀行借款
+    - 其 他
+    - 其他融資活動
+    - 分配利润或偿付利息支付的现金
+    - 增加同母系附屬公司借款
+    - 已付股息
+    - 支付利息及其他借貸成本
+    - 支付本公司股東之股息
+    - 支付租賃負債之本金部分
+    - 支付非控股權益股息
+    - 發行可換股債券所得款項淨額
+    - 發行擔保票據所得款項淨額
+    - 租賃負債所付款項
+    - 行使購股權
+    - 銀行借款所得款項
+    - 銀行新來借款
+    - （減少）/增加關連公司借款
+    note_required: false
+  BSinput!77:
+    row: 77
+    section: bs.tax_prepaid
+    label: Sundry debtors
+    kind: standard
+    accepts:
+    - receivables_prepayments_and_other_receivables
+    note_required: false
+  CFinput!79:
+    row: 79
+    section: cfinput.statement
+    label: Cash Balance as of Beginning of Period
+    kind: standard
+    accepts:
+    - beginning_cash
+    note_required: false
+  BSinput!80:
+    row: 80
+    section: bs.cash
+    label: Cash on hand / in banks
+    kind: standard
+    accepts:
+    - cash_and_equivalents
+    note_required: false
+  CFinput!80:
+    row: 80
+    section: cfinput.statement
+    label: Effect of Exchange Rate Changes
+    kind: standard
+    accepts:
+    - fx_effect
+    note_required: false
+  BSinput!81:
+    row: 81
+    section: bs.cash
+    label: Fixed deposits
+    kind: standard
+    accepts:
+    - bank_deposits_current
+    - time_deposits_current
+    note_required: false
+  CFinput!83:
+    row: 83
+    section: cfinput.statement
+    label: ''
+    kind: standard
+    accepts:
+    - ending_cash
+    note_required: false
+  BSinput!86:
+    row: 86
+    section: bs.memo
+    label: Contingent liabilities of bills discounted
+    kind: standard
+    accepts: []
+    note_required: false
+  BSinput!88:
+    row: 88
+    section: bs.current_funded_debt
+    label: Due to banks
+    kind: standard
+    accepts:
+    - short_term_borrowings
+    note_required: false
+  BSinput!90:
+    row: 90
+    section: bs.current_funded_debt
+    label: Self-customization 23
+    kind: custom
+    accepts:
+    - lease_liabilities_current
+    - medium_term_notes_current
+    - secured_notes_current
+    - super_short_term_commercial_papers
+    note_required: true
+  BSinput!91:
+    row: 91
+    section: bs.current_funded_debt
+    label: Long term debt - current portion
+    kind: standard
+    accepts:
+    - non_current_liab_due_1y
+    note_required: false
+  BSinput!93:
+    row: 93
+    section: bs.creditors
+    label: Trade creditors
+    kind: standard
+    accepts:
+    - notes_and_accounts_payable
+    note_required: false
+  BSinput!94:
+    row: 94
+    section: bs.creditors
+    label: Bills payable
+    kind: standard
+    accepts:
+    - notes_payable
+    note_required: false
+  BSinput!97:
+    row: 97
+    section: bs.st_fin_liabilities
+    label: Derivative financial liabilities ST
+    kind: standard
+    accepts:
+    - derivative_financial_liabilities
+    - financial_liabilities_fvtp_current
+    note_required: false
+  BSinput!98:
+    row: 98
+    section: bs.st_fin_liabilities
+    label: Other S.T. Financial Liabilities
+    kind: standard
+    accepts: []
+    note_required: false
+  BSinput!100:
+    row: 100
+    section: bs.st_sundry_liabilities
+    label: Other accruals
+    kind: standard
+    accepts:
+    - other_payables
+    note_required: false
+  BSinput!101:
+    row: 101
+    section: bs.st_sundry_liabilities
+    label: Deposit received
+    kind: standard
+    accepts:
+    - advances_from_customers
+    note_required: false
+  BSinput!102:
+    row: 102
+    section: bs.st_sundry_liabilities
+    label: Self-customization 28
+    kind: custom
+    accepts:
+    - contract_liabilities
+    note_required: true
+  BSinput!103:
+    row: 103
+    section: bs.st_sundry_liabilities
+    label: Self-customization 29
+    kind: custom
+    accepts:
+    - employee_benefits_payable
+    note_required: true
+  BSinput!105:
+    row: 105
+    section: bs.st_sundry_liabilities
+    label: Income taxes payable
+    kind: standard
+    accepts:
+    - tax_payable
+    note_required: false
+  BSinput!106:
+    row: 106
+    section: bs.st_sundry_liabilities
+    label: Self-customization 31
+    kind: custom
+    accepts:
+    - due_to_ultimate_holding_company
+    - other_current_liabilities
+    - provisions
+    - related_party_payables
+    note_required: true
+  BSinput!109:
+    row: 109
+    section: bs.st_related_liabilities
+    label: Intercompany debts ST
+    kind: standard
+    accepts:
+    - due_to_fellow_subsidiaries
+    - due_to_non_controlling_interest_holders
+    note_required: false
+  BSinput!117:
+    row: 117
+    section: bs.lt_funded_debt
+    label: Loans - long term portion
+    kind: standard
+    accepts:
+    - convertible_bonds_non_current
+    - long_term_borrowings
+    - medium_term_notes_non_current
+    - secured_notes_non_current
+    - senior_notes_non_current
+    - 应付债券
+    note_required: false
+  BSinput!118:
+    row: 118
+    section: bs.lt_funded_debt
+    label: Finance Lease - long term portion
+    kind: standard
+    accepts:
+    - lease_liabilities_non_current
+    note_required: false
+  BSinput!121:
+    row: 121
+    section: bs.lt_other_liabilities
+    label: Deferred tax liabilities & deferred revenue
+    kind: standard
+    accepts:
+    - deferred_income
+    - deferred_tax_liabilities
+    note_required: false
+  BSinput!122:
+    row: 122
+    section: bs.lt_other_liabilities
+    label: Provision for long service payment
+    kind: standard
+    accepts:
+    - employee_benefit_liabilities_non_current
+    note_required: false
+  BSinput!123:
+    row: 123
+    section: bs.lt_other_liabilities
+    label: Self-customization 39
+    kind: custom
+    accepts:
+    - contract_liabilities_non_current
+    - derivative_financial_instruments
+    - due_to_nci_non_current
+    - financial_liabilities_fvtp_non_current
+    - long_term_payables
+    - other_liabilities_and_contract_liabilities
+    - other_non_current_liabilities
+    - related_party_borrowings_non_current
+    - related_party_payables_non_current
+    - service_concession_obligations
+    note_required: true
+  BSinput!129:
+    row: 129
+    section: bs.lt_related_liabilities
+    label: Due to Shareholders/Directors LT
+    kind: standard
+    accepts: []
+    note_required: false
+  BSinput!130:
+    row: 130
+    section: bs.lt_related_liabilities
+    label: Intercompany debts LT
+    kind: standard
+    accepts: []
+    note_required: false
+  BSinput!131:
+    row: 131
+    section: bs.lt_related_liabilities
+    label: Self-customization 42
+    kind: custom
+    accepts: []
+    note_required: true
+  BSinput!140:
+    row: 140
+    section: bs.equity
+    label: Minority interest
+    kind: standard
+    accepts:
+    - non_controlling_interests_equity
+    note_required: false
+  BSinput!141:
+    row: 141
+    section: bs.equity
+    label: Capital (fully paid up)
+    kind: standard
+    accepts:
+    - share_capital
+    note_required: false
+  BSinput!142:
+    row: 142
+    section: bs.equity
+    label: Reserves
+    kind: standard
+    accepts:
+    - capital_reserve
+    - other_comprehensive_income
+    - reserves
+    - retained_earnings
+    - special_reserve
+    - surplus_reserve
+    - treasury_stock
+    note_required: false
+  BSinput!143:
+    row: 143
+    section: bs.equity
+    label: Self-customization 46
+    kind: custom
+    accepts:
+    - perpetual_capital_instruments
+    note_required: true

@@ -19,6 +19,12 @@ TEMPLATE_RULES_PATH = (
     / "template_rules"
     / "rating_spreading_template_v1.yaml"
 )
+TEMPLATE_TAXONOMY_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "spreading"
+    / "template_taxonomy"
+    / "rating_spreading_template_v1.yaml"
+)
 
 
 class SpreadingProfileError(ValueError):
@@ -123,6 +129,57 @@ def validate_template_semantics(profile: TemplateProfile, rules_path: str | Path
                     f"模板语义规则 {rule.get('id')} 违反: {sheet}!{coordinate} "
                     f"写入 {sorted(overlap)}；{rule.get('message') or ''}".rstrip()
                 )
+
+
+def _row_number(cell: str) -> int:
+    digits = "".join(ch for ch in cell if ch.isdigit())
+    if not digits:
+        raise SpreadingProfileError(f"非法模板 cell: {cell}")
+    return int(digits)
+
+
+def validate_template_taxonomy(profile: TemplateProfile, taxonomy_path: str | Path) -> None:
+    path = Path(taxonomy_path)
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise SpreadingProfileError(f"模板分類本體不存在: {path}") from exc
+    except yaml.YAMLError as exc:
+        raise SpreadingProfileError(f"模板分類本體 YAML 解析失敗: {path}: {exc}") from exc
+    if not isinstance(data, dict) or data.get("template_id") != profile.template_id:
+        raise SpreadingProfileError(f"模板分類本體 template_id 不匹配: {path}")
+    sections_raw = data.get("sections")
+    rows = data.get("rows")
+    if not isinstance(sections_raw, list) or not isinstance(rows, dict):
+        raise SpreadingProfileError(f"模板分類本體缺少 sections/rows: {path}")
+    sections: dict[str, dict[str, Any]] = {}
+    for section in sections_raw:
+        if not isinstance(section, dict) or not section.get("id"):
+            raise SpreadingProfileError(f"模板分類本體 section 非法: {path}")
+        sections[str(section["id"])] = section
+    for cell in profile.cells:
+        if cell.kind == "ignore":
+            continue
+        key = f"{cell.sheet}!{_row_number(cell.cell)}"
+        entry = rows.get(key)
+        if not isinstance(entry, dict):
+            raise SpreadingProfileError(f"模板分類本體缺少 row: {key}")
+        section_id = str(entry.get("section") or "")
+        section = sections.get(section_id)
+        if section is None:
+            raise SpreadingProfileError(f"模板分類本體 row {key} 引用未知 section: {section_id}")
+        if str(section.get("sheet")) != cell.sheet:
+            raise SpreadingProfileError(f"模板分類本體 row {key} section sheet 不一致")
+        if entry.get("kind") == "custom" and entry.get("note_required") and not cell.note:
+            raise SpreadingProfileError(f"模板分類本體 custom row 缺少 note: {key}")
+        sources = _cell_sources(cell, profile.variables)
+        accepts = {str(item) for item in (entry.get("accepts") or [])}
+        extra = sources - accepts
+        if extra:
+            raise SpreadingProfileError(
+                f"模板分類本體 {key}（{section_id}）不接受來源 {sorted(extra)}；"
+                f"允許 {sorted(accepts)}"
+            )
 
 
 def load_template_profile(path: str | Path) -> TemplateProfile:
@@ -256,6 +313,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
     )
     if template_id == "rating_spreading_template_v1":
         validate_template_semantics(profile, TEMPLATE_RULES_PATH)
+        validate_template_taxonomy(profile, TEMPLATE_TAXONOMY_PATH)
     return profile
 
 

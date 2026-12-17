@@ -1,6 +1,6 @@
 ---
 name: extend-finonto
-description: Use when adding or changing FinOnto ontology nodes, aliases, formulas, constraints, rules, template semantic rules, or trap fixtures. Triggers include ontology, credit_core.yaml, rules.yaml, template_rules, new rule, new node, alias, fixture, golden, trap, 本体, 规则, 模板错列, 夹具, 新增科目.
+description: Use when adding or changing FinOnto ontology nodes, aliases, formulas, constraints, rules, template taxonomy, template semantic/reconciliation rules, or trap fixtures. Triggers include ontology, credit_core.yaml, rules.yaml, template_taxonomy, template_rules, reconciliation, new rule, new node, alias, fixture, golden, trap, 本体, 规则, 模板错列, 对账, 夹具, 新增科目.
 ---
 
 # Extend FinOnto
@@ -11,15 +11,16 @@ Use this **only when report analysis reveals a real gap**. Otherwise leave the s
 
 - ontology = concepts, aliases, relations (formulas/constraints).
 - rules = executable flag conditions over observable states; only financial traps/flags belong here.
+- template taxonomy = declarative sections/rows/custom-row semantics in `spreading/template_taxonomy/*.yaml`; it is maintained human/AI configuration, not self-proving ground truth.
 - template semantic rules = declarative constraints in `spreading/template_rules/*.yaml` that stop profile cells from putting unrelated nodes into standard rows.
 - fixtures + evidence = ground truth for regression.
 - eval = gate that prevents old samples from breaking.
 
 ## Minimal change steps
 
-1. **Locate the layer**: alias gap → ontology alias; new concept → node; arithmetic/period/scope → relation; judgment/guard → `rules/rules.yaml`; standard template row receiving an unrelated node → `spreading/template_rules/*.yaml` plus profile cell redirect.
-2. **Make the smallest edit** in `ontology/credit_core.yaml`, `rules/rules.yaml`, `spreading/profiles/*.yaml`, or `spreading/template_rules/*.yaml`. Bump the relevant version.
-3. **Add one focused test**: alias mapping, relation computed/missing/discrepancy, rule hit + no-hit, or a negative case proving a forbidden standard-row mapping is rejected.
+1. **Locate the layer**: alias gap → ontology alias; new concept → node; arithmetic/period/scope → relation; judgment/guard → `rules/rules.yaml`; standard template row receiving an unrelated node → `spreading/template_taxonomy/*.yaml` + `spreading/template_rules/*.yaml` plus profile cell redirect.
+2. **Make the smallest edit** in `ontology/credit_core.yaml`, `rules/rules.yaml`, `spreading/profiles/*.yaml`, `spreading/template_taxonomy/*.yaml`, or `spreading/template_rules/*.yaml`. Bump the relevant version; taxonomy changes require human confirmation against template labels/golden.
+3. **Add one focused test**: alias mapping, relation computed/missing/discrepancy, rule hit + no-hit, or a negative case proving a forbidden standard-row mapping or taxonomy category is rejected.
 4. **Run the gate**: `python scripts/verify.py --determinism`.
 5. If the fixture set changed, explain why the baseline must be regenerated; do not edit `eval/baseline.json` by hand.
 6. Before committing, run `/review` so the read-only `reviewer` agent falsifies the change.
@@ -38,7 +39,9 @@ If the user picks `改层` / `重写` / `先查回归`, stop and follow up inste
 ## Hard rules
 
 - No duplicate alias within a market; loader hard-fails.
-- A standard template row or its subtotal section is not a generic slot: do not write unrelated ontology nodes into either (e.g. `right_of_use_assets` must not enter `Investments in subsidiaries` nor the `Intangible Assets` subtotal); codify the constraint in `spreading/template_rules/*.yaml`.
+- Section/row semantic correctness is as critical as the source guard and currency isolation; frozen templates and 0/0 tie-outs are never an excuse for misclassification.
+- An AI-drafted taxonomy is only a reviewed asset after human confirmation; loader PASS proves profile conformance to taxonomy, not taxonomy correctness.
+- A standard template row or its subtotal section is not a generic slot: do not write unrelated ontology nodes into either (e.g. `right_of_use_assets` must not enter `Investments in subsidiaries` nor the `Intangible Assets` subtotal); codify the constraint in `spreading/template_taxonomy/*.yaml` and `spreading/template_rules/*.yaml`.
 - Every value needs `page` and `quote`; `G001` drops it otherwise.
 - No cross-currency merge; no FX conversion.
 - No LLM call for something deterministic.

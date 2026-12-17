@@ -9,6 +9,7 @@ FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本�
 - **本体是骨架，规则是动作，夹具是事实，评测是门禁**：改错层会污染整个系统。
 - **问题回流**：验证器、评测、人工复核或真实财报暴露的问题，先归因到正确层，再固化为对应可执行资产并补回归测试（ontology node/alias、rules 规则、template profile/公式/映射、fixtures/golden、文档）。不能只改当前输出或口头解决；`rules/rules.yaml` 只接收可由可观察状态触发的财报陷阱/flag，解析、映射、模板布局问题不得硬塞进 rule。
 - **规约先于实现**：新规则必须先落地为可执行资产与负例测试，再同步 AGENTS、技能和 CLI；不得只写 AGENTS 或只改当前输出。对账/勾稽规则先写声明式 reconciliation 规格与失败用例，再实现校验，最后接入技能和门禁。
+- **分类语义不可妥协**：模板行及所属小计段的经济含义是硬约束；不得因模板冻结、缺专用行或 checking 0/0 把节点塞进错误小节。分类语义与来源闸门、币种隔离同级；错列须固化为 `spreading/template_taxonomy/*.yaml` + `spreading/template_rules/*.yaml` 规则与负例。
 - **财报与模板解耦**：ontology 只映射财报科目与通用勾稽，不承载某张 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板是下游消费者。若自动化填表，新增独立模板 profile 映射层，不反向修改 ontology。
 - **不做向后兼容**：接口/字段重构时同步更新所有调用点、测试、文档、配置，不保留兼容层和废弃分支。
 
@@ -25,8 +26,11 @@ finonto/                 包：document → mapper → checks → rules → pipe
   pipeline.py            来源闸门 + 编排
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
-  spreading.py            模板 profile 加载、覆盖检查与填表引擎
-ontology/credit_core.yaml  111 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
+  spreading.py            模板 profile/taxonomy/rules 加载、覆盖检查与填表引擎
+spreading/profiles/      模板 profile 映射与变量
+spreading/template_taxonomy/  模板小计段/行/custom-row 分类本體
+spreading/template_rules/  模板语义规则、对账/跨表/来源完整性规格与负例
+ontology/credit_core.yaml  266 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）
@@ -93,7 +97,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 | 改动 | 同步更新 |
 |---|---|
 | 新增节点/关系 | `ontology/credit_core.yaml`、mapper/checks 测试、README 节点数、必要夹具 |
-| 新增规则 | 财报陷阱进 `rules/rules.yaml` 版本/测试/夹具 `traps`；模板错列进 `spreading/template_rules/*.yaml` + profile 重定向 + 负例测试；template 对账/跨表勾稽/来源完整性进 `*.reconciliation.yaml` + 负例测试 + CLI/技能同步 |
+| 新增规则 | 财报陷阱进 `rules/rules.yaml` 版本/测试/夹具 `traps`；模板错列/分类语义进 `spreading/template_taxonomy/*.yaml` + `spreading/template_rules/*.yaml` + profile 重定向 + 负例测试；template 对账/跨表勾稽/来源完整性进 `*.reconciliation.yaml` + 负例测试 + CLI/技能同步 |
 | 新增夹具/期望值 | `<name>.golden.yaml`、`dataset_digest`、基线（经确认） |
 | 改指标/阈值 | `evaluation.py`、`eval/gate.yaml`、README、测试 |
 | 改报告字段 | `Report.to_dict`、CLI 文本输出、eval/attribution 消费者、文档 |

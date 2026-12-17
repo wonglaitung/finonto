@@ -2,6 +2,7 @@ template_id: rating_spreading_template_v1
 version: "1"
 description: >
   标准 Spreading 行与小计段的语义约束：节点不得破坏行标签或所属小计段的分类语义。
+  分类语义与来源闸门/币种隔离同级；模板冻结不能成为错列的理由，checking 0/0 不构成语义正确的证明。
   这不是 rules/rules.yaml 的财报陷阱规则；模板布局问题不能进财报规则库。
 rules:
   - id: T001
@@ -84,3 +85,15 @@ rules:
     forbidden_sources: [amortized_cost_financial_assets_non_current, related_party_receivables_non_current, due_from_non_controlling_interest_holders_non_current]
     section: "L.T. Sundry Assets"
     message: "金融资产/关联方应收款不得计入长期杂项资产小计段"
+  - id: T016
+    sheet: BSinput
+    cells: [D27, F27, D38, F38, D39, F39, D45, F45, D75, F75]
+    forbidden_sources: [right_of_use_assets]
+    section: "Non-PPE sections"
+    message: "PPE policy: right_of_use_assets 只能留在 PPE 小计段"
+  - id: T017
+    sheet: BSinput
+    cells: [D36, D37, D38, D39, D40, D41, F36, F37, F38, F39, F40, F41]
+    forbidden_sources: [operating_concession_rights]
+    section: "L.T. Financial Assets & Deposits"
+    message: "Operating concession rights 不得计入长期金融资产/存款段"

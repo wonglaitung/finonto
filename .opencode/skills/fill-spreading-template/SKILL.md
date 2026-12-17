@@ -14,7 +14,8 @@ Run from the repository root.
 - Do not re-parse PDFs or re-extract numbers here; consume `parsed.json` only.
 - Do not guess missing values, reuse old template numbers, or silently overwrite formulas.
 - Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology. Profiles are keyed by template/version and reused across issuers; issuer differences stay in `parsed.json` and explicit coverage items.
-- `load_template_profile` hard-checks standard-row semantics from `spreading/template_rules/*.yaml`; a forbidden mapping is a profile error, not a reason to change ontology or `rules/rules.yaml`. Move the node to an appropriate custom/dedicated row.
+- `load_template_profile` hard-checks template classification from `spreading/template_taxonomy/*.yaml` and standard-row/section semantics from `spreading/template_rules/*.yaml`; a forbidden mapping is a profile error, not a reason to change ontology or `rules/rules.yaml`. Move the node to an appropriate custom/dedicated row.
+- Template taxonomy/rules are maintained human/AI configuration, not self-proving ground truth: loader PASS only means profile matches the taxonomy. A human must review taxonomy sections/rows against template labels or colleague golden before treating it as approved.
 - If the report's fiscal-year columns or template unit differ from the profile defaults, create and confirm a profile variant with matching `period_columns` and `value_scale`; use the same profile for fill and verification. Do not silently reuse the default profile.
 - Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
 - `optional` is only for genuinely absent industry-specific/optional rows; never mark unmapped standard statement rows optional just to pass coverage. After filling, run `verify-spreading-template`; coverage passing is not proof that the template balances.
@@ -24,12 +25,13 @@ Run from the repository root.
 ## Mandatory human gates
 
 1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; confirm whether a profile variant is needed for the report's fiscal years/unit, then ask the user to confirm the template/profile pair.
-2. **Coverage gate** — run preflight and show `missing_nodes`, `missing_raw_labels`, `missing_cells`. Ask: `back to A / edit profile / cancel`. If missing fields are real gaps, return to `parse-financial-report`; do not fill blanks or old values.
-3. **Output gate** — after filling, show output path and filled cell count; ask the user to inspect template formulas/checking rows and confirm whether any formula failure is a profile mapping issue or a source-data issue.
+2. **Taxonomy gate** — show taxonomy file/version and the rows/custom rows used by this report; state that AI-drafted taxonomy is not ground truth, ask the user to confirm its section/row semantics against the template labels or colleague golden; keep unconfirmed rows `pending` rather than forcing a mapping.
+3. **Coverage gate** — run preflight and show `missing_nodes`, `missing_raw_labels`, `missing_cells`. Ask: `back to A / edit profile / cancel`. If missing fields are real gaps, return to `parse-financial-report`; do not fill blanks or old values.
+4. **Output gate** — after filling, show output path and filled cell count; ask the user to inspect template formulas/checking rows and confirm whether any formula failure is a profile mapping issue or a source-data issue.
 
 ## Main flow
 
-1. Confirm three inputs: `reports/<issuer>_parsed/parsed.json`, template profile YAML, and empty `.xlsx` template. If the blank workbook has legacy external links, `#REF!`, unused third-period or ratio-sheet formulas, generate a repaired copy first with `python scripts/repair_spreadsheet_template.py <blank.xlsx> --repair spreading/template_repairs/rating_spreading_template_v2.yaml --out <repaired.xlsx>` and use that copy as the template for both fill and verification. Run **Profile gate**.
+1. Confirm three inputs: `reports/<issuer>_parsed/parsed.json`, template profile YAML, and empty `.xlsx` template. If the blank workbook has legacy external links, `#REF!`, unused third-period or ratio-sheet formulas, generate a repaired copy first with `python scripts/repair_spreadsheet_template.py <blank.xlsx> --repair spreading/template_repairs/rating_spreading_template_v2.yaml --out <repaired.xlsx>` and use that copy as the template for both fill and verification. Run **Profile gate** and **Taxonomy gate**.
 2. Check coverage without writing:
    ```bash
    python -m finonto fill-template reports/<issuer>_parsed/parsed.json \

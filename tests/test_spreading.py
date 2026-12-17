@@ -428,7 +428,7 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 441
+    assert len(profile.variables) == 445
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 148
     import re
 
@@ -517,7 +517,7 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
     assert "BSinput!D7" not in filled_cells
 
     filled = openpyxl.load_workbook(tmp_path / "filled.xlsx", data_only=False)
-    assert filled["BSinput"]["D13"].value == pytest.approx(1000.0)
+    assert filled["BSinput"]["D13"].value == pytest.approx(2000.0)
     assert filled["BSinput"]["D65"].value == pytest.approx(6000.0)
     assert filled["CFinput"]["E31"].value == pytest.approx(4000.0)
 
@@ -563,6 +563,20 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
         with_expr("D45", "amortized_cost_financial_assets_non_current_opt"), encoding="utf-8"
     )
     with pytest.raises(SpreadingProfileError, match="T015"):
+        load_template_profile(bad)
+
+    bad.write_text(with_expr("D45", "right_of_use_assets_opt"), encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T016"):
+        load_template_profile(bad)
+
+    bad.write_text(
+        text.replace(
+            'cell: D38, kind: node, source: "equity_investments_fvoci"',
+            'cell: D38, kind: node, source: "operating_concession_rights"',
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(SpreadingProfileError, match="T017"):
         load_template_profile(bad)
 
 
@@ -620,3 +634,28 @@ def test_fill_template_adds_source_comment(tmp_path):
     assert "REVENUE | 1,000" in comment
     assert "raw_label=" in filled["D8"].comment.text
     assert "TEMPLATE NOTE=" in filled["D8"].comment.text
+
+
+def test_rating_profile_taxonomy_rejects_wrong_section_source(tmp_path: Path) -> None:
+    from finonto.spreading import SpreadingProfileError, load_template_profile
+
+    path = (
+        Path(__file__).resolve().parents[1] / "spreading/profiles/rating_spreading_template_v1.yaml"
+    )
+    bad = tmp_path / "profile.yaml"
+    text = path.read_text(encoding="utf-8").replace(
+        'cell: D38, kind: node, source: "equity_investments_fvoci"',
+        'cell: D38, kind: node, source: "restricted_cash"',
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="模板分類本體"):
+        load_template_profile(bad)
+
+    text = path.read_text(encoding="utf-8").replace(
+        'optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"',
+        "optional: true",
+        1,
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="缺少 note"):
+        load_template_profile(bad)
