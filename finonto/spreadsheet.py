@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
 
 import openpyxl
+import yaml
 from openpyxl.utils import column_index_from_string, get_column_letter
 
 _EXTERNAL_LINK_RE = re.compile(r"\[[^\]]+\]")
@@ -77,6 +79,40 @@ class FormulaDiff:
 
 
 @dataclass(frozen=True)
+class ReconciliationResult:
+    id: str
+    kind: str
+    sheet: str
+    cell: str
+    expected: float | None
+    actual: float | None
+    passed: bool
+    detail: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "kind": self.kind,
+            "sheet": self.sheet,
+            "cell": self.cell,
+            "expected": self.expected,
+            "actual": self.actual,
+            "passed": self.passed,
+            "detail": self.detail,
+        }
+
+
+@dataclass(frozen=True)
+class SourceIssue:
+    kind: str
+    node: str
+    detail: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {"kind": self.kind, "node": self.node, "detail": self.detail}
+
+
+@dataclass(frozen=True)
 class ValidationResult:
     workbook: str
     checks: tuple[CheckResult, ...]
@@ -84,6 +120,8 @@ class ValidationResult:
     formula_diffs: tuple[FormulaDiff, ...]
     formula_count: int
     evaluated_formula_count: int
+    reconciliations: tuple[ReconciliationResult, ...] = ()
+    source_issues: tuple[SourceIssue, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -91,6 +129,8 @@ class ValidationResult:
             any(not check.passed for check in self.checks)
             or self.formula_issues
             or self.formula_diffs
+            or any(not item.passed for item in self.reconciliations)
+            or self.source_issues
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -102,6 +142,8 @@ class ValidationResult:
             "formula_diffs": [diff.to_dict() for diff in self.formula_diffs],
             "formula_count": self.formula_count,
             "evaluated_formula_count": self.evaluated_formula_count,
+            "reconciliations": [item.to_dict() for item in self.reconciliations],
+            "source_issues": [issue.to_dict() for issue in self.source_issues],
         }
 
 
@@ -374,12 +416,179 @@ def parse_check_spec(spec: str) -> tuple[str, str, float]:
     return sheet, _normalize_coord(cell), expected
 
 
+def _load_reconciliation(path: str | Path) -> dict[str, Any]:
+    data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"reconciliation spec 顶层必须为映射: {path}")
+    if "reconciliations" not in data or "source" not in data:
+        raise ValueError(f"reconciliation spec 缺少字段: {path}")
+    return data
+
+
+def _node_value(parsed: Mapping[str, Any], node: str, period: str) -> float | None:
+    entries = (parsed.get("nodes") or {}).get(node) or []
+    for entry in entries:
+        if isinstance(entry, Mapping) and str(entry.get("period")) == period:
+            value = entry.get("value")
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                return float(value)
+    return None
+
+
+def _comment_nodes(evaluator: WorkbookEvaluator) -> dict[tuple[str, str], set[str]]:
+    found: dict[tuple[str, str], set[str]] = {}
+    for worksheet in evaluator.workbook.worksheets:
+        for row in worksheet.iter_rows():
+            for cell in row:
+                comment = cell.comment
+                if comment is None:
+                    continue
+                lines = str(comment.text).splitlines()
+                node = next(
+                    (line.split("=", 1)[1].strip() for line in lines if line.startswith("node=")),
+                    "",
+                )
+                period = next(
+                    (
+                        part.split("=", 1)[1].strip()
+                        for line in lines
+                        if line.startswith("page=")
+                        for part in line.split("|")
+                        if part.strip().startswith("period=")
+                    ),
+                    "",
+                )
+                if node:
+                    found.setdefault((node, period), set()).add(
+                        f"{worksheet.title}!{cell.coordinate}"
+                    )
+    return found
+
+
+def _reconcile(
+    evaluator: WorkbookEvaluator,
+    parsed: Mapping[str, Any],
+    spec: dict[str, Any],
+) -> tuple[list[ReconciliationResult], list[SourceIssue]]:
+    results: list[ReconciliationResult] = []
+    scale = float(spec.get("value_scale", 1.0))
+    tolerance = spec.get("tolerance") or {}
+    absolute = float(tolerance.get("absolute", 1.0))
+    relative = float(tolerance.get("relative", 0.0))
+
+    def passes(actual: float, expected: float) -> bool:
+        return abs(actual - expected) <= absolute + relative * max(1.0, abs(expected))
+
+    for item in spec.get("reconciliations") or []:
+        kind = str(item.get("kind") or "")
+        sheet = str(item.get("sheet") or "")
+        cell = str(item.get("cell") or "")
+        ident = str(item.get("id") or "")
+        actual_raw = evaluator.value(sheet, cell)
+        actual = actual_raw / scale if isinstance(actual_raw, (int, float)) else None
+        if kind == "node":
+            node = str(item.get("node") or "")
+            period = str(item.get("period") or "")
+            expected = _node_value(parsed, node, period)
+            if expected is None:
+                if item.get("when_missing") == "skip":
+                    continue
+                detail = f"missing node {node} for {period}"
+                results.append(
+                    ReconciliationResult(ident, kind, sheet, cell, None, actual, False, detail)
+                )
+                continue
+            ok = actual is not None and passes(float(actual), expected)
+            detail = "ok" if ok else f"expected {expected}, got {actual}"
+            results.append(
+                ReconciliationResult(ident, kind, sheet, cell, expected, actual, ok, detail)
+            )
+        elif kind == "sum":
+            node = str(item.get("node") or "")
+            period = str(item.get("period") or "")
+            expected = _node_value(parsed, node, period)
+            if expected is None:
+                if item.get("when_missing") == "skip":
+                    continue
+                results.append(
+                    ReconciliationResult(
+                        ident, kind, sheet, cell, None, actual, False, f"missing node {node}"
+                    )
+                )
+                continue
+            total = 0.0
+            for ref in item.get("cells") or []:
+                ref_sheet, ref_cell = str(ref).split("!", 1)
+                raw = evaluator.value(ref_sheet, ref_cell)
+                if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+                    total += float(raw) / scale
+            ok = passes(total, expected)
+            detail = "ok" if ok else f"expected {expected}, got sum {total}, cell {actual}"
+            results.append(
+                ReconciliationResult(ident, kind, sheet, cell, expected, actual, ok, detail)
+            )
+        elif kind == "cells":
+            other_sheet = str(item.get("other_sheet") or "")
+            other_cell = str(item.get("other_cell") or "")
+            other_raw = evaluator.value(other_sheet, other_cell)
+            expected = other_raw / scale if isinstance(other_raw, (int, float)) else None
+            ok = (
+                actual is not None
+                and expected is not None
+                and passes(float(actual), float(expected))
+            )
+            detail = "ok" if ok else f"expected {other_sheet}!{other_cell}={expected}, got {actual}"
+            results.append(
+                ReconciliationResult(ident, kind, sheet, cell, expected, actual, ok, detail)
+            )
+        else:
+            results.append(
+                ReconciliationResult(
+                    ident, kind, sheet, cell, None, actual, False, f"unknown kind {kind}"
+                )
+            )
+
+    source = spec.get("source") or {}
+    comment_nodes = _comment_nodes(evaluator)
+    issues: list[SourceIssue] = []
+    for node in source.get("required_nodes") or []:
+        if not any(key[0] == str(node) for key in comment_nodes):
+            issues.append(
+                SourceIssue("missing_source", str(node), "no filled cell has source comment")
+            )
+    allowlist = {
+        (
+            str(entry.get("node") or ""),
+            str(entry.get("period") or ""),
+            frozenset(str(c) for c in (entry.get("cells") or [])),
+        )
+        for entry in (source.get("duplicate_allowlist") or [])
+    }
+    for node in source.get("duplicate_nodes") or []:
+        for (comment_node, period), cells in sorted(comment_nodes.items()):
+            if comment_node != str(node) or len(cells) <= 1:
+                continue
+            if (str(node), period, frozenset(cells)) in allowlist:
+                continue
+            issues.append(
+                SourceIssue(
+                    "duplicate_source",
+                    str(node),
+                    f"period={period} used in {sorted(cells)}",
+                )
+            )
+    return results, issues
+
+
 def validate_workbook(
     path: str | Path,
     checks: tuple[tuple[str, str, float], ...] = (),
     *,
     template_path: str | Path | None = None,
     auto_checks: bool = False,
+    parsed: Mapping[str, Any] | None = None,
+    reconciliation: str | Path | None = None,
+    value_scale: float | None = None,
 ) -> ValidationResult:
     evaluator = WorkbookEvaluator(path)
     evaluator.evaluate_all_formulas()
@@ -410,6 +619,13 @@ def validate_workbook(
             actual_formula = workbook_formulas.get(key)
             if actual_formula != expected_formula:
                 formula_diffs.append(FormulaDiff(key[0], key[1], expected_formula, actual_formula))
+    reconciliation_results: list[ReconciliationResult] = []
+    source_issues: list[SourceIssue] = []
+    if parsed is not None and reconciliation is not None:
+        spec = _load_reconciliation(reconciliation)
+        if value_scale is not None:
+            spec = {**spec, "value_scale": value_scale}
+        reconciliation_results, source_issues = _reconcile(evaluator, parsed, spec)
     return ValidationResult(
         workbook=str(path),
         checks=tuple(results),
@@ -417,6 +633,8 @@ def validate_workbook(
         formula_diffs=tuple(formula_diffs),
         formula_count=evaluator.formula_count,
         evaluated_formula_count=evaluator.evaluated_formula_count,
+        reconciliations=tuple(reconciliation_results),
+        source_issues=tuple(source_issues),
     )
 
 

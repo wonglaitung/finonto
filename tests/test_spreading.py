@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -34,6 +35,7 @@ PROFILE = {
             "kind": "raw_label",
             "source": "Receivables under service concession arrangements",
             "period": "2025-12-31",
+            "note": "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）",
         },
         {"sheet": "BSinput", "cell": "D9", "kind": "formula", "expr": "revenue - total_equity"},
         {"sheet": "BSinput", "cell": "D10", "kind": "constant", "value": 1},
@@ -427,7 +429,7 @@ def test_rating_spreading_profile_loads():
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
     assert len(profile.variables) == 441
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 150
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 148
     import re
 
     for cell in profile.cells:
@@ -536,28 +538,31 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     with pytest.raises(SpreadingProfileError, match="T001"):
         load_template_profile(bad)
 
-    text = path.read_text(encoding="utf-8").replace(
-        '{sheet: BSinput, cell: D34, kind: formula, expr: "development_costs_opt + land_use_rights_opt", period: "2025-12-31", optional: true}',
-        '{sheet: BSinput, cell: D34, kind: formula, expr: "right_of_use_assets_opt", period: "2025-12-31", optional: true}',
-    )
-    bad.write_text(text, encoding="utf-8")
+    def with_expr(coordinate: str, expr: str) -> str:
+        pattern = rf'(cell: {coordinate}, kind: formula, expr: ")[^"]*(")'
+        return re.sub(pattern, lambda m: f"{m.group(1)}{expr}{m.group(2)}", text, count=1)
+
+    text = path.read_text(encoding="utf-8")
+    bad.write_text(with_expr("D34", "right_of_use_assets_opt"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T011"):
         load_template_profile(bad)
 
-    text = path.read_text(encoding="utf-8").replace(
-        '{sheet: BSinput, cell: D72, kind: formula, expr: "financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2025-12-31", optional: true}',
-        '{sheet: BSinput, cell: D72, kind: formula, expr: "other_current_assets_opt", period: "2025-12-31", optional: true}',
-    )
-    bad.write_text(text, encoding="utf-8")
+    bad.write_text(with_expr("D72", "other_current_assets_opt"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T012"):
         load_template_profile(bad)
 
-    text = path.read_text(encoding="utf-8").replace(
-        '{sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs", period: "2025-12-31", optional: true}',
-        '{sheet: BSinput, cell: D88, kind: formula, expr: "lease_liabilities_current_abs", period: "2025-12-31", optional: true}',
-    )
-    bad.write_text(text, encoding="utf-8")
+    bad.write_text(with_expr("D88", "lease_liabilities_current_abs"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T013"):
+        load_template_profile(bad)
+
+    bad.write_text(with_expr("D56", "other_current_assets_opt"), encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T014"):
+        load_template_profile(bad)
+
+    bad.write_text(
+        with_expr("D45", "amortized_cost_financial_assets_non_current_opt"), encoding="utf-8"
+    )
+    with pytest.raises(SpreadingProfileError, match="T015"):
         load_template_profile(bad)
 
 
@@ -614,3 +619,4 @@ def test_fill_template_adds_source_comment(tmp_path):
     assert "page=42" in comment
     assert "REVENUE | 1,000" in comment
     assert "raw_label=" in filled["D8"].comment.text
+    assert "TEMPLATE NOTE=" in filled["D8"].comment.text

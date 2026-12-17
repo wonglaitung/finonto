@@ -47,7 +47,7 @@ Run from the repository root.
    The engine writes `node` / `raw_label` / `formula` / `constant` cells, skips `ignore`, applies `value_scale`, and refuses when preflight fails.
 Every filled cell carries an Excel comment starting with `FINONTO SOURCE` (page, node/raw label, quote) for manual review. Do not remove or overwrite these comments.
 
-4. Run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
+4. Run reconciliation with `verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --parsed <parsed.json> --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml --auto-check --json` (add `--value-scale` when the template unit differs). It must show external totals, articulation and source completeness/duplicates passing. Then run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
 5. Write `fill-report.md` recording template/profile IDs, value_scale, preflight result, filled cells, verification result and unresolved formula checks.
 
 ## Profile shape reminder
@@ -65,6 +65,7 @@ variables:
 cells:
   - {sheet: BSinput, cell: D7, kind: node, source: revenue, period: "2025-12-31"}
   - {sheet: BSinput, cell: D8, kind: raw_label, source: "Receivables under service concession arrangements", period: "2025-12-31", page: 9, occurrence: 1}
+  - {sheet: BSinput, cell: D13, kind: node, source: property_plant_and_equipment, period: "2025-12-31", note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: CFinput, cell: E4, kind: formula, expr: "operating_cash_flow - capex", period: "2025-12-31"}
   - {sheet: CFinput, cell: E5, kind: formula, expr: "cost_of_sales + other_adjustment", period: "2025-12-31"}
   - {sheet: CFinput, cell: E6, kind: constant, value: 7}
@@ -72,7 +73,7 @@ cells:
   - {sheet: CFinput, cell: E8, kind: ignore}
 ```
 
-`page`/`occurrence` disambiguate duplicate raw labels; `transform` is `none`/`negate`/`abs`/`positive`/`negative`/`negative_abs`; `optional` cells skip writing when missing. Formula symbols may reference ontology nodes or profile `variables`.
+`page`/`occurrence` disambiguate duplicate raw labels; `transform` is `none`/`negate`/`abs`/`positive`/`negative`/`negative_abs`; `optional` cells skip writing when missing. Formula symbols may reference ontology nodes or profile `variables`. `note` is rendered into the filled cell comment as `TEMPLATE NOTE=...`; use it whenever a frozen template has no dedicated row and the value must sit in a custom row within the correct section.
 
 ## Report to the user
 

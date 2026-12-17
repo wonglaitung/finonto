@@ -72,3 +72,15 @@ rules:
     forbidden_sources: [lease_liabilities_current, super_short_term_commercial_papers, medium_term_notes_current, secured_notes_current]
     section: "Funded Debts - Current Portion"
     message: "非银行借款不得写入 Due to banks 行"
+  - id: T014
+    sheet: BSinput
+    cells: [D54, D55, D56, D57, D58, D59, F54, F55, F56, F57, F58, F59]
+    forbidden_sources: [other_current_assets, assets_held_for_sale, escrow_deposits, non_current_assets_due_within_one_year]
+    section: "S.T. Accounts and Loans Receivables"
+    message: "非应收类流动资产不得计入短期应收及贷款小计段"
+  - id: T015
+    sheet: BSinput
+    cells: [D43, D44, D45, D46, F43, F44, F45, F46]
+    forbidden_sources: [amortized_cost_financial_assets_non_current, related_party_receivables_non_current, due_from_non_controlling_interest_holders_non_current]
+    section: "L.T. Sundry Assets"
+    message: "金融资产/关联方应收款不得计入长期杂项资产小计段"

@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
         help="未提供 --check 时自动扫描前 10 行含 check 标签的 checking 行",
     )
     parser.add_argument("--template", help="原始模板 xlsx，用于比较公式是否被覆盖")
+    parser.add_argument("--parsed", help="parsed.json，用于外部总额/跨表对账")
+    parser.add_argument("--reconciliation", help="reconciliation spec YAML")
+    parser.add_argument("--value-scale", type=float, help="覆盖 spec 的 value_scale")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
     args = parser.parse_args(argv)
 
@@ -38,6 +41,9 @@ def main(argv: list[str] | None = None) -> int:
         checks,
         template_path=args.template,
         auto_checks=args.auto_check or not checks,
+        parsed=json.loads(Path(args.parsed).read_text(encoding="utf-8")) if args.parsed else None,
+        reconciliation=args.reconciliation,
+        value_scale=args.value_scale,
     )
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
@@ -56,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
                 f"  [DIFF] {diff.sheet}!{diff.cell}: {diff.template_formula!r} -> "
                 f"{diff.workbook_formula!r}"
             )
+        for item in result.reconciliations:
+            status = "PASS" if item.passed else "FAIL"
+            print(f"  [{status}] {item.id} {item.sheet}!{item.cell}: {item.detail}")
+        for source_issue in result.source_issues:
+            print(f"  [SOURCE:{source_issue.kind}] {source_issue.node}: {source_issue.detail}")
         print("OK" if result.ok else "NOT OK")
     return 0 if result.ok else 1
 

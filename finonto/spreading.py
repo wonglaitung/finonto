@@ -64,6 +64,7 @@ class CellMapping:
     occurrence: int | None = None
     transform: str = "none"
     optional: bool = False
+    note: str | None = None
 
 
 @dataclass(frozen=True)
@@ -160,6 +161,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
             occurrence=_optional_positive_int(raw.get("occurrence"), "occurrence", path, raw),
             transform=_transform(raw.get("transform"), path, raw),
             optional=_optional_bool(raw.get("optional"), "optional", path, raw),
+            note=_optional_str(raw.get("note")),
         )
         if cell.kind not in CELL_KINDS:
             raise SpreadingProfileError(
@@ -542,19 +544,23 @@ def _provenance_comment(
     cell: CellMapping,
 ) -> str | None:
     records = _provenance_records(parsed, profile, cell)
-    if not records:
+    parts: list[str] = []
+    if records:
+        parts.append("FINONTO SOURCE")
+        for record in records:
+            parts.extend(
+                [
+                    f"{record['kind']}={record['source']}",
+                    f"page={record['page']} | period={record['period']} | "
+                    f"scope={record['scope']} | currency={record['currency']}",
+                    f"quote={record['quote']}",
+                    "---",
+                ]
+            )
+    if cell.note:
+        parts.append(f"TEMPLATE NOTE={cell.note}")
+    if not parts:
         return None
-    parts = ["FINONTO SOURCE"]
-    for record in records:
-        parts.extend(
-            [
-                f"{record['kind']}={record['source']}",
-                f"page={record['page']} | period={record['period']} | "
-                f"scope={record['scope']} | currency={record['currency']}",
-                f"quote={record['quote']}",
-                "---",
-            ]
-        )
     return "\n".join(parts).rstrip("-\n")
 
 

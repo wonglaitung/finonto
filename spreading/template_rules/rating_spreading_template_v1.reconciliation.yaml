@@ -1,0 +1,31 @@
+template_id: rating_spreading_template_v1
+version: "1"
+value_scale: 0.001
+tolerance: {absolute: 1.0, relative: 0.000000001}
+reconciliations:
+  - {id: R001, kind: node, sheet: BSinput, cell: D85, node: total_assets, period: "2025-12-31", when_missing: skip}
+  - {id: R002, kind: node, sheet: BSinput, cell: F85, node: total_assets, period: "2024-12-31", when_missing: skip}
+  - {id: R003, kind: node, sheet: BSinput, cell: D135, node: total_liabilities, period: "2025-12-31", when_missing: skip}
+  - {id: R004, kind: node, sheet: BSinput, cell: F135, node: total_liabilities, period: "2024-12-31", when_missing: skip}
+  - {id: R005, kind: sum, sheet: BSinput, cell: D151, cells: [BSinput!D151, BSinput!D140], node: total_equity, period: "2025-12-31", when_missing: skip}
+  - {id: R006, kind: sum, sheet: BSinput, cell: F151, cells: [BSinput!F151, BSinput!F140], node: total_equity, period: "2024-12-31", when_missing: skip}
+  - {id: R007, kind: node, sheet: PLinput, cell: D7, node: revenue, period: "2025-12-31"}
+  - {id: R008, kind: node, sheet: PLinput, cell: F7, node: revenue, period: "2024-12-31"}
+  - {id: R009, kind: node, sheet: PLinput, cell: D54, node: profit_before_tax, period: "2025-12-31"}
+  - {id: R010, kind: node, sheet: PLinput, cell: F54, node: profit_before_tax, period: "2024-12-31"}
+  - {id: R011, kind: node, sheet: PLinput, cell: D58, node: net_profit_attributable, period: "2025-12-31"}
+  - {id: R012, kind: node, sheet: PLinput, cell: F58, node: net_profit_attributable, period: "2024-12-31"}
+  - {id: R021, kind: node, sheet: CFinput, cell: E79, node: beginning_cash, period: "2025-12-31"}
+  - {id: R022, kind: node, sheet: CFinput, cell: G79, node: beginning_cash, period: "2024-12-31"}
+  - {id: R023, kind: node, sheet: CFinput, cell: E82, node: ending_cash, period: "2025-12-31"}
+  - {id: R024, kind: node, sheet: CFinput, cell: G82, node: ending_cash, period: "2024-12-31"}
+  - {id: A003, kind: cells, sheet: BSinput, cell: D85, other_sheet: BSinput, other_cell: D152}
+  - {id: A004, kind: cells, sheet: BSinput, cell: F85, other_sheet: BSinput, other_cell: F152}
+source:
+  required_nodes: [cash_and_equivalents, revenue, net_profit_attributable, beginning_cash, ending_cash]
+  duplicate_nodes: [cash_and_equivalents, profit_before_tax]
+  duplicate_allowlist:
+    - {node: cash_and_equivalents, period: "2025-12-31", cells: [BSinput!D80]}
+    - {node: cash_and_equivalents, period: "2024-12-31", cells: [BSinput!F80]}
+    - {node: profit_before_tax, period: "2025-12-31", cells: [PLinput!D54, CFinput!E18]}
+    - {node: profit_before_tax, period: "2024-12-31", cells: [PLinput!F54, CFinput!G18]}

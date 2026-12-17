@@ -44,6 +44,7 @@ Arguments:
 - `--check SHEET!CELL[=EXPECTED]`: explicit checking cells; repeatable; default expected `0`.
 - `--auto-check`: discover checking rows automatically when no `--check` is provided.
 - `--json`: machine-readable output.
+- `--parsed <parsed.json>` + `--reconciliation <spec.yaml>`: run external total tie-out, cross-statement articulation and source completeness/duplicate checks. Use `--value-scale` when the report template uses a different scale than the spec default.
 
 Exit code `0` only when all checks pass, no formula issues occur, and no template formulas were changed or removed.
 
@@ -55,6 +56,7 @@ Exit code `0` only when all checks pass, no formula issues occur, and no templat
 - Formula cells count and evaluated count.
 - Formula diffs against `--template`: any template formula missing or changed in the filled workbook.
 - Checking cell results against expected values.
+- Reconciliation results: cell-to-parsed-node tie-out, cell-to-cell articulation, missing source comments and duplicate source usage.
 
 For formulas outside the supported subset, report the formula issue and fall back to manual Excel/LibreOffice inspection; do not silently mark it passed.
 

@@ -18,6 +18,7 @@ RULES = ROOT / "rules" / "rules.yaml"
 PROFILE = ROOT / "spreading" / "profiles" / "rating_spreading_template_v1.yaml"
 REPAIR = ROOT / "spreading" / "template_repairs" / "rating_spreading_template_v2.yaml"
 BLANK_TEMPLATE = ROOT / "fixtures" / "spreading" / "rating_spreading_template_v1_blank.xlsx"
+RECONCILIATION = ROOT / "spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml"
 COMPLETE_FIXTURES = sorted((ROOT / "fixtures" / "real").glob("*_complete.txt"))
 
 
@@ -39,11 +40,19 @@ def test_completed_real_report_template_fills_to_zero_checks(fixture: Path, tmp_
 
     output = tmp_path / "filled.xlsx"
     fill_template(payload, profile, repaired, output)
-    validation = validate_workbook(output, auto_checks=True, template_path=repaired)
+    validation = validate_workbook(
+        output,
+        auto_checks=True,
+        template_path=repaired,
+        parsed=payload,
+        reconciliation=RECONCILIATION,
+    )
     failed = [
         (check.sheet, check.cell, check.actual) for check in validation.checks if not check.passed
     ]
     assert not validation.formula_issues
     assert not validation.formula_diffs
+    assert all(item.passed for item in validation.reconciliations)
+    assert not validation.source_issues
     assert failed == []
     assert validation.ok
