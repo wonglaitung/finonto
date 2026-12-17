@@ -92,7 +92,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 | 改动 | 同步更新 |
 |---|---|
 | 新增节点/关系 | `ontology/credit_core.yaml`、mapper/checks 测试、README 节点数、必要夹具 |
-| 新增规则 | `rules/rules.yaml` 版本、规则测试或夹具 `traps`、`eval/baseline.json`（若夹具变） |
+| 新增规则 | 财报陷阱进 `rules/rules.yaml` 版本/测试/夹具 `traps`；模板错列进 `spreading/template_rules/*.yaml` + profile 重定向 + 负例测试 |
 | 新增夹具/期望值 | `<name>.golden.yaml`、`dataset_digest`、基线（经确认） |
 | 改指标/阈值 | `evaluation.py`、`eval/gate.yaml`、README、测试 |
 | 改报告字段 | `Report.to_dict`、CLI 文本输出、eval/attribution 消费者、文档 |

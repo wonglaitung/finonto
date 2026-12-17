@@ -13,6 +13,12 @@ from .units import normalize_label, parse_number
 
 CELL_KINDS = {"node", "formula", "raw_label", "constant", "ignore"}
 TRANSFORMS = {"none", "negate", "abs", "positive", "negative", "negative_abs"}
+TEMPLATE_RULES_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "spreading"
+    / "template_rules"
+    / "rating_spreading_template_v1.yaml"
+)
 
 
 class SpreadingProfileError(ValueError):
@@ -70,6 +76,52 @@ class TemplateProfile:
     required_raw_labels: tuple[RawLabelRequirement, ...] = ()
     value_scale: float = 1.0
     variables: dict[str, VariableSpec] = field(default_factory=dict)
+
+
+def _cell_sources(cell: CellMapping, variables: Mapping[str, VariableSpec]) -> set[str]:
+    if cell.kind in {"node", "raw_label"} and cell.source:
+        return {str(cell.source)}
+    if cell.kind == "formula":
+        sources: set[str] = set()
+        for name in referenced_names(cell.expr or ""):
+            variable = variables.get(name)
+            sources.add(variable.source if variable else name)
+        return sources
+    return set()
+
+
+def validate_template_semantics(profile: TemplateProfile, rules_path: str | Path) -> None:
+    path = Path(rules_path)
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        raise SpreadingProfileError(f"模板语义规则不存在: {path}") from exc
+    except yaml.YAMLError as exc:
+        raise SpreadingProfileError(f"模板语义规则 YAML 解析失败: {path}: {exc}") from exc
+    if not isinstance(data, dict) or data.get("template_id") != profile.template_id:
+        raise SpreadingProfileError(f"模板语义规则 template_id 不匹配: {path}")
+    rules = data.get("rules")
+    if not isinstance(rules, list):
+        raise SpreadingProfileError(f"模板语义规则 rules 必须为列表: {path}")
+    cells = {(cell.sheet.upper(), cell.cell.upper()): cell for cell in profile.cells}
+    for rule in rules:
+        if not isinstance(rule, dict):
+            raise SpreadingProfileError(f"模板语义规则条目必须为映射: {path}")
+        sheet = str(rule.get("sheet") or "").upper()
+        forbidden = {str(item) for item in (rule.get("forbidden_sources") or [])}
+        targets = {str(item).upper() for item in (rule.get("cells") or [])}
+        if not sheet or not forbidden or not targets:
+            raise SpreadingProfileError(f"模板语义规则字段不完整: {rule.get('id')}")
+        for coordinate in targets:
+            cell = cells.get((sheet, coordinate))
+            if cell is None:
+                continue
+            overlap = _cell_sources(cell, profile.variables) & forbidden
+            if overlap:
+                raise SpreadingProfileError(
+                    f"模板语义规则 {rule.get('id')} 违反: {sheet}!{coordinate} "
+                    f"写入 {sorted(overlap)}；{rule.get('message') or ''}".rstrip()
+                )
 
 
 def load_template_profile(path: str | Path) -> TemplateProfile:
@@ -190,7 +242,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
     if value_scale <= 0:
         raise SpreadingProfileError(f"模板 profile value_scale 必须大于 0: {path}")
 
-    return TemplateProfile(
+    profile = TemplateProfile(
         template_id=template_id,
         version=version,
         cells=tuple(cells),
@@ -200,6 +252,9 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
         value_scale=value_scale,
         variables=variables,
     )
+    if template_id == "rating_spreading_template_v1":
+        validate_template_semantics(profile, TEMPLATE_RULES_PATH)
+    return profile
 
 
 def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> dict[str, Any]:

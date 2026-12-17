@@ -1,0 +1,56 @@
+template_id: rating_spreading_template_v1
+version: "1"
+description: >
+  标准 Spreading 行的语义约束：标准科目行不得承载不相关 ontology 节点。
+  这不是 rules/rules.yaml 的财报陷阱规则；模板布局问题不能进财报规则库。
+rules:
+  - id: T001
+    sheet: BSinput
+    cells: [D21, F21]
+    forbidden_sources: [right_of_use_assets]
+    message: "Investments in subsidiaries 行不得写入 right_of_use_assets"
+  - id: T002
+    sheet: BSinput
+    cells: [D33, F33]
+    forbidden_sources: [land_use_rights]
+    message: "Patent 行不得写入 land_use_rights"
+  - id: T003
+    sheet: BSinput
+    cells: [D41, F41]
+    forbidden_sources: [amortized_cost_financial_assets_non_current]
+    message: "Financial Institutions pledged deposit 行不得写入摊余成本金融资产"
+  - id: T004
+    sheet: BSinput
+    cells: [D44, F44]
+    forbidden_sources: [due_from_non_controlling_interest_holders_non_current, related_party_receivables_non_current]
+    message: "Customer loans 行不得写入关联方应收款"
+  - id: T005
+    sheet: BSinput
+    cells: [D51, F51]
+    forbidden_sources: [stores_and_spares]
+    message: "Work in progress 行不得写入 stores_and_spares"
+  - id: T006
+    sheet: BSinput
+    cells: [D62, F62]
+    forbidden_sources: [due_from_fellow_subsidiaries]
+    message: "Due from subsidiaries ST 行不得写入同系公司往来"
+  - id: T007
+    sheet: BSinput
+    cells: [D68, F68]
+    forbidden_sources: [reverse_repo_assets]
+    message: "Pledged deposit 行不得写入 reverse_repo_assets"
+  - id: T008
+    sheet: BSinput
+    cells: [D69, F69]
+    forbidden_sources: [assets_held_for_sale, escrow_deposits, other_current_assets]
+    message: "Derivative financial assets ST 行不得写入非衍生资产"
+  - id: T009
+    sheet: BSinput
+    cells: [D77, F77]
+    forbidden_sources: [non_current_assets_due_within_one_year]
+    message: "Sundry debtors 行不得写入一年内到期的非流动资产"
+  - id: T010
+    sheet: BSinput
+    cells: [D101, F101]
+    forbidden_sources: [due_to_ultimate_holding_company, related_party_payables]
+    message: "Deposit received 行不得写入关联方/母公司往来"

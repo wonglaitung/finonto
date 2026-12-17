@@ -426,8 +426,8 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 432
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 142
+    assert len(profile.variables) == 441
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 152
     import re
 
     for cell in profile.cells:
@@ -518,3 +518,20 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
     assert filled["BSinput"]["D13"].value == pytest.approx(1000.0)
     assert filled["BSinput"]["D65"].value == pytest.approx(6000.0)
     assert filled["CFinput"]["E31"].value == pytest.approx(4000.0)
+
+
+def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
+    from finonto.spreading import SpreadingProfileError, load_template_profile
+
+    path = (
+        Path(__file__).resolve().parents[1] / "spreading/profiles/rating_spreading_template_v1.yaml"
+    )
+    bad = tmp_path / "profile.yaml"
+    text = path.read_text(encoding="utf-8")
+    text = text.replace(
+        '{sheet: BSinput, cell: D21, kind: ignore, period: "2025-12-31"}',
+        '{sheet: BSinput, cell: D21, kind: node, source: "right_of_use_assets", period: "2025-12-31", optional: true}',
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T001"):
+        load_template_profile(bad)
