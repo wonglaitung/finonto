@@ -462,6 +462,102 @@ def _transform(value: Any, path: Path, raw: Mapping[str, Any]) -> str:
     return text
 
 
+def _provenance_records(
+    parsed: Mapping[str, Any],
+    profile: TemplateProfile,
+    cell: CellMapping,
+) -> list[dict[str, str]]:
+    records: list[dict[str, str]] = []
+
+    def add_node(node_id: str) -> None:
+        for entry in (parsed.get("nodes") or {}).get(node_id) or []:
+            if not isinstance(entry, Mapping):
+                continue
+            if cell.period and str(entry.get("period")) != cell.period:
+                continue
+            if cell.scope and entry.get("scope") != cell.scope:
+                continue
+            if cell.currency and entry.get("currency") != cell.currency:
+                continue
+            records.append(
+                {
+                    "kind": "node",
+                    "source": node_id,
+                    "page": str(_row_page(entry) or ""),
+                    "period": str(entry.get("period") or ""),
+                    "scope": str(entry.get("scope") or ""),
+                    "currency": str(entry.get("currency") or ""),
+                    "quote": str(entry.get("quote") or ""),
+                }
+            )
+
+    def add_raw(label: str, page: int | None = None) -> None:
+        for row in _raw_matches(
+            list(parsed.get("raw_rows") or []),
+            label=label,
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            page=page,
+        ):
+            records.append(
+                {
+                    "kind": "raw_label",
+                    "source": label,
+                    "page": str(_row_page(row) or ""),
+                    "period": " | ".join(str(item) for item in (row.get("periods") or [])),
+                    "scope": str(row.get("scope") or ""),
+                    "currency": str(row.get("currency") or ""),
+                    "quote": str(row.get("quote") or ""),
+                }
+            )
+
+    if cell.kind == "node" and cell.source:
+        add_node(str(cell.source))
+    elif cell.kind == "raw_label" and cell.source:
+        add_raw(str(cell.source), cell.page)
+    elif cell.kind == "formula":
+        for name in referenced_names(cell.expr or ""):
+            spec = profile.variables.get(name)
+            if spec is None:
+                add_node(name)
+            elif spec.kind == "node":
+                add_node(spec.source)
+            else:
+                add_raw(spec.source, spec.page)
+    return sorted(
+        records,
+        key=lambda item: (
+            item["source"],
+            item["period"],
+            item["page"],
+            item["quote"],
+        ),
+    )
+
+
+def _provenance_comment(
+    parsed: Mapping[str, Any],
+    profile: TemplateProfile,
+    cell: CellMapping,
+) -> str | None:
+    records = _provenance_records(parsed, profile, cell)
+    if not records:
+        return None
+    parts = ["FINONTO SOURCE"]
+    for record in records:
+        parts.extend(
+            [
+                f"{record['kind']}={record['source']}",
+                f"page={record['page']} | period={record['period']} | "
+                f"scope={record['scope']} | currency={record['currency']}",
+                f"quote={record['quote']}",
+                "---",
+            ]
+        )
+    return "\n".join(parts).rstrip("-\n")
+
+
 def fill_template(
     parsed: Mapping[str, Any],
     profile: TemplateProfile,
@@ -493,7 +589,13 @@ def fill_template(
         value = _mapping_value(parsed, profile, cell)
         if value is None:
             continue
-        wb[cell.sheet][cell.cell] = value
+        target = wb[cell.sheet][cell.cell]
+        target.value = value
+        comment_text = _provenance_comment(parsed, profile, cell)
+        if comment_text is not None:
+            from openpyxl.comments import Comment
+
+            target.comment = Comment(comment_text, "FinOnto")
         filled.append(f"{cell.sheet}!{cell.cell}")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

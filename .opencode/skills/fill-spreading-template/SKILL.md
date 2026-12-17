@@ -43,6 +43,8 @@ Run from the repository root.
      --out reports/<issuer>_spread/filled.xlsx
    ```
    The engine writes `node` / `raw_label` / `formula` / `constant` cells, skips `ignore`, applies `value_scale`, and refuses when preflight fails.
+Every filled cell carries an Excel comment starting with `FINONTO SOURCE` (page, node/raw label, quote) for manual review. Do not remove or overwrite these comments.
+
 4. Run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
 5. Write `fill-report.md` recording template/profile IDs, value_scale, preflight result, filled cells, verification result and unresolved formula checks.
 

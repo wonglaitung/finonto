@@ -34,6 +34,8 @@ python -m finonto run reports/<issuer>_parsed/fixture.txt \
 
 `parsed.json` 包含 `raw_rows`、`nodes`、`derived`、`checks`、`findings`、`unmapped`，以及 `periods/scopes/currencies` 覆盖信息。
 
+填表时每个写入单元格会带 `FINONTO SOURCE` 批注，写明来源 page、node/raw label 与 quote，便于人工核验。
+
 ### C. 现金流预测：`parsed.json` → `report.md`
 
 ```bash

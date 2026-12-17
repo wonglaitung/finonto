@@ -535,3 +535,58 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T001"):
         load_template_profile(bad)
+
+
+def test_fill_template_adds_source_comment(tmp_path):
+    import openpyxl
+
+    profile = load_template_profile(_write_profile(tmp_path, PROFILE))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.remove(wb.active)
+    wb.create_sheet("BSinput")
+    wb.save(template)
+    parsed = {
+        "nodes": {
+            "revenue": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "page": 42,
+                    "quote": "REVENUE | 1,000",
+                    "value": 1000,
+                }
+            ],
+            "total_equity": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "page": 43,
+                    "quote": "EQUITY | 500",
+                    "value": 500,
+                }
+            ],
+        },
+        "raw_rows": [
+            {
+                "label": "Receivables under service concession arrangements",
+                "raw_values": ["100"],
+                "periods": ["2025-12-31"],
+                "scope": "consolidated",
+                "currency": "HKD",
+                "unit": 1,
+                "page": 44,
+                "quote": "Receivables under service concession arrangements | 100",
+            }
+        ],
+    }
+    out = tmp_path / "filled.xlsx"
+    fill_template(parsed, profile, template, out)
+    filled = openpyxl.load_workbook(out)["BSinput"]
+    comment = filled["D7"].comment.text
+    assert "node=revenue" in comment
+    assert "page=42" in comment
+    assert "REVENUE | 1,000" in comment
+    assert "raw_label=" in filled["D8"].comment.text
