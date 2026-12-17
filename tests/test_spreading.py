@@ -427,7 +427,7 @@ def test_rating_spreading_profile_loads():
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
     assert len(profile.variables) == 441
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 152
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 150
     import re
 
     for cell in profile.cells:
@@ -534,6 +534,30 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     )
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T001"):
+        load_template_profile(bad)
+
+    text = path.read_text(encoding="utf-8").replace(
+        '{sheet: BSinput, cell: D34, kind: formula, expr: "development_costs_opt + land_use_rights_opt", period: "2025-12-31", optional: true}',
+        '{sheet: BSinput, cell: D34, kind: formula, expr: "right_of_use_assets_opt", period: "2025-12-31", optional: true}',
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T011"):
+        load_template_profile(bad)
+
+    text = path.read_text(encoding="utf-8").replace(
+        '{sheet: BSinput, cell: D72, kind: formula, expr: "financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2025-12-31", optional: true}',
+        '{sheet: BSinput, cell: D72, kind: formula, expr: "other_current_assets_opt", period: "2025-12-31", optional: true}',
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T012"):
+        load_template_profile(bad)
+
+    text = path.read_text(encoding="utf-8").replace(
+        '{sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs", period: "2025-12-31", optional: true}',
+        '{sheet: BSinput, cell: D88, kind: formula, expr: "lease_liabilities_current_abs", period: "2025-12-31", optional: true}',
+    )
+    bad.write_text(text, encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="T013"):
         load_template_profile(bad)
 
 

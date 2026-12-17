@@ -38,7 +38,7 @@ If the user picks `改层` / `重写` / `先查回归`, stop and follow up inste
 ## Hard rules
 
 - No duplicate alias within a market; loader hard-fails.
-- A standard template row is not a generic slot: do not write unrelated ontology nodes into it (e.g. `Investments in subsidiaries` must not receive `right_of_use_assets`); codify the constraint in `spreading/template_rules/*.yaml`.
+- A standard template row or its subtotal section is not a generic slot: do not write unrelated ontology nodes into either (e.g. `right_of_use_assets` must not enter `Investments in subsidiaries` nor the `Intangible Assets` subtotal); codify the constraint in `spreading/template_rules/*.yaml`.
 - Every value needs `page` and `quote`; `G001` drops it otherwise.
 - No cross-currency merge; no FX conversion.
 - No LLM call for something deterministic.
