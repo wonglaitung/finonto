@@ -1,6 +1,6 @@
 ---
 name: extend-finonto
-description: Use when adding or changing FinOnto ontology nodes, aliases, formulas, constraints, rules, or trap fixtures. Triggers include ontology, credit_core.yaml, rules.yaml, new rule, new node, alias, fixture, golden, trap, 本体, 规则, 夹具, 新增科目.
+description: Use when adding or changing FinOnto ontology nodes, aliases, formulas, constraints, rules, template semantic rules, or trap fixtures. Triggers include ontology, credit_core.yaml, rules.yaml, template_rules, new rule, new node, alias, fixture, golden, trap, 本体, 规则, 模板错列, 夹具, 新增科目.
 ---
 
 # Extend FinOnto
@@ -10,15 +10,16 @@ Use this **only when report analysis reveals a real gap**. Otherwise leave the s
 ## Boundaries
 
 - ontology = concepts, aliases, relations (formulas/constraints).
-- rules = executable flag conditions over observable states.
+- rules = executable flag conditions over observable states; only financial traps/flags belong here.
+- template semantic rules = declarative constraints in `spreading/template_rules/*.yaml` that stop profile cells from putting unrelated nodes into standard rows.
 - fixtures + evidence = ground truth for regression.
 - eval = gate that prevents old samples from breaking.
 
 ## Minimal change steps
 
-1. **Locate the layer**: alias gap → ontology alias; new concept → node; arithmetic/period/scope → relation; judgment/guard → rule.
-2. **Make the smallest edit** in `ontology/credit_core.yaml` or `rules/rules.yaml`. Bump the relevant version.
-3. **Add one focused test**: alias mapping, relation computed/missing/discrepancy, or rule hit + no-hit.
+1. **Locate the layer**: alias gap → ontology alias; new concept → node; arithmetic/period/scope → relation; judgment/guard → `rules/rules.yaml`; standard template row receiving an unrelated node → `spreading/template_rules/*.yaml` plus profile cell redirect.
+2. **Make the smallest edit** in `ontology/credit_core.yaml`, `rules/rules.yaml`, `spreading/profiles/*.yaml`, or `spreading/template_rules/*.yaml`. Bump the relevant version.
+3. **Add one focused test**: alias mapping, relation computed/missing/discrepancy, rule hit + no-hit, or a negative case proving a forbidden standard-row mapping is rejected.
 4. **Run the gate**: `python scripts/verify.py --determinism`.
 5. If the fixture set changed, explain why the baseline must be regenerated; do not edit `eval/baseline.json` by hand.
 6. Before committing, run `/review` so the read-only `reviewer` agent falsifies the change.
@@ -27,7 +28,7 @@ Use this **only when report analysis reveals a real gap**. Otherwise leave the s
 
 Use the `question` tool at every human decision point. Put the evidence in the question; make the options concrete actions. Do not infer approval from silence or from a passing gate.
 
-- **Layer gate**: "初判改 `X` 层（别名/节点/关系/规则），依据 `…`。确认吗？" → `确认` / `改层` / `取消`
+- **Layer gate**: "初判改 `X` 层（别名/节点/关系/财报规则/模板语义规则+profile），依据 `…`。确认吗？" → `确认` / `改层` / `取消`
 - **Semantics gate**: "改动 `…`；测试覆盖命中/不命中/缺依赖。确认语义与负例吗？" → `确认` / `重写` / `取消`
 - **Review gate**: "`/review` 结论 `blocked`：`…`。怎么处理？" → `修正后复跑` / `再查` / `确认 ready`
 - **Baseline gate**: "`dataset_digest` 变了，原因 `…`。确认是有意数据集变更吗？" → `确认重建` / `先查回归` / `不重建`
@@ -37,6 +38,7 @@ If the user picks `改层` / `重写` / `先查回归`, stop and follow up inste
 ## Hard rules
 
 - No duplicate alias within a market; loader hard-fails.
+- A standard template row is not a generic slot: do not write unrelated ontology nodes into it (e.g. `Investments in subsidiaries` must not receive `right_of_use_assets`); codify the constraint in `spreading/template_rules/*.yaml`.
 - Every value needs `page` and `quote`; `G001` drops it otherwise.
 - No cross-currency merge; no FX conversion.
 - No LLM call for something deterministic.
@@ -45,4 +47,4 @@ If the user picks `改层` / `重写` / `先查回归`, stop and follow up inste
 
 ## Report
 
-State which layer changed, the test added, gate result, and whether the baseline is stale. Keep it short.
+State which layer changed (including template semantic rule/profile if applicable), the test added, gate result, and whether the baseline is stale. Keep it short.

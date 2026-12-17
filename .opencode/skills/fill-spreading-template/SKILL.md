@@ -14,6 +14,8 @@ Run from the repository root.
 - Do not re-parse PDFs or re-extract numbers here; consume `parsed.json` only.
 - Do not guess missing values, reuse old template numbers, or silently overwrite formulas.
 - Template-specific sheet/row/cell layout, custom aggregates, and raw-label mappings live only in the template profile; never put them in ontology. Profiles are keyed by template/version and reused across issuers; issuer differences stay in `parsed.json` and explicit coverage items.
+- `load_template_profile` hard-checks standard-row semantics from `spreading/template_rules/*.yaml`; a forbidden mapping is a profile error, not a reason to change ontology or `rules/rules.yaml`. Move the node to an appropriate custom/dedicated row.
+- If the report's fiscal-year columns or template unit differ from the profile defaults, create and confirm a profile variant with matching `period_columns` and `value_scale`; use the same profile for fill and verification. Do not silently reuse the default profile.
 - Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
 - `optional` is only for genuinely absent industry-specific/optional rows; never mark unmapped standard statement rows optional just to pass coverage. After filling, run `verify-spreading-template`; coverage passing is not proof that the template balances.
 - Keep existing template formulas and set full recalculation on open.
@@ -21,7 +23,7 @@ Run from the repository root.
 
 ## Mandatory human gates
 
-1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; ask the user to confirm the template/profile pair.
+1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; confirm whether a profile variant is needed for the report's fiscal years/unit, then ask the user to confirm the template/profile pair.
 2. **Coverage gate** — run preflight and show `missing_nodes`, `missing_raw_labels`, `missing_cells`. Ask: `back to A / edit profile / cancel`. If missing fields are real gaps, return to `parse-financial-report`; do not fill blanks or old values.
 3. **Output gate** — after filling, show output path and filled cell count; ask the user to inspect template formulas/checking rows and confirm whether any formula failure is a profile mapping issue or a source-data issue.
 
