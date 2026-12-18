@@ -10,6 +10,7 @@ FinOnto 是一个独立 MVP，用来验证「财务本体（Ontology）+ 版本�
 - **问题回流**：验证器、评测、人工复核或真实财报暴露的问题，先归因到正确层，再固化为对应可执行资产并补回归测试（ontology node/alias、rules 规则、template profile/公式/映射、fixtures/golden、文档）。不能只改当前输出或口头解决；`rules/rules.yaml` 只接收可由可观察状态触发的财报陷阱/flag，解析、映射、模板布局问题不得硬塞进 rule。
 - **规约先于实现**：新规则必须先落地为可执行资产与负例测试，再同步 AGENTS、技能和 CLI；不得只写 AGENTS 或只改当前输出。对账/勾稽规则先写声明式 reconciliation 规格与失败用例，再实现校验，最后接入技能和门禁。
 - **分类语义不可妥协**：模板行及所属小计段的经济含义是硬约束；不得因模板冻结、缺专用行或 checking 0/0 把节点塞进错误小节。分类语义与来源闸门、币种隔离同级；错列须固化为 `spreading/template_taxonomy/*.yaml` + `spreading/template_rules/*.yaml` 规则与负例。
+- **对账与待确认的一般化**：对账除总格外还要检查行位/小计段、合并或拆分、流动/非流动和权益 roll-forward；人工 Checking 的 H 栏只作复核线索，不能盲目当 ground truth。公式/注释不一致或未确认的分类必须标 `pending`，写明目前做法及原因、差异影响与待确认选项；个案 row/cell/金额留在 reports/fixtures，不写进 AGENTS/技能/共享规则。
 - **财报与模板解耦**：ontology 只映射财报科目与通用勾稽，不承载某张 Spreading 模板的 sheet、行号、单元格或公司自定义行；模板是下游消费者。若自动化填表，新增独立模板 profile 映射层，不反向修改 ontology。
 - **不做向后兼容**：接口/字段重构时同步更新所有调用点、测试、文档、配置，不保留兼容层和废弃分支。
 

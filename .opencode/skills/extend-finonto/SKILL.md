@@ -47,6 +47,8 @@ If the user picks `改层` / `重写` / `先查回归`, stop and follow up inste
 - No LLM call for something deterministic.
 - Do not weaken a golden expectation to make a sample pass.
 - Rule messages state: what was observed, likely false-positive cause, and what a human should check.
+- Generalize lessons before updating shared docs/rules: no company-specific row numbers, cell coordinates, amounts, or page-specific reconciliation facts in AGENTS, skills, or taxonomy. Keep those in reports/fixtures/tests and encode reusable rules instead.
+- Reference checking columns are person-authored review aids, not ground truth; an `OK` annotation means the adjacent checked value can be cited for comparison, while formulas/notes that are partial or inconsistent stay pending.
 
 ## Report
 

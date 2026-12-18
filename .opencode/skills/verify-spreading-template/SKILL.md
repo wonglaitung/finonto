@@ -16,6 +16,8 @@ This skill is read-only: it never edits the workbook, never re-parses PDFs, and 
 - Any non-zero checking cell is a failure. Do not call a workbook validated just because it opens.
 - Distinguish **template/data issues** from **fill issues**: missing inputs, blank required rows, legacy `[1]` external links, `#REF!`, and unsupported formulas are all reported as issues.
 - Treat `validation.ok=false` as a stop signal; report exact sheet/cell values before proceeding.
+- Passing template checks only proves arithmetic/formula integrity, not line/section classification. A reference Checking workbook's H annotations are review aids, not automatic truth; inconsistent notes/formulas must be reported as pending, not silently copied or patched.
+- Pending classification items must be explained in Chinese (current placement reason, difference/impact, confirmation question/options) rather than forced into the template.
 
 ## Command
 

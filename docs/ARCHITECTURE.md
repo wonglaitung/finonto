@@ -199,6 +199,21 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 `spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。空白模板中的旧外部链接、`#REF!` 与未使用的第三期/比率列公式由 `spreading/template_repairs/rating_spreading_template_v2.yaml` 声明式修复；`scripts/repair_spreadsheet_template.py` 在填表前生成修复版模板，填表与 `verify_spreadsheet.py` 必须用同一份修复版模板。仓库 `fixtures/spreading/rating_spreading_template_v1_blank.xlsx` 作为空白模板回归夹具；pytest 会对所有已验收完整夹具自动执行修复→填表→独立验证，断言 checking 行全 0、公式问题 0、公式 diff 0。模板分类本体在 `spreading/template_taxonomy/rating_spreading_template_v1.yaml`，定义小计段、行、custom row、允许来源与 note 要求；`load_template_profile` 会按 cell 所属 row/section 硬校验来源分类，并拒绝未登记的模板映射。该 taxonomy 是 AI 可起草但须人工复核的配置资产，不是自动真理。分类语义是模板填表的硬约束，与来源闸门、币种隔离同级；模板冻结或缺专用行不能成为错列理由，checking 0/0 不构成语义正确的证明。标准行及所属小计段的语义约束沉淀在 `spreading/template_rules/rating_spreading_template_v1.yaml`，`load_template_profile` 加载时硬校验（如 `right_of_use_assets` 既不得进 `Investments in subsidiaries` 行，也不得进无形资产小计段）；模板数值对账、跨表勾稽与来源完整性/防重复另由 `spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml` 声明并在 `verify_spreadsheet.py --parsed` 中校验。这些是模板映射/对账规则，不是财报陷阱，不能写进 `rules/rules.yaml`。
 
+### 2.9 模板填表：通用对账与待确认
+
+模板填表对账的通用层次（与具体公司无关）：
+
+- **外部总额与内部平衡**：模板算出的报表总额要等于 `parsed` 的财報总额；各小计要等于所属明细合计，BS 要满足资产 = 负债 + 权益。
+- **跨表勾稽与 roll-forward**：利润、权益变动、期末现金、保留盈余/储备变动要能互相解释；期初 + 变动 = 期末，不能重复计入同一权益项目。
+- **分类/呈现一致**：标准行及所属小计段语义必须一致；同小计内的 custom row/standard row 位置、合并或拆分、流动/非流动分类应有明确 convention。
+- **来源完整性与防重复**：重大原始行必须有来源或明确豁免；同一来源不得无说明地用于多个单元格；source completeness、orphan trace、duplicate usage 要可检查。
+- **期间/口径/币种/符号/单位一致**：只允许同 `(period, scope, currency)` 内比较；正负号、value_scale、tolerance 必须显式。
+- **公式保留与重算**：模板公式、checking 行不得覆盖；formula issues / formula diffs 必须为 0。
+- **差异的常见来源**：流动/非流动判断、custom row convention、合并 vs 拆分、权益总额 vs roll-forward、人工参考表公式/注释不一致或笔误。这些是列报/分类问题，不应自动改金额或改模板。
+- **人工参考（如 Checking H 栏）**：可以作为对照材料复制到确认副本的同一栏位，`OK` 后可附对应已检查数值；但 H 栏的公式/注释可能是局部或手写的，不能盲目当 ground truth。公式/总和矛盾、金额疑似笔误、分类未确认时必须标 `pending`。
+- **待确认呈现**：临时确认稿应集中列出目前做法、为什么这样放、差异与影响、需要用户确认的问题与选项、来源证据；相关 cell 用颜色与中文批注标出，不能把未确认项静默写死。
+- **经验回流**：可推广的经验沉淀为 taxonomy/reconciliation/profile 规则和负例测试；具体公司、row、cell、金额、页面的个案细节留在 `reports/` / `fixtures/`，不写进共享文档或 `rules/rules.yaml`。
+
 ## 3. 四条不变量
 
 1. **来源闸门**：缺 `page` 或 `quote` 的值必须被丢弃，规则看到的是节点缺失。

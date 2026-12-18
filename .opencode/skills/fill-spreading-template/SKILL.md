@@ -52,6 +52,14 @@ Every filled cell carries an Excel comment starting with `FINONTO SOURCE` (page,
 4. Run reconciliation with `verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --parsed <parsed.json> --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml --auto-check --json` (add `--value-scale` when the template unit differs). It must show external totals, articulation and source completeness/duplicates passing. Then run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
 5. Write `fill-report.md` recording template/profile IDs, value_scale, preflight result, filled cells, verification result and unresolved formula checks.
 
+## Reference checking workbook and pending confirmations
+
+- When the user supplies a colleague/reference Checking workbook, copy its annotation column (including the H column on matching sheets) into a separate confirmation copy only; never overwrite a production-filled workbook. Keep the original source comments/formulas.
+- When a reference `H` cell says `OK`, append the confirmed/checked number from the adjacent checked value column (for example `OK 1,492,702`). Convert reference formulas and notes to readable text (for example prefix `FORMULA: `) so they do not create reciprocal Excel formula errors.
+- Reference Checking files are review aids, not ground truth. If their formulas/annotations are partial or inconsistent with a source statement, mark the item `pending` rather than copying blindly.
+- For each pending item write a Chinese analysis: the current placement and why, the difference/impact, the question/options to confirm, and source evidence. Put it in a `Confirmation` sheet and append concise Chinese notes to affected cell comments; mark affected cells for visibility.
+- Do not move classification/splitting conventions into AGENTS or shared rules as company-specific facts; generalize the lesson into taxonomy/reconciliation rules and keep case-specific rows/values in `reports/`.
+
 ## Profile shape reminder
 
 ```yaml
