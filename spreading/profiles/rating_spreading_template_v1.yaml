@@ -451,6 +451,33 @@ variables:
   due_from_fellow_subsidiaries_opt: {kind: node, source: "due_from_fellow_subsidiaries", optional: true}
   reverse_repo_assets_opt: {kind: node, source: "reverse_repo_assets", optional: true}
   financial_assets_fvoci_current_opt: {kind: node, source: "financial_assets_fvoci_current", optional: true}
+  share_capital_opt: {kind: node, source: "share_capital", optional: true}
+  gz_retained_profits_closing_opt: {kind: raw_label, source: "At 31 December 2025", page: 12, occurrence: 1, optional: true}
+  gz_retained_profits_opening_opt: {kind: raw_label, source: "At 1 January 2025", page: 12, occurrence: 1, optional: true}
+  gz_pbt_opt: {kind: raw_label, source: "PROFIT BEFORE TAX", page: 7, occurrence: 1, optional: true}
+  gz_tax_opt: {kind: raw_label, source: "Income tax expense", page: 7, occurrence: 1, transform: "negate", optional: true}
+  gz_retained_dividend_opt: {kind: node, source: "dividends_paid_to_immediate_holding_company", transform: "negative_abs", optional: true}
+  cd_share_premium_opt: {kind: raw_label, source: "股份溢價", page: 104, occurrence: 1, optional: true}
+  cd_retained_profits_closing_opt: {kind: raw_label, source: "於二零二六年三月三十一日之結餘", page: 104, occurrence: 1, optional: true}
+  cd_retained_profits_opening_opt: {kind: raw_label, source: "於二零二五年三月三十一日之結餘", page: 103, occurrence: 1, optional: true}
+  cd_pbt_opt: {kind: raw_label, source: "除所得稅前（虧損）╱盈利", page: 99, occurrence: 1, optional: true}
+  cd_tax_opt: {kind: raw_label, source: "所得稅抵免╱（開支）", page: 99, occurrence: 1, transform: "negate", optional: true}
+  cd_transfer_to_statutory_reserve_opt: {kind: raw_label, source: "轉撥至法定儲備", page: 104, occurrence: 1, transform: "negate", optional: true}
+  jd_retained_profits_closing_opt: {kind: raw_label, source: "未分配利润", page: 7, occurrence: 1, optional: true}
+  jd_retained_profits_opening_opt: {kind: raw_label, source: "上年年末及本年年初余额", page: 9, occurrence: 1, optional: true}
+  jd_pbt_opt: {kind: raw_label, source: "利润总额", page: 8, occurrence: 1, optional: true}
+  jd_tax_opt: {kind: raw_label, source: "减：所得税费用", page: 8, occurrence: 1, optional: true}
+  jd_shareholder_distribution_opt: {kind: raw_label, source: "股东分配", page: 9, occurrence: 1, optional: true}
+  jd_employee_welfare_opt: {kind: raw_label, source: "提取职工福利及奖励基金", page: 9, occurrence: 1, optional: true}
+  jd_transfer_surplus_opt: {kind: raw_label, source: "提取盈余公积", page: 9, occurrence: 1, optional: true}
+  service_concession_receivables_current_opt: {kind: node, source: "service_concession_receivables_current", optional: true}
+  financial_assets_fvtp_non_current_opt: {kind: node, source: "financial_assets_fvtp_non_current", optional: true}
+  equity_investments_fvoci_opt: {kind: node, source: "equity_investments_fvoci", optional: true}
+  amortized_cost_financial_assets_current_opt: {kind: node, source: "amortized_cost_financial_assets_current", optional: true}
+  non_current_liab_due_1y_abs: {kind: node, source: "non_current_liab_due_1y", transform: "abs", optional: true}
+  gz_bank_borrowings_current_abs: {kind: raw_label, source: "Bank and other borrowings", page: 10, occurrence: 1, transform: "abs", optional: true}
+  jd_prepayments_current_opt: {kind: raw_label, source: "预付款项", page: 6, occurrence: 1, optional: true}
+  cd_accruals_and_other_payables_opt: {kind: raw_label, source: "預提費用及其他應付款項", page: 102, occurrence: 1, optional: true}
 cells:
   - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
@@ -490,8 +517,8 @@ cells:
   - {sheet: BSinput, cell: F26, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: F27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D28, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F28, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: "2025-12-31", optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
+  - {sheet: BSinput, cell: F28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: "2024-12-31", optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
   - {sheet: BSinput, cell: D29, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F29, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D31, kind: node, source: "other_intangible_assets", period: "2025-12-31", optional: true}
@@ -502,24 +529,24 @@ cells:
   - {sheet: BSinput, cell: F33, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: F34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D36, kind: node, source: "financial_assets_fvtp_non_current", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F36, kind: node, source: "financial_assets_fvtp_non_current", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D36, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F36, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D37, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F37, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D38, kind: node, source: "equity_investments_fvoci", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F38, kind: node, source: "equity_investments_fvoci", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D39, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F39, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D41, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F41, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D43, kind: formula, expr: "prepayments_and_other_receivables_opt + long_term_receivables_opt - jd_prepayments_current_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F43, kind: formula, expr: "prepayments_and_other_receivables_opt + long_term_receivables_opt - jd_prepayments_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D44, kind: formula, expr: "loans_and_advances_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F44, kind: formula, expr: "loans_and_advances_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D45, kind: formula, expr: "service_concession_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F45, kind: formula, expr: "service_concession_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F46, kind: node, source: "deferred_tax_assets", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D49, kind: formula, expr: "stores_and_spares_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
@@ -534,14 +561,14 @@ cells:
   - {sheet: BSinput, cell: F54, kind: node, source: "notes_receivable", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D55, kind: node, source: "notes_and_accounts_receivable", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F55, kind: node, source: "notes_and_accounts_receivable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + jd_receivables_financing_opt + service_concession_receivables_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + jd_receivables_financing_opt + service_concession_receivables_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D57, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F57, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D58, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F58, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D59, kind: node, source: "service_concession_receivables_current", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F59, kind: node, source: "service_concession_receivables_current", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D59, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F59, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D61, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F61, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D62, kind: ignore, period: "2025-12-31"}
@@ -550,44 +577,44 @@ cells:
   - {sheet: BSinput, cell: F63, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D64, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F64, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt + related_party_receivables_current_opt + due_from_non_controlling_interest_holders_current_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F65, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + related_party_receivables_opt + related_party_receivables_current_opt + due_from_non_controlling_interest_holders_current_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D66, kind: formula, expr: "due_from_fellow_subsidiaries_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F66, kind: formula, expr: "due_from_fellow_subsidiaries_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D65, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F65, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D68, kind: node, source: "restricted_cash", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F68, kind: node, source: "restricted_cash", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D69, kind: formula, expr: "derivative_financial_assets_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F69, kind: formula, expr: "derivative_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D70, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F70, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D71, kind: node, source: "amortized_cost_financial_assets_current", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F71, kind: node, source: "amortized_cost_financial_assets_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D72, kind: formula, expr: "financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F72, kind: formula, expr: "financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D70, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F70, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + assets_held_for_sale_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + assets_held_for_sale_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D76, kind: formula, expr: "other_receivables_opt + other_non_financial_assets_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F76, kind: formula, expr: "other_receivables_opt + other_non_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D77, kind: formula, expr: "receivables_prepayments_and_other_receivables", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F77, kind: formula, expr: "receivables_prepayments_and_other_receivables", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D78, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F78, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D76, kind: formula, expr: "other_non_financial_assets_opt + jd_prepayments_current_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F76, kind: formula, expr: "other_non_financial_assets_opt + jd_prepayments_current_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D78, kind: formula, expr: "assets_held_for_sale_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F78, kind: formula, expr: "assets_held_for_sale_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D80, kind: node, source: "cash_and_equivalents", period: "2025-12-31"}
   - {sheet: BSinput, cell: F80, kind: node, source: "cash_and_equivalents", period: "2024-12-31"}
   - {sheet: BSinput, cell: D81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D86, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F86, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current_abs", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs - gz_bank_borrowings_current_abs", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current_abs - gz_bank_borrowings_current_abs", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D89, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F89, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D90, kind: formula, expr: "lease_liabilities_current_abs + super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F90, kind: formula, expr: "lease_liabilities_current_abs + super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D91, kind: node, source: "non_current_liab_due_1y", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F91, kind: node, source: "non_current_liab_due_1y", period: "2024-12-31", transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D90, kind: ignore, period: "2025-12-31"}
+  - {sheet: BSinput, cell: F90, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs + gz_bank_borrowings_current_abs + super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs + gz_bank_borrowings_current_abs + super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D93, kind: node, source: "notes_and_accounts_payable", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: F93, kind: node, source: "notes_and_accounts_payable", period: "2024-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: D94, kind: node, source: "notes_payable", period: "2025-12-31", optional: true}
@@ -598,20 +625,20 @@ cells:
   - {sheet: BSinput, cell: F97, kind: formula, expr: "derivative_financial_liabilities_opt + financial_liabilities_fvtp_current_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D98, kind: constant, period: "2025-12-31", value: 0}
   - {sheet: BSinput, cell: F98, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D100, kind: formula, expr: "other_payables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F100, kind: formula, expr: "other_payables_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D100, kind: formula, expr: "other_payables_opt - cd_accruals_and_other_payables_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F100, kind: formula, expr: "other_payables_opt - cd_accruals_and_other_payables_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D101, kind: formula, expr: "advances_from_customers_opt", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F101, kind: formula, expr: "advances_from_customers_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D102, kind: node, source: "contract_liabilities", period: "2025-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: F102, kind: node, source: "contract_liabilities", period: "2024-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D103, kind: node, source: "employee_benefits_payable", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: F103, kind: node, source: "employee_benefits_payable", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D104, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F104, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D104, kind: formula, expr: "cd_accruals_and_other_payables_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F104, kind: formula, expr: "cd_accruals_and_other_payables_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D105, kind: node, source: "tax_payable", period: "2025-12-31", transform: "abs", optional: true}
   - {sheet: BSinput, cell: F105, kind: node, source: "tax_payable", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: D106, kind: formula, expr: "other_current_liabilities_opt + provisions_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F106, kind: formula, expr: "other_current_liabilities_opt + provisions_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
+  - {sheet: BSinput, cell: F106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
   - {sheet: BSinput, cell: D108, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F108, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D109, kind: formula, expr: "due_to_nci_opt + due_to_fellow_subsidiaries_opt", period: "2025-12-31", optional: true}
@@ -632,8 +659,8 @@ cells:
   - {sheet: BSinput, cell: F121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
+  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
   - {sheet: BSinput, cell: D125, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F125, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D126, kind: ignore, period: "2025-12-31"}
@@ -650,24 +677,24 @@ cells:
   - {sheet: BSinput, cell: F138, kind: ignore, period: "2024-12-31"}
   - {sheet: BSinput, cell: D140, kind: node, source: "non_controlling_interests_equity", period: "2025-12-31", optional: true}
   - {sheet: BSinput, cell: F140, kind: node, source: "non_controlling_interests_equity", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D141, kind: node, source: "share_capital", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F141, kind: node, source: "share_capital", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D141, kind: formula, expr: "share_capital_opt - cd_share_premium_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F141, kind: formula, expr: "share_capital_opt - cd_share_premium_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - gz_retained_profits_closing_opt - cd_retained_profits_closing_opt + cd_share_premium_opt - jd_retained_profits_closing_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - gz_retained_profits_closing_opt - cd_retained_profits_closing_opt + cd_share_premium_opt - jd_retained_profits_closing_opt", period: "2024-12-31", optional: true}
   - {sheet: BSinput, cell: D143, kind: node, source: "perpetual_capital_instruments", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: F143, kind: node, source: "perpetual_capital_instruments", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
   - {sheet: BSinput, cell: D144, kind: ignore, period: "2025-12-31"}
   - {sheet: BSinput, cell: F144, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D145, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F145, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D146, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F146, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D147, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F147, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D148, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F148, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D149, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F149, kind: ignore, period: "2024-12-31"}
+  - {sheet: BSinput, cell: D145, kind: formula, expr: "gz_retained_profits_opening_opt + cd_retained_profits_opening_opt + jd_retained_profits_opening_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F145, kind: formula, expr: "gz_retained_profits_opening_opt + cd_retained_profits_opening_opt + jd_retained_profits_opening_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D146, kind: formula, expr: "gz_pbt_opt + cd_pbt_opt + jd_pbt_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F146, kind: formula, expr: "gz_pbt_opt + cd_pbt_opt + jd_pbt_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D147, kind: formula, expr: "gz_tax_opt + cd_tax_opt + jd_tax_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F147, kind: formula, expr: "gz_tax_opt + cd_tax_opt + jd_tax_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D148, kind: formula, expr: "gz_retained_dividend_opt + jd_shareholder_distribution_opt + jd_employee_welfare_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F148, kind: formula, expr: "gz_retained_dividend_opt + jd_shareholder_distribution_opt + jd_employee_welfare_opt", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D149, kind: formula, expr: "gz_retained_profits_closing_opt - gz_retained_profits_opening_opt - gz_pbt_opt + gz_tax_opt + gz_retained_dividend_opt + cd_transfer_to_statutory_reserve_opt - jd_transfer_surplus_opt", period: "2025-12-31", optional: true}
+  - {sheet: BSinput, cell: F149, kind: formula, expr: "gz_retained_profits_closing_opt - gz_retained_profits_opening_opt - gz_pbt_opt + gz_tax_opt + gz_retained_dividend_opt + cd_transfer_to_statutory_reserve_opt - jd_transfer_surplus_opt", period: "2024-12-31", optional: true}
   - {sheet: PLinput, cell: D7, kind: node, source: "revenue", period: "2025-12-31"}
   - {sheet: PLinput, cell: F7, kind: node, source: "revenue", period: "2024-12-31"}
   - {sheet: PLinput, cell: D8, kind: ignore, period: "2025-12-31"}

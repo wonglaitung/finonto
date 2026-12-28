@@ -428,8 +428,8 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 445
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 148
+    assert len(profile.variables) == 472
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 144
     import re
 
     for cell in profile.cells:
@@ -443,6 +443,35 @@ def test_rating_spreading_profile_loads():
     assert sum(1 for cell in profile.cells if cell.kind == "raw_label") == 0
     assert profile.variables["capex_abs"].source == "capex"
     assert profile.variables["capex_abs"].transform == "abs"
+    cells = {(cell.sheet, cell.cell): cell for cell in profile.cells}
+    assert "due_from_ultimate_holding_company" in (cells[("BSinput", "D28")].expr or "")
+    assert cells[("BSinput", "D65")].kind == "ignore"
+    assert cells[("BSinput", "D66")].kind == "ignore"
+    assert "provisions_opt" not in (cells[("BSinput", "D106")].expr or "")
+    assert "provisions_opt" in (cells[("BSinput", "D123")].expr or "")
+    assert cells[("BSinput", "D36")].kind == "ignore"
+    assert "amortized_cost_financial_assets_non_current_opt" in (
+        cells[("BSinput", "D38")].expr or ""
+    )
+    assert "financial_assets_fvtp_non_current_opt" in (cells[("BSinput", "D39")].expr or "")
+    assert "prepayments_and_other_receivables_opt" in (cells[("BSinput", "D43")].expr or "")
+    assert "service_concession_receivables_opt" in (cells[("BSinput", "D45")].expr or "")
+    assert "service_concession_receivables_current_opt" in (cells[("BSinput", "D56")].expr or "")
+    assert "jd_receivables_financing_opt" in (cells[("BSinput", "D56")].expr or "")
+    assert cells[("BSinput", "D59")].kind == "ignore"
+    assert cells[("BSinput", "D70")].kind == "ignore"
+    assert "financial_assets_fvtp_current_opt" in (cells[("BSinput", "D71")].expr or "")
+    assert "amortized_cost_financial_assets_current_opt" in (cells[("BSinput", "D72")].expr or "")
+    assert "assets_held_for_sale_opt" not in (cells[("BSinput", "D75")].expr or "")
+    assert "jd_prepayments_current_opt" in (cells[("BSinput", "D76")].expr or "")
+    assert "other_receivables_opt" in (cells[("BSinput", "D77")].expr or "")
+    assert "assets_held_for_sale_opt" in (cells[("BSinput", "D78")].expr or "")
+    assert "gz_bank_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
+    assert cells[("BSinput", "D90")].kind == "ignore"
+    assert "lease_liabilities_current_abs" in (cells[("BSinput", "D91")].expr or "")
+    assert "gz_bank_borrowings_current_abs" in (cells[("BSinput", "D91")].expr or "")
+    assert "cd_accruals_and_other_payables_opt" in (cells[("BSinput", "D100")].expr or "")
+    assert "cd_accruals_and_other_payables_opt" in (cells[("BSinput", "D104")].expr or "")
 
 
 def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
@@ -518,7 +547,8 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
 
     filled = openpyxl.load_workbook(tmp_path / "filled.xlsx", data_only=False)
     assert filled["BSinput"]["D13"].value == pytest.approx(2000.0)
-    assert filled["BSinput"]["D65"].value == pytest.approx(6000.0)
+    assert filled["BSinput"]["D65"].value is None
+    assert filled["BSinput"]["D28"].value == pytest.approx(7000.0)
     assert filled["CFinput"]["E31"].value == pytest.approx(4000.0)
 
 
@@ -569,13 +599,7 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     with pytest.raises(SpreadingProfileError, match="T016"):
         load_template_profile(bad)
 
-    bad.write_text(
-        text.replace(
-            'cell: D38, kind: node, source: "equity_investments_fvoci"',
-            'cell: D38, kind: node, source: "operating_concession_rights"',
-        ),
-        encoding="utf-8",
-    )
+    bad.write_text(with_expr("D38", "operating_concession_rights_opt"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T017"):
         load_template_profile(bad)
 
@@ -643,9 +667,12 @@ def test_rating_profile_taxonomy_rejects_wrong_section_source(tmp_path: Path) ->
         Path(__file__).resolve().parents[1] / "spreading/profiles/rating_spreading_template_v1.yaml"
     )
     bad = tmp_path / "profile.yaml"
-    text = path.read_text(encoding="utf-8").replace(
-        'cell: D38, kind: node, source: "equity_investments_fvoci"',
-        'cell: D38, kind: node, source: "restricted_cash"',
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(
+        r'(cell: D38, kind: formula, expr: ")[^"]*(")',
+        r"\1restricted_cash\2",
+        text,
+        count=1,
     )
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="模板分類本體"):

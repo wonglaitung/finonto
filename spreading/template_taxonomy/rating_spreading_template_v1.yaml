@@ -374,6 +374,20 @@ rows:
     - due_from_non_controlling_interest_holders_non_current
     - related_party_receivables_non_current
     note_required: true
+  BSinput!28:
+    row: 28
+    section: bs.related_party_lt
+    label: Intercompany claims LT
+    kind: standard
+    accepts:
+    - due_from_fellow_subsidiaries
+    - due_from_immediate_holding_company
+    - due_from_non_controlling_interest_holders
+    - due_from_non_controlling_interest_holders_current
+    - due_from_ultimate_holding_company
+    - related_party_receivables
+    - related_party_receivables_current
+    note_required: false
   CFinput!28:
     row: 28
     section: cfinput.statement
@@ -527,14 +541,6 @@ rows:
     accepts:
     - credit_impairment_losses
     note_required: false
-  BSinput!36:
-    row: 36
-    section: bs.financial_lt
-    label: Marketable securities
-    kind: standard
-    accepts:
-    - financial_assets_fvtp_non_current
-    note_required: false
   CFinput!36:
     row: 36
     section: cfinput.statement
@@ -594,6 +600,7 @@ rows:
     label: Self-customization 9
     kind: custom
     accepts:
+    - amortized_cost_financial_assets_non_current
     - equity_investments_fvoci
     note_required: true
   CFinput!38:
@@ -615,7 +622,7 @@ rows:
     label: Self-customization 10
     kind: custom
     accepts:
-    - amortized_cost_financial_assets_non_current
+    - financial_assets_fvtp_non_current
     note_required: true
   PLinput!39:
     row: 39
@@ -685,7 +692,8 @@ rows:
     kind: standard
     accepts:
     - long_term_receivables
-    - service_concession_receivables
+    - prepayments_and_other_receivables
+    - 预付款项
     note_required: false
   BSinput!44:
     row: 44
@@ -705,7 +713,7 @@ rows:
     - other_assets
     - other_non_current_assets
     - other_non_current_financial_assets
-    - prepayments_and_other_receivables
+    - service_concession_receivables
     note_required: true
   CFinput!45:
     row: 45
@@ -842,6 +850,8 @@ rows:
     kind: custom
     accepts:
     - contract_assets
+    - receivables_financing
+    - service_concession_receivables_current
     - 应收款项融资
     note_required: true
   CFinput!57:
@@ -951,14 +961,6 @@ rows:
     accepts:
     - net_profit_attributable
     note_required: false
-  BSinput!59:
-    row: 59
-    section: bs.receivables_st
-    label: Self-customization 17
-    kind: custom
-    accepts:
-    - service_concession_receivables_current
-    note_required: true
   PLinput!59:
     row: 59
     section: plinput.statement
@@ -988,27 +990,6 @@ rows:
     - increase_in_due_from_fellow_subsidiaries
     - interest_received_from_fellow_subsidiaries
     note_required: false
-  BSinput!65:
-    row: 65
-    section: bs.related_party_st
-    label: Due from Shareholders/Directors ST
-    kind: standard
-    accepts:
-    - due_from_immediate_holding_company
-    - due_from_non_controlling_interest_holders
-    - due_from_non_controlling_interest_holders_current
-    - due_from_ultimate_holding_company
-    - related_party_receivables
-    - related_party_receivables_current
-    note_required: false
-  BSinput!66:
-    row: 66
-    section: bs.related_party_st
-    label: Self-customization 19
-    kind: custom
-    accepts:
-    - due_from_fellow_subsidiaries
-    note_required: true
   BSinput!68:
     row: 68
     section: bs.financial_st
@@ -1035,15 +1016,6 @@ rows:
     - debt_repaid
     - new_borrowings
     note_required: false
-  BSinput!70:
-    row: 70
-    section: bs.financial_st
-    label: Securities, readily marketable
-    kind: standard
-    accepts:
-    - financial_assets_fvtp_current
-    - trading_financial_assets
-    note_required: false
   CFinput!70:
     row: 70
     section: cfinput.statement
@@ -1058,6 +1030,8 @@ rows:
     kind: standard
     accepts:
     - amortized_cost_financial_assets_current
+    - financial_assets_fvtp_current
+    - trading_financial_assets
     note_required: false
   BSinput!72:
     row: 72
@@ -1065,6 +1039,7 @@ rows:
     label: Self-customization 20
     kind: custom
     accepts:
+    - amortized_cost_financial_assets_current
     - financial_assets_fvoci_current
     - reverse_repo_assets
     note_required: true
@@ -1104,7 +1079,6 @@ rows:
     label: Self-customization 2
     kind: custom
     accepts:
-    - assets_held_for_sale
     - escrow_deposits
     - non_current_assets_due_within_one_year
     - other_current_assets
@@ -1117,7 +1091,7 @@ rows:
     kind: standard
     accepts:
     - other_non_financial_assets
-    - other_receivables
+    - 预付款项
     note_required: false
   CFinput!76:
     row: 76
@@ -1188,8 +1162,17 @@ rows:
     label: Sundry debtors
     kind: standard
     accepts:
+    - other_receivables
     - receivables_prepayments_and_other_receivables
     note_required: false
+  BSinput!78:
+    row: 78
+    section: bs.tax_prepaid
+    label: Self-customization 21
+    kind: custom
+    accepts:
+    - assets_held_for_sale
+    note_required: true
   CFinput!79:
     row: 79
     section: cfinput.statement
@@ -1244,26 +1227,21 @@ rows:
     label: Due to banks
     kind: standard
     accepts:
+    - Bank and other borrowings
     - short_term_borrowings
     note_required: false
-  BSinput!90:
-    row: 90
-    section: bs.current_funded_debt
-    label: Self-customization 23
-    kind: custom
-    accepts:
-    - lease_liabilities_current
-    - medium_term_notes_current
-    - secured_notes_current
-    - super_short_term_commercial_papers
-    note_required: true
   BSinput!91:
     row: 91
     section: bs.current_funded_debt
     label: Long term debt - current portion
     kind: standard
     accepts:
+    - Bank and other borrowings
+    - lease_liabilities_current
+    - medium_term_notes_current
     - non_current_liab_due_1y
+    - secured_notes_current
+    - super_short_term_commercial_papers
     note_required: false
   BSinput!93:
     row: 93
@@ -1304,6 +1282,7 @@ rows:
     kind: standard
     accepts:
     - other_payables
+    - 預提費用及其他應付款項
     note_required: false
   BSinput!101:
     row: 101
@@ -1329,6 +1308,14 @@ rows:
     accepts:
     - employee_benefits_payable
     note_required: true
+  BSinput!104:
+    row: 104
+    section: bs.st_sundry_liabilities
+    label: Sundry creditors
+    kind: standard
+    accepts:
+    - 預提費用及其他應付款項
+    note_required: false
   BSinput!105:
     row: 105
     section: bs.st_sundry_liabilities
@@ -1345,7 +1332,6 @@ rows:
     accepts:
     - due_to_ultimate_holding_company
     - other_current_liabilities
-    - provisions
     - related_party_payables
     note_required: true
   BSinput!109:
@@ -1408,6 +1394,7 @@ rows:
     - long_term_payables
     - other_liabilities_and_contract_liabilities
     - other_non_current_liabilities
+    - provisions
     - related_party_borrowings_non_current
     - related_party_payables_non_current
     - service_concession_obligations
@@ -1448,6 +1435,7 @@ rows:
     kind: standard
     accepts:
     - share_capital
+    - 股份溢價
     note_required: false
   BSinput!142:
     row: 142
@@ -1455,6 +1443,7 @@ rows:
     label: Reserves
     kind: standard
     accepts:
+    - At 31 December 2025
     - capital_reserve
     - other_comprehensive_income
     - reserves
@@ -1462,6 +1451,9 @@ rows:
     - special_reserve
     - surplus_reserve
     - treasury_stock
+    - 於二零二六年三月三十一日之結餘
+    - 未分配利润
+    - 股份溢價
     note_required: false
   BSinput!143:
     row: 143
@@ -1471,3 +1463,57 @@ rows:
     accepts:
     - perpetual_capital_instruments
     note_required: true
+  BSinput!145:
+    row: 145
+    section: bs.equity
+    label: R/E Brought forward
+    kind: standard
+    accepts:
+    - At 1 January 2025
+    - 上年年末及本年年初余额
+    - 於二零二五年三月三十一日之結餘
+    note_required: false
+  BSinput!146:
+    row: 146
+    section: bs.equity
+    label: Pre-tax profit/(loss)
+    kind: standard
+    accepts:
+    - PROFIT BEFORE TAX
+    - 利润总额
+    - 除所得稅前（虧損）╱盈利
+    note_required: false
+  BSinput!147:
+    row: 147
+    section: bs.equity
+    label: 'Less : Withdrawal for taxes'
+    kind: standard
+    accepts:
+    - Income tax expense
+    - 减：所得税费用
+    - 所得稅抵免╱（開支）
+    note_required: false
+  BSinput!148:
+    row: 148
+    section: bs.equity
+    label: 'Less : Withdrawals / dividend'
+    kind: standard
+    accepts:
+    - dividends_paid_to_immediate_holding_company
+    - 提取职工福利及奖励基金
+    - 股东分配
+    note_required: false
+  BSinput!149:
+    row: 149
+    section: bs.equity
+    label: Transfer from/(to) reserve
+    kind: standard
+    accepts:
+    - At 1 January 2025
+    - At 31 December 2025
+    - Income tax expense
+    - PROFIT BEFORE TAX
+    - dividends_paid_to_immediate_holding_company
+    - 提取盈余公积
+    - 轉撥至法定儲備
+    note_required: false
