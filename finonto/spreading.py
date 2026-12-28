@@ -138,6 +138,19 @@ def _row_number(cell: str) -> int:
     return int(digits)
 
 
+def _raw_label_sources(cell: CellMapping, variables: Mapping[str, VariableSpec]) -> set[str]:
+    if cell.kind == "raw_label" and cell.source:
+        return {str(cell.source)}
+    if cell.kind != "formula":
+        return set()
+    raw: set[str] = set()
+    for name in referenced_names(cell.expr or ""):
+        variable = variables.get(name)
+        if variable is not None and variable.kind == "raw_label":
+            raw.add(str(variable.source))
+    return raw
+
+
 def validate_template_taxonomy(profile: TemplateProfile, taxonomy_path: str | Path) -> None:
     path = Path(taxonomy_path)
     try:
@@ -170,8 +183,18 @@ def validate_template_taxonomy(profile: TemplateProfile, taxonomy_path: str | Pa
             raise SpreadingProfileError(f"模板分類本體 row {key} 引用未知 section: {section_id}")
         if str(section.get("sheet")) != cell.sheet:
             raise SpreadingProfileError(f"模板分類本體 row {key} section sheet 不一致")
-        if entry.get("kind") == "custom" and entry.get("note_required") and not cell.note:
-            raise SpreadingProfileError(f"模板分類本體 custom row 缺少 note: {key}")
+        kind = str(entry.get("kind") or "")
+        if kind not in {"standard", "custom", "aggregate"}:
+            raise SpreadingProfileError(f"模板分類本體 row {key} 未知 kind: {kind!r}")
+        if kind == "standard":
+            raw_sources = _raw_label_sources(cell, profile.variables)
+            if raw_sources:
+                raise SpreadingProfileError(
+                    f"模板分類本體 {key} standard row 不得使用 raw_label 來源 "
+                    f"{sorted(raw_sources)}; 只有 custom/aggregate row 可用 raw_label"
+                )
+        if kind in {"custom", "aggregate"} and entry.get("note_required") and not cell.note:
+            raise SpreadingProfileError(f"模板分類本體 {kind} row 缺少 note: {key}")
         sources = _cell_sources(cell, profile.variables)
         accepts = {str(item) for item in (entry.get("accepts") or [])}
         extra = sources - accepts

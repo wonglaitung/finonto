@@ -634,6 +634,10 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     with pytest.raises(SpreadingProfileError, match="T017"):
         load_template_profile(bad)
 
+    bad.write_text(with_expr("D43", "bonds_payable_opt"), encoding="utf-8")
+    with pytest.raises(SpreadingProfileError, match="standard row 不得使用 raw_label"):
+        load_template_profile(bad)
+
 
 def test_fill_template_adds_source_comment(tmp_path):
     import openpyxl

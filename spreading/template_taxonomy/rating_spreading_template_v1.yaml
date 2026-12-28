@@ -172,7 +172,7 @@ rows:
     row: 10
     section: plinput.statement
     label: Manufacturing cost
-    kind: standard
+    kind: aggregate
     accepts:
     - Expenses relating to Chinese Mainland and international railway, property rental and management subsidiaries
     - Expenses relating to Chinese Mainland property development
@@ -184,7 +184,7 @@ rows:
     - cost_of_products_sold
     - cost_of_sales
     - network_operating_costs
-    note_required: false
+    note_required: true
   BSinput!13:
     row: 13
     section: bs.ppe
@@ -206,17 +206,17 @@ rows:
     row: 15
     section: plinput.statement
     label: Interest received
-    kind: standard
+    kind: aggregate
     accepts:
     - interest_income
     - 利息收入
     - 銀行利息收入
-    note_required: false
+    note_required: true
   PLinput!17:
     row: 17
     section: plinput.statement
     label: Other income
-    kind: standard
+    kind: aggregate
     accepts:
     - Gain on changes in fair value of investment properties
     - Hong Kong property development profit from share of surplus, income and interest in unsold properties
@@ -228,7 +228,7 @@ rows:
     - 投資物業及發展中投資物業之公允價值增加（/ 減少）
     - 营业外支出
     - 营业外收入
-    note_required: false
+    note_required: true
   BSinput!18:
     row: 18
     section: bs.tangible_investment
@@ -273,7 +273,7 @@ rows:
     row: 22
     section: cfinput.statement
     label: Others(Change in fair value/Revaluation/Net (gain)/loss on financial assets/Provisions (Not bad debt provision)
-    kind: standard
+    kind: aggregate
     accepts:
     - Adjustments for non-cash items
     - Expenses relating to Chinese Mainland property development
@@ -323,7 +323,7 @@ rows:
     - 處置物業、廠房及設備虧損
     - 轉讓附屬公司權益之（收益）/虧損淨額
     - 銀行及定期存款利息收入
-    note_required: false
+    note_required: true
   BSinput!23:
     row: 23
     section: bs.related_party_lt
@@ -392,7 +392,7 @@ rows:
     row: 28
     section: cfinput.statement
     label: Net Interest Expenses/(Income)
-    kind: standard
+    kind: aggregate
     accepts:
     - bank_interest_income
     - finance_costs
@@ -403,7 +403,7 @@ rows:
     - 財務開支
     - 财务费用
     - 銀行利息收入
-    note_required: false
+    note_required: true
   PLinput!28:
     row: 28
     section: plinput.statement
@@ -432,7 +432,7 @@ rows:
     row: 31
     section: cfinput.statement
     label: Depreciation
-    kind: standard
+    kind: aggregate
     accepts:
     - depreciation_and_amortisation
     - depreciation_of_property_plant_and_equipment
@@ -441,7 +441,7 @@ rows:
     - 使用權資產
     - 其他物業、廠房及設備
     - 投資性房地產折舊
-    note_required: false
+    note_required: true
   BSinput!32:
     row: 32
     section: bs.intangible
@@ -454,13 +454,13 @@ rows:
     row: 32
     section: cfinput.statement
     label: Amortization
-    kind: standard
+    kind: aggregate
     accepts:
     - amortisation_of_operating_concession_rights
     - amortisation_of_other_intangible_assets
     - long_term_prepaid_expense_amortisation
     - 商標攤銷
-    note_required: false
+    note_required: true
   PLinput!32:
     row: 32
     section: plinput.statement
@@ -473,7 +473,7 @@ rows:
     row: 33
     section: cfinput.statement
     label: Provisions
-    kind: standard
+    kind: aggregate
     accepts:
     - asset_impairment_provision_cf
     - credit_impairment_losses_cash_flow
@@ -485,12 +485,12 @@ rows:
     - 投資性房地產之減值虧損
     - 物業、廠房及設備之減值虧損
     - 金融資產減值虧損（包括減值虧損或減值收益撥回）
-    note_required: false
+    note_required: true
   PLinput!33:
     row: 33
     section: plinput.statement
     label: Non-recurrent/Unusual expenditure
-    kind: standard
+    kind: aggregate
     accepts:
     - Loss from fair value measurement of investment properties
     - Variable annual payment
@@ -499,7 +499,7 @@ rows:
     - other_operating_income_expense_net
     - 信用减值转回/（损失）
     - 减：营业外支出
-    note_required: false
+    note_required: true
   BSinput!34:
     row: 34
     section: bs.intangible
@@ -545,7 +545,7 @@ rows:
     row: 36
     section: cfinput.statement
     label: Change in Trade and A/R
-    kind: standard
+    kind: aggregate
     accepts:
     - Decrease in debtors and other receivables
     - Decrease in trade receivables,
@@ -571,21 +571,21 @@ rows:
     - （增加）/減少保管賬存款
     - （增加）/減少購買物業訂金
     - （減少）/增加已收預售樓宇訂金及其他合約負債
-    note_required: false
+    note_required: true
   PLinput!36:
     row: 36
     section: plinput.statement
     label: Interest paid
-    kind: standard
+    kind: aggregate
     accepts:
     - finance_costs
     - 财务费用
-    note_required: false
+    note_required: true
   CFinput!37:
     row: 37
     section: cfinput.statement
     label: Change in Inventory
-    kind: standard
+    kind: aggregate
     accepts:
     - Decrease in properties for sale
     - Decrease/(increase) in other
@@ -593,7 +593,7 @@ rows:
     - change_in_inventories
     - 存貨減少╱（增加）
     - 存货的减少
-    note_required: false
+    note_required: true
   BSinput!38:
     row: 38
     section: bs.financial_lt
@@ -607,7 +607,7 @@ rows:
     row: 38
     section: cfinput.statement
     label: Change in A/P
-    kind: standard
+    kind: aggregate
     accepts:
     - (Decrease)/increase in creditors, other payables and provision
     - Decrease in trade and other
@@ -615,7 +615,7 @@ rows:
     - change_in_trade_payables
     - 经营性应付项目的减少
     - 貿易應付款項、應付票據、合約負債、預提費用及其他應付款項（減少）╱增加
-    note_required: false
+    note_required: true
   BSinput!39:
     row: 39
     section: bs.financial_lt
@@ -645,7 +645,7 @@ rows:
     row: 41
     section: cfinput.statement
     label: Change in Accruals & Other C.L.
-    kind: standard
+    kind: aggregate
     accepts:
     - Decrease/(Increase) in long-term
     - change_in_advances_from_customers
@@ -668,7 +668,7 @@ rows:
     - 受限制現金減少
     - 递延所得税负债的减少
     - 递延所得税资产的增加
-    note_required: false
+    note_required: true
   PLinput!41:
     row: 41
     section: plinput.statement
@@ -718,7 +718,7 @@ rows:
     row: 45
     section: cfinput.statement
     label: Profit Tax
-    kind: standard
+    kind: aggregate
     accepts:
     - Purchase of tax reserve certificates
     - Tax paid outside Hong Kong
@@ -729,7 +729,7 @@ rows:
     - 所得税费用
     - 支付的各项税费
     - 香港以外
-    note_required: false
+    note_required: true
   BSinput!46:
     row: 46
     section: bs.sundry_lt
@@ -742,10 +742,10 @@ rows:
     row: 46
     section: plinput.statement
     label: Net gain/(loss) on disposal of fixed assets
-    kind: standard
+    kind: aggregate
     accepts:
     - 资产处置收益
-    note_required: false
+    note_required: true
   CFinput!48:
     row: 48
     section: cfinput.statement
@@ -766,11 +766,11 @@ rows:
     row: 51
     section: plinput.statement
     label: Share of results/(losses) of Associates
-    kind: standard
+    kind: aggregate
     accepts:
     - share_of_profit_of_associates
     - 对联营企业和合营企业的投资收益
-    note_required: false
+    note_required: true
   BSinput!52:
     row: 52
     section: bs.inventory
@@ -801,12 +801,12 @@ rows:
     row: 53
     section: cfinput.statement
     label: Interest Income
-    kind: standard
+    kind: aggregate
     accepts:
     - Interest received
     - interest_received
     - 已收利息
-    note_required: false
+    note_required: true
   BSinput!54:
     row: 54
     section: bs.receivables_st
@@ -819,11 +819,11 @@ rows:
     row: 54
     section: cfinput.statement
     label: Income from Investments
-    kind: standard
+    kind: aggregate
     accepts:
     - Dividends received from associates
     - dividends_received_from_associates
-    note_required: false
+    note_required: true
   BSinput!55:
     row: 55
     section: bs.receivables_st
@@ -836,12 +836,12 @@ rows:
     row: 55
     section: plinput.statement
     label: Taxes for the year
-    kind: standard
+    kind: aggregate
     accepts:
     - income_tax_expense
     - 所得稅抵免╱（開支）
     - 所得稅撥回（/ 支出）
-    note_required: false
+    note_required: true
   BSinput!56:
     row: 56
     section: bs.receivables_st
@@ -866,7 +866,7 @@ rows:
     row: 58
     section: cfinput.statement
     label: (Inc)/Dec in Investments in Subsi./Assoc.
-    kind: standard
+    kind: aggregate
     accepts:
     - Acquisition of equity instruments
     - Advances to non-controlling interests
@@ -951,7 +951,7 @@ rows:
     - 購買無形資產
     - 購買物業、廠房及設備
     - 轉讓附屬公司之現金流入淨額
-    note_required: false
+    note_required: true
   PLinput!58:
     row: 58
     section: plinput.statement
@@ -964,12 +964,12 @@ rows:
     row: 59
     section: plinput.statement
     label: Share to Minority interest
-    kind: standard
+    kind: aggregate
     accepts:
     - Perpetual capital instruments holder
     - Perpetual capital securities holders
     - minority_interest
-    note_required: false
+    note_required: true
   CFinput!60:
     row: 60
     section: cfinput.statement
@@ -1009,12 +1009,12 @@ rows:
     row: 69
     section: cfinput.statement
     label: Inc/(Dec) in Short-Term Debt
-    kind: standard
+    kind: aggregate
     accepts:
     - Proceeds from bank and other borrowings
     - debt_repaid
     - new_borrowings
-    note_required: false
+    note_required: true
   CFinput!70:
     row: 70
     section: cfinput.statement
@@ -1096,7 +1096,7 @@ rows:
     row: 76
     section: cfinput.statement
     label: Other Net Financing Cash Flows
-    kind: standard
+    kind: aggregate
     accepts:
     - Distribution to the owners of perpetual
     - Distributions paid to perpetual capital securities holders
@@ -1154,7 +1154,7 @@ rows:
     - 銀行借款所得款項
     - 銀行新來借款
     - （減少）/增加關連公司借款
-    note_required: false
+    note_required: true
   BSinput!77:
     row: 77
     section: bs.tax_prepaid
@@ -1349,7 +1349,7 @@ rows:
     row: 117
     section: bs.lt_funded_debt
     label: Loans - long term portion
-    kind: standard
+    kind: aggregate
     accepts:
     - convertible_bonds_non_current
     - long_term_borrowings
@@ -1357,7 +1357,7 @@ rows:
     - secured_notes_non_current
     - senior_notes_non_current
     - 应付债券
-    note_required: false
+    note_required: true
   BSinput!118:
     row: 118
     section: bs.lt_funded_debt
@@ -1434,16 +1434,16 @@ rows:
     row: 141
     section: bs.equity
     label: Capital (fully paid up)
-    kind: standard
+    kind: aggregate
     accepts:
     - share_capital
     - 股份溢價
-    note_required: false
+    note_required: true
   BSinput!142:
     row: 142
     section: bs.equity
     label: Reserves
-    kind: standard
+    kind: aggregate
     accepts:
     - At 31 December 2025
     - capital_reserve
@@ -1456,7 +1456,7 @@ rows:
     - 於二零二六年三月三十一日之結餘
     - 未分配利润
     - 股份溢價
-    note_required: false
+    note_required: true
   BSinput!143:
     row: 143
     section: bs.equity
@@ -1469,47 +1469,47 @@ rows:
     row: 145
     section: bs.equity
     label: R/E Brought forward
-    kind: standard
+    kind: aggregate
     accepts:
     - At 1 January 2025
     - 上年年末及本年年初余额
     - 於二零二五年三月三十一日之結餘
-    note_required: false
+    note_required: true
   BSinput!146:
     row: 146
     section: bs.equity
     label: Pre-tax profit/(loss)
-    kind: standard
+    kind: aggregate
     accepts:
     - PROFIT BEFORE TAX
     - 利润总额
     - 除所得稅前（虧損）╱盈利
-    note_required: false
+    note_required: true
   BSinput!147:
     row: 147
     section: bs.equity
     label: 'Less : Withdrawal for taxes'
-    kind: standard
+    kind: aggregate
     accepts:
     - Income tax expense
     - 减：所得税费用
     - 所得稅抵免╱（開支）
-    note_required: false
+    note_required: true
   BSinput!148:
     row: 148
     section: bs.equity
     label: 'Less : Withdrawals / dividend'
-    kind: standard
+    kind: aggregate
     accepts:
     - dividends_paid_to_immediate_holding_company
     - 提取职工福利及奖励基金
     - 股东分配
-    note_required: false
+    note_required: true
   BSinput!149:
     row: 149
     section: bs.equity
     label: Transfer from/(to) reserve
-    kind: standard
+    kind: aggregate
     accepts:
     - At 1 January 2025
     - At 31 December 2025
@@ -1518,4 +1518,4 @@ rows:
     - dividends_paid_to_immediate_holding_company
     - 提取盈余公积
     - 轉撥至法定儲備
-    note_required: false
+    note_required: true
