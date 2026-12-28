@@ -692,8 +692,7 @@ rows:
     kind: standard
     accepts:
     - long_term_receivables
-    - prepayments_and_other_receivables
-    - 预付款项
+    - service_concession_receivables
     note_required: false
   BSinput!44:
     row: 44
@@ -713,7 +712,7 @@ rows:
     - other_assets
     - other_non_current_assets
     - other_non_current_financial_assets
-    - service_concession_receivables
+    - prepayments_and_other_receivables
     note_required: true
   CFinput!45:
     row: 45
@@ -1091,7 +1090,7 @@ rows:
     kind: standard
     accepts:
     - other_non_financial_assets
-    - 预付款项
+    - other_receivables
     note_required: false
   CFinput!76:
     row: 76
@@ -1162,9 +1161,16 @@ rows:
     label: Sundry debtors
     kind: standard
     accepts:
-    - other_receivables
     - receivables_prepayments_and_other_receivables
     note_required: false
+  BSinput!78:
+    row: 78
+    section: bs.tax_prepaid
+    label: Self-customization 21
+    kind: custom
+    accepts:
+    - assets_held_for_sale
+    note_required: true
   BSinput!78:
     row: 78
     section: bs.tax_prepaid
@@ -1227,21 +1233,26 @@ rows:
     label: Due to banks
     kind: standard
     accepts:
-    - Bank and other borrowings
     - short_term_borrowings
     note_required: false
+  BSinput!90:
+    row: 90
+    section: bs.current_funded_debt
+    label: Self-customization 23
+    kind: custom
+    accepts:
+    - lease_liabilities_current
+    - medium_term_notes_current
+    - secured_notes_current
+    - super_short_term_commercial_papers
+    note_required: true
   BSinput!91:
     row: 91
     section: bs.current_funded_debt
     label: Long term debt - current portion
     kind: standard
     accepts:
-    - Bank and other borrowings
-    - lease_liabilities_current
-    - medium_term_notes_current
     - non_current_liab_due_1y
-    - secured_notes_current
-    - super_short_term_commercial_papers
     note_required: false
   BSinput!93:
     row: 93
@@ -1282,7 +1293,6 @@ rows:
     kind: standard
     accepts:
     - other_payables
-    - 預提費用及其他應付款項
     note_required: false
   BSinput!101:
     row: 101
@@ -1308,14 +1318,6 @@ rows:
     accepts:
     - employee_benefits_payable
     note_required: true
-  BSinput!104:
-    row: 104
-    section: bs.st_sundry_liabilities
-    label: Sundry creditors
-    kind: standard
-    accepts:
-    - 預提費用及其他應付款項
-    note_required: false
   BSinput!105:
     row: 105
     section: bs.st_sundry_liabilities

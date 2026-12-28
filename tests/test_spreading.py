@@ -428,7 +428,7 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 472
+    assert len(profile.variables) == 469
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 144
     import re
 
@@ -454,8 +454,8 @@ def test_rating_spreading_profile_loads():
         cells[("BSinput", "D38")].expr or ""
     )
     assert "financial_assets_fvtp_non_current_opt" in (cells[("BSinput", "D39")].expr or "")
-    assert "prepayments_and_other_receivables_opt" in (cells[("BSinput", "D43")].expr or "")
-    assert "service_concession_receivables_opt" in (cells[("BSinput", "D45")].expr or "")
+    assert "service_concession_receivables_opt" in (cells[("BSinput", "D43")].expr or "")
+    assert "prepayments_and_other_receivables_opt" in (cells[("BSinput", "D45")].expr or "")
     assert "service_concession_receivables_current_opt" in (cells[("BSinput", "D56")].expr or "")
     assert "jd_receivables_financing_opt" in (cells[("BSinput", "D56")].expr or "")
     assert cells[("BSinput", "D59")].kind == "ignore"
@@ -463,15 +463,46 @@ def test_rating_spreading_profile_loads():
     assert "financial_assets_fvtp_current_opt" in (cells[("BSinput", "D71")].expr or "")
     assert "amortized_cost_financial_assets_current_opt" in (cells[("BSinput", "D72")].expr or "")
     assert "assets_held_for_sale_opt" not in (cells[("BSinput", "D75")].expr or "")
-    assert "prepayments_current_opt" in (cells[("BSinput", "D76")].expr or "")
-    assert "other_receivables_opt" in (cells[("BSinput", "D77")].expr or "")
+    assert "other_receivables_opt" in (cells[("BSinput", "D76")].expr or "")
+    assert "receivables_prepayments_and_other_receivables" in (cells[("BSinput", "D77")].expr or "")
     assert "assets_held_for_sale_opt" in (cells[("BSinput", "D78")].expr or "")
-    assert "bank_and_other_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
-    assert cells[("BSinput", "D90")].kind == "ignore"
-    assert "lease_liabilities_current_abs" in (cells[("BSinput", "D91")].expr or "")
-    assert "bank_and_other_borrowings_current_abs" in (cells[("BSinput", "D91")].expr or "")
-    assert "accruals_and_other_payables_current_opt" in (cells[("BSinput", "D100")].expr or "")
-    assert "accruals_and_other_payables_current_opt" in (cells[("BSinput", "D104")].expr or "")
+    assert "bank_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
+    assert "lease_liabilities_current_abs" in (cells[("BSinput", "D90")].expr or "")
+    assert cells[("BSinput", "D91")].kind == "node"
+    assert cells[("BSinput", "D91")].source == "non_current_liab_due_1y"
+    assert "other_payables_opt" in (cells[("BSinput", "D100")].expr or "")
+    assert cells[("BSinput", "D104")].kind == "ignore"
+
+    raw_label_vars = {name for name, spec in profile.variables.items() if spec.kind == "raw_label"}
+    for coordinate in (
+        "D43",
+        "F43",
+        "D45",
+        "F45",
+        "D76",
+        "F76",
+        "D77",
+        "F77",
+        "D88",
+        "F88",
+        "D90",
+        "F90",
+        "D91",
+        "F91",
+        "D100",
+        "F100",
+        "D104",
+        "F104",
+    ):
+        cell = cells[("BSinput", coordinate)]
+        if cell.kind == "formula":
+            refs = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", cell.expr or ""))
+        else:
+            refs = {str(cell.source)} if cell.source else set()
+        assert not (refs & raw_label_vars), (
+            coordinate,
+            sorted(refs & raw_label_vars),
+        )
 
 
 def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
