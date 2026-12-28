@@ -463,15 +463,15 @@ def test_rating_spreading_profile_loads():
     assert "financial_assets_fvtp_current_opt" in (cells[("BSinput", "D71")].expr or "")
     assert "amortized_cost_financial_assets_current_opt" in (cells[("BSinput", "D72")].expr or "")
     assert "assets_held_for_sale_opt" not in (cells[("BSinput", "D75")].expr or "")
-    assert "jd_prepayments_current_opt" in (cells[("BSinput", "D76")].expr or "")
+    assert "prepayments_current_opt" in (cells[("BSinput", "D76")].expr or "")
     assert "other_receivables_opt" in (cells[("BSinput", "D77")].expr or "")
     assert "assets_held_for_sale_opt" in (cells[("BSinput", "D78")].expr or "")
-    assert "gz_bank_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
+    assert "bank_and_other_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
     assert cells[("BSinput", "D90")].kind == "ignore"
     assert "lease_liabilities_current_abs" in (cells[("BSinput", "D91")].expr or "")
-    assert "gz_bank_borrowings_current_abs" in (cells[("BSinput", "D91")].expr or "")
-    assert "cd_accruals_and_other_payables_opt" in (cells[("BSinput", "D100")].expr or "")
-    assert "cd_accruals_and_other_payables_opt" in (cells[("BSinput", "D104")].expr or "")
+    assert "bank_and_other_borrowings_current_abs" in (cells[("BSinput", "D91")].expr or "")
+    assert "accruals_and_other_payables_current_opt" in (cells[("BSinput", "D100")].expr or "")
+    assert "accruals_and_other_payables_current_opt" in (cells[("BSinput", "D104")].expr or "")
 
 
 def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
