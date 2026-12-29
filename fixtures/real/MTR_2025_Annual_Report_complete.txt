@@ -84,7 +84,9 @@ Decrease in bank deposits with more than three months to maturity when placed or
 Dividends and distributions received from associates | 699 | 639
 Net capital recouped from/(investments in) associates and joint ventures | 126 | (73)
 Net increase in investments in securities | (5,282) | (1,154)
+@section cf_investing
 Others | 5 | 344
+@section
 Net cash used in investing activities | (16,572) | (20,267)
 Purchase of shares for Executive Share Incentive Scheme | (113) | (207)
 Proceeds from loans and capital market instruments | 63,087 | 45,842
@@ -108,3 +110,18 @@ Adjustments for non-cash items | 119 | 414
 Decrease in debtors and other receivables | 935 | 565
 Increase in stores and spares | (547) | (11)
 (Decrease)/increase in creditors, other payables and provision | (2,321) | 866
+
+@page 177
+Balance as at 1 January 2025 | 123454 | –
+Balance as at 1 January 2024 | – | 115688
+Balance as at 31 December 2025 | 130176 | –
+Balance as at 31 December 2024 | – | 123454
+Profit for the year | 14677 | 15772
+@period 2025-12-31
+– 2024 final ordinary dividend | (5541)
+@period 2024-12-31
+– 2023 final ordinary dividend | (5533)
+@period 2025-12-31
+– 2025 interim ordinary dividend | (2614)
+@period 2024-12-31
+– 2024 interim ordinary dividend | (2614)

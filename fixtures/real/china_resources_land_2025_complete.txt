@@ -133,7 +133,9 @@ Net gain on disposal of subsidiaries | (803,574) | (2,642,165)
 Depreciation of property, plant and equipment | 1,066,033 | 913,390
 Depreciation of right-of-use assets | 368,108 | 488,690
 Amortisation of intangible assets | 97,243 | 133,652
+@section cf_operating
 Others | 176,917 | 167,718
+@section
 Decrease in properties for sale | 96,817,863 | 84,197,005
 Decrease/(increase) in other | 42,549 | (15,196)
 Decrease in trade receivables, | 8,478,841 | 1,608,539
@@ -141,3 +143,21 @@ Decrease/(increase) in contract | 656,650 | (329,822)
 Decrease/(Increase) in long-term | (2,716) | 382,932
 Decrease in contract liabilities | (74,178,046) | (52,106,137)
 Decrease in trade and other | (23,206,747) | (21,231,191)
+@section
+
+@page 164
+@period 2025-12-31
+於二零二五年一月一日（經重列*） | 194295426
+於二零二五年十二月三十一日 | 207236308
+年內溢利 | 25417534
+保留溢利轉撥 | 3086990
+二零二五年中期股息 | (1426027)
+二零二四年末期股息 | (7963635)
+@page 165
+@period 2024-12-31
+於二零二四年一月一日（經重列*） | 181271307
+於二零二四年十二月三十一日 | 194295426
+年內溢利 | 25532747
+保留溢利轉撥 | 1932784
+二零二四年中期股息 | (1408572)
+二零二三年末期股息 | (8874504)

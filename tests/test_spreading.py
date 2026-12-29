@@ -428,8 +428,8 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 469
-    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 144
+    assert len(profile.variables) == 272
+    assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 142
     import re
 
     for cell in profile.cells:
@@ -441,6 +441,16 @@ def test_rating_spreading_profile_loads():
                 symbols - set(profile.variables),
             )
     assert sum(1 for cell in profile.cells if cell.kind == "raw_label") == 0
+    assert sum(1 for spec in profile.variables.values() if spec.kind == "raw_label") == 0
+    assert sum(1 for spec in profile.variables.values() if spec.kind == "adjustment") == 10
+    company_prefix = re.compile(r"(^|_)(gz|cd|jd|mtr|hld|crl|byd|boc|ccb)(_|$)")
+    assert not [name for name in profile.variables if company_prefix.search(name)]
+    for name, spec in profile.variables.items():
+        assert spec.kind in {"node", "adjustment"}
+        assert spec.page is None and spec.occurrence is None
+        if spec.kind == "adjustment":
+            assert name.startswith("raw_adjustment_")
+            assert spec.source == name
     assert profile.variables["capex_abs"].source == "capex"
     assert profile.variables["capex_abs"].transform == "abs"
     cells = {(cell.sheet, cell.cell): cell for cell in profile.cells}
@@ -457,21 +467,22 @@ def test_rating_spreading_profile_loads():
     assert "service_concession_receivables_opt" in (cells[("BSinput", "D43")].expr or "")
     assert "prepayments_and_other_receivables_opt" in (cells[("BSinput", "D45")].expr or "")
     assert "service_concession_receivables_current_opt" in (cells[("BSinput", "D56")].expr or "")
-    assert "jd_receivables_financing_opt" in (cells[("BSinput", "D56")].expr or "")
+    assert "receivables_financing_opt" in (cells[("BSinput", "D56")].expr or "")
     assert cells[("BSinput", "D59")].kind == "ignore"
     assert cells[("BSinput", "D70")].kind == "ignore"
     assert "financial_assets_fvtp_current_opt" in (cells[("BSinput", "D71")].expr or "")
     assert "amortized_cost_financial_assets_current_opt" in (cells[("BSinput", "D72")].expr or "")
     assert "assets_held_for_sale_opt" not in (cells[("BSinput", "D75")].expr or "")
-    assert "other_receivables_opt" in (cells[("BSinput", "D76")].expr or "")
+    assert "prepayments_opt" in (cells[("BSinput", "D76")].expr or "")
     assert "receivables_prepayments_and_other_receivables" in (cells[("BSinput", "D77")].expr or "")
     assert "assets_held_for_sale_opt" in (cells[("BSinput", "D78")].expr or "")
     assert "bank_borrowings_current_abs" in (cells[("BSinput", "D88")].expr or "")
-    assert "lease_liabilities_current_abs" in (cells[("BSinput", "D90")].expr or "")
-    assert cells[("BSinput", "D91")].kind == "node"
-    assert cells[("BSinput", "D91")].source == "non_current_liab_due_1y"
+    assert "lease_liabilities_current_abs" not in (cells[("BSinput", "D90")].expr or "")
+    assert "lease_liabilities_current_abs" in (cells[("BSinput", "D91")].expr or "")
+    assert "non_current_liab_due_1y_abs" in (cells[("BSinput", "D91")].expr or "")
     assert "other_payables_opt" in (cells[("BSinput", "D100")].expr or "")
-    assert cells[("BSinput", "D104")].kind == "ignore"
+    assert cells[("BSinput", "D104")].kind == "node"
+    assert cells[("BSinput", "D104")].source == "accruals_and_other_payables"
 
     raw_label_vars = {name for name, spec in profile.variables.items() if spec.kind == "raw_label"}
     for coordinate in (
@@ -580,7 +591,7 @@ def test_rating_spreading_profile_fills_synthetic_inputs(tmp_path):
     assert filled["BSinput"]["D13"].value == pytest.approx(2000.0)
     assert filled["BSinput"]["D65"].value is None
     assert filled["BSinput"]["D28"].value == pytest.approx(7000.0)
-    assert filled["CFinput"]["E31"].value == pytest.approx(4000.0)
+    assert filled["CFinput"]["E31"].value == pytest.approx(6000.0)
 
 
 def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
@@ -634,9 +645,67 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     with pytest.raises(SpreadingProfileError, match="T017"):
         load_template_profile(bad)
 
-    bad.write_text(with_expr("D43", "bonds_payable_opt"), encoding="utf-8")
+    bad.write_text(with_expr("D43", "raw_adjustment_pl_36"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="standard row 不得使用 raw_label"):
         load_template_profile(bad)
+
+
+def test_fill_template_supports_template_adjustments(tmp_path):
+    import openpyxl
+
+    data = {
+        "template_id": "demo_spreading",
+        "version": "1",
+        "variables": {
+            "agg_cost_opt": {
+                "kind": "adjustment",
+                "source": "agg_cost",
+                "transform": "abs",
+                "optional": True,
+            }
+        },
+        "cells": [
+            {"sheet": "BSinput", "cell": "D7", "kind": "formula", "expr": "revenue + agg_cost_opt"},
+        ],
+    }
+    profile = load_template_profile(_write_profile(tmp_path, data))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.active.title = "BSinput"
+    wb.save(template)
+    parsed = {
+        "nodes": {
+            "revenue": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "value": 1000,
+                    "page": 42,
+                    "quote": "REVENUE | 1,000",
+                }
+            ]
+        },
+        "template_adjustments": {
+            "agg_cost": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "value": -200,
+                    "page": 99,
+                    "quote": "Adjustment | (200)",
+                }
+            ]
+        },
+    }
+    out = tmp_path / "filled.xlsx"
+    result = fill_template(parsed, profile, template, out)
+    assert result["filled_cells"] == ["BSinput!D7"]
+    filled = openpyxl.load_workbook(out)["BSinput"]
+    assert filled["D7"].value == pytest.approx(1200)
+    assert "adjustment=agg_cost" in filled["D7"].comment.text
+    assert "page=99" in filled["D7"].comment.text
 
 
 def test_fill_template_adds_source_comment(tmp_path):

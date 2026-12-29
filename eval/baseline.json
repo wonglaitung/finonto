@@ -1,15 +1,15 @@
 {
   "meta": {
-    "dataset_digest": "192503e7bdfb599b",
-    "ontology_version": "0.55",
+    "dataset_digest": "95b2a21d74e45db4",
+    "ontology_version": "0.80",
     "rules_version": "0.7",
     "sample_count": 57
   },
   "metrics": {
-    "correct_values": 1433,
+    "correct_values": 1431,
     "expected_nulls": 5,
     "expected_traps": 23,
-    "expected_values": 1433,
+    "expected_values": 1431,
     "extraction_accuracy": 1.0,
     "hallucination_rate": 0.0,
     "hallucinations": 0,

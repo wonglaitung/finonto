@@ -757,13 +757,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 83
-- node: prepayments_and_other_receivables
+- node: prepayments
   value: 8315000000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 83
-- node: prepayments_and_other_receivables
+- node: prepayments
   value: 7755000000.0
   currency: CNY
   period: '2025-12-31'

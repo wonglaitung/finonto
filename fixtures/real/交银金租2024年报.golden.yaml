@@ -49,7 +49,7 @@ expected:
   period: '2024-12-31'
   scope: consolidated
   page: 87
-- node: long_term_borrowings
+- node: bonds_payable
   value: -5618677.0
   currency: CNY
   period: '2024-12-31'

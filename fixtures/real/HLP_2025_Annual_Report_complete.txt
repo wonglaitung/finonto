@@ -108,3 +108,15 @@ Interest income on bank deposits | (34) | (42)
 Decrease in trade and other receivables | 501 | 221
 Increase/(decrease) in creditors and accrued expenses | 777 | (421)
 Increase in deposits received | 38 | 32
+
+@page 147
+At December 31, 2025 | 95707 | –
+At December 31, 2024 | – | 96391
+At January 1, 2024 | – | 97387
+Final dividend in respect of previous year | (1913) | (2699)
+Interim dividend in respect of current year | (600) | (566)
+Profit for the year | 1806 | 2153
+
+@page 147
+At January 1, 2025 | 96391 | –
+At December 31, 2024 | – | 96391

@@ -129,6 +129,7 @@ class Document:
     market: str
     flags: set[str] = field(default_factory=set)
     strip_source: bool = False
+    adjustment_rules: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -152,6 +153,7 @@ class Report:
     unmapped: list[UnmappedRow]
     flags: list[str]
     raw_rows: list[RawRow] = field(default_factory=list)
+    template_adjustments: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Report:
@@ -191,6 +193,10 @@ class Report:
                 for item in (data.get("raw_rows") or [])
                 if isinstance(item, Mapping)
             ],
+            template_adjustments={
+                str(key): [dict(entry) for entry in (value or []) if isinstance(entry, Mapping)]
+                for key, value in (data.get("template_adjustments") or {}).items()
+            },
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -201,6 +207,17 @@ class Report:
             "rules_version": self.rules_version,
             "flags": sorted(self.flags),
             "raw_rows": [row.to_dict() for row in sorted(self.raw_rows, key=_raw_row_sort_key)],
+            "template_adjustments": {
+                key: sorted(
+                    values,
+                    key=lambda e: (
+                        str(e.get("period", "")),
+                        str(e.get("page", "")),
+                        str(e.get("quote", "")),
+                    ),
+                )
+                for key, values in sorted(self.template_adjustments.items())
+            },
             "nodes": {
                 node_id: [v.to_dict() for v in sorted(values, key=_node_sort_key)]
                 for node_id, values in sorted(self.nodes.items())

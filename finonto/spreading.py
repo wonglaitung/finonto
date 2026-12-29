@@ -11,7 +11,7 @@ import yaml
 from .expr import ExprError, MissingSymbol, evaluate, referenced_names
 from .units import normalize_label, parse_number
 
-CELL_KINDS = {"node", "formula", "raw_label", "constant", "ignore"}
+CELL_KINDS = {"node", "formula", "raw_label", "adjustment", "constant", "ignore"}
 TRANSFORMS = {"none", "negate", "abs", "positive", "negative", "negative_abs"}
 TEMPLATE_RULES_PATH = (
     Path(__file__).resolve().parents[1]
@@ -86,7 +86,7 @@ class TemplateProfile:
 
 
 def _cell_sources(cell: CellMapping, variables: Mapping[str, VariableSpec]) -> set[str]:
-    if cell.kind in {"node", "raw_label"} and cell.source:
+    if cell.kind in {"node", "raw_label", "adjustment"} and cell.source:
         return {str(cell.source)}
     if cell.kind == "formula":
         sources: set[str] = set()
@@ -138,15 +138,15 @@ def _row_number(cell: str) -> int:
     return int(digits)
 
 
-def _raw_label_sources(cell: CellMapping, variables: Mapping[str, VariableSpec]) -> set[str]:
-    if cell.kind == "raw_label" and cell.source:
+def _non_node_sources(cell: CellMapping, variables: Mapping[str, VariableSpec]) -> set[str]:
+    if cell.kind in {"raw_label", "adjustment"} and cell.source:
         return {str(cell.source)}
     if cell.kind != "formula":
         return set()
     raw: set[str] = set()
     for name in referenced_names(cell.expr or ""):
         variable = variables.get(name)
-        if variable is not None and variable.kind == "raw_label":
+        if variable is not None and variable.kind in {"raw_label", "adjustment"}:
             raw.add(str(variable.source))
     return raw
 
@@ -187,10 +187,10 @@ def validate_template_taxonomy(profile: TemplateProfile, taxonomy_path: str | Pa
         if kind not in {"standard", "custom", "aggregate"}:
             raise SpreadingProfileError(f"模板分類本體 row {key} 未知 kind: {kind!r}")
         if kind == "standard":
-            raw_sources = _raw_label_sources(cell, profile.variables)
+            raw_sources = _non_node_sources(cell, profile.variables)
             if raw_sources:
                 raise SpreadingProfileError(
-                    f"模板分類本體 {key} standard row 不得使用 raw_label 來源 "
+                    f"模板分類本體 {key} standard row 不得使用 raw_label/adjustment 來源 "
                     f"{sorted(raw_sources)}; 只有 custom/aggregate row 可用 raw_label"
                 )
         if kind in {"custom", "aggregate"} and entry.get("note_required") and not cell.note:
@@ -247,7 +247,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
             raise SpreadingProfileError(
                 f"模板 profile 未知 cell kind={cell.kind!r}: {cell.sheet}!{cell.cell}"
             )
-        if cell.kind in {"node", "raw_label"} and not cell.source:
+        if cell.kind in {"node", "raw_label", "adjustment"} and not cell.source:
             raise SpreadingProfileError(f"模板 profile cell 缺少 source: {cell.sheet}!{cell.cell}")
         if cell.kind == "formula" and not (cell.expr or cell.source):
             raise SpreadingProfileError(f"模板 profile formula 缺少 expr: {cell.sheet}!{cell.cell}")
@@ -280,7 +280,7 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
         if not isinstance(item, dict):
             raise SpreadingProfileError(f"模板 profile variable 必须为映射: {name}")
         kind = _required_str(item, "kind", path)
-        if kind not in {"node", "raw_label"}:
+        if kind not in {"node", "raw_label", "adjustment"}:
             raise SpreadingProfileError(f"模板 profile variable kind 非法: {name}={kind!r}")
         variables[str(name)] = VariableSpec(
             kind=kind,
@@ -382,6 +382,20 @@ def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> d
                 occurrence=cell.occurrence,
             )
             if not _has_raw_label(raw_rows, requirement) and not cell.optional:
+                missing_cells.append(f"{cell.sheet}!{cell.cell}")
+        elif cell.kind == "adjustment":
+            if (
+                not cell.optional
+                and _lookup_adjustment(
+                    parsed,
+                    str(cell.source),
+                    period=cell.period,
+                    scope=cell.scope,
+                    currency=cell.currency,
+                    optional=True,
+                )
+                is None
+            ):
                 missing_cells.append(f"{cell.sheet}!{cell.cell}")
         elif cell.kind == "formula":
             expr = cell.expr or str(cell.source)
@@ -595,10 +609,34 @@ def _provenance_records(
                 }
             )
 
+    def add_adjustment(adjustment_id: str) -> None:
+        for entry in (parsed.get("template_adjustments") or {}).get(adjustment_id) or []:
+            if not isinstance(entry, Mapping):
+                continue
+            if cell.period and str(entry.get("period")) != cell.period:
+                continue
+            if cell.scope and entry.get("scope") != cell.scope:
+                continue
+            if cell.currency and entry.get("currency") != cell.currency:
+                continue
+            records.append(
+                {
+                    "kind": "adjustment",
+                    "source": adjustment_id,
+                    "page": str(entry.get("page") or ""),
+                    "period": str(entry.get("period") or ""),
+                    "scope": str(entry.get("scope") or ""),
+                    "currency": str(entry.get("currency") or ""),
+                    "quote": str(entry.get("quote") or ""),
+                }
+            )
+
     if cell.kind == "node" and cell.source:
         add_node(str(cell.source))
     elif cell.kind == "raw_label" and cell.source:
         add_raw(str(cell.source), cell.page)
+    elif cell.kind == "adjustment" and cell.source:
+        add_adjustment(str(cell.source))
     elif cell.kind == "formula":
         for name in referenced_names(cell.expr or ""):
             spec = profile.variables.get(name)
@@ -606,6 +644,8 @@ def _provenance_records(
                 add_node(name)
             elif spec.kind == "node":
                 add_node(spec.source)
+            elif spec.kind == "adjustment":
+                add_adjustment(spec.source)
             else:
                 add_raw(spec.source, spec.page)
     return sorted(
@@ -715,6 +755,19 @@ def _mapping_value(parsed: Mapping[str, Any], profile: TemplateProfile, cell: Ce
         if value is None:
             return None
         return _apply_transform(value, cell.transform) * profile.value_scale
+    if cell.kind == "adjustment":
+        value = _lookup_adjustment(
+            parsed,
+            str(cell.source),
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
+            optional=cell.optional,
+            context=context,
+        )
+        if value is None:
+            return None
+        return _apply_transform(value, cell.transform) * profile.value_scale
     if cell.kind == "raw_label":
         value = _lookup_raw(
             parsed,
@@ -789,7 +842,7 @@ def _lookup_variable(
             optional=True,
             context=context,
         )
-    else:
+    elif spec.kind == "raw_label":
         value = _lookup_raw(
             parsed,
             spec.source,
@@ -798,6 +851,16 @@ def _lookup_variable(
             currency=cell.currency,
             page=spec.page,
             occurrence=spec.occurrence,
+            optional=True,
+            context=context,
+        )
+    else:
+        value = _lookup_adjustment(
+            parsed,
+            spec.source,
+            period=cell.period,
+            scope=cell.scope,
+            currency=cell.currency,
             optional=True,
             context=context,
         )
@@ -840,6 +903,42 @@ def _lookup_node(
     if not _all_close(matches):
         detail = f" ({context})" if context else ""
         raise SpreadingFillError(f"node 值不唯一: {node_id}{detail}")
+    return matches[0]
+
+
+def _lookup_adjustment(
+    parsed: Mapping[str, Any],
+    adjustment_id: str,
+    *,
+    period: str | None,
+    scope: str | None,
+    currency: str | None,
+    optional: bool,
+    context: str = "",
+) -> float | None:
+    values = (parsed.get("template_adjustments") or {}).get(adjustment_id) or []
+    matches: list[float] = []
+    for entry in values:
+        if not isinstance(entry, Mapping):
+            continue
+        if period and str(entry.get("period")) != period:
+            continue
+        if scope and entry.get("scope") != scope:
+            continue
+        if currency and entry.get("currency") != currency:
+            continue
+        value = entry.get("value")
+        if value is None:
+            continue
+        matches.append(float(value))
+    if not matches:
+        if optional:
+            return None
+        detail = f" ({context})" if context else ""
+        raise SpreadingFillError(f"缺少 template_adjustment 值: {adjustment_id}{detail}")
+    if not _all_close(matches):
+        detail = f" ({context})" if context else ""
+        raise SpreadingFillError(f"template_adjustment 值不唯一: {adjustment_id}{detail}")
     return matches[0]
 
 

@@ -27,5 +27,5 @@ source:
   duplicate_allowlist:
     - {node: cash_and_equivalents, period: "2025-12-31", cells: [BSinput!D80]}
     - {node: cash_and_equivalents, period: "2024-12-31", cells: [BSinput!F80]}
-    - {node: profit_before_tax, period: "2025-12-31", cells: [PLinput!D54, CFinput!E18]}
-    - {node: profit_before_tax, period: "2024-12-31", cells: [PLinput!F54, CFinput!G18]}
+    - {node: profit_before_tax, period: "2025-12-31", cells: [BSinput!D146, CFinput!E18]}
+    - {node: profit_before_tax, period: "2024-12-31", cells: [BSinput!F146, CFinput!G18]}

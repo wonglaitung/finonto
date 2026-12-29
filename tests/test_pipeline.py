@@ -95,3 +95,36 @@ def test_report_exposes_raw_rows_and_period_coverage():
     assert first["page"] == 42
     assert first["quote"] == "货币资金 | 1,000,000"
     assert first["unit"] == 1000
+
+
+def test_template_adjustments_sidecar_emits_sourced_values(tmp_path):
+    fixture = tmp_path / "sample.txt"
+    fixture.write_text(
+        "\n".join(
+            [
+                "@market A_SHARE",
+                "@unit 1000",
+                "@currency CNY",
+                "@period 2025-12-31",
+                "@scope consolidated",
+                "@page 7",
+                "Raw component | 100",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    fixture.with_suffix(".adjustments.yaml").write_text(
+        "\n".join(
+            [
+                "template_adjustments:",
+                "  agg_component:",
+                "    - {label: Raw component, page: 7, occurrence: 1, transform: abs, sign: -1}",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    report = analyze(load_document(fixture), ONTOLOGY, RULES)
+    adjustment = report.to_dict()["template_adjustments"]["agg_component"][0]
+    assert adjustment["value"] == -100000
+    assert adjustment["page"] == "7"
+    assert "Raw component | 100" in adjustment["quote"]

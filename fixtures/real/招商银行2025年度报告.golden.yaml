@@ -25,7 +25,7 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 23
-- node: long_term_borrowings
+- node: bonds_payable
   value: 142445.0
   currency: CNY
   period: '2025-12-31'

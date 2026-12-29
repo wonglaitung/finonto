@@ -174,6 +174,13 @@ rows:
     label: Manufacturing cost
     kind: aggregate
     accepts:
+    - expenses_hk_transport_operations
+    - expenses_hk_station_commercial
+    - expenses_hk_property_rental
+    - expenses_mainland_intl_rail_property
+    - expenses_other_businesses
+    - project_study_business_development
+    - expenses_mainland_property_development
     - Expenses relating to Chinese Mainland and international railway, property rental and management subsidiaries
     - Expenses relating to Chinese Mainland property development
     - Expenses relating to Hong Kong property rental and management businesses
@@ -208,6 +215,7 @@ rows:
     label: Interest received
     kind: aggregate
     accepts:
+    - raw_adjustment_pl_15
     - interest_income
     - 利息收入
     - 銀行利息收入
@@ -218,6 +226,7 @@ rows:
     label: Other income
     kind: aggregate
     accepts:
+    - raw_adjustment_pl_17
     - Gain on changes in fair value of investment properties
     - Hong Kong property development profit from share of surplus, income and interest in unsold properties
     - Net (loss)/gain on changes in fair value
@@ -275,6 +284,7 @@ rows:
     label: Others(Change in fair value/Revaluation/Net (gain)/loss on financial assets/Provisions (Not bad debt provision)
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_22
     - Adjustments for non-cash items
     - Expenses relating to Chinese Mainland property development
     - Gain on changes in fair value of investment properties
@@ -346,6 +356,7 @@ rows:
     label: Share of (Profit) / Loss of Associates and JVs
     kind: standard
     accepts:
+    - share_of_profit_of_associates_in_operating_profit
     - share_of_profit_of_associates
     - share_of_profit_of_joint_ventures
     note_required: false
@@ -394,6 +405,7 @@ rows:
     label: Net Interest Expenses/(Income)
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_28
     - bank_interest_income
     - finance_costs
     - interest_income_from_fellow_subsidiaries
@@ -434,6 +446,8 @@ rows:
     label: Depreciation
     kind: aggregate
     accepts:
+    - depreciation_other_ppe_cf
+    - depreciation_right_of_use_assets_cf
     - depreciation_and_amortisation
     - depreciation_of_property_plant_and_equipment
     - depreciation_of_right_of_use_assets
@@ -456,6 +470,7 @@ rows:
     label: Amortization
     kind: aggregate
     accepts:
+    - trademark_amortisation
     - amortisation_of_operating_concession_rights
     - amortisation_of_other_intangible_assets
     - long_term_prepaid_expense_amortisation
@@ -475,6 +490,11 @@ rows:
     label: Provisions
     kind: aggregate
     accepts:
+    - credit_impairment_cf_adjustment
+    - impairment_investment_properties
+    - impairment_property_plant_equipment
+    - impairment_right_of_use_assets
+    - inventory_provision_change
     - asset_impairment_provision_cf
     - credit_impairment_losses_cash_flow
     - credit_impairment_provision_cf
@@ -492,6 +512,10 @@ rows:
     label: Non-recurrent/Unusual expenditure
     kind: aggregate
     accepts:
+    - credit_impairment_reversal
+    - non_operating_expense
+    - fair_value_loss_investment_properties
+    - variable_annual_payment
     - Loss from fair value measurement of investment properties
     - Variable annual payment
     - decrease_in_fair_value_of_properties
@@ -547,6 +571,7 @@ rows:
     label: Change in Trade and A/R
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_36
     - Decrease in debtors and other receivables
     - Decrease in trade receivables,
     - Decrease/(increase) in contract
@@ -578,6 +603,7 @@ rows:
     label: Interest paid
     kind: aggregate
     accepts:
+    - raw_adjustment_pl_36
     - finance_costs
     - 财务费用
     note_required: true
@@ -587,6 +613,11 @@ rows:
     label: Change in Inventory
     kind: aggregate
     accepts:
+    - change_in_inventories_other_cf
+    - change_in_other_inventories_cf
+    - change_in_properties_for_sale_cf
+    - change_in_inventories_a_share_cf
+    - increase_in_stores_spares_cf
     - Decrease in properties for sale
     - Decrease/(increase) in other
     - Increase in stores and spares
@@ -609,6 +640,10 @@ rows:
     label: Change in A/P
     kind: aggregate
     accepts:
+    - change_in_payables_and_accruals_cf
+    - change_in_trade_and_other_payables_cf
+    - change_in_operating_payables_a_share_cf
+    - change_in_creditors_and_other_payables_cf
     - (Decrease)/increase in creditors, other payables and provision
     - Decrease in trade and other
     - change_in_payables_accruals_other_liabilities
@@ -647,6 +682,10 @@ rows:
     label: Change in Accruals & Other C.L.
     kind: aggregate
     accepts:
+    - restricted_cash_decrease_cf
+    - decrease_in_long_term_cf
+    - other_cf_operating
+    - other_working_capital_cf
     - Decrease/(Increase) in long-term
     - change_in_advances_from_customers
     - change_in_contract_assets
@@ -720,6 +759,7 @@ rows:
     label: Profit Tax
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_45
     - Purchase of tax reserve certificates
     - Tax paid outside Hong Kong
     - income_taxes_paid
@@ -744,6 +784,7 @@ rows:
     label: Net gain/(loss) on disposal of fixed assets
     kind: aggregate
     accepts:
+    - gain_on_disposal_of_assets
     - 资产处置收益
     note_required: true
   CFinput!48:
@@ -803,6 +844,7 @@ rows:
     label: Interest Income
     kind: aggregate
     accepts:
+    - interest_received_investing_cf
     - Interest received
     - interest_received
     - 已收利息
@@ -839,6 +881,7 @@ rows:
     kind: aggregate
     accepts:
     - income_tax_expense
+    - raw_adjustment_pl_55
     - 所得稅抵免╱（開支）
     - 所得稅撥回（/ 支出）
     note_required: true
@@ -868,6 +911,7 @@ rows:
     label: (Inc)/Dec in Investments in Subsi./Assoc.
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_58
     - Acquisition of equity instruments
     - Advances to non-controlling interests
     - Business combinations through acquisition of subsidiaries
@@ -966,6 +1010,7 @@ rows:
     label: Share to Minority interest
     kind: aggregate
     accepts:
+    - perpetual_capital_holders
     - Perpetual capital instruments holder
     - Perpetual capital securities holders
     - minority_interest
@@ -1011,6 +1056,7 @@ rows:
     label: Inc/(Dec) in Short-Term Debt
     kind: aggregate
     accepts:
+    - proceeds_from_bank_and_other_borrowings
     - Proceeds from bank and other borrowings
     - debt_repaid
     - new_borrowings
@@ -1089,6 +1135,7 @@ rows:
     label: Deposits & prepayments
     kind: standard
     accepts:
+    - prepayments
     - other_non_financial_assets
     - other_receivables
     note_required: false
@@ -1098,6 +1145,7 @@ rows:
     label: Other Net Financing Cash Flows
     kind: aggregate
     accepts:
+    - raw_adjustment_cf_76
     - Distribution to the owners of perpetual
     - Distributions paid to perpetual capital securities holders
     - Dividends paid to owners of the Company
@@ -1161,6 +1209,7 @@ rows:
     label: Sundry debtors
     kind: standard
     accepts:
+    - other_receivables
     - receivables_prepayments_and_other_receivables
     note_required: false
   BSinput!78:
@@ -1252,6 +1301,7 @@ rows:
     label: Long term debt - current portion
     kind: standard
     accepts:
+    - lease_liabilities_current
     - non_current_liab_due_1y
     note_required: false
   BSinput!93:
@@ -1318,6 +1368,14 @@ rows:
     accepts:
     - employee_benefits_payable
     note_required: true
+  BSinput!104:
+    row: 104
+    section: bs.st_sundry_liabilities
+    label: Sundry creditors
+    kind: standard
+    accepts:
+    - accruals_and_other_payables
+    note_required: false
   BSinput!105:
     row: 105
     section: bs.st_sundry_liabilities
@@ -1351,6 +1409,7 @@ rows:
     label: Loans - long term portion
     kind: aggregate
     accepts:
+    - bonds_payable
     - convertible_bonds_non_current
     - long_term_borrowings
     - medium_term_notes_non_current
@@ -1436,6 +1495,7 @@ rows:
     label: Capital (fully paid up)
     kind: aggregate
     accepts:
+    - share_premium
     - share_capital
     - 股份溢價
     note_required: true
@@ -1445,6 +1505,9 @@ rows:
     label: Reserves
     kind: aggregate
     accepts:
+    - share_premium
+    - retained_earnings_closing_primary
+    - retained_earnings_closing_secondary
     - At 31 December 2025
     - capital_reserve
     - other_comprehensive_income
@@ -1471,6 +1534,7 @@ rows:
     label: R/E Brought forward
     kind: aggregate
     accepts:
+    - retained_earnings_brought_forward
     - At 1 January 2025
     - 上年年末及本年年初余额
     - 於二零二五年三月三十一日之結餘
@@ -1484,6 +1548,8 @@ rows:
     - PROFIT BEFORE TAX
     - 利润总额
     - 除所得稅前（虧損）╱盈利
+    - profit_before_tax_opt
+    - profit_before_tax
     note_required: true
   BSinput!147:
     row: 147
@@ -1494,6 +1560,8 @@ rows:
     - Income tax expense
     - 减：所得税费用
     - 所得稅抵免╱（開支）
+    - income_tax_expense_abs
+    - income_tax_expense
     note_required: true
   BSinput!148:
     row: 148
@@ -1501,6 +1569,8 @@ rows:
     label: 'Less : Withdrawals / dividend'
     kind: aggregate
     accepts:
+    - employee_welfare_and_bonus_fund
+    - shareholder_distribution
     - dividends_paid_to_immediate_holding_company
     - 提取职工福利及奖励基金
     - 股东分配
@@ -1511,6 +1581,24 @@ rows:
     label: Transfer from/(to) reserve
     kind: aggregate
     accepts:
+    - retained_earnings_closing_total_opt
+    - retained_earnings_closing_total
+    - retained_earnings_closing_primary_opt
+    - retained_earnings_closing_primary
+    - retained_earnings_closing_secondary_opt
+    - retained_earnings_closing_secondary
+    - retained_earnings_brought_forward_opt
+    - retained_earnings_brought_forward
+    - profit_before_tax_opt
+    - profit_before_tax
+    - income_tax_expense_abs
+    - income_tax_expense
+    - dividends_paid_to_immediate_holding_company_negative_abs_opt
+    - dividends_paid_to_immediate_holding_company
+    - employee_welfare_and_bonus_fund_opt
+    - employee_welfare_and_bonus_fund
+    - shareholder_distribution_opt
+    - shareholder_distribution
     - At 1 January 2025
     - At 31 December 2025
     - Income tax expense

@@ -637,13 +637,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 126
-- node: prepayments_and_other_receivables
+- node: prepayments
   value: 3974023000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 124
-- node: prepayments_and_other_receivables
+- node: prepayments
   value: 5024873000.0
   currency: CNY
   period: '2025-12-31'
@@ -745,18 +745,6 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 126
-- node: share_of_profit_of_associates
-  value: 1468954000.0
-  currency: CNY
-  period: '2024-12-31'
-  scope: consolidated
-  page: 127
-- node: share_of_profit_of_associates
-  value: 1007213000.0
-  currency: CNY
-  period: '2025-12-31'
-  scope: consolidated
-  page: 127
 - node: short_term_borrowings
   value: 12103272000.0
   currency: CNY
