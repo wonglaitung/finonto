@@ -1,4 +1,4 @@
-version: '0.89'
+version: '0.90'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -5303,6 +5303,7 @@ nodes:
   aliases:
     A_SHARE:
     - 职工福利及奖励基金
+    - 提取职工福利及奖励基金
     HKEX:
     - 職工福利及獎勵基金
     - 职工福利及奖励基金

@@ -634,6 +634,9 @@ def _provenance_comment(
     parts: list[str] = []
     if records:
         parts.append("FINONTO SOURCE")
+        pages = sorted({str(r["page"]) for r in records if str(r["page"])})
+        if len(pages) > 1:
+            parts.append(f"source_pages={','.join(pages)}")
         for record in records:
             parts.extend(
                 [

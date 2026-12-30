@@ -757,3 +757,49 @@ def test_rating_profile_taxonomy_rejects_wrong_section_source(tmp_path: Path) ->
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="缺少 note"):
         load_template_profile(bad)
+
+
+def test_provenance_comment_summarizes_source_pages(tmp_path):
+    import openpyxl
+
+    data = {
+        "template_id": "demo_spreading",
+        "version": "1",
+        "cells": [
+            {"sheet": "BSinput", "cell": "D7", "kind": "formula", "expr": "revenue + total_equity"},
+        ],
+    }
+    profile = load_template_profile(_write_profile(tmp_path, data))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.active.title = "BSinput"
+    wb.save(template)
+    parsed = {
+        "nodes": {
+            "revenue": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "page": 42,
+                    "quote": "REVENUE | 1,000",
+                    "value": 1000,
+                }
+            ],
+            "total_equity": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "page": 43,
+                    "quote": "EQUITY | 500",
+                    "value": 500,
+                }
+            ],
+        }
+    }
+    out = tmp_path / "filled.xlsx"
+    fill_template(parsed, profile, template, out)
+    comment = openpyxl.load_workbook(out)["BSinput"]["D7"].comment.text
+    assert comment.startswith("FINONTO SOURCE\nsource_pages=42,43\n")
+    assert "node=revenue" in comment and "node=total_equity" in comment
