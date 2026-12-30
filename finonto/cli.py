@@ -17,6 +17,7 @@ from .evaluation import baseline_payload, evaluate_all, write_json
 from .forecast import forecast_input
 from .models import Report
 from .ontology import load_ontology
+from .periods import parse_period_map
 from .pipeline import analyze
 from .projection import ProjectionParams, project, project_scenarios, sensitivity
 from .reporting import render_forecast_report
@@ -135,6 +136,11 @@ def build_parser() -> argparse.ArgumentParser:
     fill.add_argument("--template", help="空模板 xlsx（实际填表时必填）")
     fill.add_argument("--out", help="输出填充后的 xlsx（实际填表时必填）")
     fill.add_argument("--check", action="store_true", help="只做覆盖预检，不写文件")
+    fill.add_argument(
+        "--period-map",
+        nargs="*",
+        help="期间槽绑定，如 current=2026-12-31 prior=2025-12-31",
+    )
     fill.add_argument("--json", action="store_true", help="stdout 输出 JSON")
 
     return parser
@@ -265,6 +271,11 @@ def _cmd_forecast_report(args: argparse.Namespace) -> int:
 
 
 def _cmd_fill_template(args: argparse.Namespace) -> int:
+    try:
+        period_map = parse_period_map(args.period_map)
+    except ValueError as exc:
+        print(f"fill-template FAIL: {exc}", file=sys.stderr)
+        return 2
     parsed = json.loads(Path(args.parsed).read_text(encoding="utf-8"))
     try:
         profile = load_template_profile(args.profile)
@@ -272,7 +283,7 @@ def _cmd_fill_template(args: argparse.Namespace) -> int:
         print(f"fill-template FAIL: {exc}", file=sys.stderr)
         return 1
     if args.check:
-        preflight = coverage_preflight(parsed, profile)
+        preflight = coverage_preflight(parsed, profile, period_map)
         if args.json:
             print(json.dumps(preflight, ensure_ascii=False, indent=2, sort_keys=True))
         else:
@@ -287,7 +298,7 @@ def _cmd_fill_template(args: argparse.Namespace) -> int:
         print("fill-template FAIL: 实际填表需要 --template 和 --out", file=sys.stderr)
         return 2
     try:
-        result = fill_template(parsed, profile, args.template, args.out)
+        result = fill_template(parsed, profile, args.template, args.out, period_map)
     except SpreadingFillError as exc:
         print(f"fill-template FAIL: {exc}", file=sys.stderr)
         return 1

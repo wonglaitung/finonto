@@ -599,8 +599,8 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     bad = tmp_path / "profile.yaml"
     text = path.read_text(encoding="utf-8")
     text = text.replace(
-        '{sheet: BSinput, cell: D21, kind: ignore, period: "2025-12-31"}',
-        '{sheet: BSinput, cell: D21, kind: node, source: "right_of_use_assets", period: "2025-12-31", optional: true}',
+        "{sheet: BSinput, cell: D21, kind: ignore, period: current}",
+        '{sheet: BSinput, cell: D21, kind: node, source: "right_of_use_assets", period: current, optional: true}',
     )
     bad.write_text(text, encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="T001"):

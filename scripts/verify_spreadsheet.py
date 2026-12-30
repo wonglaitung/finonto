@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from finonto.periods import parse_period_map  # noqa: E402
 from finonto.spreadsheet import parse_check_spec, validate_workbook  # noqa: E402
 
 
@@ -32,6 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--parsed", help="parsed.json，用于外部总额/跨表对账")
     parser.add_argument("--reconciliation", help="reconciliation spec YAML")
     parser.add_argument("--value-scale", type=float, help="覆盖 spec 的 value_scale")
+    parser.add_argument(
+        "--period-map", nargs="*", help="期间槽绑定，如 current=2026-12-31 prior=2025-12-31"
+    )
     parser.add_argument("--json", action="store_true", help="输出 JSON")
     args = parser.parse_args(argv)
 
@@ -44,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
         parsed=json.loads(Path(args.parsed).read_text(encoding="utf-8")) if args.parsed else None,
         reconciliation=args.reconciliation,
         value_scale=args.value_scale,
+        period_map=parse_period_map(args.period_map),
     )
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True))

@@ -2,8 +2,8 @@ template_id: rating_spreading_template_v1
 version: "1"
 value_scale: 0.001
 period_columns:
-  "2025-12-31": {BSinput: D, PLinput: D, CFinput: E}
-  "2024-12-31": {BSinput: F, PLinput: F, CFinput: G}
+  current: {BSinput: D, PLinput: D, CFinput: E}
+  prior: {BSinput: F, PLinput: F, CFinput: G}
 required_nodes: [revenue, cash_and_equivalents, net_profit_attributable]
 variables:
   cf22_term_001_opt: {kind: node, source: "cf22_term_001", optional: true}
@@ -451,387 +451,387 @@ variables:
   amortized_cost_financial_assets_current_opt: {kind: node, source: "amortized_cost_financial_assets_current", optional: true}
   non_current_liab_due_1y_abs: {kind: node, source: "non_current_liab_due_1y", transform: "abs", optional: true}
 cells:
-  - {sheet: BSinput, cell: D7, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F7, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D8, kind: node, source: "construction_in_progress", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F8, kind: node, source: "construction_in_progress", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D9, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F9, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D10, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F10, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D11, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F11, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D12, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D13, kind: formula, expr: "property_plant_and_equipment_opt + right_of_use_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F13, kind: formula, expr: "property_plant_and_equipment_opt + right_of_use_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D15, kind: node, source: "investment_properties", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F15, kind: node, source: "investment_properties", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D16, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D17, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F17, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D18, kind: node, source: "investment_properties_under_development", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F18, kind: node, source: "investment_properties_under_development", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D19, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F19, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D21, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F21, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D22, kind: node, source: "investments_in_associates", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F22, kind: node, source: "investments_in_associates", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D23, kind: node, source: "investments_in_joint_ventures", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F23, kind: node, source: "investments_in_joint_ventures", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D24, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F24, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D25, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F25, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D26, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F26, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: "2025-12-31", optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
-  - {sheet: BSinput, cell: F28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: "2024-12-31", optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
-  - {sheet: BSinput, cell: D29, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F29, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D31, kind: node, source: "other_intangible_assets", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F31, kind: node, source: "other_intangible_assets", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D32, kind: node, source: "goodwill", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F32, kind: node, source: "goodwill", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D33, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F33, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D36, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F36, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D37, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F37, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D41, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F41, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D44, kind: formula, expr: "loans_and_advances_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F44, kind: formula, expr: "loans_and_advances_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F46, kind: node, source: "deferred_tax_assets", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D49, kind: formula, expr: "stores_and_spares_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F49, kind: formula, expr: "stores_and_spares_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D50, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F50, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D51, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F51, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D52, kind: node, source: "inventories", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F52, kind: node, source: "inventories", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D54, kind: node, source: "notes_receivable", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F54, kind: node, source: "notes_receivable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D55, kind: node, source: "notes_and_accounts_receivable", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F55, kind: node, source: "notes_and_accounts_receivable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + service_concession_receivables_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + service_concession_receivables_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D57, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F57, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D58, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F58, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D59, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F59, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D61, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F61, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D62, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F62, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D63, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F63, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D64, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F64, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D65, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F65, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D66, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F66, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D68, kind: node, source: "restricted_cash", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F68, kind: node, source: "restricted_cash", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D69, kind: formula, expr: "derivative_financial_assets_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F69, kind: formula, expr: "derivative_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D70, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F70, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D76, kind: formula, expr: "prepayments_opt + other_non_financial_assets_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F76, kind: formula, expr: "prepayments_opt + other_non_financial_assets_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D78, kind: formula, expr: "assets_held_for_sale_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F78, kind: formula, expr: "assets_held_for_sale_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D80, kind: node, source: "cash_and_equivalents", period: "2025-12-31"}
-  - {sheet: BSinput, cell: F80, kind: node, source: "cash_and_equivalents", period: "2024-12-31"}
-  - {sheet: BSinput, cell: D81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D86, kind: constant, period: "2025-12-31", value: 0}
-  - {sheet: BSinput, cell: F86, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current_abs", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D89, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F89, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D90, kind: formula, expr: "super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F90, kind: formula, expr: "super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D93, kind: node, source: "notes_and_accounts_payable", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F93, kind: node, source: "notes_and_accounts_payable", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: D94, kind: node, source: "notes_payable", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F94, kind: node, source: "notes_payable", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D95, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F95, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D97, kind: formula, expr: "derivative_financial_liabilities_opt + financial_liabilities_fvtp_current_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F97, kind: formula, expr: "derivative_financial_liabilities_opt + financial_liabilities_fvtp_current_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D98, kind: constant, period: "2025-12-31", value: 0}
-  - {sheet: BSinput, cell: F98, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D100, kind: formula, expr: "other_payables_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F100, kind: formula, expr: "other_payables_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D101, kind: formula, expr: "advances_from_customers_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F101, kind: formula, expr: "advances_from_customers_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D102, kind: node, source: "contract_liabilities", period: "2025-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F102, kind: node, source: "contract_liabilities", period: "2024-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D103, kind: node, source: "employee_benefits_payable", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F103, kind: node, source: "employee_benefits_payable", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D104, kind: node, source: "accruals_and_other_payables", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F104, kind: node, source: "accruals_and_other_payables", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D105, kind: node, source: "tax_payable", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F105, kind: node, source: "tax_payable", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: D106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
-  - {sheet: BSinput, cell: F106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
-  - {sheet: BSinput, cell: D108, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F108, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D109, kind: formula, expr: "due_to_nci_opt + due_to_fellow_subsidiaries_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F109, kind: formula, expr: "due_to_nci_opt + due_to_fellow_subsidiaries_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D110, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F110, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D111, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F111, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D116, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F116, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D117, kind: formula, expr: "long_term_borrowings_abs + 0 + senior_notes_non_current_opt + medium_term_notes_non_current_opt + convertible_bonds_non_current_opt + secured_notes_non_current_opt + bonds_payable_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F117, kind: formula, expr: "long_term_borrowings_abs + 0 + senior_notes_non_current_opt + medium_term_notes_non_current_opt + convertible_bonds_non_current_opt + secured_notes_non_current_opt + bonds_payable_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D118, kind: node, source: "lease_liabilities_non_current", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: F118, kind: node, source: "lease_liabilities_non_current", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: BSinput, cell: D119, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F119, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F122, kind: node, source: "employee_benefit_liabilities_non_current", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
-  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
-  - {sheet: BSinput, cell: D125, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F125, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D126, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F126, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D127, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F127, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D129, kind: constant, period: "2025-12-31", value: 0}
-  - {sheet: BSinput, cell: F129, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D130, kind: constant, period: "2025-12-31", value: 0}
-  - {sheet: BSinput, cell: F130, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: BSinput, cell: D131, kind: constant, period: "2025-12-31", value: 0, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F131, kind: constant, period: "2024-12-31", value: 0, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D138, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F138, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D140, kind: node, source: "non_controlling_interests_equity", period: "2025-12-31", optional: true}
-  - {sheet: BSinput, cell: F140, kind: node, source: "non_controlling_interests_equity", period: "2024-12-31", optional: true}
-  - {sheet: BSinput, cell: D141, kind: formula, expr: "share_capital_opt - share_premium_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F141, kind: formula, expr: "share_capital_opt - share_premium_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - 0 - 0 + 0 - 0 + share_premium_opt - retained_earnings_closing_primary_opt - retained_earnings_closing_secondary_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - 0 - 0 + 0 - 0 + share_premium_opt - retained_earnings_closing_primary_opt - retained_earnings_closing_secondary_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D143, kind: node, source: "perpetual_capital_instruments", period: "2025-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: F143, kind: node, source: "perpetual_capital_instruments", period: "2024-12-31", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: BSinput, cell: D144, kind: ignore, period: "2025-12-31"}
-  - {sheet: BSinput, cell: F144, kind: ignore, period: "2024-12-31"}
-  - {sheet: BSinput, cell: D145, kind: formula, expr: "retained_earnings_brought_forward_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F145, kind: formula, expr: "retained_earnings_brought_forward_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D146, kind: formula, expr: "profit_before_tax_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F146, kind: formula, expr: "profit_before_tax_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D147, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F147, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D148, kind: formula, expr: "dividends_paid_to_immediate_holding_company_negative_abs_opt + 0 + 0 + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F148, kind: formula, expr: "dividends_paid_to_immediate_holding_company_negative_abs_opt + 0 + 0 + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: D149, kind: formula, expr: "retained_earnings_closing_total_opt + retained_earnings_closing_primary_opt + retained_earnings_closing_secondary_opt - retained_earnings_brought_forward_opt - profit_before_tax_opt + income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt + dividends_paid_to_immediate_holding_company_negative_abs_opt + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: BSinput, cell: F149, kind: formula, expr: "retained_earnings_closing_total_opt + retained_earnings_closing_primary_opt + retained_earnings_closing_secondary_opt - retained_earnings_brought_forward_opt - profit_before_tax_opt + income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt + dividends_paid_to_immediate_holding_company_negative_abs_opt + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D7, kind: node, source: "revenue", period: "2025-12-31"}
-  - {sheet: PLinput, cell: F7, kind: node, source: "revenue", period: "2024-12-31"}
-  - {sheet: PLinput, cell: D8, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F8, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D9, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F9, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + expenses_hk_transport_operations_opt + expenses_hk_station_commercial_opt + expenses_hk_property_rental_opt + expenses_mainland_intl_rail_property_opt + expenses_other_businesses_opt + project_study_business_development_opt + expenses_mainland_property_development_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + expenses_hk_transport_operations_opt + expenses_hk_station_commercial_opt + expenses_hk_property_rental_opt + expenses_mainland_intl_rail_property_opt + expenses_other_businesses_opt + project_study_business_development_opt + expenses_mainland_property_development_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D11, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F11, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D12, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F12, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt + bank_interest_income_abs", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt + bank_interest_income_abs", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D16, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F16, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + 0 + 0 - 0 + 0 + 0 + 0 + 0 + finance_income_opt + 0 + gain_on_changes_in_fair_value_investment_properties_opt + net_gain_on_changes_in_fair_value_opt + fair_value_gain_pl_opt + fair_value_increase_investment_properties_opt + non_operating_income_opt + property_development_profit_hk_opt - non_operating_expense_other_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + 0 + 0 - 0 + 0 + 0 + 0 + 0 + finance_income_opt + 0 + gain_on_changes_in_fair_value_investment_properties_opt + net_gain_on_changes_in_fair_value_opt + fair_value_gain_pl_opt + fair_value_increase_investment_properties_opt + non_operating_income_opt + property_development_profit_hk_opt - non_operating_expense_other_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D19, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F19, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D20, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F20, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D21, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F21, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D22, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F22, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D23, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F23, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D25, kind: node, source: "selling_and_distribution_expenses", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F25, kind: node, source: "selling_and_distribution_expenses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D26, kind: node, source: "employee_benefits_expenses", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F26, kind: node, source: "employee_benefits_expenses", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D27, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F27, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D28, kind: node, source: "administrative_expenses", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F28, kind: node, source: "administrative_expenses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D29, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F29, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D30, kind: node, source: "research_and_development_expenses", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F30, kind: node, source: "research_and_development_expenses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D31, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F31, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D32, kind: node, source: "asset_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F32, kind: node, source: "asset_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + 0 + 0 + 0 + 0 + credit_impairment_reversal_opt + non_operating_expense_opt + fair_value_loss_investment_properties_opt + variable_annual_payment_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + 0 + 0 + 0 + 0 + credit_impairment_reversal_opt + non_operating_expense_opt + fair_value_loss_investment_properties_opt + variable_annual_payment_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D34, kind: node, source: "depreciation_and_amortisation", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D35, kind: node, source: "credit_impairment_losses", period: "2025-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: F35, kind: node, source: "credit_impairment_losses", period: "2024-12-31", transform: "abs", optional: true}
-  - {sheet: PLinput, cell: D36, kind: formula, expr: "finance_costs_abs + finance_costs_a_pl_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F36, kind: formula, expr: "finance_costs_abs + finance_costs_a_pl_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D37, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F37, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D38, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F38, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D39, kind: node, source: "taxes_and_surcharges", period: "2025-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: PLinput, cell: F39, kind: node, source: "taxes_and_surcharges", period: "2024-12-31", transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
-  - {sheet: PLinput, cell: D41, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "positive", optional: true}
-  - {sheet: PLinput, cell: F41, kind: node, source: "exchange_differences_net", period: "2024-12-31", transform: "positive", optional: true}
-  - {sheet: PLinput, cell: D42, kind: node, source: "exchange_differences_net", period: "2025-12-31", transform: "negative", optional: true}
-  - {sheet: PLinput, cell: F42, kind: node, source: "exchange_differences_net", period: "2024-12-31", transform: "negative", optional: true}
-  - {sheet: PLinput, cell: D43, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F43, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D44, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F44, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D45, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F45, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D46, kind: formula, expr: "gain_on_disposal_of_assets_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F46, kind: formula, expr: "gain_on_disposal_of_assets_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D47, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F47, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D48, kind: ignore, period: "2025-12-31"}
-  - {sheet: PLinput, cell: F48, kind: ignore, period: "2024-12-31"}
-  - {sheet: PLinput, cell: D51, kind: formula, expr: "share_of_profit_of_associates", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F51, kind: formula, expr: "share_of_profit_of_associates", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2025-12-31", optional: true}
-  - {sheet: PLinput, cell: F52, kind: node, source: "share_of_profit_of_joint_ventures", period: "2024-12-31", optional: true}
-  - {sheet: PLinput, cell: D55, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F55, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: "2025-12-31"}
-  - {sheet: PLinput, cell: F58, kind: node, source: "net_profit_attributable", period: "2024-12-31"}
-  - {sheet: PLinput, cell: D59, kind: formula, expr: "minority_interest_opt + perpetual_capital_holders_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: PLinput, cell: F59, kind: formula, expr: "minority_interest_opt + perpetual_capital_holders_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E18, kind: node, source: "profit_before_tax", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G18, kind: node, source: "profit_before_tax", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E19, kind: node, source: "loss_on_disposal_of_ppe_net", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G19, kind: node, source: "loss_on_disposal_of_ppe_net", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E20, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G20, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E21, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G21, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + 0 + 0 + dividend_income_fvtoci_cf_opt + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf22_term_001_opt + cf22_term_002_opt + cf22_term_003_opt + cf22_term_004_opt + cf22_term_005_opt + cf22_term_006_opt + cf22_term_007_opt + cf22_term_008_opt + cf22_term_009_opt + cf22_term_010_opt + cf22_term_011_opt + cf22_term_012_opt + cf22_term_013_opt - cf22_term_014_opt + cf22_term_015_opt - cf22_term_016_opt + cf22_term_017_opt + cf22_term_018_opt + cf22_term_019_opt + cf22_term_020_opt + cf22_term_021_opt + cf22_term_022_opt + cf22_term_023_opt + cf22_term_024_opt + cf22_term_025_opt + cf22_term_026_opt + cf22_term_027_opt + cf22_term_028_opt + cf22_term_029_opt + cf22_term_030_opt + cf22_term_031_opt + cf22_term_032_opt + cf22_term_033_opt - cf22_term_034_opt - cf22_term_035_opt + cf22_term_036_opt + cf22_term_037_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + 0 + 0 + dividend_income_fvtoci_cf_opt + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf22_term_001_opt + cf22_term_002_opt + cf22_term_003_opt + cf22_term_004_opt + cf22_term_005_opt + cf22_term_006_opt + cf22_term_007_opt + cf22_term_008_opt + cf22_term_009_opt + cf22_term_010_opt + cf22_term_011_opt + cf22_term_012_opt + cf22_term_013_opt - cf22_term_014_opt + cf22_term_015_opt - cf22_term_016_opt + cf22_term_017_opt + cf22_term_018_opt + cf22_term_019_opt + cf22_term_020_opt + cf22_term_021_opt + cf22_term_022_opt + cf22_term_023_opt + cf22_term_024_opt + cf22_term_025_opt + cf22_term_026_opt + cf22_term_027_opt + cf22_term_028_opt + cf22_term_029_opt + cf22_term_030_opt + cf22_term_031_opt + cf22_term_032_opt + cf22_term_033_opt - cf22_term_034_opt - cf22_term_035_opt + cf22_term_036_opt + cf22_term_037_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E24, kind: formula, expr: "share_of_profit_of_associates + share_of_profit_of_associates_in_operating_profit_opt + share_of_profit_of_joint_ventures", period: "2025-12-31", transform: "negate", optional: true}
-  - {sheet: CFinput, cell: G24, kind: formula, expr: "share_of_profit_of_associates + share_of_profit_of_associates_in_operating_profit_opt + share_of_profit_of_joint_ventures", period: "2024-12-31", transform: "negate", optional: true}
-  - {sheet: CFinput, cell: E27, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G27, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_abs - bank_interest_income_finance_component_abs + interest_income_finance_costs_hk_opt + finance_costs_cf_supplement_opt + other_interest_income_cf_opt - interest_income_fellow_abs - interest_income_other_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_abs - bank_interest_income_finance_component_abs + interest_income_finance_costs_hk_opt + finance_costs_cf_supplement_opt + other_interest_income_cf_opt - interest_income_fellow_abs - interest_income_other_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt + 0 + 0 + 0 + depreciation_other_ppe_cf_opt + depreciation_right_of_use_assets_cf_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt + 0 + 0 + 0 + depreciation_other_ppe_cf_opt + depreciation_right_of_use_assets_cf_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets + long_term_prepaid_expense_amortisation_opt + 0 + trademark_amortisation_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets + long_term_prepaid_expense_amortisation_opt + 0 + trademark_amortisation_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E33, kind: formula, source: "provision_for_impairment_of_trade_receivables", expr: "provision_for_impairment_of_trade_receivables_opt + provision_for_inventories_opt + credit_impairment_losses_opt + credit_impairment_provision_cf_opt + asset_impairment_provision_cf_opt + 0 + 0 + 0 + 0 + 0 + credit_impairment_cf_adjustment_opt + impairment_investment_properties_opt + impairment_property_plant_equipment_opt + impairment_right_of_use_assets_opt + inventory_provision_change_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G33, kind: formula, source: "provision_for_impairment_of_trade_receivables", expr: "provision_for_impairment_of_trade_receivables_opt + provision_for_inventories_opt + credit_impairment_losses_opt + credit_impairment_provision_cf_opt + asset_impairment_provision_cf_opt + 0 + 0 + 0 + 0 + 0 + credit_impairment_cf_adjustment_opt + impairment_investment_properties_opt + impairment_property_plant_equipment_opt + impairment_right_of_use_assets_opt + inventory_provision_change_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_trade_receivables_opt + change_in_operating_receivables_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + movement_immediate_holding_opt + change_in_restricted_cash_opt + 0 + 0 + cf36_decrease_debtors_opt + cf36_trade_other_receivable_change_opt + cf36_dividends_received_assoc_opt + cf36_interest_received_opt + cf36_operating_receivable_increase_opt + cf36_contract_change_opt + cf36_trade_receivables_decrease_opt + cf36_hl_contract_payable_opt + cf36_hl_contract_receivable_opt + cf36_hl_escrow_opt + cf36_hl_inventory_opt + cf36_hl_payables_opt + cf36_hl_presale_opt + cf36_hl_property_deposit_opt + cf36_hl_receivables_deposit_opt + cf36_hl_installment_loan_opt + cf36_hl_rental_deposit_opt + cf36_hl_restricted_cash_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_trade_receivables_opt + change_in_operating_receivables_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + movement_immediate_holding_opt + change_in_restricted_cash_opt + 0 + 0 + cf36_decrease_debtors_opt + cf36_trade_other_receivable_change_opt + cf36_dividends_received_assoc_opt + cf36_interest_received_opt + cf36_operating_receivable_increase_opt + cf36_contract_change_opt + cf36_trade_receivables_decrease_opt + cf36_hl_contract_payable_opt + cf36_hl_contract_receivable_opt + cf36_hl_escrow_opt + cf36_hl_inventory_opt + cf36_hl_payables_opt + cf36_hl_presale_opt + cf36_hl_property_deposit_opt + cf36_hl_receivables_deposit_opt + cf36_hl_installment_loan_opt + cf36_hl_rental_deposit_opt + cf36_hl_restricted_cash_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E37, kind: formula, expr: "change_in_inventories_opt + 0 + 0 + 0 + 0 + 0 + change_in_inventories_other_cf_opt + change_in_other_inventories_cf_opt + change_in_properties_for_sale_cf_opt + change_in_inventories_a_share_cf_opt + increase_in_stores_spares_cf_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G37, kind: formula, expr: "change_in_inventories_opt + 0 + 0 + 0 + 0 + 0 + change_in_inventories_other_cf_opt + change_in_other_inventories_cf_opt + change_in_properties_for_sale_cf_opt + change_in_inventories_a_share_cf_opt + increase_in_stores_spares_cf_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E38, kind: formula, expr: "change_in_payables_accruals_other_liabilities + change_in_trade_payables_opt + 0 + 0 + 0 + 0 + change_in_payables_and_accruals_cf_opt + change_in_trade_and_other_payables_cf_opt + change_in_operating_payables_a_share_cf_opt + change_in_creditors_and_other_payables_cf_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G38, kind: formula, expr: "change_in_payables_accruals_other_liabilities + change_in_trade_payables_opt + 0 + 0 + 0 + 0 + change_in_payables_and_accruals_cf_opt + change_in_trade_and_other_payables_cf_opt + change_in_operating_payables_a_share_cf_opt + change_in_creditors_and_other_payables_cf_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E39, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G39, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + 0 + change_in_contract_assets_opt + deferred_tax_asset_increase_opt + deferred_tax_liability_decrease_opt + change_in_operating_payables_opt + 0 + 0 + 0 + 0 + 0 + restricted_cash_decrease_cf_opt + decrease_in_long_term_cf_opt + other_cf_operating_opt + other_working_capital_cf_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + 0 + change_in_contract_assets_opt + deferred_tax_asset_increase_opt + deferred_tax_liability_decrease_opt + change_in_operating_payables_opt + 0 + 0 + 0 + 0 + 0 + restricted_cash_decrease_cf_opt + decrease_in_long_term_cf_opt + other_cf_operating_opt + other_working_capital_cf_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs - income_tax_expense_a_pl_opt + taxes_paid_hk_detail_opt + taxes_paid_reserve_detail_opt + taxes_paid_outside_hk_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs - income_tax_expense_a_pl_opt + taxes_paid_hk_detail_opt + taxes_paid_reserve_detail_opt + taxes_paid_outside_hk_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E48, kind: node, source: "interest_paid", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G48, kind: node, source: "interest_paid", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E52, kind: formula, expr: "-capex_abs - additions_land_abs + proceeds_from_disposal_of_ppe_and_intangibles_opt", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G52, kind: formula, expr: "-capex_abs - additions_land_abs + proceeds_from_disposal_of_ppe_and_intangibles_opt", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E53, kind: formula, expr: "interest_received_opt + interest_received_investing_cf_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G53, kind: formula, expr: "interest_received_opt + interest_received_investing_cf_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E54, kind: formula, expr: "dividends_received_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G54, kind: formula, expr: "dividends_received_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E55, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G55, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E57, kind: formula, expr: "-additions_investment_properties_abs - additions_ip_under_dev_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G57, kind: formula, expr: "-additions_investment_properties_abs - additions_ip_under_dev_abs", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E58, kind: formula, expr: "proceeds_disposal_ip_opt + purchase_of_time_deposits_opt + maturity_of_time_deposits_opt + purchase_of_financial_assets_fvoci_opt + sale_of_financial_assets_fvoci_opt + purchase_of_financial_assets_fvtpl_opt + sale_of_financial_assets_fvtpl_opt + purchase_of_amortized_cost_assets_opt + sale_of_amortized_cost_assets_opt + purchase_of_associates_opt + sale_of_associates_opt + increase_in_statutory_reserve_deposits_opt - business_acq_abs + proceeds_from_investment_recovery_opt + proceeds_from_disposal_of_subsidiaries_opt + other_investing_cash_inflow_opt + other_investing_cash_outflow_opt + payment_for_investments_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 2 * 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf58_term_001_opt + cf58_term_002_opt + cf58_term_003_opt + cf58_term_004_opt + cf58_term_005_opt + cf58_term_006_opt + cf58_term_007_opt + cf58_term_008_opt + cf58_term_009_opt + cf58_term_010_opt + cf58_term_011_opt + cf58_term_012_opt + cf58_term_013_opt + cf58_term_014_opt + cf58_term_015_opt + cf58_term_016_opt + cf58_term_017_opt + cf58_term_018_opt + cf58_term_019_opt + cf58_term_020_opt + cf58_term_021_opt + cf58_term_022_opt + cf58_term_023_opt + cf58_term_024_opt + cf58_term_025_opt + cf58_term_026_opt + cf58_term_027_opt + cf58_term_028_opt + cf58_term_029_opt + cf58_term_030_opt + cf58_term_031_opt + cf58_term_032_opt + cf58_term_033_opt + 2.0 * cf58_term_034_opt + cf58_term_035_opt + cf58_term_036_opt + cf58_term_037_opt + cf58_term_038_opt + cf58_term_039_opt + cf58_term_040_opt + cf58_term_041_opt + cf58_term_042_opt + cf58_term_043_opt + cf58_term_044_opt + cf58_term_045_opt + cf58_term_046_opt + cf58_term_047_opt + cf58_term_048_opt + cf58_term_049_opt + cf58_term_050_opt + cf58_term_051_opt + cf58_term_052_opt + cf58_term_053_opt + cf58_term_054_opt + cf58_term_055_opt + cf58_term_056_opt + cf58_term_057_opt + cf58_term_058_opt + cf58_term_059_opt + cf58_term_060_opt + cf58_term_061_opt + cf58_term_062_opt + cf58_term_063_opt + cf58_term_064_opt + cf58_term_065_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G58, kind: formula, expr: "proceeds_disposal_ip_opt + purchase_of_time_deposits_opt + maturity_of_time_deposits_opt + purchase_of_financial_assets_fvoci_opt + sale_of_financial_assets_fvoci_opt + purchase_of_financial_assets_fvtpl_opt + sale_of_financial_assets_fvtpl_opt + purchase_of_amortized_cost_assets_opt + sale_of_amortized_cost_assets_opt + purchase_of_associates_opt + sale_of_associates_opt + increase_in_statutory_reserve_deposits_opt - business_acq_abs + proceeds_from_investment_recovery_opt + proceeds_from_disposal_of_subsidiaries_opt + other_investing_cash_inflow_opt + other_investing_cash_outflow_opt + payment_for_investments_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 2 * 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf58_term_001_opt + cf58_term_002_opt + cf58_term_003_opt + cf58_term_004_opt + cf58_term_005_opt + cf58_term_006_opt + cf58_term_007_opt + cf58_term_008_opt + cf58_term_009_opt + cf58_term_010_opt + cf58_term_011_opt + cf58_term_012_opt + cf58_term_013_opt + cf58_term_014_opt + cf58_term_015_opt + cf58_term_016_opt + cf58_term_017_opt + cf58_term_018_opt + cf58_term_019_opt + cf58_term_020_opt + cf58_term_021_opt + cf58_term_022_opt + cf58_term_023_opt + cf58_term_024_opt + cf58_term_025_opt + cf58_term_026_opt + cf58_term_027_opt + cf58_term_028_opt + cf58_term_029_opt + cf58_term_030_opt + cf58_term_031_opt + cf58_term_032_opt + cf58_term_033_opt + 2.0 * cf58_term_034_opt + cf58_term_035_opt + cf58_term_036_opt + cf58_term_037_opt + cf58_term_038_opt + cf58_term_039_opt + cf58_term_040_opt + cf58_term_041_opt + cf58_term_042_opt + cf58_term_043_opt + cf58_term_044_opt + cf58_term_045_opt + cf58_term_046_opt + cf58_term_047_opt + cf58_term_048_opt + cf58_term_049_opt + cf58_term_050_opt + cf58_term_051_opt + cf58_term_052_opt + cf58_term_053_opt + cf58_term_054_opt + cf58_term_055_opt + cf58_term_056_opt + cf58_term_057_opt + cf58_term_058_opt + cf58_term_059_opt + cf58_term_060_opt + cf58_term_061_opt + cf58_term_062_opt + cf58_term_063_opt + cf58_term_064_opt + cf58_term_065_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E60, kind: formula, expr: "-additions_service_concession_abs - increase_in_term_deposits_abs - increase_in_restricted_cash_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G60, kind: formula, expr: "-additions_service_concession_abs - increase_in_term_deposits_abs - increase_in_restricted_cash_abs", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E68, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G68, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E69, kind: formula, expr: "new_borrowings - debt_repaid_abs + 0 + proceeds_from_bank_and_other_borrowings_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G69, kind: formula, expr: "new_borrowings - debt_repaid_abs + 0 + proceeds_from_bank_and_other_borrowings_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E70, kind: constant, period: "2025-12-31", value: 0}
-  - {sheet: CFinput, cell: G70, kind: constant, period: "2024-12-31", value: 0}
-  - {sheet: CFinput, cell: E71, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G71, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E72, kind: formula, expr: "-dividends_immediate_abs - dividends_shareholders_abs - dividends_paid_common_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G72, kind: formula, expr: "-dividends_immediate_abs - dividends_shareholders_abs - dividends_paid_common_abs", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E73, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G73, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E75, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G75, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E80, kind: node, source: "fx_effect", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G80, kind: node, source: "fx_effect", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E81, kind: ignore, period: "2025-12-31"}
-  - {sheet: CFinput, cell: G81, kind: ignore, period: "2024-12-31"}
-  - {sheet: CFinput, cell: E79, kind: node, source: "beginning_cash", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G79, kind: node, source: "beginning_cash", period: "2024-12-31", optional: true}
-  - {sheet: CFinput, cell: E76, kind: formula, expr: "-lease_principal_paid_abs - interest_borrowing_costs_paid_abs - lease_interest_paid_abs - lease_principal_interest_paid_abs + proceeds_share_options_opt + net_group_deposits_opt + share_repurchase_cash_flow_opt + 0 + proceeds_from_equity_issuance_opt + proceeds_from_bond_issuance_opt + proceeds_from_other_equity_instruments_opt + other_financing_cash_inflow_opt + redemption_of_other_equity_instruments_opt + other_financing_cash_outflow_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf76_term_001_opt + cf76_term_002_opt + cf76_term_003_opt + cf76_term_004_opt + cf76_term_005_opt + cf76_term_006_opt + cf76_term_007_opt + cf76_term_008_opt + cf76_term_009_opt + cf76_term_010_opt + cf76_term_011_opt + cf76_term_012_opt + cf76_term_013_opt + cf76_term_014_opt + cf76_term_015_opt + cf76_term_016_opt + cf76_term_017_opt + cf76_term_018_opt + cf76_term_019_opt + cf76_term_020_opt + cf76_term_021_opt + cf76_term_022_opt + cf76_term_023_opt + cf76_term_024_opt + cf76_term_025_opt + cf76_term_026_opt + cf76_term_027_opt + cf76_term_028_opt + cf76_term_029_opt + cf76_term_030_opt + cf76_term_031_opt + cf76_term_032_opt + cf76_term_033_opt + cf76_term_034_opt + cf76_term_035_opt + cf76_term_036_opt + cf76_term_037_opt + cf76_term_038_opt + cf76_term_039_opt + cf76_term_040_opt + cf76_term_041_opt + cf76_term_042_opt + cf76_term_043_opt", period: "2025-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: G76, kind: formula, expr: "-lease_principal_paid_abs - interest_borrowing_costs_paid_abs - lease_interest_paid_abs - lease_principal_interest_paid_abs + proceeds_share_options_opt + net_group_deposits_opt + share_repurchase_cash_flow_opt + 0 + proceeds_from_equity_issuance_opt + proceeds_from_bond_issuance_opt + proceeds_from_other_equity_instruments_opt + other_financing_cash_inflow_opt + redemption_of_other_equity_instruments_opt + other_financing_cash_outflow_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf76_term_001_opt + cf76_term_002_opt + cf76_term_003_opt + cf76_term_004_opt + cf76_term_005_opt + cf76_term_006_opt + cf76_term_007_opt + cf76_term_008_opt + cf76_term_009_opt + cf76_term_010_opt + cf76_term_011_opt + cf76_term_012_opt + cf76_term_013_opt + cf76_term_014_opt + cf76_term_015_opt + cf76_term_016_opt + cf76_term_017_opt + cf76_term_018_opt + cf76_term_019_opt + cf76_term_020_opt + cf76_term_021_opt + cf76_term_022_opt + cf76_term_023_opt + cf76_term_024_opt + cf76_term_025_opt + cf76_term_026_opt + cf76_term_027_opt + cf76_term_028_opt + cf76_term_029_opt + cf76_term_030_opt + cf76_term_031_opt + cf76_term_032_opt + cf76_term_033_opt + cf76_term_034_opt + cf76_term_035_opt + cf76_term_036_opt + cf76_term_037_opt + cf76_term_038_opt + cf76_term_039_opt + cf76_term_040_opt + cf76_term_041_opt + cf76_term_042_opt + cf76_term_043_opt", period: "2024-12-31", optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
-  - {sheet: CFinput, cell: E83, kind: node, source: "ending_cash", period: "2025-12-31", optional: true}
-  - {sheet: CFinput, cell: G83, kind: node, source: "ending_cash", period: "2024-12-31", optional: true}
+  - {sheet: BSinput, cell: D7, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F7, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D8, kind: node, source: "construction_in_progress", period: current, optional: true}
+  - {sheet: BSinput, cell: F8, kind: node, source: "construction_in_progress", period: prior, optional: true}
+  - {sheet: BSinput, cell: D9, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F9, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D10, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F10, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D11, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F11, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D12, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F12, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D13, kind: formula, expr: "property_plant_and_equipment_opt + right_of_use_assets_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F13, kind: formula, expr: "property_plant_and_equipment_opt + right_of_use_assets_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D15, kind: node, source: "investment_properties", period: current, optional: true}
+  - {sheet: BSinput, cell: F15, kind: node, source: "investment_properties", period: prior, optional: true}
+  - {sheet: BSinput, cell: D16, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F16, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D17, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F17, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D18, kind: node, source: "investment_properties_under_development", period: current, optional: true}
+  - {sheet: BSinput, cell: F18, kind: node, source: "investment_properties_under_development", period: prior, optional: true}
+  - {sheet: BSinput, cell: D19, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F19, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D21, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F21, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D22, kind: node, source: "investments_in_associates", period: current, optional: true}
+  - {sheet: BSinput, cell: F22, kind: node, source: "investments_in_associates", period: prior, optional: true}
+  - {sheet: BSinput, cell: D23, kind: node, source: "investments_in_joint_ventures", period: current, optional: true}
+  - {sheet: BSinput, cell: F23, kind: node, source: "investments_in_joint_ventures", period: prior, optional: true}
+  - {sheet: BSinput, cell: D24, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F24, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D25, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F25, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D26, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F26, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F27, kind: formula, expr: "related_party_receivables_non_current_opt + due_from_non_controlling_interest_holders_non_current_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: current, optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
+  - {sheet: BSinput, cell: F28, kind: formula, expr: "due_from_ultimate_holding_company + due_from_immediate_holding_company + due_from_non_controlling_interest_holders + due_from_fellow_subsidiaries_opt + due_from_non_controlling_interest_holders_current_opt + related_party_receivables_opt + related_party_receivables_current_opt", period: prior, optional: true, note: "Analyst reclassification：依分析师 convention，Intercompany claims LT/ST 合并列于 Intercompany claims LT"}
+  - {sheet: BSinput, cell: D29, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F29, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D31, kind: node, source: "other_intangible_assets", period: current, optional: true}
+  - {sheet: BSinput, cell: F31, kind: node, source: "other_intangible_assets", period: prior, optional: true}
+  - {sheet: BSinput, cell: D32, kind: node, source: "goodwill", period: current, optional: true}
+  - {sheet: BSinput, cell: F32, kind: node, source: "goodwill", period: prior, optional: true}
+  - {sheet: BSinput, cell: D33, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F33, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F34, kind: formula, expr: "development_costs_opt + land_use_rights_opt + operating_concession_rights_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D36, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F36, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D37, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F37, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F38, kind: formula, expr: "amortized_cost_financial_assets_non_current_opt + equity_investments_fvoci_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F39, kind: formula, expr: "financial_assets_fvtp_non_current_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F40, kind: formula, expr: "bank_deposits_non_current_opt + time_deposits_non_current_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D41, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F41, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F43, kind: formula, expr: "service_concession_receivables_opt + long_term_receivables_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D44, kind: formula, expr: "loans_and_advances_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F44, kind: formula, expr: "loans_and_advances_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F45, kind: formula, expr: "prepayments_and_other_receivables_opt + other_assets_opt + other_non_current_assets_opt + long_term_prepaid_expenses_opt + other_non_current_financial_assets_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D46, kind: node, source: "deferred_tax_assets", period: current, optional: true}
+  - {sheet: BSinput, cell: F46, kind: node, source: "deferred_tax_assets", period: prior, optional: true}
+  - {sheet: BSinput, cell: D49, kind: formula, expr: "stores_and_spares_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F49, kind: formula, expr: "stores_and_spares_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D50, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F50, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D51, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F51, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D52, kind: node, source: "inventories", period: current, optional: true}
+  - {sheet: BSinput, cell: F52, kind: node, source: "inventories", period: prior, optional: true}
+  - {sheet: BSinput, cell: D54, kind: node, source: "notes_receivable", period: current, optional: true}
+  - {sheet: BSinput, cell: F54, kind: node, source: "notes_receivable", period: prior, optional: true}
+  - {sheet: BSinput, cell: D55, kind: node, source: "notes_and_accounts_receivable", period: current, optional: true}
+  - {sheet: BSinput, cell: F55, kind: node, source: "notes_and_accounts_receivable", period: prior, optional: true}
+  - {sheet: BSinput, cell: D56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + service_concession_receivables_current_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F56, kind: formula, expr: "contract_assets_opt + receivables_financing_opt + service_concession_receivables_current_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D57, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F57, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D58, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F58, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D59, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F59, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D61, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F61, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D62, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F62, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D63, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F63, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D64, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F64, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D65, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F65, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D66, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F66, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D68, kind: node, source: "restricted_cash", period: current, optional: true}
+  - {sheet: BSinput, cell: F68, kind: node, source: "restricted_cash", period: prior, optional: true}
+  - {sheet: BSinput, cell: D69, kind: formula, expr: "derivative_financial_assets_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F69, kind: formula, expr: "derivative_financial_assets_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D70, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F70, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F71, kind: formula, expr: "financial_assets_fvtp_current_opt + trading_financial_assets_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F72, kind: formula, expr: "amortized_cost_financial_assets_current_opt + financial_assets_fvoci_current_opt + reverse_repo_assets_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: current, optional: true}
+  - {sheet: BSinput, cell: F74, kind: formula, expr: "prepaid_income_tax_opt + tax_recoverable", period: prior, optional: true}
+  - {sheet: BSinput, cell: D75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F75, kind: formula, expr: "purchase_deposits_opt + other_current_assets_opt + escrow_deposits_opt + non_current_assets_due_within_one_year_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D76, kind: formula, expr: "prepayments_opt + other_non_financial_assets_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F76, kind: formula, expr: "prepayments_opt + other_non_financial_assets_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F77, kind: formula, expr: "receivables_prepayments_and_other_receivables + other_receivables_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D78, kind: formula, expr: "assets_held_for_sale_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F78, kind: formula, expr: "assets_held_for_sale_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D80, kind: node, source: "cash_and_equivalents", period: current}
+  - {sheet: BSinput, cell: F80, kind: node, source: "cash_and_equivalents", period: prior}
+  - {sheet: BSinput, cell: D81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F81, kind: formula, expr: "bank_deposits_current_opt + time_deposits_current_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D86, kind: constant, period: current, value: 0}
+  - {sheet: BSinput, cell: F86, kind: constant, period: prior, value: 0}
+  - {sheet: BSinput, cell: D88, kind: formula, expr: "bank_borrowings_current_abs", period: current, optional: true}
+  - {sheet: BSinput, cell: F88, kind: formula, expr: "bank_borrowings_current_abs", period: prior, optional: true}
+  - {sheet: BSinput, cell: D89, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F89, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D90, kind: formula, expr: "super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F90, kind: formula, expr: "super_short_term_commercial_papers_opt + medium_term_notes_current_opt + secured_notes_current_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs", period: current, optional: true}
+  - {sheet: BSinput, cell: F91, kind: formula, expr: "non_current_liab_due_1y_abs + lease_liabilities_current_abs", period: prior, optional: true}
+  - {sheet: BSinput, cell: D93, kind: node, source: "notes_and_accounts_payable", period: current, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F93, kind: node, source: "notes_and_accounts_payable", period: prior, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D94, kind: node, source: "notes_payable", period: current, optional: true}
+  - {sheet: BSinput, cell: F94, kind: node, source: "notes_payable", period: prior, optional: true}
+  - {sheet: BSinput, cell: D95, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F95, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D97, kind: formula, expr: "derivative_financial_liabilities_opt + financial_liabilities_fvtp_current_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F97, kind: formula, expr: "derivative_financial_liabilities_opt + financial_liabilities_fvtp_current_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D98, kind: constant, period: current, value: 0}
+  - {sheet: BSinput, cell: F98, kind: constant, period: prior, value: 0}
+  - {sheet: BSinput, cell: D100, kind: formula, expr: "other_payables_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F100, kind: formula, expr: "other_payables_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D101, kind: formula, expr: "advances_from_customers_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F101, kind: formula, expr: "advances_from_customers_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D102, kind: node, source: "contract_liabilities", period: current, transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F102, kind: node, source: "contract_liabilities", period: prior, transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D103, kind: node, source: "employee_benefits_payable", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F103, kind: node, source: "employee_benefits_payable", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D104, kind: node, source: "accruals_and_other_payables", period: current, optional: true}
+  - {sheet: BSinput, cell: F104, kind: node, source: "accruals_and_other_payables", period: prior, optional: true}
+  - {sheet: BSinput, cell: D105, kind: node, source: "tax_payable", period: current, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F105, kind: node, source: "tax_payable", period: prior, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
+  - {sheet: BSinput, cell: F106, kind: formula, expr: "other_current_liabilities_opt + due_to_ultimate_opt + related_party_payables_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 不放入流動其他負債"}
+  - {sheet: BSinput, cell: D108, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F108, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D109, kind: formula, expr: "due_to_nci_opt + due_to_fellow_subsidiaries_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F109, kind: formula, expr: "due_to_nci_opt + due_to_fellow_subsidiaries_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D110, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F110, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D111, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F111, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D116, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F116, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D117, kind: formula, expr: "long_term_borrowings_abs + 0 + senior_notes_non_current_opt + medium_term_notes_non_current_opt + convertible_bonds_non_current_opt + secured_notes_non_current_opt + bonds_payable_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F117, kind: formula, expr: "long_term_borrowings_abs + 0 + senior_notes_non_current_opt + medium_term_notes_non_current_opt + convertible_bonds_non_current_opt + secured_notes_non_current_opt + bonds_payable_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D118, kind: node, source: "lease_liabilities_non_current", period: current, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: F118, kind: node, source: "lease_liabilities_non_current", period: prior, transform: "abs", optional: true}
+  - {sheet: BSinput, cell: D119, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F119, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: current, optional: true}
+  - {sheet: BSinput, cell: F121, kind: formula, expr: "deferred_tax_liabilities_abs + deferred_income_opt", period: prior, optional: true}
+  - {sheet: BSinput, cell: D122, kind: node, source: "employee_benefit_liabilities_non_current", period: current, optional: true}
+  - {sheet: BSinput, cell: F122, kind: node, source: "employee_benefit_liabilities_non_current", period: prior, optional: true}
+  - {sheet: BSinput, cell: D123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
+  - {sheet: BSinput, cell: F123, kind: formula, expr: "other_liabilities_opt + other_non_current_liabilities_opt + service_concession_obligations_opt + derivative_financial_instruments_opt + long_term_payables_opt + financial_liabilities_fvtp_non_current_opt + contract_liabilities_non_current_opt + related_party_payables_non_current_opt + due_to_nci_non_current_opt + related_party_borrowings_non_current_opt + provisions_opt", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）；Analyst reclassification：provisions 列为非流動預計負債"}
+  - {sheet: BSinput, cell: D125, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F125, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D126, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F126, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D127, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F127, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D129, kind: constant, period: current, value: 0}
+  - {sheet: BSinput, cell: F129, kind: constant, period: prior, value: 0}
+  - {sheet: BSinput, cell: D130, kind: constant, period: current, value: 0}
+  - {sheet: BSinput, cell: F130, kind: constant, period: prior, value: 0}
+  - {sheet: BSinput, cell: D131, kind: constant, period: current, value: 0, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F131, kind: constant, period: prior, value: 0, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D138, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F138, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D140, kind: node, source: "non_controlling_interests_equity", period: current, optional: true}
+  - {sheet: BSinput, cell: F140, kind: node, source: "non_controlling_interests_equity", period: prior, optional: true}
+  - {sheet: BSinput, cell: D141, kind: formula, expr: "share_capital_opt - share_premium_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F141, kind: formula, expr: "share_capital_opt - share_premium_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - 0 - 0 + 0 - 0 + share_premium_opt - retained_earnings_closing_primary_opt - retained_earnings_closing_secondary_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F142, kind: formula, expr: "reserves_opt + capital_reserve_opt - treasury_stock_abs + other_comprehensive_income_opt + special_reserve_opt + surplus_reserve_opt + retained_earnings_opt - 0 - 0 + 0 - 0 + share_premium_opt - retained_earnings_closing_primary_opt - retained_earnings_closing_secondary_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D143, kind: node, source: "perpetual_capital_instruments", period: current, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: F143, kind: node, source: "perpetual_capital_instruments", period: prior, optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: BSinput, cell: D144, kind: ignore, period: current}
+  - {sheet: BSinput, cell: F144, kind: ignore, period: prior}
+  - {sheet: BSinput, cell: D145, kind: formula, expr: "retained_earnings_brought_forward_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F145, kind: formula, expr: "retained_earnings_brought_forward_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D146, kind: formula, expr: "profit_before_tax_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F146, kind: formula, expr: "profit_before_tax_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D147, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F147, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D148, kind: formula, expr: "dividends_paid_to_immediate_holding_company_negative_abs_opt + 0 + 0 + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F148, kind: formula, expr: "dividends_paid_to_immediate_holding_company_negative_abs_opt + 0 + 0 + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: D149, kind: formula, expr: "retained_earnings_closing_total_opt + retained_earnings_closing_primary_opt + retained_earnings_closing_secondary_opt - retained_earnings_brought_forward_opt - profit_before_tax_opt + income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt + dividends_paid_to_immediate_holding_company_negative_abs_opt + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: BSinput, cell: F149, kind: formula, expr: "retained_earnings_closing_total_opt + retained_earnings_closing_primary_opt + retained_earnings_closing_secondary_opt - retained_earnings_brought_forward_opt - profit_before_tax_opt + income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt + dividends_paid_to_immediate_holding_company_negative_abs_opt + employee_welfare_and_bonus_fund_opt + shareholder_distribution_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D7, kind: node, source: "revenue", period: current}
+  - {sheet: PLinput, cell: F7, kind: node, source: "revenue", period: prior}
+  - {sheet: PLinput, cell: D8, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F8, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D9, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F9, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + expenses_hk_transport_operations_opt + expenses_hk_station_commercial_opt + expenses_hk_property_rental_opt + expenses_mainland_intl_rail_property_opt + expenses_other_businesses_opt + project_study_business_development_opt + expenses_mainland_property_development_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F10, kind: formula, expr: "cost_of_sales_abs + cost_of_products_sold_opt + network_operating_costs_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + expenses_hk_transport_operations_opt + expenses_hk_station_commercial_opt + expenses_hk_property_rental_opt + expenses_mainland_intl_rail_property_opt + expenses_other_businesses_opt + project_study_business_development_opt + expenses_mainland_property_development_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D11, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F11, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D12, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F12, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D15, kind: formula, expr: "interest_income_opt + bank_interest_income_abs", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F15, kind: formula, expr: "interest_income_opt + bank_interest_income_abs", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D16, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F16, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D17, kind: formula, expr: "other_income_opt + 0 + 0 - 0 + 0 + 0 + 0 + 0 + finance_income_opt + 0 + gain_on_changes_in_fair_value_investment_properties_opt + net_gain_on_changes_in_fair_value_opt + fair_value_gain_pl_opt + fair_value_increase_investment_properties_opt + non_operating_income_opt + property_development_profit_hk_opt - non_operating_expense_other_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F17, kind: formula, expr: "other_income_opt + 0 + 0 - 0 + 0 + 0 + 0 + 0 + finance_income_opt + 0 + gain_on_changes_in_fair_value_investment_properties_opt + net_gain_on_changes_in_fair_value_opt + fair_value_gain_pl_opt + fair_value_increase_investment_properties_opt + non_operating_income_opt + property_development_profit_hk_opt - non_operating_expense_other_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D18, kind: node, source: "investment_income", period: current, optional: true}
+  - {sheet: PLinput, cell: F18, kind: node, source: "investment_income", period: prior, optional: true}
+  - {sheet: PLinput, cell: D19, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F19, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D20, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F20, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D21, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F21, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D22, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F22, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D23, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F23, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D25, kind: node, source: "selling_and_distribution_expenses", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F25, kind: node, source: "selling_and_distribution_expenses", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D26, kind: node, source: "employee_benefits_expenses", period: current, optional: true}
+  - {sheet: PLinput, cell: F26, kind: node, source: "employee_benefits_expenses", period: prior, optional: true}
+  - {sheet: PLinput, cell: D27, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F27, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D28, kind: node, source: "administrative_expenses", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F28, kind: node, source: "administrative_expenses", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D29, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F29, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D30, kind: node, source: "research_and_development_expenses", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F30, kind: node, source: "research_and_development_expenses", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D31, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F31, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D32, kind: node, source: "asset_impairment_losses", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F32, kind: node, source: "asset_impairment_losses", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + 0 + 0 + 0 + 0 + credit_impairment_reversal_opt + non_operating_expense_opt + fair_value_loss_investment_properties_opt + variable_annual_payment_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F33, kind: formula, expr: "other_operating_income_expense_net_opt + fair_value_decrease_properties_opt + other_operating_expenses_opt + 0 + 0 + 0 + 0 + credit_impairment_reversal_opt + non_operating_expense_opt + fair_value_loss_investment_properties_opt + variable_annual_payment_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D34, kind: node, source: "depreciation_and_amortisation", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F34, kind: node, source: "depreciation_and_amortisation", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D35, kind: node, source: "credit_impairment_losses", period: current, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: F35, kind: node, source: "credit_impairment_losses", period: prior, transform: "abs", optional: true}
+  - {sheet: PLinput, cell: D36, kind: formula, expr: "finance_costs_abs + finance_costs_a_pl_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F36, kind: formula, expr: "finance_costs_abs + finance_costs_a_pl_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D37, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F37, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D38, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F38, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D39, kind: node, source: "taxes_and_surcharges", period: current, transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: PLinput, cell: F39, kind: node, source: "taxes_and_surcharges", period: prior, transform: "abs", optional: true, note: "因模板冻结且无专用行，按正确小节归入自订行（非专用科目行）"}
+  - {sheet: PLinput, cell: D41, kind: node, source: "exchange_differences_net", period: current, transform: "positive", optional: true}
+  - {sheet: PLinput, cell: F41, kind: node, source: "exchange_differences_net", period: prior, transform: "positive", optional: true}
+  - {sheet: PLinput, cell: D42, kind: node, source: "exchange_differences_net", period: current, transform: "negative", optional: true}
+  - {sheet: PLinput, cell: F42, kind: node, source: "exchange_differences_net", period: prior, transform: "negative", optional: true}
+  - {sheet: PLinput, cell: D43, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F43, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D44, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F44, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D45, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F45, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D46, kind: formula, expr: "gain_on_disposal_of_assets_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F46, kind: formula, expr: "gain_on_disposal_of_assets_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D47, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F47, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D48, kind: ignore, period: current}
+  - {sheet: PLinput, cell: F48, kind: ignore, period: prior}
+  - {sheet: PLinput, cell: D51, kind: formula, expr: "share_of_profit_of_associates", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F51, kind: formula, expr: "share_of_profit_of_associates", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D52, kind: node, source: "share_of_profit_of_joint_ventures", period: current, optional: true}
+  - {sheet: PLinput, cell: F52, kind: node, source: "share_of_profit_of_joint_ventures", period: prior, optional: true}
+  - {sheet: PLinput, cell: D55, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F55, kind: formula, expr: "income_tax_expense_a_pl_opt - income_tax_expense_hk_pl_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: D58, kind: node, source: "net_profit_attributable", period: current}
+  - {sheet: PLinput, cell: F58, kind: node, source: "net_profit_attributable", period: prior}
+  - {sheet: PLinput, cell: D59, kind: formula, expr: "minority_interest_opt + perpetual_capital_holders_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: PLinput, cell: F59, kind: formula, expr: "minority_interest_opt + perpetual_capital_holders_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E18, kind: node, source: "profit_before_tax", period: current, optional: true}
+  - {sheet: CFinput, cell: G18, kind: node, source: "profit_before_tax", period: prior, optional: true}
+  - {sheet: CFinput, cell: E19, kind: node, source: "loss_on_disposal_of_ppe_net", period: current, optional: true}
+  - {sheet: CFinput, cell: G19, kind: node, source: "loss_on_disposal_of_ppe_net", period: prior, optional: true}
+  - {sheet: CFinput, cell: E20, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G20, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E21, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G21, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + 0 + 0 + dividend_income_fvtoci_cf_opt + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf22_term_001_opt + cf22_term_002_opt + cf22_term_003_opt + cf22_term_004_opt + cf22_term_005_opt + cf22_term_006_opt + cf22_term_007_opt + cf22_term_008_opt + cf22_term_009_opt + cf22_term_010_opt + cf22_term_011_opt + cf22_term_012_opt + cf22_term_013_opt - cf22_term_014_opt + cf22_term_015_opt - cf22_term_016_opt + cf22_term_017_opt + cf22_term_018_opt + cf22_term_019_opt + cf22_term_020_opt + cf22_term_021_opt + cf22_term_022_opt + cf22_term_023_opt + cf22_term_024_opt + cf22_term_025_opt + cf22_term_026_opt + cf22_term_027_opt + cf22_term_028_opt + cf22_term_029_opt + cf22_term_030_opt + cf22_term_031_opt + cf22_term_032_opt + cf22_term_033_opt - cf22_term_034_opt - cf22_term_035_opt + cf22_term_036_opt + cf22_term_037_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G22, kind: formula, expr: "impairment_of_property_plant_and_equipment + impairment_of_goodwill + changes_in_fair_value_of_investment_properties + loss_deemed_disposal + decrease_in_fair_value_properties_opt + employee_share_based_payments_opt - gain_on_disposal_investment_properties_abs + impairment_of_contract_assets_opt + impairment_of_inventories_opt + fair_value_gain_reconciliation_opt + 0 + 0 + dividend_income_fvtoci_cf_opt + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 - 0 - 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf22_term_001_opt + cf22_term_002_opt + cf22_term_003_opt + cf22_term_004_opt + cf22_term_005_opt + cf22_term_006_opt + cf22_term_007_opt + cf22_term_008_opt + cf22_term_009_opt + cf22_term_010_opt + cf22_term_011_opt + cf22_term_012_opt + cf22_term_013_opt - cf22_term_014_opt + cf22_term_015_opt - cf22_term_016_opt + cf22_term_017_opt + cf22_term_018_opt + cf22_term_019_opt + cf22_term_020_opt + cf22_term_021_opt + cf22_term_022_opt + cf22_term_023_opt + cf22_term_024_opt + cf22_term_025_opt + cf22_term_026_opt + cf22_term_027_opt + cf22_term_028_opt + cf22_term_029_opt + cf22_term_030_opt + cf22_term_031_opt + cf22_term_032_opt + cf22_term_033_opt - cf22_term_034_opt - cf22_term_035_opt + cf22_term_036_opt + cf22_term_037_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E23, kind: node, source: "exchange_gain_loss_cash_flow", period: current, optional: true}
+  - {sheet: CFinput, cell: G23, kind: node, source: "exchange_gain_loss_cash_flow", period: prior, optional: true}
+  - {sheet: CFinput, cell: E24, kind: formula, expr: "share_of_profit_of_associates + share_of_profit_of_associates_in_operating_profit_opt + share_of_profit_of_joint_ventures", period: current, transform: "negate", optional: true}
+  - {sheet: CFinput, cell: G24, kind: formula, expr: "share_of_profit_of_associates + share_of_profit_of_associates_in_operating_profit_opt + share_of_profit_of_joint_ventures", period: prior, transform: "negate", optional: true}
+  - {sheet: CFinput, cell: E27, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G27, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E28, kind: formula, expr: "finance_costs_abs - bank_interest_income_finance_component_abs + interest_income_finance_costs_hk_opt + finance_costs_cf_supplement_opt + other_interest_income_cf_opt - interest_income_fellow_abs - interest_income_other_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G28, kind: formula, expr: "finance_costs_abs - bank_interest_income_finance_component_abs + interest_income_finance_costs_hk_opt + finance_costs_cf_supplement_opt + other_interest_income_cf_opt - interest_income_fellow_abs - interest_income_other_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt + 0 + 0 + 0 + depreciation_other_ppe_cf_opt + depreciation_right_of_use_assets_cf_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G31, kind: formula, expr: "depreciation_of_property_plant_and_equipment + depreciation_of_right_of_use_assets + depreciation_and_amortisation_opt + investment_property_depreciation_opt + 0 + 0 + 0 + depreciation_other_ppe_cf_opt + depreciation_right_of_use_assets_cf_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets + long_term_prepaid_expense_amortisation_opt + 0 + trademark_amortisation_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G32, kind: formula, expr: "amortisation_of_operating_concession_rights + amortisation_of_other_intangible_assets + long_term_prepaid_expense_amortisation_opt + 0 + trademark_amortisation_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E33, kind: formula, source: "provision_for_impairment_of_trade_receivables", expr: "provision_for_impairment_of_trade_receivables_opt + provision_for_inventories_opt + credit_impairment_losses_opt + credit_impairment_provision_cf_opt + asset_impairment_provision_cf_opt + 0 + 0 + 0 + 0 + 0 + credit_impairment_cf_adjustment_opt + impairment_investment_properties_opt + impairment_property_plant_equipment_opt + impairment_right_of_use_assets_opt + inventory_provision_change_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G33, kind: formula, source: "provision_for_impairment_of_trade_receivables", expr: "provision_for_impairment_of_trade_receivables_opt + provision_for_inventories_opt + credit_impairment_losses_opt + credit_impairment_provision_cf_opt + asset_impairment_provision_cf_opt + 0 + 0 + 0 + 0 + 0 + credit_impairment_cf_adjustment_opt + impairment_investment_properties_opt + impairment_property_plant_equipment_opt + impairment_right_of_use_assets_opt + inventory_provision_change_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: current, optional: true}
+  - {sheet: CFinput, cell: G35, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_inventories + change_in_payables_accruals_other_liabilities + change_in_restricted_cash + change_in_contract_liabilities + movement_in_nci_balances + movement_in_immediate_holding_company_balances", period: prior, optional: true}
+  - {sheet: CFinput, cell: E36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_trade_receivables_opt + change_in_operating_receivables_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + movement_immediate_holding_opt + change_in_restricted_cash_opt + 0 + 0 + cf36_decrease_debtors_opt + cf36_trade_other_receivable_change_opt + cf36_dividends_received_assoc_opt + cf36_interest_received_opt + cf36_operating_receivable_increase_opt + cf36_contract_change_opt + cf36_trade_receivables_decrease_opt + cf36_hl_contract_payable_opt + cf36_hl_contract_receivable_opt + cf36_hl_escrow_opt + cf36_hl_inventory_opt + cf36_hl_payables_opt + cf36_hl_presale_opt + cf36_hl_property_deposit_opt + cf36_hl_receivables_deposit_opt + cf36_hl_installment_loan_opt + cf36_hl_rental_deposit_opt + cf36_hl_restricted_cash_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G36, kind: formula, expr: "change_in_receivables_prepayments + change_in_service_concession_receivables + change_in_trade_receivables_opt + change_in_operating_receivables_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + movement_immediate_holding_opt + change_in_restricted_cash_opt + 0 + 0 + cf36_decrease_debtors_opt + cf36_trade_other_receivable_change_opt + cf36_dividends_received_assoc_opt + cf36_interest_received_opt + cf36_operating_receivable_increase_opt + cf36_contract_change_opt + cf36_trade_receivables_decrease_opt + cf36_hl_contract_payable_opt + cf36_hl_contract_receivable_opt + cf36_hl_escrow_opt + cf36_hl_inventory_opt + cf36_hl_payables_opt + cf36_hl_presale_opt + cf36_hl_property_deposit_opt + cf36_hl_receivables_deposit_opt + cf36_hl_installment_loan_opt + cf36_hl_rental_deposit_opt + cf36_hl_restricted_cash_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E37, kind: formula, expr: "change_in_inventories_opt + 0 + 0 + 0 + 0 + 0 + change_in_inventories_other_cf_opt + change_in_other_inventories_cf_opt + change_in_properties_for_sale_cf_opt + change_in_inventories_a_share_cf_opt + increase_in_stores_spares_cf_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G37, kind: formula, expr: "change_in_inventories_opt + 0 + 0 + 0 + 0 + 0 + change_in_inventories_other_cf_opt + change_in_other_inventories_cf_opt + change_in_properties_for_sale_cf_opt + change_in_inventories_a_share_cf_opt + increase_in_stores_spares_cf_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E38, kind: formula, expr: "change_in_payables_accruals_other_liabilities + change_in_trade_payables_opt + 0 + 0 + 0 + 0 + change_in_payables_and_accruals_cf_opt + change_in_trade_and_other_payables_cf_opt + change_in_operating_payables_a_share_cf_opt + change_in_creditors_and_other_payables_cf_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G38, kind: formula, expr: "change_in_payables_accruals_other_liabilities + change_in_trade_payables_opt + 0 + 0 + 0 + 0 + change_in_payables_and_accruals_cf_opt + change_in_trade_and_other_payables_cf_opt + change_in_operating_payables_a_share_cf_opt + change_in_creditors_and_other_payables_cf_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E39, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G39, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + 0 + change_in_contract_assets_opt + deferred_tax_asset_increase_opt + deferred_tax_liability_decrease_opt + change_in_operating_payables_opt + 0 + 0 + 0 + 0 + 0 + restricted_cash_decrease_cf_opt + decrease_in_long_term_cf_opt + other_cf_operating_opt + other_working_capital_cf_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G41, kind: formula, expr: "change_in_contract_liabilities + movement_in_nci_balances + change_in_advances_opt + change_in_contract_costs_opt + change_in_other_receivables_cf_opt + change_in_other_non_financial_assets_opt + change_in_prepayments_cf_opt + change_in_notes_receivable_opt + change_in_notes_payable_opt + change_in_other_payables_cf_opt + change_in_deferred_income_opt + 0 + change_in_contract_assets_opt + deferred_tax_asset_increase_opt + deferred_tax_liability_decrease_opt + change_in_operating_payables_opt + 0 + 0 + 0 + 0 + 0 + restricted_cash_decrease_cf_opt + decrease_in_long_term_cf_opt + other_cf_operating_opt + other_working_capital_cf_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs - income_tax_expense_a_pl_opt + taxes_paid_hk_detail_opt + taxes_paid_reserve_detail_opt + taxes_paid_outside_hk_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G45, kind: formula, expr: "-income_taxes_paid_abs - income_taxes_hk_abs - income_taxes_cn_abs - income_tax_expense_a_pl_opt + taxes_paid_hk_detail_opt + taxes_paid_reserve_detail_opt + taxes_paid_outside_hk_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E48, kind: node, source: "interest_paid", period: current, optional: true}
+  - {sheet: CFinput, cell: G48, kind: node, source: "interest_paid", period: prior, optional: true}
+  - {sheet: CFinput, cell: E52, kind: formula, expr: "-capex_abs - additions_land_abs + proceeds_from_disposal_of_ppe_and_intangibles_opt", period: current, optional: true}
+  - {sheet: CFinput, cell: G52, kind: formula, expr: "-capex_abs - additions_land_abs + proceeds_from_disposal_of_ppe_and_intangibles_opt", period: prior, optional: true}
+  - {sheet: CFinput, cell: E53, kind: formula, expr: "interest_received_opt + interest_received_investing_cf_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G53, kind: formula, expr: "interest_received_opt + interest_received_investing_cf_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E54, kind: formula, expr: "dividends_received_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G54, kind: formula, expr: "dividends_received_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E55, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G55, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E57, kind: formula, expr: "-additions_investment_properties_abs - additions_ip_under_dev_abs", period: current, optional: true}
+  - {sheet: CFinput, cell: G57, kind: formula, expr: "-additions_investment_properties_abs - additions_ip_under_dev_abs", period: prior, optional: true}
+  - {sheet: CFinput, cell: E58, kind: formula, expr: "proceeds_disposal_ip_opt + purchase_of_time_deposits_opt + maturity_of_time_deposits_opt + purchase_of_financial_assets_fvoci_opt + sale_of_financial_assets_fvoci_opt + purchase_of_financial_assets_fvtpl_opt + sale_of_financial_assets_fvtpl_opt + purchase_of_amortized_cost_assets_opt + sale_of_amortized_cost_assets_opt + purchase_of_associates_opt + sale_of_associates_opt + increase_in_statutory_reserve_deposits_opt - business_acq_abs + proceeds_from_investment_recovery_opt + proceeds_from_disposal_of_subsidiaries_opt + other_investing_cash_inflow_opt + other_investing_cash_outflow_opt + payment_for_investments_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 2 * 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf58_term_001_opt + cf58_term_002_opt + cf58_term_003_opt + cf58_term_004_opt + cf58_term_005_opt + cf58_term_006_opt + cf58_term_007_opt + cf58_term_008_opt + cf58_term_009_opt + cf58_term_010_opt + cf58_term_011_opt + cf58_term_012_opt + cf58_term_013_opt + cf58_term_014_opt + cf58_term_015_opt + cf58_term_016_opt + cf58_term_017_opt + cf58_term_018_opt + cf58_term_019_opt + cf58_term_020_opt + cf58_term_021_opt + cf58_term_022_opt + cf58_term_023_opt + cf58_term_024_opt + cf58_term_025_opt + cf58_term_026_opt + cf58_term_027_opt + cf58_term_028_opt + cf58_term_029_opt + cf58_term_030_opt + cf58_term_031_opt + cf58_term_032_opt + cf58_term_033_opt + 2.0 * cf58_term_034_opt + cf58_term_035_opt + cf58_term_036_opt + cf58_term_037_opt + cf58_term_038_opt + cf58_term_039_opt + cf58_term_040_opt + cf58_term_041_opt + cf58_term_042_opt + cf58_term_043_opt + cf58_term_044_opt + cf58_term_045_opt + cf58_term_046_opt + cf58_term_047_opt + cf58_term_048_opt + cf58_term_049_opt + cf58_term_050_opt + cf58_term_051_opt + cf58_term_052_opt + cf58_term_053_opt + cf58_term_054_opt + cf58_term_055_opt + cf58_term_056_opt + cf58_term_057_opt + cf58_term_058_opt + cf58_term_059_opt + cf58_term_060_opt + cf58_term_061_opt + cf58_term_062_opt + cf58_term_063_opt + cf58_term_064_opt + cf58_term_065_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G58, kind: formula, expr: "proceeds_disposal_ip_opt + purchase_of_time_deposits_opt + maturity_of_time_deposits_opt + purchase_of_financial_assets_fvoci_opt + sale_of_financial_assets_fvoci_opt + purchase_of_financial_assets_fvtpl_opt + sale_of_financial_assets_fvtpl_opt + purchase_of_amortized_cost_assets_opt + sale_of_amortized_cost_assets_opt + purchase_of_associates_opt + sale_of_associates_opt + increase_in_statutory_reserve_deposits_opt - business_acq_abs + proceeds_from_investment_recovery_opt + proceeds_from_disposal_of_subsidiaries_opt + other_investing_cash_inflow_opt + other_investing_cash_outflow_opt + payment_for_investments_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 2 * 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf58_term_001_opt + cf58_term_002_opt + cf58_term_003_opt + cf58_term_004_opt + cf58_term_005_opt + cf58_term_006_opt + cf58_term_007_opt + cf58_term_008_opt + cf58_term_009_opt + cf58_term_010_opt + cf58_term_011_opt + cf58_term_012_opt + cf58_term_013_opt + cf58_term_014_opt + cf58_term_015_opt + cf58_term_016_opt + cf58_term_017_opt + cf58_term_018_opt + cf58_term_019_opt + cf58_term_020_opt + cf58_term_021_opt + cf58_term_022_opt + cf58_term_023_opt + cf58_term_024_opt + cf58_term_025_opt + cf58_term_026_opt + cf58_term_027_opt + cf58_term_028_opt + cf58_term_029_opt + cf58_term_030_opt + cf58_term_031_opt + cf58_term_032_opt + cf58_term_033_opt + 2.0 * cf58_term_034_opt + cf58_term_035_opt + cf58_term_036_opt + cf58_term_037_opt + cf58_term_038_opt + cf58_term_039_opt + cf58_term_040_opt + cf58_term_041_opt + cf58_term_042_opt + cf58_term_043_opt + cf58_term_044_opt + cf58_term_045_opt + cf58_term_046_opt + cf58_term_047_opt + cf58_term_048_opt + cf58_term_049_opt + cf58_term_050_opt + cf58_term_051_opt + cf58_term_052_opt + cf58_term_053_opt + cf58_term_054_opt + cf58_term_055_opt + cf58_term_056_opt + cf58_term_057_opt + cf58_term_058_opt + cf58_term_059_opt + cf58_term_060_opt + cf58_term_061_opt + cf58_term_062_opt + cf58_term_063_opt + cf58_term_064_opt + cf58_term_065_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E60, kind: formula, expr: "-additions_service_concession_abs - increase_in_term_deposits_abs - increase_in_restricted_cash_abs", period: current, optional: true}
+  - {sheet: CFinput, cell: G60, kind: formula, expr: "-additions_service_concession_abs - increase_in_term_deposits_abs - increase_in_restricted_cash_abs", period: prior, optional: true}
+  - {sheet: CFinput, cell: E64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: current, optional: true}
+  - {sheet: CFinput, cell: G64, kind: formula, expr: "increase_in_due_from_fellow_subsidiaries + interest_received_fellow_abs", period: prior, optional: true}
+  - {sheet: CFinput, cell: E68, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G68, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E69, kind: formula, expr: "new_borrowings - debt_repaid_abs + 0 + proceeds_from_bank_and_other_borrowings_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G69, kind: formula, expr: "new_borrowings - debt_repaid_abs + 0 + proceeds_from_bank_and_other_borrowings_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E70, kind: constant, period: current, value: 0}
+  - {sheet: CFinput, cell: G70, kind: constant, period: prior, value: 0}
+  - {sheet: CFinput, cell: E71, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G71, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E72, kind: formula, expr: "-dividends_immediate_abs - dividends_shareholders_abs - dividends_paid_common_abs", period: current, optional: true}
+  - {sheet: CFinput, cell: G72, kind: formula, expr: "-dividends_immediate_abs - dividends_shareholders_abs - dividends_paid_common_abs", period: prior, optional: true}
+  - {sheet: CFinput, cell: E73, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G73, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: current, optional: true}
+  - {sheet: CFinput, cell: G74, kind: formula, expr: "capital_contribution_nci_abs - capital_reduction_nci_abs - dividends_nci_abs - acquisition_nci_abs", period: prior, optional: true}
+  - {sheet: CFinput, cell: E75, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G75, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E80, kind: node, source: "fx_effect", period: current, optional: true}
+  - {sheet: CFinput, cell: G80, kind: node, source: "fx_effect", period: prior, optional: true}
+  - {sheet: CFinput, cell: E81, kind: ignore, period: current}
+  - {sheet: CFinput, cell: G81, kind: ignore, period: prior}
+  - {sheet: CFinput, cell: E79, kind: node, source: "beginning_cash", period: current, optional: true}
+  - {sheet: CFinput, cell: G79, kind: node, source: "beginning_cash", period: prior, optional: true}
+  - {sheet: CFinput, cell: E76, kind: formula, expr: "-lease_principal_paid_abs - interest_borrowing_costs_paid_abs - lease_interest_paid_abs - lease_principal_interest_paid_abs + proceeds_share_options_opt + net_group_deposits_opt + share_repurchase_cash_flow_opt + 0 + proceeds_from_equity_issuance_opt + proceeds_from_bond_issuance_opt + proceeds_from_other_equity_instruments_opt + other_financing_cash_inflow_opt + redemption_of_other_equity_instruments_opt + other_financing_cash_outflow_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf76_term_001_opt + cf76_term_002_opt + cf76_term_003_opt + cf76_term_004_opt + cf76_term_005_opt + cf76_term_006_opt + cf76_term_007_opt + cf76_term_008_opt + cf76_term_009_opt + cf76_term_010_opt + cf76_term_011_opt + cf76_term_012_opt + cf76_term_013_opt + cf76_term_014_opt + cf76_term_015_opt + cf76_term_016_opt + cf76_term_017_opt + cf76_term_018_opt + cf76_term_019_opt + cf76_term_020_opt + cf76_term_021_opt + cf76_term_022_opt + cf76_term_023_opt + cf76_term_024_opt + cf76_term_025_opt + cf76_term_026_opt + cf76_term_027_opt + cf76_term_028_opt + cf76_term_029_opt + cf76_term_030_opt + cf76_term_031_opt + cf76_term_032_opt + cf76_term_033_opt + cf76_term_034_opt + cf76_term_035_opt + cf76_term_036_opt + cf76_term_037_opt + cf76_term_038_opt + cf76_term_039_opt + cf76_term_040_opt + cf76_term_041_opt + cf76_term_042_opt + cf76_term_043_opt", period: current, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: G76, kind: formula, expr: "-lease_principal_paid_abs - interest_borrowing_costs_paid_abs - lease_interest_paid_abs - lease_principal_interest_paid_abs + proceeds_share_options_opt + net_group_deposits_opt + share_repurchase_cash_flow_opt + 0 + proceeds_from_equity_issuance_opt + proceeds_from_bond_issuance_opt + proceeds_from_other_equity_instruments_opt + other_financing_cash_inflow_opt + redemption_of_other_equity_instruments_opt + other_financing_cash_outflow_opt + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + + cf76_term_001_opt + cf76_term_002_opt + cf76_term_003_opt + cf76_term_004_opt + cf76_term_005_opt + cf76_term_006_opt + cf76_term_007_opt + cf76_term_008_opt + cf76_term_009_opt + cf76_term_010_opt + cf76_term_011_opt + cf76_term_012_opt + cf76_term_013_opt + cf76_term_014_opt + cf76_term_015_opt + cf76_term_016_opt + cf76_term_017_opt + cf76_term_018_opt + cf76_term_019_opt + cf76_term_020_opt + cf76_term_021_opt + cf76_term_022_opt + cf76_term_023_opt + cf76_term_024_opt + cf76_term_025_opt + cf76_term_026_opt + cf76_term_027_opt + cf76_term_028_opt + cf76_term_029_opt + cf76_term_030_opt + cf76_term_031_opt + cf76_term_032_opt + cf76_term_033_opt + cf76_term_034_opt + cf76_term_035_opt + cf76_term_036_opt + cf76_term_037_opt + cf76_term_038_opt + cf76_term_039_opt + cf76_term_040_opt + cf76_term_041_opt + cf76_term_042_opt + cf76_term_043_opt", period: prior, optional: true, note: "模板特有拆分/聚合：使用報告專有分項／原文字句重建此模板行；非單一 ontology node。"}
+  - {sheet: CFinput, cell: E83, kind: node, source: "ending_cash", period: current, optional: true}
+  - {sheet: CFinput, cell: G83, kind: node, source: "ending_cash", period: prior, optional: true}

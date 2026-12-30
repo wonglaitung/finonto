@@ -11,6 +11,8 @@ import openpyxl
 import yaml
 from openpyxl.utils import column_index_from_string, get_column_letter
 
+from .periods import DEFAULT_PERIOD_SLOTS, resolve_reconciliation_periods
+
 _EXTERNAL_LINK_RE = re.compile(r"\[[^\]]+\]")
 _STRING_RE = re.compile(r'"(?:[^"]|"")*"')
 _CELL_RE = re.compile(
@@ -589,6 +591,7 @@ def validate_workbook(
     parsed: Mapping[str, Any] | None = None,
     reconciliation: str | Path | None = None,
     value_scale: float | None = None,
+    period_map: Mapping[str, str] | None = None,
 ) -> ValidationResult:
     evaluator = WorkbookEvaluator(path)
     evaluator.evaluate_all_formulas()
@@ -625,7 +628,11 @@ def validate_workbook(
         spec = _load_reconciliation(reconciliation)
         if value_scale is not None:
             spec = {**spec, "value_scale": value_scale}
-        reconciliation_results, source_issues = _reconcile(evaluator, parsed, spec)
+        reconciliation_results, source_issues = _reconcile(
+            evaluator,
+            parsed,
+            resolve_reconciliation_periods(spec, period_map or DEFAULT_PERIOD_SLOTS),
+        )
     return ValidationResult(
         workbook=str(path),
         checks=tuple(results),

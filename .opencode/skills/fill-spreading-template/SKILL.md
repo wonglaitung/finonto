@@ -17,7 +17,7 @@ Run from the repository root.
 - **No issuer/company-specific overrides in profiles**: never add `gz_`/`cd_`/`jd_`-style report-specific variables, page-isolated overrides, or report-specific `raw_label` mappings for standard statement rows. `kind: standard` rows must use ontology node sources only; only `kind: custom` rows and explicit `kind: aggregate` template-specific splits/aggregations may use `raw_label`/formula mappings, and aggregate rows require a note. `load_template_profile` hard-rejects raw_label sources on standard rows. If a colleague's H-column convention conflicts with the generic mapping, record it as `pending` in the confirmation copy rather than forcing it through profile `raw_label`.
 - `load_template_profile` hard-checks template classification from `spreading/template_taxonomy/*.yaml` and standard-row/section semantics from `spreading/template_rules/*.yaml`; a forbidden mapping is a profile error, not a reason to change ontology or `rules/rules.yaml`. Move the node to an appropriate custom/dedicated row.
 - Template taxonomy/rules are maintained human/AI configuration, not self-proving ground truth: loader PASS only means profile matches the taxonomy. A human must review taxonomy sections/rows against template labels or colleague golden before treating it as approved.
-- If the report's fiscal-year columns or template unit differ from the profile defaults, create and confirm a profile variant with matching `period_columns` and `value_scale`; use the same profile for fill and verification. Do not silently reuse the default profile.
+- Profile uses `current`/`prior` period slots (`DEFAULT_PERIOD_SLOTS` = 2025-12-31/2024-12-31). For a different fiscal year (e.g. 2026), bind explicitly with `--period-map current=2026-12-31 prior=2025-12-31` on both `fill-template` and `verify_spreadsheet.py`. Do not silently reuse default periods; if the template unit differs, confirm a profile with matching `value_scale`.
 - Run coverage preflight before filling. If it fails, stop and ask; do not produce a partially filled file as final.
 - `optional` is only for genuinely absent industry-specific/optional rows; never mark unmapped standard statement rows optional just to pass coverage. After filling, run `verify-spreading-template`; coverage passing is not proof that the template balances.
 - Keep existing template formulas and set full recalculation on open.
@@ -25,7 +25,7 @@ Run from the repository root.
 
 ## Mandatory human gates
 
-1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; confirm whether a profile variant is needed for the report's fiscal years/unit, then ask the user to confirm the template/profile pair.
+1. **Profile gate** — show `template_id`, `version`, `value_scale`, period columns, `required_nodes`, `required_raw_labels` and cell kinds; confirm the `--period-map` binding for the report's fiscal years (and `value_scale` if unit differs), then ask the user to confirm the template/profile/period-map triple.
 2. **Taxonomy gate** — show taxonomy file/version and the rows/custom rows used by this report; state that AI-drafted taxonomy is not ground truth, ask the user to confirm its section/row semantics against the template labels or colleague golden; keep unconfirmed rows `pending` rather than forcing a mapping.
 3. **Coverage gate** — run preflight and show `missing_nodes`, `missing_raw_labels`, `missing_cells`. Ask: `back to A / edit profile / cancel`. If missing fields are real gaps, return to `parse-financial-report`; do not fill blanks or old values.
 4. **Output gate** — after filling, show output path and filled cell count; ask the user to inspect template formulas/checking rows and confirm whether any formula failure is a profile mapping issue or a source-data issue.
@@ -36,7 +36,8 @@ Run from the repository root.
 2. Check coverage without writing:
    ```bash
    python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
-     --profile spreading/profiles/<template>.yaml --check --json
+     --profile spreading/profiles/<template>.yaml --check \
+     --period-map current=2026-12-31 prior=2025-12-31 --json
    ```
    If `ok=false`, run **Coverage gate** and stop.
 3. Fill the workbook:
@@ -45,12 +46,13 @@ Run from the repository root.
    python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
      --profile spreading/profiles/<template>.yaml \
      --template <template.xlsx> \
+     --period-map current=2026-12-31 prior=2025-12-31 \
      --out reports/<issuer>_spread/filled.xlsx
    ```
-   The engine writes `node` / `raw_label` / `formula` / `constant` cells, skips `ignore`, applies `value_scale`, and refuses when preflight fails. `.adjustments.yaml` sidecars and `kind: adjustment` variables are hard-rejected by `load_document` / `load_template_profile`; template-specific CF aggregates must be modeled as ontology nodes bound via `@section-also <sec>` on fixture rows and referenced by profile formulas (see `spreading/template_rules/cf_context.yaml`).
+   `fill-template` accepts `--period-map current=... prior=...` and resolves period slots in both cells and `period_columns`; `verify_spreadsheet.py` must use the same `--period-map` for reconciliation. The engine writes `node` / `raw_label` / `formula` / `constant` cells, skips `ignore`, applies `value_scale`, and refuses when preflight fails. `.adjustments.yaml` sidecars and `kind: adjustment` variables are hard-rejected by `load_document` / `load_template_profile`; template-specific CF aggregates must be modeled as ontology nodes bound via `@section-also <sec>` on fixture rows and referenced by profile formulas (see `spreading/template_rules/cf_context.yaml`).
 Every filled cell carries an Excel comment starting with `FINONTO SOURCE` (page, node/raw label, quote) for manual review. Do not remove or overwrite these comments.
 
-4. Run reconciliation with `verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --parsed <parsed.json> --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml --auto-check --json` (add `--value-scale` when the template unit differs). It must show external totals, articulation and source completeness/duplicates passing. Then run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
+4. Run reconciliation with `verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --parsed <parsed.json> --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml --period-map current=2026-12-31 prior=2025-12-31 --auto-check --json` (use the same `--period-map` as fill; add `--value-scale` when the template unit differs). It must show external totals, articulation and source completeness/duplicates passing. Then run the independent verification skill `verify-spreading-template` (`python scripts/verify_spreadsheet.py <filled.xlsx> --template <template.xlsx> --auto-check --json`) to check checking rows, formula errors and formula preservation. If a check fails because of missing inputs, return to `parse-financial-report`, fix the profile mapping, or record template formula issues; never patch ontology for a template-only row.
 5. Write `fill-report.md` recording template/profile IDs, value_scale, preflight result, filled cells, verification result and unresolved formula checks.
 
 ## Reference checking workbook and pending confirmations

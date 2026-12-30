@@ -9,6 +9,7 @@ from typing import Any
 import yaml
 
 from .expr import ExprError, MissingSymbol, evaluate, referenced_names
+from .periods import DEFAULT_PERIOD_SLOTS, resolve_profile_periods
 from .units import normalize_label, parse_number
 
 CELL_KINDS = {"node", "formula", "raw_label", "constant", "ignore"}
@@ -340,7 +341,12 @@ def load_template_profile(path: str | Path) -> TemplateProfile:
     return profile
 
 
-def coverage_preflight(parsed: Mapping[str, Any], profile: TemplateProfile) -> dict[str, Any]:
+def coverage_preflight(
+    parsed: Mapping[str, Any],
+    profile: TemplateProfile,
+    period_map: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    profile = resolve_profile_periods(profile, period_map or DEFAULT_PERIOD_SLOTS)
     nodes = parsed.get("nodes") or {}
     raw_rows = parsed.get("raw_rows") or []
 
@@ -650,8 +656,10 @@ def fill_template(
     profile: TemplateProfile,
     template_path: str | Path,
     out_path: str | Path,
+    period_map: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    preflight = coverage_preflight(parsed, profile)
+    profile = resolve_profile_periods(profile, period_map or DEFAULT_PERIOD_SLOTS)
+    preflight = coverage_preflight(parsed, profile, period_map)
     if not preflight["ok"]:
         raise SpreadingFillError(
             "覆盖检查失败: "
