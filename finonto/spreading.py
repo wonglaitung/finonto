@@ -629,8 +629,11 @@ def _provenance_comment(
     parsed: Mapping[str, Any],
     profile: TemplateProfile,
     cell: CellMapping,
+    value: float | None = None,
 ) -> str | None:
     records = _provenance_records(parsed, profile, cell)
+    if not records and value == 0:
+        return None
     parts: list[str] = []
     if records:
         parts.append("FINONTO SOURCE")
@@ -689,7 +692,7 @@ def fill_template(
             continue
         target = wb[cell.sheet][cell.cell]
         target.value = value
-        comment_text = _provenance_comment(parsed, profile, cell)
+        comment_text = _provenance_comment(parsed, profile, cell, value)
         if comment_text is not None:
             from openpyxl.comments import Comment
 

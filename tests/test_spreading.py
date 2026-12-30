@@ -803,3 +803,61 @@ def test_provenance_comment_summarizes_source_pages(tmp_path):
     comment = openpyxl.load_workbook(out)["BSinput"]["D7"].comment.text
     assert comment.startswith("FINONTO SOURCE\nsource_pages=42,43\n")
     assert "node=revenue" in comment and "node=total_equity" in comment
+
+
+def test_optional_zero_without_sources_has_no_comment(tmp_path):
+    import openpyxl
+
+    data = {
+        "template_id": "demo_spreading",
+        "version": "1",
+        "variables": {
+            "missing_opt": {"kind": "node", "source": "missing_node", "optional": True},
+        },
+        "cells": [
+            {
+                "sheet": "BSinput",
+                "cell": "D7",
+                "kind": "formula",
+                "expr": "missing_opt + 0",
+                "optional": True,
+                "note": "自订行",
+            },
+            {
+                "sheet": "BSinput",
+                "cell": "D8",
+                "kind": "formula",
+                "expr": "zero_node_opt + 0",
+                "optional": True,
+                "note": "自订行",
+            },
+        ],
+    }
+    profile = load_template_profile(_write_profile(tmp_path, data))
+    template = tmp_path / "template.xlsx"
+    wb = openpyxl.Workbook()
+    wb.active.title = "BSinput"
+    wb.save(template)
+    parsed = {
+        "nodes": {
+            "zero_node": [
+                {
+                    "period": "2025-12-31",
+                    "scope": "consolidated",
+                    "currency": "HKD",
+                    "page": 42,
+                    "quote": "ZERO | 0",
+                    "value": 0,
+                }
+            ]
+        }
+    }
+    data["variables"]["zero_node_opt"] = {"kind": "node", "source": "zero_node", "optional": True}
+    profile = load_template_profile(_write_profile(tmp_path, data))
+    out = tmp_path / "filled.xlsx"
+    fill_template(parsed, profile, template, out)
+    filled = openpyxl.load_workbook(out)["BSinput"]
+    assert filled["D7"].value == 0
+    assert filled["D7"].comment is None
+    assert filled["D8"].comment is not None
+    assert "TEMPLATE NOTE=" in filled["D8"].comment.text
