@@ -97,7 +97,7 @@ def test_report_exposes_raw_rows_and_period_coverage():
     assert first["unit"] == 1000
 
 
-def test_template_adjustments_sidecar_emits_sourced_values(tmp_path):
+def test_adjustments_sidecar_is_hard_rejected(tmp_path):
     fixture = tmp_path / "sample.txt"
     fixture.write_text(
         "\n".join(
@@ -113,18 +113,10 @@ def test_template_adjustments_sidecar_emits_sourced_values(tmp_path):
         ),
         encoding="utf-8",
     )
-    fixture.with_suffix(".adjustments.yaml").write_text(
-        "\n".join(
-            [
-                "template_adjustments:",
-                "  agg_component:",
-                "    - {label: Raw component, page: 7, occurrence: 1, transform: abs, sign: -1}",
-            ]
-        ),
+    sidecar = fixture.with_suffix(".adjustments.yaml")
+    sidecar.write_text(
+        "template_adjustments:\n  agg_component:\n    - {label: Raw component, page: 7}\n",
         encoding="utf-8",
     )
-    report = analyze(load_document(fixture), ONTOLOGY, RULES)
-    adjustment = report.to_dict()["template_adjustments"]["agg_component"][0]
-    assert adjustment["value"] == -100000
-    assert adjustment["page"] == "7"
-    assert "Raw component | 100" in adjustment["quote"]
+    with pytest.raises(ValueError, match=r"不再支持 \.adjustments\.yaml sidecar"):
+        load_document(fixture)

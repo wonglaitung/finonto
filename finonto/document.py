@@ -3,8 +3,6 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-import yaml
-
 from .models import Document, RawRow
 from .units import detect_currency, detect_unit, parse_currency, parse_unit
 
@@ -42,6 +40,8 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
     restated = False
     strip_source = False
     section: str | None = None
+    statement: str | None = None
+    extra_sections: list[str] = []
     units_used: set[float] = set()
     scopes_used: set[str] = set()
 
@@ -79,6 +79,10 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
                 strip_source = True
             elif name == "section":
                 section = arg or None
+            elif name == "section-also":
+                extra_sections = [arg] if arg else []
+            elif name == "statement":
+                statement = arg.upper() or None
             else:
                 raise ValueError(f"{path}:{line_no} 未知指令 @{name}")
             continue
@@ -109,33 +113,18 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
                 quote="" if strip_source else line,
                 line_no=line_no,
                 section=section,
+                statement=statement,
+                extra_sections=tuple(extra_sections),
             )
         )
 
     flags |= _derive_flags(text, rows, units_used, scopes_used)
-    adjustment_rules: dict[str, list[dict[str, object]]] = {}
     sidecar = path.with_suffix(".adjustments.yaml")
     if sidecar.exists():
-        raw = yaml.safe_load(sidecar.read_text(encoding="utf-8")) or {}
-        adjustments = raw.get("template_adjustments") if isinstance(raw, dict) else None
-        if isinstance(adjustments, dict):
-            for key, terms in adjustments.items():
-                if not isinstance(terms, list):
-                    raise ValueError(f"{sidecar}: template_adjustments[{key}] 必须为列表")
-                parsed_terms: list[dict[str, object]] = []
-                for term in terms:
-                    if not isinstance(term, dict) or not term.get("label"):
-                        raise ValueError(f"{sidecar}: adjustment {key} term 必须含 label")
-                    parsed_terms.append(
-                        {
-                            "label": str(term["label"]),
-                            "page": int(term["page"]) if term.get("page") is not None else None,
-                            "occurrence": int(term.get("occurrence") or 1),
-                            "transform": str(term.get("transform") or "none"),
-                            "sign": float(term.get("sign", 1)),
-                        }
-                    )
-                adjustment_rules[str(key)] = parsed_terms
+        raise ValueError(
+            f"{sidecar}: 不再支持 .adjustments.yaml sidecar；"
+            "模板特有分項须通过 @section-also + ontology node + profile 公式实现"
+        )
     return Document(
         source=str(path),
         text=text,
@@ -143,7 +132,6 @@ def load_text(path: str | Path, market: str | None = None) -> Document:
         market=(explicit_market or market or "A_SHARE"),
         flags=flags,
         strip_source=strip_source,
-        adjustment_rules=adjustment_rules,
     )
 
 

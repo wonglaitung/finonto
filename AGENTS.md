@@ -31,7 +31,7 @@ finonto/                 包：document → mapper → checks → rules → pipe
 spreading/profiles/      模板 profile 映射与变量
 spreading/template_taxonomy/  模板小计段/行（standard/custom/aggregate）分類本體
 spreading/template_rules/  模板语义规则、对账/跨表/来源完整性规格与负例
-ontology/credit_core.yaml  320 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
+ontology/credit_core.yaml  500 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）

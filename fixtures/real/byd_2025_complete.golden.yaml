@@ -277,13 +277,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 124
-- node: finance_costs
+- node: finance_costs_a_pl
   value: 1216206000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 127
-- node: finance_costs
+- node: finance_costs_a_pl
   value: -649350000.0
   currency: CNY
   period: '2025-12-31'
@@ -325,37 +325,37 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 124
-- node: income_tax_expense
+- node: income_tax_expense_a_pl
   value: 8092737000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 127
-- node: income_tax_expense
+- node: income_tax_expense_a_pl
   value: 5992291000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 127
-- node: income_taxes_paid
+- node: taxes_paid_cf_supplement
   value: 52697132000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 131
-- node: income_taxes_paid
+- node: taxes_paid_cf_supplement
   value: 53801954000.0
   currency: CNY
   period: '2025-12-31'
   scope: consolidated
   page: 131
-- node: interest_income
+- node: interest_income_finance_costs
   value: 2483756000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 127
-- node: interest_income
+- node: interest_income_finance_costs
   value: 2436953000.0
   currency: CNY
   period: '2025-12-31'

@@ -6,8 +6,12 @@
 @page 159
 Revenue | 281,437,885 | 278,905,492
 Cost of sales | (221,693,502) | (218,549,467)
+@section-also 22
 Gain on changes in fair value of investment properties | 5,886,775 | 7,632,228
+@section-also
+@section-also 22
 Net (loss)/gain on changes in fair value | (13,883) | 159,774
+@section-also
 Other income, other gains and losses | 3,387,252 | 6,696,477
 Selling and marketing expenses | (9,333,881) | (7,808,397)
 General and administrative expenses | (5,194,615) | (6,031,800)
@@ -15,7 +19,9 @@ in joint ventures | 1,553,744 | (604)
 in associates | 406,114 | 388,836
 Finance costs | (3,083,383) | (3,201,828)
 Profit before taxation | 53,352,506 | 58,190,711
+@section pl_tax_hk
 Income tax expenses | (20,533,131) | (24,556,875)
+@section
 Profit for the year | 32,819,375 | 33,633,836
 Owners of the Company | 25,417,534 | 25,532,747
 Non-controlling interests | 7,401,841 | 8,101,089
@@ -81,65 +87,143 @@ Deferred taxation liabilities | 32,826,248 | 27,853,279
 Cash generated from operating activities | 61,194,906 | 69,678,038
 Income tax paid | (22,401,755) | (23,137,853)
 Payment for property, plant and equipment | (888,797) | (893,637)
+@section-also 58
 Proceeds from disposal of property | 44,468 | 314,192
+@section-also
+@section-also 58
 Payment for intangible assets | (10,497) | (73,242)
+@section-also
 Payment for investment properties | (5,888,382) | (14,973,366)
+@section-also 58
 Net capital injections to joint ventures | (13,103,164) | (4,932,229)
+@section-also
+@section-also 58
 Subscription of additional interest in an associate | (382,882) | –
+@section-also
+@section-also 58
 Dividends received from joint ventures | 1,053,149 | 664,502
+@section-also
+@section-also 58
 Repayment from related parties | 6,403,637 | 3,096,468
+@section-also
+@section-also 58
 Advances to non-controlling interests | (14,773,813) | (10,490,696)
+@section-also
 Interest received | 2,557,675 | 3,532,603
+@section-also 58
 Net cash arising from disposal of | 1,483,433 | 8,633,137
+@section-also
+@section-also 58
 Net cash paid for acquisitions of | (28,566,903) | (441,916)
+@section-also
+@section-also 58
 Payments for considerations of | (1,549,780) | (3,635,246)
+@section-also
+@section-also 58
 Proceeds from disposal of subsidiaries | 3,173,674 | –
+@section-also
+@section-also 58
 Net (purchase)/redemption of wealth | (2,919,123) | 768,087
+@section-also
+@section-also 58
 Net withdrawal/(purchase) of structured | 2,023,000 | (3,145,000)
+@section-also
+@section-also 58
 Acquisition of equity instruments | (117) | –
+@section-also
+@section-also 58
 Placement of time deposits | (1,125,500) | (9,219,670)
+@section-also
+@section-also 58
 Withdrawal of time deposits | 789,500 | 8,470,670
+@section-also
+@section-also 58
 Withdrawal/(placement) of restricted | 371,338 | (250,338)
+@section-also
 @page 168
 Proceeds from bank and other borrowings | 91,855,311 | 134,349,026
 Repayments of bank and other borrowings | (83,529,095) | (93,952,004)
+@section-also 76
 Proceeds from issuance of super short-term commercial papers | – | 12,000,000
+@section-also
+@section-also 76
 Repayments of super short-term commercial papers | (6,000,000) | (12,000,000)
+@section-also
+@section-also 76
 Proceeds from issuance of senior notes | 6,405,105 | –
+@section-also
+@section-also 76
 Repayments of senior notes | – | (7,111,320)
+@section-also
+@section-also 76
 Proceeds from issuance of medium-term notes | 23,800,000 | 2,000,000
+@section-also
+@section-also 76
 Repayments of medium-term notes | (14,300,000) | (8,500,000)
+@section-also
+@section-also 76
 Distribution to the owners of perpetual | – | (292,768)
+@section-also
+@section-also 76
 Redemption of perpetual capital instrument | – | (7,535,031)
+@section-also
+@section-also 76
 Payment for principal portion of lease liabilities | (929,664) | (846,164)
+@section-also
+@section-also 76
 Finance costs paid | (8,351,772) | (10,371,310)
+@section-also
+@section-also 76
 Repayment to related parties | (4,739,204) | (5,248,889)
+@section-also
+@section-also 76
 Repayment to non-controlling interests | (4,148,138) | (501,250)
+@section-also
+@section-also 76
 Net capital contribution from non-controlling interests | 8,224,897 | 3,906,143
+@section-also
+@section-also 76
 Dividends paid to owners of the Company | (9,389,662) | (10,283,076)
+@section-also
 Dividends paid to non-controlling interests | (3,604,587) | (1,664,173)
+@section-also 76
 Proceeds from partial disposal of subsidiaries | 1,878,438 | 354,470
+@section-also
+@section-also 76
 Payments for consideration of acquisition of | (181,276) | –
+@section-also
 @page 169
 Net (decrease)/increase in cash and cash | (15,525,580) | 18,268,158
 Cash and cash equivalents at the beginning of the year | 131,380,988 | 112,966,350
 Effect of change of foreign exchange rates | (406,196) | 146,480
 Cash and cash equivalents at the end of the year | 115,449,212 | 131,380,988
 @page 271
+@section-also 22
 Net exchange loss | 90,106 | 33,181
+@section-also
+@section-also 22
 Write-down of properties for | 4,965,052 | 7,834,361
+@section-also
+@section-also 22
 Net gain on disposal of subsidiaries | (803,574) | (2,642,165)
+@section-also
 利息收入 Interest income | (1,976,512) | (2,969,224)
 Depreciation of property, plant and equipment | 1,066,033 | 913,390
 Depreciation of right-of-use assets | 368,108 | 488,690
 Amortisation of intangible assets | 97,243 | 133,652
 @section cf_operating
+@section-also 22
 Others | 176,917 | 167,718
+@section-also
 @section
 Decrease in properties for sale | 96,817,863 | 84,197,005
 Decrease/(increase) in other | 42,549 | (15,196)
+@statement CF
 Decrease in trade receivables, | 8,478,841 | 1,608,539
+@statement
+@statement CF
 Decrease/(increase) in contract | 656,650 | (329,822)
+@statement
 Decrease/(Increase) in long-term | (2,716) | 382,932
 Decrease in contract liabilities | (74,178,046) | (52,106,137)
 Decrease in trade and other | (23,206,747) | (21,231,191)

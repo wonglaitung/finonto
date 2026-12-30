@@ -18,7 +18,9 @@ Finance costs | (954) | (926)
 Net interest expense | (920) | (884)
 Share of profits of joint ventures | 3 | 26
 Profit before taxation | 3,961 | 4,045
+@section pl_tax_hk
 Taxation | (1,633) | (1,388)
+@section
 Profit for the year | 2,328 | 2,657
 Shareholders | 1,806 | 2,153
 Non-controlling interests | 522 | 504
@@ -104,7 +106,9 @@ Employee share-based payments | 54 | 74
 Provision for properties for sale | 0 | 384
 Depreciation | 150 | 117
 (Increase)/decrease in properties for sale | (346) | 159
+@section pl_finance_component
 Interest income on bank deposits | (34) | (42)
+@section
 Decrease in trade and other receivables | 501 | 221
 Increase/(decrease) in creditors and accrued expenses | 777 | (421)
 Increase in deposits received | 38 | 32

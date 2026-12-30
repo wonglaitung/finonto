@@ -215,7 +215,9 @@ rows:
     label: Interest received
     kind: aggregate
     accepts:
-    - raw_adjustment_pl_15
+    - bank_interest_income
+    - bank_interest_income_abs
+    - interest_income_opt
     - interest_income
     - 利息收入
     - 銀行利息收入
@@ -226,7 +228,21 @@ rows:
     label: Other income
     kind: aggregate
     accepts:
-    - raw_adjustment_pl_17
+    - gain_on_changes_in_fair_value_investment_properties_opt
+    - net_gain_on_changes_in_fair_value_opt
+    - fair_value_gain_pl_opt
+    - fair_value_gain_reconciliation
+    - fair_value_increase_investment_properties_opt
+    - non_operating_income_opt
+    - property_development_profit_hk_opt
+    - non_operating_expense_other_opt
+    - gain_on_changes_in_fair_value_investment_properties
+    - net_gain_on_changes_in_fair_value
+    - fair_value_gain_pl_other
+    - fair_value_increase_investment_properties
+    - non_operating_income
+    - property_development_profit_hk
+    - non_operating_expense_other
     - Gain on changes in fair value of investment properties
     - Hong Kong property development profit from share of surplus, income and interest in unsold properties
     - Net (loss)/gain on changes in fair value
@@ -284,7 +300,80 @@ rows:
     label: Others(Change in fair value/Revaluation/Net (gain)/loss on financial assets/Provisions (Not bad debt provision)
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_22
+    - cf22_term_001_opt
+    - cf22_term_001
+    - cf22_term_002_opt
+    - cf22_term_002
+    - cf22_term_003_opt
+    - cf22_term_003
+    - cf22_term_004_opt
+    - cf22_term_004
+    - cf22_term_005_opt
+    - cf22_term_005
+    - cf22_term_006_opt
+    - cf22_term_006
+    - cf22_term_007_opt
+    - cf22_term_007
+    - cf22_term_008_opt
+    - cf22_term_008
+    - cf22_term_009_opt
+    - cf22_term_009
+    - cf22_term_010_opt
+    - cf22_term_010
+    - cf22_term_011_opt
+    - cf22_term_011
+    - cf22_term_012_opt
+    - cf22_term_012
+    - cf22_term_013_opt
+    - cf22_term_013
+    - cf22_term_014_opt
+    - cf22_term_014
+    - cf22_term_015_opt
+    - cf22_term_015
+    - cf22_term_016_opt
+    - cf22_term_016
+    - cf22_term_017_opt
+    - cf22_term_017
+    - cf22_term_018_opt
+    - cf22_term_018
+    - cf22_term_019_opt
+    - cf22_term_019
+    - cf22_term_020_opt
+    - cf22_term_020
+    - cf22_term_021_opt
+    - cf22_term_021
+    - cf22_term_022_opt
+    - cf22_term_022
+    - cf22_term_023_opt
+    - cf22_term_023
+    - cf22_term_024_opt
+    - cf22_term_024
+    - cf22_term_025_opt
+    - cf22_term_025
+    - cf22_term_026_opt
+    - cf22_term_026
+    - cf22_term_027_opt
+    - cf22_term_027
+    - cf22_term_028_opt
+    - cf22_term_028
+    - cf22_term_029_opt
+    - cf22_term_029
+    - cf22_term_030_opt
+    - cf22_term_030
+    - cf22_term_031_opt
+    - cf22_term_031
+    - cf22_term_032_opt
+    - cf22_term_032
+    - cf22_term_033_opt
+    - cf22_term_033
+    - cf22_term_034_opt
+    - cf22_term_034
+    - cf22_term_035_opt
+    - cf22_term_035
+    - cf22_term_036_opt
+    - cf22_term_036
+    - cf22_term_037_opt
+    - cf22_term_037
     - Adjustments for non-cash items
     - Expenses relating to Chinese Mainland property development
     - Gain on changes in fair value of investment properties
@@ -405,7 +494,18 @@ rows:
     label: Net Interest Expenses/(Income)
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_28
+    - interest_income_finance_costs_hk_opt
+    - interest_income_finance_costs_hk
+    - interest_income_finance_costs_opt
+    - interest_income_finance_costs
+    - finance_costs_cf_supplement_opt
+    - finance_costs_cf_supplement
+    - other_interest_income_cf_opt
+    - other_interest_income_cf
+    - bank_interest_income_finance_component_abs
+    - bank_interest_income_finance_costs
+    - finance_costs_a_pl_abs
+    - finance_costs_a_pl
     - bank_interest_income
     - finance_costs
     - interest_income_from_fellow_subsidiaries
@@ -571,7 +671,42 @@ rows:
     label: Change in Trade and A/R
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_36
+    - cf36_trade_other_receivable_change_opt
+    - cf36_trade_other_receivable_change
+    - cf36_dividends_received_assoc_opt
+    - cf36_dividends_received_assoc
+    - cf36_interest_received_opt
+    - cf36_interest_received
+    - cf36_operating_receivable_increase_opt
+    - cf36_operating_receivable_increase
+    - cf36_decrease_debtors_opt
+    - cf36_decrease_debtors
+    - cf36_contract_change_opt
+    - cf36_contract_change
+    - cf36_trade_receivables_decrease_opt
+    - cf36_trade_receivables_decrease
+    - cf36_hl_contract_payable_opt
+    - cf36_hl_contract_payable
+    - cf36_hl_contract_receivable_opt
+    - cf36_hl_contract_receivable
+    - cf36_hl_escrow_opt
+    - cf36_hl_escrow
+    - cf36_hl_inventory_opt
+    - cf36_hl_inventory
+    - cf36_hl_payables_opt
+    - cf36_hl_payables
+    - cf36_hl_presale_opt
+    - cf36_hl_presale
+    - cf36_hl_property_deposit_opt
+    - cf36_hl_property_deposit
+    - cf36_hl_receivables_deposit_opt
+    - cf36_hl_receivables_deposit
+    - cf36_hl_installment_loan_opt
+    - cf36_hl_installment_loan
+    - cf36_hl_rental_deposit_opt
+    - cf36_hl_rental_deposit
+    - cf36_hl_restricted_cash_opt
+    - cf36_hl_restricted_cash
     - Decrease in debtors and other receivables
     - Decrease in trade receivables,
     - Decrease/(increase) in contract
@@ -603,7 +738,8 @@ rows:
     label: Interest paid
     kind: aggregate
     accepts:
-    - raw_adjustment_pl_36
+    - finance_costs_a_pl_opt
+    - finance_costs_a_pl
     - finance_costs
     - 财务费用
     note_required: true
@@ -759,7 +895,14 @@ rows:
     label: Profit Tax
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_45
+    - taxes_paid_outside_hk_opt
+    - taxes_paid_outside_hk
+    - taxes_paid_hk_detail_opt
+    - taxes_paid_hk_detail
+    - taxes_paid_reserve_detail_opt
+    - taxes_paid_reserve_detail
+    - income_tax_expense_a_pl_opt
+    - income_tax_expense_a_pl
     - Purchase of tax reserve certificates
     - Tax paid outside Hong Kong
     - income_taxes_paid
@@ -880,8 +1023,11 @@ rows:
     label: Taxes for the year
     kind: aggregate
     accepts:
+    - income_tax_expense_a_pl_opt
+    - income_tax_expense_a_pl
+    - income_tax_expense_hk_pl_opt
+    - income_tax_expense_hk_pl
     - income_tax_expense
-    - raw_adjustment_pl_55
     - 所得稅抵免╱（開支）
     - 所得稅撥回（/ 支出）
     note_required: true
@@ -911,7 +1057,136 @@ rows:
     label: (Inc)/Dec in Investments in Subsi./Assoc.
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_58
+    - cf58_term_001_opt
+    - cf58_term_001
+    - cf58_term_002_opt
+    - cf58_term_002
+    - cf58_term_003_opt
+    - cf58_term_003
+    - cf58_term_004_opt
+    - cf58_term_004
+    - cf58_term_005_opt
+    - cf58_term_005
+    - cf58_term_006_opt
+    - cf58_term_006
+    - cf58_term_007_opt
+    - cf58_term_007
+    - cf58_term_008_opt
+    - cf58_term_008
+    - cf58_term_009_opt
+    - cf58_term_009
+    - cf58_term_010_opt
+    - cf58_term_010
+    - cf58_term_011_opt
+    - cf58_term_011
+    - cf58_term_012_opt
+    - cf58_term_012
+    - cf58_term_013_opt
+    - cf58_term_013
+    - cf58_term_014_opt
+    - cf58_term_014
+    - cf58_term_015_opt
+    - cf58_term_015
+    - cf58_term_016_opt
+    - cf58_term_016
+    - cf58_term_017_opt
+    - cf58_term_017
+    - cf58_term_018_opt
+    - cf58_term_018
+    - cf58_term_019_opt
+    - cf58_term_019
+    - cf58_term_020_opt
+    - cf58_term_020
+    - cf58_term_021_opt
+    - cf58_term_021
+    - cf58_term_022_opt
+    - cf58_term_022
+    - cf58_term_023_opt
+    - cf58_term_023
+    - cf58_term_024_opt
+    - cf58_term_024
+    - cf58_term_025_opt
+    - cf58_term_025
+    - cf58_term_026_opt
+    - cf58_term_026
+    - cf58_term_027_opt
+    - cf58_term_027
+    - cf58_term_028_opt
+    - cf58_term_028
+    - cf58_term_029_opt
+    - cf58_term_029
+    - cf58_term_030_opt
+    - cf58_term_030
+    - cf58_term_031_opt
+    - cf58_term_031
+    - cf58_term_032_opt
+    - cf58_term_032
+    - cf58_term_033_opt
+    - cf58_term_033
+    - cf58_term_034_opt
+    - cf58_term_034
+    - cf58_term_035_opt
+    - cf58_term_035
+    - cf58_term_036_opt
+    - cf58_term_036
+    - cf58_term_037_opt
+    - cf58_term_037
+    - cf58_term_038_opt
+    - cf58_term_038
+    - cf58_term_039_opt
+    - cf58_term_039
+    - cf58_term_040_opt
+    - cf58_term_040
+    - cf58_term_041_opt
+    - cf58_term_041
+    - cf58_term_042_opt
+    - cf58_term_042
+    - cf58_term_043_opt
+    - cf58_term_043
+    - cf58_term_044_opt
+    - cf58_term_044
+    - cf58_term_045_opt
+    - cf58_term_045
+    - cf58_term_046_opt
+    - cf58_term_046
+    - cf58_term_047_opt
+    - cf58_term_047
+    - cf58_term_048_opt
+    - cf58_term_048
+    - cf58_term_049_opt
+    - cf58_term_049
+    - cf58_term_050_opt
+    - cf58_term_050
+    - cf58_term_051_opt
+    - cf58_term_051
+    - cf58_term_052_opt
+    - cf58_term_052
+    - cf58_term_053_opt
+    - cf58_term_053
+    - cf58_term_054_opt
+    - cf58_term_054
+    - cf58_term_055_opt
+    - cf58_term_055
+    - cf58_term_056_opt
+    - cf58_term_056
+    - cf58_term_057_opt
+    - cf58_term_057
+    - cf58_term_058_opt
+    - cf58_term_058
+    - cf58_term_059_opt
+    - cf58_term_059
+    - cf58_term_060_opt
+    - cf58_term_060
+    - cf58_term_061_opt
+    - cf58_term_061
+    - cf58_term_062_opt
+    - cf58_term_062
+    - cf58_term_063_opt
+    - cf58_term_063
+    - cf58_term_064_opt
+    - cf58_term_064
+    - cf58_term_065_opt
+    - cf58_term_065
     - Acquisition of equity instruments
     - Advances to non-controlling interests
     - Business combinations through acquisition of subsidiaries
@@ -1145,7 +1420,92 @@ rows:
     label: Other Net Financing Cash Flows
     kind: aggregate
     accepts:
-    - raw_adjustment_cf_76
+    - cf76_term_001_opt
+    - cf76_term_001
+    - cf76_term_002_opt
+    - cf76_term_002
+    - cf76_term_003_opt
+    - cf76_term_003
+    - cf76_term_004_opt
+    - cf76_term_004
+    - cf76_term_005_opt
+    - cf76_term_005
+    - cf76_term_006_opt
+    - cf76_term_006
+    - cf76_term_007_opt
+    - cf76_term_007
+    - cf76_term_008_opt
+    - cf76_term_008
+    - cf76_term_009_opt
+    - cf76_term_009
+    - cf76_term_010_opt
+    - cf76_term_010
+    - cf76_term_011_opt
+    - cf76_term_011
+    - cf76_term_012_opt
+    - cf76_term_012
+    - cf76_term_013_opt
+    - cf76_term_013
+    - cf76_term_014_opt
+    - cf76_term_014
+    - cf76_term_015_opt
+    - cf76_term_015
+    - cf76_term_016_opt
+    - cf76_term_016
+    - cf76_term_017_opt
+    - cf76_term_017
+    - cf76_term_018_opt
+    - cf76_term_018
+    - cf76_term_019_opt
+    - cf76_term_019
+    - cf76_term_020_opt
+    - cf76_term_020
+    - cf76_term_021_opt
+    - cf76_term_021
+    - cf76_term_022_opt
+    - cf76_term_022
+    - cf76_term_023_opt
+    - cf76_term_023
+    - cf76_term_024_opt
+    - cf76_term_024
+    - cf76_term_025_opt
+    - cf76_term_025
+    - cf76_term_026_opt
+    - cf76_term_026
+    - cf76_term_027_opt
+    - cf76_term_027
+    - cf76_term_028_opt
+    - cf76_term_028
+    - cf76_term_029_opt
+    - cf76_term_029
+    - cf76_term_030_opt
+    - cf76_term_030
+    - cf76_term_031_opt
+    - cf76_term_031
+    - cf76_term_032_opt
+    - cf76_term_032
+    - cf76_term_033_opt
+    - cf76_term_033
+    - cf76_term_034_opt
+    - cf76_term_034
+    - cf76_term_035_opt
+    - cf76_term_035
+    - cf76_term_036_opt
+    - cf76_term_036
+    - cf76_term_037_opt
+    - cf76_term_037
+    - cf76_term_038_opt
+    - cf76_term_038
+    - cf76_term_039_opt
+    - cf76_term_039
+    - cf76_term_040_opt
+    - cf76_term_040
+    - cf76_term_041_opt
+    - cf76_term_041
+    - cf76_term_042_opt
+    - cf76_term_042
+    - cf76_term_043_opt
+    - cf76_term_043
     - Distribution to the owners of perpetual
     - Distributions paid to perpetual capital securities holders
     - Dividends paid to owners of the Company
@@ -1557,6 +1917,10 @@ rows:
     label: 'Less : Withdrawal for taxes'
     kind: aggregate
     accepts:
+    - income_tax_expense_a_pl_opt
+    - income_tax_expense_hk_pl_opt
+    - income_tax_expense_a_pl
+    - income_tax_expense_hk_pl
     - Income tax expense
     - 减：所得税费用
     - 所得稅抵免╱（開支）
@@ -1581,6 +1945,10 @@ rows:
     label: Transfer from/(to) reserve
     kind: aggregate
     accepts:
+    - income_tax_expense_a_pl_opt
+    - income_tax_expense_hk_pl_opt
+    - income_tax_expense_a_pl
+    - income_tax_expense_hk_pl
     - retained_earnings_closing_total_opt
     - retained_earnings_closing_total
     - retained_earnings_closing_primary_opt

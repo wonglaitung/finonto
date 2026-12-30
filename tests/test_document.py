@@ -99,3 +99,20 @@ def test_dump_pdf_text_rejects_unknown_ocr_mode(tmp_path):
 
     with pytest.raises(ValueError, match="未知 OCR 模式"):
         document.dump_pdf_text(tmp_path / "x.pdf", ocr="bogus")
+
+
+def test_section_also_directive_resets_after_row(tmp_path):
+    from finonto.document import load_document
+
+    path = tmp_path / "also.txt"
+    path.write_text(
+        "@market A_SHARE\n@page 10\n@unit 元\n@currency CNY\n@period 2025-12-31\n"
+        "@section-also 22\n"
+        "投资收益 | 1000\n"
+        "@section-also\n"
+        "投资收益 | 500\n",
+        encoding="utf-8",
+    )
+    rows = load_document(path).rows
+    assert rows[0].extra_sections == ("22",)
+    assert rows[1].extra_sections == ()

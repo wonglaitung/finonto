@@ -103,3 +103,16 @@ def test_section_aliases_disambiguate_same_label(tmp_path):
     assert result.nodes["short_term_borrowings"][0].value_base == 100_000
     assert result.nodes["long_term_borrowings"][0].value_base == 900_000
     assert result.nodes["non_controlling_interests_equity"][0].value_base == 50_000
+
+
+def test_section_also_adds_secondary_node_without_diverting_primary(tmp_path):
+    path = tmp_path / "also.txt"
+    path.write_text(
+        "@market A_SHARE\n@page 10\n@unit 元\n@currency CNY\n@period 2025-12-31\n"
+        "@section-also 22\n"
+        "投资收益 | 1000\n",
+        encoding="utf-8",
+    )
+    result = map_rows(load_document(path), ONTOLOGY)
+    assert [v.value_base for v in result.nodes["investment_income"]] == [1000.0]
+    assert [v.value_base for v in result.nodes["cf22_term_029"]] == [1000.0]

@@ -37,13 +37,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 144
-- node: bank_interest_income
+- node: bank_interest_income_finance_costs
   value: -42000000.0
   currency: HKD
   period: '2024-12-31'
   scope: consolidated
   page: 186
-- node: bank_interest_income
+- node: bank_interest_income_finance_costs
   value: -34000000.0
   currency: HKD
   period: '2025-12-31'
@@ -289,13 +289,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 186
-- node: income_tax_expense
+- node: income_tax_expense_hk_pl
   value: -1388000000.0
   currency: HKD
   period: '2024-12-31'
   scope: consolidated
   page: 144
-- node: income_tax_expense
+- node: income_tax_expense_hk_pl
   value: -1633000000.0
   currency: HKD
   period: '2025-12-31'

@@ -1,4 +1,4 @@
-version: '0.80'
+version: '0.89'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -12,6 +12,1609 @@ required_attributes:
 - source_page
 - quote
 nodes:
+- id: cf22_term_001
+  name_zh: 銀行及定期存款利息收入
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 銀行及定期存款利息收入
+- id: cf22_term_002
+  name_zh: 借款之利息開支
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 借款之利息開支
+- id: cf22_term_003
+  name_zh: 處置一間合營企業及聯營公司投資之收益
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 處置一間合營企業及聯營公司投資之收益
+- id: cf22_term_004
+  name_zh: 按公允價值透過損益列賬之金融資產的股息收入
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 按公允價值透過損益列賬之金融資產的股息收入
+- id: cf22_term_005
+  name_zh: 提前終止租賃收益淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 提前終止租賃收益淨額
+- id: cf22_term_006
+  name_zh: 按公允價值透過損益列賬之金融工具公允價值變動
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 按公允價值透過損益列賬之金融工具公允價值變動
+- id: cf22_term_007
+  name_zh: 匯兌虧損╱（收益）淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 匯兌虧損╱（收益）淨額
+- id: cf22_term_008
+  name_zh: 來自應收貸款及按攤銷成本計量的其他投資的投資收入
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 來自應收貸款及按攤銷成本計量的其他投資的投資收入
+- id: cf22_term_009
+  name_zh: 租賃負債之利息開支
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 租賃負債之利息開支
+- id: cf22_term_010
+  name_zh: 人壽保險合約的投資收入
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 人壽保險合約的投資收入
+- id: cf22_term_011
+  name_zh: 處置物業、廠房及設備虧損
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 處置物業、廠房及設備虧損
+- id: cf22_term_012
+  name_zh: 以股份為基礎的薪酬開支
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 以股份為基礎的薪酬開支
+- id: cf22_term_013
+  name_zh: Net gain on disposal of subsidiaries
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Net gain on disposal of subsidiaries
+- id: cf22_term_014
+  name_zh: Gain on changes in fair value of investment properties
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Gain on changes in fair value of investment properties
+- id: cf22_term_015
+  name_zh: Net exchange loss
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Net exchange loss
+- id: cf22_term_016
+  name_zh: Net (loss)/gain on changes in fair value
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Net (loss)/gain on changes in fair value
+- id: cf22_term_017
+  name_zh: Others
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Others
+- id: cf22_term_018
+  name_zh: Write-down of properties for
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Write-down of properties for
+- id: cf22_term_019
+  name_zh: 公允價值（收益）/虧損淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 公允價值（收益）/虧損淨額
+- id: cf22_term_020
+  name_zh: 出售投資物業收益淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 出售投資物業收益淨額
+- id: cf22_term_021
+  name_zh: 轉讓附屬公司權益之（收益）/虧損淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 轉讓附屬公司權益之（收益）/虧損淨額
+- id: cf22_term_022
+  name_zh: 股息收入
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 股息收入
+- id: cf22_term_023
+  name_zh: 按公允價值計量且其變動計入損益之金融資產之投資之公允價值收益淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 按公允價值計量且其變動計入損益之金融資產之投資之公允價值收益淨額
+- id: cf22_term_024
+  name_zh: 外幣兌換收益淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 外幣兌換收益淨額
+- id: cf22_term_025
+  name_zh: 存貨撥備淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 存貨撥備淨額
+- id: cf22_term_026
+  name_zh: 投資物業及發展中投資物業之公允價值（增加）/減少
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 投資物業及發展中投資物業之公允價值（增加）/減少
+- id: cf22_term_027
+  name_zh: 其他營運活動現金流量
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 其他營運活動現金流量
+- id: cf22_term_028
+  name_zh: 應收貿易賬款之減值虧損淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 應收貿易賬款之減值虧損淨額
+- id: cf22_term_029
+  name_zh: 投资收益
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 投资收益
+- id: cf22_term_030
+  name_zh: 固定资产报废损失
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 固定资产报废损失
+- id: cf22_term_031
+  name_zh: Adjustments for non-cash items
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Adjustments for non-cash items
+- id: cf22_term_032
+  name_zh: Expenses relating to Chinese Mainland property development
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Expenses relating to Chinese Mainland property development
+- id: cf22_term_033
+  name_zh: Loss from fair value measurement of investment properties
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Loss from fair value measurement of investment properties
+- id: cf22_term_034
+  name_zh: Hong Kong property development profit from share of surplus, income and
+    interest in unsold properties
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Hong Kong property development profit from share of surplus, income and interest
+        in unsold properties
+- id: cf22_term_035
+  name_zh: Revenue from Chinese Mainland property development
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Revenue from Chinese Mainland property development
+- id: cf22_term_036
+  name_zh: Variable annual payment
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - Variable annual payment
+- id: cf22_term_037
+  name_zh: 对联营企业和合营企业的投资收益
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '22':
+      common:
+      - 对联营企业和合营企业的投资收益
+- id: cf58_term_001
+  name_zh: 向聯營公司注資
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 向聯營公司注資
+- id: cf58_term_002
+  name_zh: 處置於聯營公司及合營企業投資之所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 處置於聯營公司及合營企業投資之所得款項
+- id: cf58_term_003
+  name_zh: 處置附屬公司所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 處置附屬公司所得款項
+- id: cf58_term_004
+  name_zh: 已收來自按攤銷成本計量的其他金融資產利息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 已收來自按攤銷成本計量的其他金融資產利息
+- id: cf58_term_005
+  name_zh: 已收來自應收貸款利息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 已收來自應收貸款利息
+- id: cf58_term_006
+  name_zh: 投資收入及來自處置按公允價值透過損益列賬之金融資產所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 投資收入及來自處置按公允價值透過損益列賬之金融資產所得款項
+- id: cf58_term_007
+  name_zh: 人壽保險合約之投資
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 人壽保險合約之投資
+- id: cf58_term_008
+  name_zh: 應收貸款的償還
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 應收貸款的償還
+- id: cf58_term_009
+  name_zh: 應收貸款增加
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 應收貸款增加
+- id: cf58_term_010
+  name_zh: 處置物業、廠房及設備所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 處置物業、廠房及設備所得款項
+- id: cf58_term_011
+  name_zh: 投資按公允價值透過損益列賬之金融資產
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 投資按公允價值透過損益列賬之金融資產
+- id: cf58_term_012
+  name_zh: 購買無形資產
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 購買無形資產
+- id: cf58_term_013
+  name_zh: 購買物業、廠房及設備
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 購買物業、廠房及設備
+- id: cf58_term_014
+  name_zh: 使用權資產預付款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 使用權資產預付款項
+- id: cf58_term_015
+  name_zh: 已收來自初始期限超過三個月且於一年內的定期存款利息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 已收來自初始期限超過三個月且於一年內的定期存款利息
+- id: cf58_term_016
+  name_zh: 提取╱（存放）初始期限超過三個月且於一年內的定期存款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 提取╱（存放）初始期限超過三個月且於一年內的定期存款
+- id: cf58_term_017
+  name_zh: Net cash paid for acquisitions of
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net cash paid for acquisitions of
+- id: cf58_term_018
+  name_zh: Subscription of additional interest in an associate
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Subscription of additional interest in an associate
+- id: cf58_term_019
+  name_zh: Advances to non-controlling interests
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Advances to non-controlling interests
+- id: cf58_term_020
+  name_zh: Net capital injections to joint ventures
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net capital injections to joint ventures
+- id: cf58_term_021
+  name_zh: Net cash arising from disposal of
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net cash arising from disposal of
+- id: cf58_term_022
+  name_zh: Dividends received from joint ventures
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Dividends received from joint ventures
+- id: cf58_term_023
+  name_zh: Acquisition of equity instruments
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Acquisition of equity instruments
+- id: cf58_term_024
+  name_zh: Payment for intangible assets
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Payment for intangible assets
+- id: cf58_term_025
+  name_zh: Placement of time deposits
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Placement of time deposits
+- id: cf58_term_026
+  name_zh: Payments for considerations of
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Payments for considerations of
+- id: cf58_term_027
+  name_zh: Proceeds from disposal of subsidiaries
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Proceeds from disposal of subsidiaries
+- id: cf58_term_028
+  name_zh: Proceeds from disposal of property
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Proceeds from disposal of property
+- id: cf58_term_029
+  name_zh: Repayment from related parties
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Repayment from related parties
+- id: cf58_term_030
+  name_zh: Withdrawal/(placement) of restricted
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Withdrawal/(placement) of restricted
+- id: cf58_term_031
+  name_zh: Net withdrawal/(purchase) of structured
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net withdrawal/(purchase) of structured
+- id: cf58_term_032
+  name_zh: Net (purchase)/redemption of wealth
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net (purchase)/redemption of wealth
+- id: cf58_term_033
+  name_zh: Withdrawal of time deposits
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Withdrawal of time deposits
+- id: cf58_term_034
+  name_zh: Business combinations through acquisition of subsidiaries
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Business combinations through acquisition of subsidiaries
+- id: cf58_term_035
+  name_zh: Decrease in non-pledged time deposits with original maturity of more than
+    three months when acquired
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Decrease in non-pledged time deposits with original maturity of more than
+        three months when acquired
+- id: cf58_term_036
+  name_zh: Proceeds from disposal of property, plant and equipment
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Proceeds from disposal of property, plant and equipment
+- id: cf58_term_037
+  name_zh: Proceeds from disposal of subsidiaries in prior year
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Proceeds from disposal of subsidiaries in prior year
+- id: cf58_term_038
+  name_zh: Settlement of consideration payable for acquisition of subsidiaries in
+    the prior years
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Settlement of consideration payable for acquisition of subsidiaries in the
+        prior years
+- id: cf58_term_039
+  name_zh: 收購附屬公司之現金流出淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 收購附屬公司之現金流出淨額
+- id: cf58_term_040
+  name_zh: 償還自（/ 借款予）聯營公司淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 償還自（/ 借款予）聯營公司淨額
+- id: cf58_term_041
+  name_zh: 減少聯營公司資本
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 減少聯營公司資本
+- id: cf58_term_042
+  name_zh: 減少合營企業資本
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 減少合營企業資本
+- id: cf58_term_043
+  name_zh: 轉讓附屬公司之現金流入淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 轉讓附屬公司之現金流入淨額
+- id: cf58_term_044
+  name_zh: 所支付款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 所支付款項
+- id: cf58_term_045
+  name_zh: 投資所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 投資所得款項
+- id: cf58_term_046
+  name_zh: 投資之股息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 投資之股息
+- id: cf58_term_047
+  name_zh: 增加投資聯營公司
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 增加投資聯營公司
+- id: cf58_term_048
+  name_zh: 增加投資合營企業
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 增加投資合營企業
+- id: cf58_term_049
+  name_zh: 已收合營企業股息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 已收合營企業股息
+- id: cf58_term_050
+  name_zh: 借款予合營企業淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 借款予合營企業淨額
+- id: cf58_term_051
+  name_zh: 出售投資物業及其他物業、廠房及設備所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 出售投資物業及其他物業、廠房及設備所得款項
+- id: cf58_term_052
+  name_zh: 財務機構定期存款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - 財務機構定期存款
+- id: cf58_term_053
+  name_zh: Net capital recouped from/(investments in) associates and joint ventures
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net capital recouped from/(investments in) associates and joint ventures
+- id: cf58_term_054
+  name_zh: Dividends and distributions received from associates
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Dividends and distributions received from associates
+- id: cf58_term_055
+  name_zh: Decrease in bank deposits with more than three months to maturity when
+    placed or pledged, and structured bank deposits
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Decrease in bank deposits with more than three months to maturity when placed
+        or pledged, and structured bank deposits
+- id: cf58_term_056
+  name_zh: Hong Kong railway extension projects
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Hong Kong railway extension projects
+- id: cf58_term_057
+  name_zh: Purchase of assets for Hong Kong transport and related operations
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Purchase of assets for Hong Kong transport and related operations
+- id: cf58_term_058
+  name_zh: Investment property projects and fitting out work
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Investment property projects and fitting out work
+- id: cf58_term_059
+  name_zh: Other capital projects
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Other capital projects
+- id: cf58_term_060
+  name_zh: Shenzhen Metro Line 13 Phase 1 project
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Shenzhen Metro Line 13 Phase 1 project
+- id: cf58_term_061
+  name_zh: Fixed and variable annual payments
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Fixed and variable annual payments
+- id: cf58_term_062
+  name_zh: Net increase in investments in securities
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Net increase in investments in securities
+- id: cf58_term_063
+  name_zh: Others
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Others
+- id: cf58_term_064
+  name_zh: Payments in respect of property development
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Payments in respect of property development
+- id: cf58_term_065
+  name_zh: Receipts in respect of property development
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '58':
+      common:
+      - Receipts in respect of property development
+- id: cf76_term_001
+  name_zh: 銀行借款所得款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 銀行借款所得款項
+- id: cf76_term_002
+  name_zh: 已付股息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 已付股息
+- id: cf76_term_003
+  name_zh: 行使購股權
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 行使購股權
+- id: cf76_term_004
+  name_zh: 租賃負債所付款項
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 租賃負債所付款項
+- id: cf76_term_005
+  name_zh: 其他融資活動
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 其他融資活動
+- id: cf76_term_006
+  name_zh: Net capital contribution from non-controlling interests
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Net capital contribution from non-controlling interests
+- id: cf76_term_007
+  name_zh: Payments for consideration of acquisition of
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Payments for consideration of acquisition of
+- id: cf76_term_008
+  name_zh: Dividends paid to owners of the Company
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Dividends paid to owners of the Company
+- id: cf76_term_009
+  name_zh: Finance costs paid
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Finance costs paid
+- id: cf76_term_010
+  name_zh: Payment for principal portion of lease liabilities
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Payment for principal portion of lease liabilities
+- id: cf76_term_011
+  name_zh: Proceeds from partial disposal of subsidiaries
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Proceeds from partial disposal of subsidiaries
+- id: cf76_term_012
+  name_zh: Distribution to the owners of perpetual
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Distribution to the owners of perpetual
+- id: cf76_term_013
+  name_zh: Redemption of perpetual capital instrument
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Redemption of perpetual capital instrument
+- id: cf76_term_014
+  name_zh: Proceeds from issuance of medium-term notes
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Proceeds from issuance of medium-term notes
+- id: cf76_term_015
+  name_zh: Proceeds from issuance of senior notes
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Proceeds from issuance of senior notes
+- id: cf76_term_016
+  name_zh: Proceeds from issuance of super short-term commercial papers
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Proceeds from issuance of super short-term commercial papers
+- id: cf76_term_017
+  name_zh: Repayments of medium-term notes
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayments of medium-term notes
+- id: cf76_term_018
+  name_zh: Repayment to non-controlling interests
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayment to non-controlling interests
+- id: cf76_term_019
+  name_zh: Repayment to related parties
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayment to related parties
+- id: cf76_term_020
+  name_zh: Repayments of senior notes
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayments of senior notes
+- id: cf76_term_021
+  name_zh: Repayments of super short-term commercial papers
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayments of super short-term commercial papers
+- id: cf76_term_022
+  name_zh: Movements in balances with fellow subsidiaries
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Movements in balances with fellow subsidiaries
+- id: cf76_term_023
+  name_zh: Movements in balances with the ultimate holding company
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Movements in balances with the ultimate holding company
+- id: cf76_term_024
+  name_zh: Repayment of perpetual capital instruments
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayment of perpetual capital instruments
+- id: cf76_term_025
+  name_zh: 發行可換股債券所得款項淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 發行可換股債券所得款項淨額
+- id: cf76_term_026
+  name_zh: 支付非控股權益股息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 支付非控股權益股息
+- id: cf76_term_027
+  name_zh: 支付本公司股東之股息
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 支付本公司股東之股息
+- id: cf76_term_028
+  name_zh: 增加同母系附屬公司借款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 增加同母系附屬公司借款
+- id: cf76_term_029
+  name_zh: 支付利息及其他借貸成本
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 支付利息及其他借貸成本
+- id: cf76_term_030
+  name_zh: 支付租賃負債之本金部分
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 支付租賃負債之本金部分
+- id: cf76_term_031
+  name_zh: 償還予（/ 借入自）非控股權益淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 償還予（/ 借入自）非控股權益淨額
+- id: cf76_term_032
+  name_zh: 銀行新來借款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 銀行新來借款
+- id: cf76_term_033
+  name_zh: 發行擔保票據所得款項淨額
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 發行擔保票據所得款項淨額
+- id: cf76_term_034
+  name_zh: （減少）/增加關連公司借款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - （減少）/增加關連公司借款
+- id: cf76_term_035
+  name_zh: 償還銀行借款
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 償還銀行借款
+- id: cf76_term_036
+  name_zh: 償還擔保票據
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 償還擔保票據
+- id: cf76_term_037
+  name_zh: 分配利润或偿付利息支付的现金
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 分配利润或偿付利息支付的现金
+- id: cf76_term_038
+  name_zh: Equity contributions from holders of non-controlling interests
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Equity contributions from holders of non-controlling interests
+- id: cf76_term_039
+  name_zh: Repayment of loan from holders of non-controlling interests
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Repayment of loan from holders of non-controlling interests
+- id: cf76_term_040
+  name_zh: Distributions paid to perpetual capital securities holders
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Distributions paid to perpetual capital securities holders
+- id: cf76_term_041
+  name_zh: Net proceeds from issuance of perpetual capital securities
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Net proceeds from issuance of perpetual capital securities
+- id: cf76_term_042
+  name_zh: Purchase of shares for Executive Share Incentive Scheme
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - Purchase of shares for Executive Share Incentive Scheme
+- id: cf76_term_043
+  name_zh: 其 他
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    '76':
+      common:
+      - 其 他
 - id: cash_and_equivalents
   name_zh: 货币资金及现金等价物
   statement: BS
@@ -4141,6 +5744,290 @@ nodes:
       HKEX: []
       common: []
 
+- id: gain_on_changes_in_fair_value_investment_properties
+  name_zh: 投资物业公允价值变动收益
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: ["Gain on changes in fair value of investment properties"]}
+- id: net_gain_on_changes_in_fair_value
+  name_zh: 公允价值变动净收益
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: ["Net (loss)/gain on changes in fair value"]}
+- id: fair_value_increase_investment_properties
+  name_zh: 投资物业公允价值增加
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: ["投資物業及發展中投資物業之公允價值增加（/ 減少）"]}
+- id: non_operating_income
+  name_zh: 营业外收入
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    PL:
+      A_SHARE: [营业外收入]
+      HKEX: [营业外收入]
+      common: []
+- id: property_development_profit_hk
+  name_zh: 香港地产发展利润
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: ["Hong Kong property development profit from share of surplus, income and interest in unsold properties"]}
+- id: non_operating_expense_other
+  name_zh: 营业外支出
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    PL:
+      A_SHARE: [营业外支出]
+      HKEX: [营业外支出]
+      common: []
+- id: income_tax_expense_a_pl
+  name_zh: 所得税费用（A股呈现）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_tax_a:
+      A_SHARE: [所得税费用]
+      HKEX: []
+      common: []
+- id: income_tax_expense_hk_pl
+  name_zh: 税项（HKEX呈现）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_tax_hk:
+      A_SHARE: []
+      HKEX: [所得稅費用, 稅項, 所得税费用, Income tax, Income tax expenses, 所得稅撥回（/ 支出）, 所得稅抵免╱（開支）]
+      common: [Income tax expense, Taxation, Income tax expenses, 所得稅撥回（/ 支出）, 所得稅抵免╱（開支）]
+- id: finance_costs_a_pl
+  name_zh: 财务费用（A股呈现）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_finance_a:
+      A_SHARE: [财务费用]
+      HKEX: []
+      common: []
+- id: finance_costs_cf_supplement
+  name_zh: 财务费用（现金流补充）
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    cf_finance_supplement:
+      A_SHARE: [财务费用]
+      HKEX: []
+      common: []
+- id: interest_income_finance_costs
+  name_zh: 利息收入（財務費用組成）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_finance_component:
+      A_SHARE: [利息收入]
+      HKEX: [利息收入]
+      common: []
+- id: bank_interest_income_finance_costs
+  name_zh: 银行存款利息收入（財務費用組成）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_finance_component:
+      A_SHARE: []
+      HKEX: []
+      common: [Interest income on bank deposits]
+- id: other_interest_income_cf
+  name_zh: 其他利息收入（现金流调节）
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: ["利息收入 Interest income"]}
+- id: interest_income_finance_costs_hk
+  name_zh: 利息收入（HKEX財務費用組成）
+  statement: PL
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    pl_finance_hk_component:
+      A_SHARE: []
+      HKEX: [利息收入]
+      common: []
+- id: taxes_paid_hk_detail
+  name_zh: 已付税款（HK细节）
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [已付稅款], common: []}
+- id: taxes_paid_reserve_detail
+  name_zh: 已付税款（税务储备及境外税款）
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: [Purchase of tax reserve certificates]}
+- id: taxes_paid_cf_supplement
+  name_zh: 支付的各项税费（现金流补充）
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  section_aliases:
+    cf_tax_offset:
+      A_SHARE: [支付的各项税费]
+      HKEX: []
+      common: []
+- id: taxes_paid_outside_hk
+  name_zh: 境外已付税款
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [香港以外], common: [Tax paid outside Hong Kong]}
+- id: cf36_decrease_debtors
+  name_zh: Decrease in debtors and other receivables
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [Decrease in debtors and other receivables]
+      common: []
+- id: cf36_contract_change
+  name_zh: Decrease/(increase) in contract
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [Decrease/(increase) in contract]
+      common: []
+- id: cf36_trade_receivables_decrease
+  name_zh: Decrease in trade receivables,
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: ["Decrease in trade receivables,"]
+      common: []
+- id: cf36_hl_contract_payable
+  name_zh: 增加（/ 減少）應付客戶合約工程款
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [增加（/ 減少）應付客戶合約工程款]
+      common: []
+- id: cf36_hl_contract_receivable
+  name_zh: 減少應收客戶合約工程款
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [減少應收客戶合約工程款]
+      common: []
+- id: cf36_hl_escrow
+  name_zh: （增加）/減少保管賬存款
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [（增加）/減少保管賬存款]
+      common: []
+- id: cf36_hl_inventory
+  name_zh: 減少存貨
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [減少存貨]
+      common: []
+- id: cf36_hl_payables
+  name_zh: 增加（/ 減少）應付賬款及應付費用
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [增加（/ 減少）應付賬款及應付費用]
+      common: []
+- id: cf36_hl_presale
+  name_zh: （減少）/增加已收預售樓宇訂金及其他合約負債
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [（減少）/增加已收預售樓宇訂金及其他合約負債]
+      common: []
+- id: cf36_hl_property_deposit
+  name_zh: （增加）/減少購買物業訂金
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [（增加）/減少購買物業訂金]
+      common: []
+- id: cf36_hl_receivables_deposit
+  name_zh: 減少應收賬款、預付費用及按金
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [減少應收賬款、預付費用及按金]
+      common: []
+- id: cf36_hl_installment_loan
+  name_zh: 減少應收分期款及應收貸款
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [減少應收分期款及應收貸款]
+      common: []
+- id: cf36_hl_rental_deposit
+  name_zh: 增加已收租約及其他按金
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [增加已收租約及其他按金]
+      common: []
+- id: cf36_hl_restricted_cash
+  name_zh: 減少被限制使用的現金
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [減少被限制使用的現金]
+      common: []
+- id: cf36_trade_other_receivable_change
+  name_zh: 貿易應收款項、其他資產及其他應收款項（增加）╱減少
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [貿易應收款項、其他資產及其他應收款項（增加）╱減少]
+      common: []
+- id: cf36_dividends_received_assoc
+  name_zh: Dividends received from associates
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [Dividends received from associates]
+      common: []
+- id: cf36_interest_received
+  name_zh: Interest received
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [Interest received]
+      common: []
+- id: cf36_operating_receivable_increase
+  name_zh: 经营性应收项目的增加
+  statement: CF
+  aliases: {A_SHARE: [], HKEX: [], common: []}
+  statement_aliases:
+    CF:
+      A_SHARE: []
+      HKEX: [经营性应收项目的增加]
+      common: []
 relations:
 - id: usable_cash
   kind: formula

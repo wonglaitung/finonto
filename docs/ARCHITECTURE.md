@@ -13,7 +13,7 @@ FinOnto 要验证一句话：**财报分析里容易出错、需要临场判断�
 
 ### 1.1 ontology：概念、别名、关系
 
-`ontology/credit_core.yaml` 回答「有哪些科目、叫什么名字、彼此什么关系」。当前 320 个节点、21 条关系，覆盖核心财务科目、现金流桥接、模板所需标准报表行项与银行/保险科目。
+`ontology/credit_core.yaml` 回答「有哪些科目、叫什么名字、彼此什么关系」。当前 500 个节点、21 条关系，覆盖核心财务科目、现金流桥接、模板所需标准报表行项与银行/保险科目。
 
 ```yaml
 nodes:
@@ -41,7 +41,7 @@ relations:
 - `formula` 必须有 `result_node`；派生节点不得与本体节点重名；引用符号必须存在。
 - 公式先于约束求值，约束因此可引用 `usable_cash`、`free_cash_flow` 等派生值。
 
-节点支持 `section_aliases`（如 `current_liabilities` / `non_current_liabilities` / `equity`），用于同名跨分组的科目；A fixture 通过 `@section` 写入 `RawRow.section`，mapper 优先用 section 上下文消歧，再回退普通 aliases。`ontology.py` 只做配置加载与校验，不持有运行时状态。
+节点支持 `section_aliases`（如 `current_liabilities` / `non_current_liabilities` / `equity`）与 `statement_aliases`（如 `CF`），用于同名跨分组／跨报表的科目；fixture 通过 `@section` / `@statement` 写入 `RawRow.section` / `RawRow.statement`，mapper 优先用 statement、section 上下文消歧，再回退普通 aliases；`@section-also <sec>`（以无参 `@section-also` 结束）通过 `RawRow.extra_sections` 为同一行附加辅助节点，不覆盖主节点映射，供模板特有聚合重建且避免把同一来源行改道。`ontology.py` 只做配置加载与校验，不持有运行时状态。
 
 **模板不是本体的一部分**：ontology 只面对财报科目名与通用勾稽，不知道任何 Spreading 模板的 sheet、行号、单元格或公司自定义行。模板是标准 `NodeValue`/`Report` 的下游消费者；template profile 的加载、覆盖检查与填表引擎已实现，不反向修改 ontology。
 
@@ -197,7 +197,7 @@ PDF 适配器用 pdfplumber 逐页 `extract_text()`，正则抓「标签 + 1~6 �
 
 ### 2.8 模板填表：下游 profile
 
-`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`adjustment`/`formula`/`constant` 写入 Excel 并应用 `value_scale`；`adjustment` 读取 `parsed.json` 的通用 `template_adjustments`（带 period/scope/currency/page/quote），用于报告特有聚合项，避免把公司措辞写进 profile 或 ontology；报告特有 raw component 组合由 fixture 同名 `.adjustments.yaml` sidecar 定义，parser 在 `run`/`analyze` 时解析成带来源的 `template_adjustments`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。空白模板中的旧外部链接、`#REF!` 与未使用的第三期/比率列公式由 `spreading/template_repairs/rating_spreading_template_v2.yaml` 声明式修复；`scripts/repair_spreadsheet_template.py` 在填表前生成修复版模板，填表与 `verify_spreadsheet.py` 必须用同一份修复版模板。仓库 `fixtures/spreading/rating_spreading_template_v1_blank.xlsx` 作为空白模板回归夹具；pytest 会对所有已验收完整夹具自动执行修复→填表→独立验证，断言 checking 行全 0、公式问题 0、公式 diff 0。模板分类本体在 `spreading/template_taxonomy/rating_spreading_template_v1.yaml`，定义小计段、行（`standard` / `custom` / `aggregate`）、允许来源与 note 要求；`load_template_profile` 会按 cell 所属 row/section 硬校验来源分类，并拒绝未登记的模板映射。`standard` 行只能引用 ontology node 来源，禁止 raw_label cell/variable；模板特有拆分/聚合必须显式标为 `aggregate` 并写 note，`custom`/`aggregate` 才允许 raw_label。该 taxonomy 是 AI 可起草但须人工复核的配置资产，不是自动真理。分类语义是模板填表的硬约束，与来源闸门、币种隔离同级；模板冻结或缺专用行不能成为错列理由，checking 0/0 不构成语义正确的证明。标准行及所属小计段的语义约束沉淀在 `spreading/template_rules/rating_spreading_template_v1.yaml`，`load_template_profile` 加载时硬校验（如 `right_of_use_assets` 既不得进 `Investments in subsidiaries` 行，也不得进无形资产小计段）；模板数值对账、跨表勾稽与来源完整性/防重复另由 `spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml` 声明并在 `verify_spreadsheet.py --parsed` 中校验。这些是模板映射/对账规则，不是财报陷阱，不能写进 `rules/rules.yaml`。
+`spreading.py` 是独立下游：`load_template_profile()` 加载模板 profile，`coverage_preflight()` 比较 `parsed.json` 的 `nodes`/`raw_rows` 与 profile 必需字段，`fill_template()` 按 `node`/`raw_label`/`formula`/`constant` 写入 Excel 并应用 `value_scale`。`.adjustments.yaml` sidecar 与 `kind: adjustment` 变量已被硬拒（`load_document` / `load_template_profile` 报错），报告特有的模板 CF 聚合项改为 ontology node + fixture `@section-also <sec>`（附加辅助节点而不改道主节点）+ profile 公式，术语与 `canonical_node` 声明在 `spreading/template_rules/cf_context.yaml`。模板 sheet/行号/单元格只存在于 profile，不在 ontology；公式可引用 ontology node 与 profile 局部 `variables`（可来自 raw label），`page`/`occurrence` 消歧重名 raw label，`transform` 处理符号/绝对值/正负拆分，`optional` 跳过缺失的可选单元格；覆盖检查失败时拒绝填表，缺字段不猜数。填表引擎不重新解析 PDF，也不修改 ontology。当前内置两期 `spreading/profiles/rating_spreading_template_v1.yaml`（广东水处理为首个验证样例；空白输入行为 `ignore` 占位，待更多财报调优）。空白模板中的旧外部链接、`#REF!` 与未使用的第三期/比率列公式由 `spreading/template_repairs/rating_spreading_template_v2.yaml` 声明式修复；`scripts/repair_spreadsheet_template.py` 在填表前生成修复版模板，填表与 `verify_spreadsheet.py` 必须用同一份修复版模板。仓库 `fixtures/spreading/rating_spreading_template_v1_blank.xlsx` 作为空白模板回归夹具；pytest 会对所有已验收完整夹具自动执行修复→填表→独立验证，断言 checking 行全 0、公式问题 0、公式 diff 0。模板分类本体在 `spreading/template_taxonomy/rating_spreading_template_v1.yaml`，定义小计段、行（`standard` / `custom` / `aggregate`）、允许来源与 note 要求；`load_template_profile` 会按 cell 所属 row/section 硬校验来源分类，并拒绝未登记的模板映射。`standard` 行只能引用 ontology node 来源，禁止 raw_label cell/variable；模板特有拆分/聚合必须显式标为 `aggregate` 并写 note，`custom`/`aggregate` 才允许 raw_label。该 taxonomy 是 AI 可起草但须人工复核的配置资产，不是自动真理。分类语义是模板填表的硬约束，与来源闸门、币种隔离同级；模板冻结或缺专用行不能成为错列理由，checking 0/0 不构成语义正确的证明。标准行及所属小计段的语义约束沉淀在 `spreading/template_rules/rating_spreading_template_v1.yaml`，`load_template_profile` 加载时硬校验（如 `right_of_use_assets` 既不得进 `Investments in subsidiaries` 行，也不得进无形资产小计段）；模板数值对账、跨表勾稽与来源完整性/防重复另由 `spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml` 声明并在 `verify_spreadsheet.py --parsed` 中校验。这些是模板映射/对账规则，不是财报陷阱，不能写进 `rules/rules.yaml`。
 
 ### 2.9 模板填表：通用对账与待确认
 

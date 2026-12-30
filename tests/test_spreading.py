@@ -428,7 +428,7 @@ def test_rating_spreading_profile_loads():
     assert profile.version == "1"
     assert profile.value_scale == 0.001
     assert len(profile.cells) == 384
-    assert len(profile.variables) == 272
+    assert len(profile.variables) == 444
     assert sum(1 for cell in profile.cells if cell.kind == "ignore") == 142
     import re
 
@@ -442,15 +442,11 @@ def test_rating_spreading_profile_loads():
             )
     assert sum(1 for cell in profile.cells if cell.kind == "raw_label") == 0
     assert sum(1 for spec in profile.variables.values() if spec.kind == "raw_label") == 0
-    assert sum(1 for spec in profile.variables.values() if spec.kind == "adjustment") == 10
     company_prefix = re.compile(r"(^|_)(gz|cd|jd|mtr|hld|crl|byd|boc|ccb)(_|$)")
     assert not [name for name in profile.variables if company_prefix.search(name)]
-    for name, spec in profile.variables.items():
-        assert spec.kind in {"node", "adjustment"}
+    for spec in profile.variables.values():
+        assert spec.kind == "node"
         assert spec.page is None and spec.occurrence is None
-        if spec.kind == "adjustment":
-            assert name.startswith("raw_adjustment_")
-            assert spec.source == name
     assert profile.variables["capex_abs"].source == "capex"
     assert profile.variables["capex_abs"].transform == "abs"
     cells = {(cell.sheet, cell.cell): cell for cell in profile.cells}
@@ -645,67 +641,38 @@ def test_rating_profile_rejects_misrouted_standard_row(tmp_path: Path) -> None:
     with pytest.raises(SpreadingProfileError, match="T017"):
         load_template_profile(bad)
 
-    bad.write_text(with_expr("D43", "raw_adjustment_pl_36"), encoding="utf-8")
+    text = text.replace(
+        "variables:\n",
+        'variables:\n  raw_foo: {kind: raw_label, source: "Some Raw Label"}\n',
+        1,
+    )
+    bad.write_text(with_expr("D43", "raw_foo"), encoding="utf-8")
     with pytest.raises(SpreadingProfileError, match="standard row 不得使用 raw_label"):
         load_template_profile(bad)
 
 
-def test_fill_template_supports_template_adjustments(tmp_path):
-    import openpyxl
+def test_profile_rejects_adjustment_variable(tmp_path):
+    from finonto.spreading import SpreadingProfileError, load_template_profile
 
     data = {
         "template_id": "demo_spreading",
         "version": "1",
         "variables": {
-            "agg_cost_opt": {
-                "kind": "adjustment",
-                "source": "agg_cost",
-                "transform": "abs",
-                "optional": True,
-            }
+            "agg_cost_opt": {"kind": "adjustment", "source": "agg_cost", "optional": True}
         },
         "cells": [
             {"sheet": "BSinput", "cell": "D7", "kind": "formula", "expr": "revenue + agg_cost_opt"},
         ],
     }
-    profile = load_template_profile(_write_profile(tmp_path, data))
-    template = tmp_path / "template.xlsx"
-    wb = openpyxl.Workbook()
-    wb.active.title = "BSinput"
-    wb.save(template)
-    parsed = {
-        "nodes": {
-            "revenue": [
-                {
-                    "period": "2025-12-31",
-                    "scope": "consolidated",
-                    "currency": "HKD",
-                    "value": 1000,
-                    "page": 42,
-                    "quote": "REVENUE | 1,000",
-                }
-            ]
-        },
-        "template_adjustments": {
-            "agg_cost": [
-                {
-                    "period": "2025-12-31",
-                    "scope": "consolidated",
-                    "currency": "HKD",
-                    "value": -200,
-                    "page": 99,
-                    "quote": "Adjustment | (200)",
-                }
-            ]
-        },
-    }
-    out = tmp_path / "filled.xlsx"
-    result = fill_template(parsed, profile, template, out)
-    assert result["filled_cells"] == ["BSinput!D7"]
-    filled = openpyxl.load_workbook(out)["BSinput"]
-    assert filled["D7"].value == pytest.approx(1200)
-    assert "adjustment=agg_cost" in filled["D7"].comment.text
-    assert "page=99" in filled["D7"].comment.text
+    with pytest.raises(SpreadingProfileError, match="模板 profile variable kind 非法"):
+        load_template_profile(_write_profile(tmp_path, data))
+
+    data["variables"] = {}
+    data["cells"] = [
+        {"sheet": "BSinput", "cell": "D7", "kind": "adjustment", "source": "agg_cost"},
+    ]
+    with pytest.raises(SpreadingProfileError, match="模板 profile 未知 cell kind"):
+        load_template_profile(_write_profile(tmp_path, data))
 
 
 def test_fill_template_adds_source_comment(tmp_path):

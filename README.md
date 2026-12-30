@@ -282,7 +282,7 @@ flowchart LR
 
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
-| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 320 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
+| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 500 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
 | [rules/rules.yaml](rules/rules.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、误报原因、人工核查动作 | 升版本、补规则、配负例 |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 48 份[真实年报夹具](fixtures/real/)，已验收完整夹具自动做模板填表回归（模板空白件在 `fixtures/spreading/`）；golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线 |
 | 模板分类本体 | `spreading/template_taxonomy/*.yaml` 定义小计段/行/custom row 可承接的 node 与 note 要求，profile 载入时硬校验；AI 起草内容须人工确认 | `spreading/template_taxonomy/rating_spreading_template_v1.yaml` | 先更新 taxonomy 与负例，再改 profile |

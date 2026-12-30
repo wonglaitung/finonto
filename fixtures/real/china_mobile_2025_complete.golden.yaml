@@ -409,13 +409,13 @@ expected:
   period: '2025-12-31'
   scope: consolidated
   page: 83
-- node: income_tax_expense
+- node: income_tax_expense_hk_pl
   value: -39863000000.0
   currency: CNY
   period: '2024-12-31'
   scope: consolidated
   page: 81
-- node: income_tax_expense
+- node: income_tax_expense_hk_pl
   value: -38344000000.0
   currency: CNY
   period: '2025-12-31'

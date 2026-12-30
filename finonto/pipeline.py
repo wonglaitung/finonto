@@ -1,13 +1,10 @@
 from __future__ import annotations
 
-from typing import Any
-
 from .checks import run_checks
 from .mapper import map_rows
 from .models import Document, Finding, NodeValue, Report
 from .ontology import Ontology
 from .rules import RuleContext, RuleLibrary, apply_rules
-from .units import normalize_label, parse_number
 
 
 def analyze(doc: Document, ontology: Ontology, rules: RuleLibrary) -> Report:
@@ -25,7 +22,6 @@ def analyze(doc: Document, ontology: Ontology, rules: RuleLibrary) -> Report:
             unmapped=mapped.unmapped,
         ),
     )
-    adjustments = _build_template_adjustments(doc)
     return Report(
         source=doc.source,
         market=doc.market,
@@ -38,7 +34,6 @@ def analyze(doc: Document, ontology: Ontology, rules: RuleLibrary) -> Report:
         unmapped=mapped.unmapped,
         flags=sorted(doc.flags),
         raw_rows=doc.rows,
-        template_adjustments=adjustments,
     )
 
 
@@ -65,61 +60,3 @@ def _source_guard(
             )
         )
     return kept, findings
-
-
-def _build_template_adjustments(doc: Document) -> dict[str, list[dict[str, Any]]]:
-    result: dict[str, list[dict[str, Any]]] = {}
-    for key, terms in sorted(doc.adjustment_rules.items()):
-        buckets: dict[tuple[str, str, str], dict[str, Any]] = {}
-        for term in terms:
-            label = str(term["label"])
-            page = term.get("page")
-            occurrence = int(term.get("occurrence") or 1)
-            transform = str(term.get("transform") or "none")
-            sign = float(term.get("sign", 1))
-            target_label = normalize_label(label)
-            matches = [
-                row
-                for row in doc.rows
-                if normalize_label(row.label) == target_label
-                and (page is None or row.page == int(page))
-            ]
-            if len(matches) < occurrence:
-                continue
-            row = matches[occurrence - 1]
-            for index, period in enumerate(row.periods):
-                number = (
-                    parse_number(row.raw_values[index]) if index < len(row.raw_values) else None
-                )
-                if number is None:
-                    continue
-                value = number * row.unit
-                if transform == "abs":
-                    value = abs(value)
-                elif transform == "negate":
-                    value = -value
-                elif transform == "positive":
-                    value = value if value > 0 else 0.0
-                elif transform == "negative":
-                    value = value if value < 0 else 0.0
-                elif transform == "negative_abs":
-                    value = -value if value < 0 else 0.0
-                value *= sign
-                bucket_key = (period, row.scope, row.currency)
-                bucket = buckets.get(bucket_key)
-                if bucket is None:
-                    buckets[bucket_key] = {
-                        "period": period,
-                        "scope": row.scope,
-                        "currency": row.currency,
-                        "value": value,
-                        "page": str(row.page),
-                        "quote": str(row.quote),
-                    }
-                else:
-                    bucket["value"] = float(bucket["value"]) + value
-                    bucket["page"] = f"{bucket['page']},{row.page}"
-                    bucket["quote"] = f"{bucket['quote']} || {row.quote}"
-        if buckets:
-            result[key] = [buckets[k] for k in sorted(buckets)]
-    return result

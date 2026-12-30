@@ -15,7 +15,9 @@
 應佔聯營公司盈利減虧損 | 2,512 | 2,413
 應佔合營企業盈利減虧損 | 223 | 685
 除稅前盈利 | 6,470 | 8,238
+@section pl_tax_hk
 所得稅撥回（/ 支出） | 48 | (955)
+@section
 本年度盈利 | 6,518 | 7,283
 本公司股東 | 5,653 | 6,296
 非控股權益 | 865 | 987
@@ -63,15 +65,33 @@
 權益總額 | 340,886 | 340,577
 @page 198
 除稅前盈利 | 6,470 | 8,238
+@section pl_finance_hk_component
 利息收入 | (719) | (946)
+@section
+@section-also 22
 股息收入 | (20) | (30)
+@section-also
+@section-also 22
 轉讓附屬公司權益之（收益）/虧損淨額 | (584) | 2
+@section-also
+@section-also 22
 出售投資物業收益淨額 | (8) | (93)
+@section-also
+@section-also 22
 存貨撥備淨額 | 94 | 193
+@section-also
+@section-also 22
 應收貿易賬款之減值虧損淨額 | 11 | 36
+@section-also
+@section-also 22
 按公允價值計量且其變動計入損益之金融資產之投資之公允價值收益淨額 | (44) | (43)
+@section-also
+@section-also 22
 公允價值（收益）/虧損淨額 | (67) | 71
+@section-also
+@section-also 22
 投資物業及發展中投資物業之公允價值（增加）/減少 | (160) | 1,514
+@section-also
 銀行及其他借貸 | 5,421 | 6,844
 租賃負債 | 35 | 40
 資本化之金額 | (3,012) | (4,553)
@@ -84,58 +104,136 @@
 @section
 應佔聯營公司盈利減虧損 | (2,512) | (2,413)
 應佔合營企業盈利減虧損 | (223) | (685)
+@section-also 22
 外幣兌換收益淨額 | (39) | (40)
+@section-also
+@section-also 22
 其他營運活動現金流量 | 44 | 57
+@section-also
+@statement CF
 減少應收分期款及應收貸款 | 723 | 1,462
+@statement
+@statement CF
 （增加）/減少購買物業訂金 | (63) | 12
+@statement
+@statement CF
 減少存貨 | 7,119 | 5,823
+@statement
+@statement CF
 減少應收賬款、預付費用及按金 | 1,146 | 496
+@statement
+@statement CF
 減少應收客戶合約工程款 | 1 | 29
+@statement
 @page 199
+@statement CF
 （增加）/減少保管賬存款 | (78) | 133
+@statement
+@statement CF
 減少被限制使用的現金 | 87 | 59
+@statement
+@statement CF
 增加（/ 減少）應付賬款及應付費用 | 527 | (1,067)
+@statement
+@statement CF
 增加（/ 減少）應付客戶合約工程款 | 5 | (93)
+@statement
+@statement CF
 增加已收租約及其他按金 | 53 | 63
+@statement
+@statement CF
 （減少）/增加已收預售樓宇訂金及其他合約負債 | (1,758) | 815
+@statement
 營運業務所得的現金 | 12,918 | 16,415
 已收利息 | 169 | 306
 已付稅款 | (435) | (683)
 香港以外 | (327) | (741)
 營運活動所得的現金淨額 | 12,325 | 15,297
 購買投資物業及其他物業、廠房及設備之支出 | (3,722) | (2,815)
+@section-also 58
 出售投資物業及其他物業、廠房及設備所得款項 | 100 | 337
+@section-also
+@section-also 58
 償還自（/ 借款予）聯營公司淨額 | 9 | (265)
+@section-also
+@section-also 58
 借款予合營企業淨額 | (5,802) | (2,350)
+@section-also
+@section-also 58
 增加投資聯營公司 | (15) | (12)
+@section-also
+@section-also 58
 減少聯營公司資本 | – | 194
+@section-also
+@section-also 58
 增加投資合營企業 | (124) | –
+@section-also
+@section-also 58
 減少合營企業資本 | 534 | 517
+@section-also
+@section-also 58
 所支付款項 | (168) | (782)
+@section-also
+@section-also 58
 投資所得款項 | 358 | 554
+@section-also
+@section-also 58
 收購附屬公司之現金流出淨額 | – | (338)
+@section-also
+@section-also 58
 轉讓附屬公司之現金流入淨額 | 1,075 | 2,221
+@section-also
 @section cf_investing
 已收利息 | 553 | 612
 @section
 已收聯營公司股息 | 2,880 | 2,877
+@section-also 58
 已收合營企業股息 | 1,014 | 1,566
+@section-also
+@section-also 58
 投資之股息 | 20 | 30
+@section-also
+@section-also 58
 財務機構定期存款 | (5,088) | (4,214)
+@section-also
 投資活動所用的現金淨額 | (8,376) | (1,868)
 @page 200
+@section-also 76
 償還予（/ 借入自）非控股權益淨額 | (438) | 122
+@section-also
+@section-also 76
 銀行新來借款 | 46,784 | 58,579
+@section-also
+@section-also 76
 償還銀行借款 | (49,331) | (61,469)
+@section-also
+@section-also 76
 發行擔保票據所得款項淨額 | 687 | 300
+@section-also
+@section-also 76
 償還擔保票據 | (9,619) | (6,334)
+@section-also
+@section-also 76
 發行可換股債券所得款項淨額 | 7,924 | –
+@section-also
+@section-also 76
 增加同母系附屬公司借款 | 14,403 | 3,788
+@section-also
+@section-also 76
 （減少）/增加關連公司借款 | (217) | 93
+@section-also
+@section-also 76
 支付租賃負債之本金部分 | (286) | (300)
+@section-also
+@section-also 76
 支付利息及其他借貸成本 | (5,468) | (7,024)
+@section-also
+@section-also 76
 支付本公司股東之股息 | (8,715) | (8,715)
+@section-also
+@section-also 76
 支付非控股權益股息 | (472) | (239)
+@section-also
 融資活動所用的現金淨額 | (4,748) | (21,199)
 現金及現金等價物減少之淨額 | (799) | (7,770)
 於一月一日之現金及現金等價物 | 10,785 | 18,638
