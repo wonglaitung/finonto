@@ -70,17 +70,19 @@ python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
 python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
   --profile spreading/profiles/<template>.yaml \
   --template <repaired.xlsx> \
+  --period-map current=2026-12-31 prior=2025-12-31 \
   --out reports/<issuer>_spread/filled.xlsx
 python scripts/verify_spreadsheet.py reports/<issuer>_spread/filled.xlsx \
   --template <repaired.xlsx> \
   --parsed reports/<issuer>_parsed/parsed.json \
   --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml \
+  --period-map current=2026-12-31 prior=2025-12-31 \
   --auto-check --require-ok --json
 ```
 
-`--require-ok` 透過 `require_balanced()` 在 checking/reconciliation/formula/source 任一失敗時以非零碼拒絕交付，禁止由不平的 fill 出確認稿；本地報告由 `spreading/template_rules/local_reports.yaml` + `tests/test_local_reports.py` 納入 `verify.py` 門禁，未解的本地 convention 差異以 `pending` 鎖定確切失敗集合防退化。`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板。`fill-template` 会加载 profile + template taxonomy；若 taxonomy/语义规则不接受来源分类会直接失败。`--value-scale` 在非默认模板单位（如元 vs 千元）时显式指定；非日历年报的 `period_columns`/reconciliation 期间也要用对应变体。
+`--require-ok` 透過 `require_balanced()` 在 checking/reconciliation/formula/source 任一失敗時以非零碼拒絕交付，禁止由不平的 fill 出確認稿；本地報告由 `spreading/template_rules/local_reports.yaml` + `tests/test_local_reports.py` 納入 `verify.py` 門禁，未解的本地 convention 差異以 `pending` 鎖定確切失敗集合防退化。`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板。`fill-template` 会加载 profile + template taxonomy；若 taxonomy/语义规则不接受来源分类会直接失败。`--value-scale` 在非默认模板单位（如元 vs 千元）时显式指定；profile 与 reconciliation 用 `current`/`prior` 期间槽（默认 2025-12-31／2024-12-31），非默认年度用 `--period-map current=2026-12-31 prior=2025-12-31` 显式绑定（填表与校验须用同一映射）。
 
-`filled.xlsx` 的每个写入值带 `FINONTO SOURCE` 批注（page、node/raw label、quote）；落入 custom row 的值另带 `TEMPLATE NOTE`。批量审计（只对覆盖预检通过的夹具填表验证）：
+`filled.xlsx` 的每个写入值带 `FINONTO SOURCE` 批注（page、node/raw label、quote，跨页聚合另加 `source_pages=`）；落入 custom row 的值另带 `TEMPLATE NOTE`；若 formula 结果為 0 且無任何來源 node/quote（未披露），不寫 comment。模板特有 CF 分項的術語表在 `spreading/template_rules/cf_context.yaml`，以 `@section-also <sec>` 綁定 ontology node。批量审计（只对覆盖预检通过的夹具填表验证）：
 
 ```bash
 python scripts/audit_real_fixtures.py \
@@ -282,7 +284,7 @@ flowchart LR
 
 | 层 | 回答什么 | 当前内容 | 怎么改 |
 |---|---|---|---|
-| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 500 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
+| [ontology/credit_core.yaml](ontology/credit_core.yaml) | 财报科目是什么、和谁有什么关系 | 502 个节点、A/H 双市场别名 + 英文通用别名、21 条公式/约束 | 补别名/节点/关系；同市场别名冲突在加载时硬失败 |
 | [rules/rules.yaml](rules/rules.yaml) | 该查什么陷阱 | v0.7，S001~S020，条件 → 动作；提示语含观察、误报原因、人工核查动作 | 升版本、补规则、配负例 |
 | [fixtures/](fixtures/) + [eval/](eval/) | 怎么算对 | 9 份合成夹具 + 48 份[真实年报夹具](fixtures/real/)，已验收完整夹具自动做模板填表回归（模板空白件在 `fixtures/spreading/`）；golden + [baseline](eval/baseline.json) + [gate](eval/gate.yaml) | 加夹具/golden，显式重建基线 |
 | 模板分类本体 | `spreading/template_taxonomy/*.yaml` 定义小计段/行/custom row 可承接的 node 与 note 要求，profile 载入时硬校验；AI 起草内容须人工确认 | `spreading/template_taxonomy/rating_spreading_template_v1.yaml` | 先更新 taxonomy 与负例，再改 profile |

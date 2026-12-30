@@ -28,10 +28,12 @@ finonto/                 包：document → mapper → checks → rules → pipe
   evaluation.py          抽取级指标、基线、门禁
   attribution.py         错题归因与补本体/补规则建议
   spreading.py            模板 profile/taxonomy/rules 加载、覆盖检查与填表引擎
+  periods.py              期间槽（current/prior）解析与 --period-map 绑定
+  cf_context.py           模板 CF 术语 schema 加载器（cf_context.yaml）
 spreading/profiles/      模板 profile 映射与变量
 spreading/template_taxonomy/  模板小计段/行（standard/custom/aggregate）分類本體
-spreading/template_rules/  模板语义规则、对账/跨表/来源完整性规格与负例
-ontology/credit_core.yaml  500 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
+spreading/template_rules/  模板语义规则、对账/跨表/来源完整性规格与负例；cf_context.yaml（CF 术语 schema）、local_reports.yaml（本地报告 gate）
+ontology/credit_core.yaml  502 个节点（核心财务科目、现金流桥接、模板所需标准报表行项、银行/保险科目）、A股/港股别名+英文通用别名、21 条关系
 rules/rules.yaml             v0.7 规则库（S001~S020），提示语须给出观察/误报原因/人工核查动作
 fixtures/                  文本夹具 + golden 标注
 eval/                      baseline.json、gate.yaml、error_log.json（生成物）
