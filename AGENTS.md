@@ -102,6 +102,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 | 新增夹具/期望值 | `<name>.golden.yaml`、`dataset_digest`、基线（经确认） |
 | 改指标/阈值 | `evaluation.py`、`eval/gate.yaml`、README、测试 |
 | 改报告字段 | `Report.to_dict`、CLI 文本输出、eval/attribution 消费者、文档 |
+| 本地报告／确认稿门禁 | `spreading/template_rules/local_reports.yaml`（value_scale／period_map／pending 锁定）、`tests/test_local_reports.py`、`verify_spreadsheet.py --require-ok`／`require_balanced`、`fill-spreading-template` 与 `verify-spreading-template` 技能、README/ARCHITECTURE |
 
 ## 测试要求
 
@@ -129,7 +130,7 @@ python -m finonto eval --write-baseline # 仅在评测集有意变更时重建�
 - **PDF 适配器是 best-effort**：真实年报文本会换行、串列；评测只认文本夹具，PDF 用于 `--pages` 试跑和制作夹具。扫描页由 `dump-pdf --ocr auto`（默认）用 RapidOCR + PyMuPDF 提取文本，OCR 结果仍需按原文抄录并 `check-source`。
 - **跨币种**：HKD 与 CNY 的同名节点不会合并勾稽；不要为了“凑上”而做汇率换算。
 - **不要用 profile 的 `raw_label` 绕过 ontology 缺口**：标准财报科目（PPE、投资物业、借款、股本、费用、税项等）必须先落 ontology node，并补 A_SHARE/HKEX/common 简繁体/英文 aliases；profile 对这类行必须用 `kind: node`。只有模板自定义行、模板特有拆分/聚合才用 `raw_label`/`formula`。缺节点/别名时回补 ontology，不得把单份报告的措辞写死进 profile 冒充通用映射。
-- **`optional` 不能掩盖标准行缺口**：profile 的 `optional` 只用于报告确实没有的行业特有/可选行；不得为了让 coverage preflight 通过而把未映射的标准报表行设为 `optional`。B 填表后必须用 `verify-spreading-template` 独立验证 checking 行归零、公式保留且无公式错误；coverage 通过 ≠ 模板平。
+- **`optional` 不能掩盖标准行缺口**：profile 的 `optional` 只用于报告确实没有的行业特有/可选行；不得为了让 coverage preflight 通过而把未映射的标准报表行设为 `optional`。B 填表后必须用 `verify-spreading-template --require-ok` 独立验证 checking 行归零、reconciliation 全过、公式保留且无公式错误；非 0 checking／reconciliation 是 stop signal，`require_balanced()` 抛 `SpreadsheetBalanceError`，禁止由不平的 fill 出确认稿；coverage 通过 ≠ 模板平。未解决的本地 convention 差异须在 `local_reports.yaml` 以 `pending` 锁定确切失败集合防退化。
 
 ## 完成标准
 

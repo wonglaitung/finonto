@@ -135,6 +135,24 @@ class ValidationResult:
             or self.source_issues
         )
 
+    def failure_summary(self) -> list[str]:
+        failures: list[str] = []
+        for check in self.checks:
+            if not check.passed:
+                failures.append(f"checking {check.sheet}!{check.cell}: {check.detail}")
+        for issue in self.formula_issues:
+            failures.append(f"formula_issue {issue.sheet}!{issue.cell}: {issue.error}")
+        for diff in self.formula_diffs:
+            failures.append(f"formula_diff {diff.sheet}!{diff.cell}")
+        for item in self.reconciliations:
+            if not item.passed:
+                failures.append(f"reconciliation {item.id} {item.sheet}!{item.cell}: {item.detail}")
+        for source_issue in self.source_issues:
+            failures.append(
+                f"source_issue {source_issue.kind} {source_issue.node}: {source_issue.detail}"
+            )
+        return failures
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "workbook": self.workbook,
@@ -654,3 +672,14 @@ def _formula_map(path: str | Path) -> dict[tuple[str, str], str]:
                 if isinstance(cell.value, str) and cell.value.startswith("="):
                     formulas[(worksheet.title, cell.coordinate)] = cell.value
     return formulas
+
+
+class SpreadsheetBalanceError(ValueError):
+    pass
+
+
+def require_balanced(result: ValidationResult) -> None:
+    if not result.ok:
+        raise SpreadsheetBalanceError(
+            f"模板未平帳，禁止交付：{result.workbook}\n" + "\n".join(result.failure_summary())
+        )

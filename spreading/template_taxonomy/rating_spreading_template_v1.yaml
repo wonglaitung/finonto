@@ -818,6 +818,8 @@ rows:
     label: Change in Accruals & Other C.L.
     kind: aggregate
     accepts:
+    - change_in_operating_receivables_a_share_cf_opt
+    - change_in_operating_receivables_a_share_cf
     - restricted_cash_decrease_cf
     - decrease_in_long_term_cf
     - other_cf_operating
@@ -1945,6 +1947,8 @@ rows:
     label: Transfer from/(to) reserve
     kind: aggregate
     accepts:
+    - retained_earnings_closing_equity_rollforward_opt
+    - retained_earnings_closing_equity_rollforward
     - income_tax_expense_a_pl_opt
     - income_tax_expense_hk_pl_opt
     - income_tax_expense_a_pl

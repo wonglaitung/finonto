@@ -1,0 +1,20 @@
+version: 1
+base_profile: spreading/profiles/rating_spreading_template_v1.yaml
+base_reconciliation: spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml
+reports:
+  - id: guangdong_water_spread
+    fixture: reports/guangdong_water_spread/Guangdong_Complete_FY202512.txt
+    value_scale: 0.001
+    period_map: {}
+  - id: china_dongxiang_2026_spread
+    fixture: reports/china_dongxiang_2026_spread/china_dongxiang_2026.txt
+    value_scale: 0.001
+    period_map: {current: '2026-03-31', prior: '2025-03-31'}
+    pending:
+      reason: "同事 HKEX 現金流表列報 convention 與通用模板衝突（財務開支不加回、已收利息列經營而非投資、應收變動行位）；待人工確認，不為單一報告改共享 profile。"
+      expected_check_failures: {CFinput!E1: 32916.0, CFinput!G1: 4902.0}
+      expected_recon_failures: {R023: 1384004000.0, R024: 1636354000.0}
+  - id: jidong_haidebao_2025_spread
+    fixture: reports/jidong_haidebao_2025_spread/jidong_haidebao_2025.txt
+    value_scale: 1
+    period_map: {}

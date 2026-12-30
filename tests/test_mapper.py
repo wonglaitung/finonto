@@ -116,3 +116,16 @@ def test_section_also_adds_secondary_node_without_diverting_primary(tmp_path):
     result = map_rows(load_document(path), ONTOLOGY)
     assert [v.value_base for v in result.nodes["investment_income"]] == [1000.0]
     assert [v.value_base for v in result.nodes["cf22_term_029"]] == [1000.0]
+
+
+def test_equity_rollforward_closing_retained_earnings(tmp_path):
+    path = tmp_path / "equity.txt"
+    path.write_text(
+        "@market A_SHARE\n@page 9\n@unit 元\n@currency CNY\n@period 2025-12-31\n"
+        "@section equity_rollforward\n"
+        "未分配利润 | 118404029\n"
+        "@section\n",
+        encoding="utf-8",
+    )
+    result = map_rows(load_document(path), ONTOLOGY)
+    assert result.nodes["retained_earnings_closing_equity_rollforward"][0].value_base == 118404029.0

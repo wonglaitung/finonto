@@ -13,7 +13,7 @@ This skill is read-only: it never edits the workbook, never re-parses PDFs, and 
 
 - Do not trust cached formula values from `openpyxl`; evaluate formula cells recursively.
 - Do not overwrite or silently fix template formulas. Report changed/missing formulas separately.
-- Any non-zero checking cell is a failure. Do not call a workbook validated just because it opens.
+- Any non-zero checking cell or failed reconciliation is a failure. Do not call a workbook validated just because it opens. Run with `--require-ok` whenever the result gates a delivery: `require_balanced()` raises `SpreadsheetBalanceError` listing the exact failing checks/reconciliations and returns a non-zero exit code.
 - Distinguish **template/data issues** from **fill issues**: missing inputs, blank required rows, legacy `[1]` external links, `#REF!`, and unsupported formulas are all reported as issues.
 - Treat `validation.ok=false` as a stop signal; report exact sheet/cell values before proceeding.
 - Passing template checks only proves arithmetic/formula integrity, not line/section classification. A reference Checking workbook's H annotations are review aids, not automatic truth; inconsistent notes/formulas must be reported as pending, not silently copied or patched.
@@ -26,10 +26,10 @@ From repository root:
 ```bash
 python scripts/verify_spreadsheet.py <filled.xlsx> \
   --template <original_template.xlsx> \
-  --auto-check --json
+  --auto-check --require-ok --json
 ```
 
-`--auto-check` scans the first 10 rows for cells containing `check` in the label and evaluates formula cells in that row. For explicit checks:
+`--require-ok` refuses delivery when any checking cell, reconciliation, formula issue/diff or source issue fails. `--auto-check` scans the first 10 rows for cells containing `check` in the label and evaluates formula cells in that row. For explicit checks:
 
 ```bash
 python scripts/verify_spreadsheet.py <filled.xlsx> \
@@ -45,6 +45,7 @@ Arguments:
 - `--template`: original/blank template `.xlsx`; compares all formula cells for missing or changed formulas.
 - `--check SHEET!CELL[=EXPECTED]`: explicit checking cells; repeatable; default expected `0`.
 - `--auto-check`: discover checking rows automatically when no `--check` is provided.
+- `--require-ok`: exit non-zero via `require_balanced()` when the workbook is not balanced (any failed checking, reconciliation, formula issue/diff or source issue); use it as the delivery gate before producing a confirmation draft.
 - `--json`: machine-readable output.
 - `--parsed <parsed.json>` + `--reconciliation <spec.yaml>`: run external total tie-out, cross-statement articulation and source completeness/duplicate checks. Use `--value-scale` when the report template uses a different scale than the spec default, and `--period-map current=... prior=...` matching `fill-template` when the report uses non-default fiscal-year period slots.
 

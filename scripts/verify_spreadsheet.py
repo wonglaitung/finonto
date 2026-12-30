@@ -10,7 +10,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from finonto.periods import parse_period_map  # noqa: E402
-from finonto.spreadsheet import parse_check_spec, validate_workbook  # noqa: E402
+from finonto.spreadsheet import (  # noqa: E402
+    parse_check_spec,
+    require_balanced,
+    validate_workbook,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -36,6 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--period-map", nargs="*", help="期间槽绑定，如 current=2026-12-31 prior=2025-12-31"
     )
+    parser.add_argument(
+        "--require-ok", action="store_true", help="未平帐/稽核失败时以非零退出码拒绝交付"
+    )
     parser.add_argument("--json", action="store_true", help="输出 JSON")
     args = parser.parse_args(argv)
 
@@ -50,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
         value_scale=args.value_scale,
         period_map=parse_period_map(args.period_map),
     )
+    if args.require_ok:
+        require_balanced(result)
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
     else:

@@ -75,10 +75,10 @@ python scripts/verify_spreadsheet.py reports/<issuer>_spread/filled.xlsx \
   --template <repaired.xlsx> \
   --parsed reports/<issuer>_parsed/parsed.json \
   --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml \
-  --auto-check --json
+  --auto-check --require-ok --json
 ```
 
-`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板。`fill-template` 会加载 profile + template taxonomy；若 taxonomy/语义规则不接受来源分类会直接失败。`--value-scale` 在非默认模板单位（如元 vs 千元）时显式指定；非日历年报的 `period_columns`/reconciliation 期间也要用对应变体。
+`--require-ok` 透過 `require_balanced()` 在 checking/reconciliation/formula/source 任一失敗時以非零碼拒絕交付，禁止由不平的 fill 出確認稿；本地報告由 `spreading/template_rules/local_reports.yaml` + `tests/test_local_reports.py` 納入 `verify.py` 門禁，未解的本地 convention 差異以 `pending` 鎖定確切失敗集合防退化。`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板。`fill-template` 会加载 profile + template taxonomy；若 taxonomy/语义规则不接受来源分类会直接失败。`--value-scale` 在非默认模板单位（如元 vs 千元）时显式指定；非日历年报的 `period_columns`/reconciliation 期间也要用对应变体。
 
 `filled.xlsx` 的每个写入值带 `FINONTO SOURCE` 批注（page、node/raw label、quote）；落入 custom row 的值另带 `TEMPLATE NOTE`。批量审计（只对覆盖预检通过的夹具填表验证）：
 

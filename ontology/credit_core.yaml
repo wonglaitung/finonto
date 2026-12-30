@@ -1,4 +1,4 @@
-version: '0.90'
+version: '0.93'
 domain: liquidity_and_cash_quality
 markets:
 - A_SHARE
@@ -4644,6 +4644,7 @@ nodes:
   aliases:
     A_SHARE:
     - 递延所得税资产增加
+    - 递延所得税资产的增加
     HKEX:
     - 递延所得税资产增加
     common:
@@ -4654,6 +4655,7 @@ nodes:
   aliases:
     A_SHARE:
     - 递延所得税负债减少
+    - 递延所得税负债的减少
     HKEX:
     - 递延所得税负债减少
     common:
@@ -5731,7 +5733,7 @@ nodes:
     HKEX:
     - 於二零二六年三月三十一日之結餘
     common: []
-- id: retained_earnings_equity_rollforward_jd
+- id: retained_earnings_closing_equity_rollforward
   name_zh: 期末未分配利润（权益变动表）
   statement: BS
   aliases:
@@ -5739,7 +5741,7 @@ nodes:
     HKEX: []
     common: []
   section_aliases:
-    equity_rollforward_jd:
+    equity_rollforward:
       A_SHARE:
       - 未分配利润
       HKEX: []
@@ -6028,6 +6030,26 @@ nodes:
     CF:
       A_SHARE: []
       HKEX: [经营性应收项目的增加]
+      common: []
+- id: change_in_operating_receivables_a_share_cf
+  name_zh: 经营性应收项目的增加（现金流补充）
+  statement: CF
+  aliases:
+    A_SHARE:
+    - 经营性应收项目的增加
+    HKEX: []
+    common: []
+- id: bank_interest_income_cf_adjustment
+  name_zh: 银行利息收入（现金流补充调整）
+  statement: CF
+  aliases:
+    A_SHARE: []
+    HKEX: []
+    common: []
+  section_aliases:
+    cf_interest_adjustment:
+      A_SHARE: []
+      HKEX: [Bank interest income]
       common: []
 relations:
 - id: usable_cash
