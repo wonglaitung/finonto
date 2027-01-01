@@ -37,15 +37,19 @@ FinOnto 的核心不是「让模型更会猜」，而是把财报分析里的临
 | `/change <描述>` | [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 通用缺口回流：補 ontology／規則／測試 |
 | `/check`、`/eval`、`/baseline` | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 全量門禁與基線 |
 
-例：一份 2026 年報 → Spreading
+例：一份 2026 年報 → Spreading（技能連環執行，不用手動搬檔案）
 
-1. 你：`/parse-report reports/acme_2026.pdf`
-   技能輸出 `reports/acme_2026_parsed/parsed.json`（每格帶 page/quote；覆蓋缺口會先問你）。
-2. 你：`/fill-template`（指向上面的 `parsed.json`）
-   技能先問 profile／taxonomy，並確認期間綁定（2026-12-31／2025-12-31），再填出
-   `reports/acme_2026_spread/filled.xlsx`；checking／reconciliation 全部歸零才交付，
-   否則停下歸因（補 ontology／夾具，或列 `pending`）。
-3. 可選：`/verify-template` 獨立覆核 `filled.xlsx`；收到同事 H 欄時在確認稿標出差異。
+```
+/parse-report reports/acme_2026.pdf  ->  /fill-template  ->  reports/acme_2026_spread/filled.xlsx
+```
+
+1. 說 `/parse-report reports/acme_2026.pdf`：技能把 PDF 解析成
+   `reports/acme_2026_parsed/parsed.json`（逐格帶 page/quote；遇到覆蓋缺口先問你）。
+2. 同一流程接著說 `/fill-template`（或「繼續填模板」）：技能自動接上剛產出的
+   `parsed.json`，確認 profile／taxonomy 與期間綁定（2026-12-31／2025-12-31），
+   直接填出 `reports/acme_2026_spread/filled.xlsx`；checking／reconciliation 未歸零
+   就停下歸因，不出稿。
+3. 可選 `/verify-template` 獨立覆核；收到同事 H 欄時在確認稿標出差異。
 
 技能自帶 hard rules、人工 gate 與低層命令示例；每步要做什麼、誰拍板見 [§4 客户旅程](#4-客户旅程与判断权)，CLI 與示例入口見 [§8 示例与命令入口](#8-示例与命令入口)。技能與命令**不是熱加載**，改完 `.opencode/` 要重啟 opencode。
 
