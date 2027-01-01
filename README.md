@@ -32,24 +32,21 @@ FinOnto 的核心不是「让模型更会猜」，而是把财报分析里的临
 |---|---|---|
 | `/parse-report <pdf>` | [parse-financial-report](.opencode/skills/parse-financial-report/SKILL.md) | `reports/<issuer>_parsed/parsed.json`（帶 page/quote 證據） |
 | `/fill-template` | [fill-spreading-template](.opencode/skills/fill-spreading-template/SKILL.md) | `filled.xlsx`（coverage → fill → 獨立驗證，不平不交付） |
+| `/report-to-template <pdf>` | 串接 parse + fill | 一句話由 PDF → `parsed.json` → `filled.xlsx`（仍過人工 gate 與 `--require-ok`） |
 | `/verify-template` | [verify-spreading-template](.opencode/skills/verify-spreading-template/SKILL.md) | 獨立驗 checking／公式／reconciliation |
 | `/forecast-report` | [analyze-cash-flow](.opencode/skills/analyze-cash-flow/SKILL.md) | `report.md`（`parsed.json` + 顯式假設） |
 | `/change <描述>` | [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 通用缺口回流：補 ontology／規則／測試 |
 | `/check`、`/eval`、`/baseline` | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 全量門禁與基線 |
 
-例：一份 2026 年報 → Spreading（技能連環執行，不用手動搬檔案）
+例：一份 2026 年報 → Spreading（一句話連環執行）
 
 ```
-/parse-report reports/acme_2026.pdf  ->  /fill-template  ->  reports/acme_2026_spread/filled.xlsx
+/report-to-template reports/acme_2026.pdf
 ```
 
-1. 說 `/parse-report reports/acme_2026.pdf`：技能把 PDF 解析成
-   `reports/acme_2026_parsed/parsed.json`（逐格帶 page/quote；遇到覆蓋缺口先問你）。
-2. 同一流程接著說 `/fill-template`（或「繼續填模板」）：技能自動接上剛產出的
-   `parsed.json`，確認 profile／taxonomy 與期間綁定（2026-12-31／2025-12-31），
-   直接填出 `reports/acme_2026_spread/filled.xlsx`；checking／reconciliation 未歸零
-   就停下歸因，不出稿。
-3. 可選 `/verify-template` 獨立覆核；收到同事 H 欄時在確認稿標出差異。
+技能會在同一流程自動串接：`parse-financial-report` → `reports/acme_2026_parsed/parsed.json` →
+`fill-spreading-template`（確認 profile／taxonomy／期間綁定）→ `reports/acme_2026_spread/filled.xlsx`；
+遇到覆蓋缺口或 checking／reconciliation 未歸零會停下問你，不會出不平的稿。
 
 技能自帶 hard rules、人工 gate 與低層命令示例；每步要做什麼、誰拍板見 [§4 客户旅程](#4-客户旅程与判断权)，CLI 與示例入口見 [§8 示例与命令入口](#8-示例与命令入口)。技能與命令**不是熱加載**，改完 `.opencode/` 要重啟 opencode。
 
@@ -284,7 +281,7 @@ python scripts/verify.py --determinism
 | [verify-spreading-template](.opencode/skills/verify-spreading-template/SKILL.md) | 独立验证 filled Spreading 模板的公式、checking 行、公式保留与 reconciliation；只读不改文件 |
 | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 仅改共享资产时跑的全量门禁；单份解析由 `check-source` 自验 |
 | [AGENTS.md](AGENTS.md) | AI 必须遵守的项目规则、不变量与变更清单 |
-| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/parse-report`、`/forecast-report`、`/fill-template`、`/verify-template`、`/new-report`、`/review` |
+| [.opencode/commands/](.opencode/commands/) | `/check`、`/eval`、`/baseline`、`/change`、`/parse-report`、`/forecast-report`、`/fill-template`、`/report-to-template`、`/verify-template`、`/new-report`、`/review` |
 | [finonto/transcription.py](finonto/transcription.py) | 独立校验：夹具每行科目名和数值必须在指定页原文中找到 |
 
 低层命令按需使用：
