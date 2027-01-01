@@ -10,7 +10,7 @@ FinOnto 的核心不是「让模型更会猜」，而是把财报分析里的临
 
 - **ontology**（`ontology/credit_core.yaml`）：标准财务节点、市场别名、公式/约束；只表达通用财报概念，不承载某张 Spreading 模板的 sheet、行号、单元格或公司自定义行。
 - **financial trap rules**（`rules/rules.yaml`）：条件 → 动作的财报陷阱规则与提示语；提示语写明观察到什么、可能误报原因、人工应查什么，并配正负例。
-- **template layer**（`spreading/`）：`template_taxonomy` 定义小计段/行/custom row 可承接的语义类别；`template_rules` 保存标准行/小计段语义约束与 reconciliation 对账规格；`template_repairs` 修复空白模板旧公式；`profiles` 作为下游映射层，支持 `node` / `raw_label` / `formula` / `constant` / `ignore`，只消费标准 node/明确受限的模板自定义项，不反向修改 ontology。
+- **template layer**（`spreading/`）：`template_taxonomy` 定义小计段/行/custom row 可承接的语义类别；`template_rules` 保存标准行/小计段语义约束与 reconciliation 对账规格；`template_repairs` 修复空白模板旧公式；`profiles` 作为下游映射层（引擎支持 `node` / `raw_label` / `formula` / `constant` / `ignore`；**当前内置 profile 是 0 `raw_label`、0 `required_raw_labels`，实际只用 `node` / `formula` / `constant` / `ignore`**），只消费标准 node/明确受限的模板自定义项，不反向修改 ontology。
 - **fixtures / golden / baseline**（`fixtures/`、`eval/`）：事实与门禁；数字进入夹具前须有 page/quote 并经 `check-source`；夹具、golden 或基线变更必须显式重建基线。
 - **判断权分层**：AI 可起草解析候选、profile/taxonomy/rules 草稿、失败归因和测试；人拍板共享资产、分类语义、假设、待确认项、基线和提交；确定性代码只裁决机械不变量——来源闸门、映射、单位/期间/口径勾稽、规则路由、公式保留、reconciliation、确定性与评测门禁。**AI 起草的 taxonomy/rules/profile 本身不是 ground truth，loader/gate PASS 只证明「符合当前规约」，不证明规约本身正确；未确认的分类必须标 `pending`，不能猜。**
 - **越来越准靠错题回流**：新别名/新节点、新规则+负例、新夹具/golden、taxonomy/reconciliation 修正和回归测试一起进入资产；`verify.py` 防老样本退化，但它不是「系统自己学会」，而是人/AI 在改资产。
@@ -74,7 +74,7 @@ flowchart TD
 
 数字一旦经过 `check-source` 进入夹具，后面的运行时全部是确定性代码：`RawRow` → 别名映射 → `G001` 来源闸门 → 按 `(period, scope, currency)` 勾稽与规则 → `Report` / `parsed.json` → 下游预测或填表。运行时**不调用 LLM 自动映射**。
 
-模板填表的 `profile` 不是纯 `node_id` 列表：它支持 `node` / `raw_label` / `formula` / `constant` / `ignore`；标准财报科目应走 ontology node，模板自定义/拆分才用 `raw_label`/`formula`。`template_taxonomy` 校验每个 cell 所属小计段与 row 可承接的来源/语义，`template_rules` 保存标准行/小计段约束，reconciliation spec 校验填后外部总额、内部平衡、跨表勾稽与来源完整性/防重复；这些都属于下游模板治理层，不进入 ontology，也不进入 `rules/rules.yaml`。
+模板填表的 `profile` 不是纯 `node_id` 列表：引擎支持 `node` / `raw_label` / `formula` / `constant` / `ignore`，但**当前内置 profile 已不用 `raw_label`（0 個 cell/variable、0 條 `required_raw_labels`）**，實際只用 `node` / `formula` / `constant` / `ignore`；標準財報科目走 ontology node，模板特有拆分/聚合走 ontology node + `@section-also` + profile 公式，`raw_label` 僅為引擎對 custom/aggregate 行的保留能力。`template_taxonomy` 校验每个 cell 所属小计段与 row 可承接的来源/语义，`template_rules` 保存标准行/小计段约束，reconciliation spec 校验填后外部总额、内部平衡、跨表勾稽与来源完整性/防重复；这些都属于下游模板治理层，不进入 ontology，也不进入 `rules/rules.yaml`。
 
 ## 4. 客户旅程与判断权
 
@@ -144,7 +144,7 @@ flowchart TD
     C1 -- 失败 --> G2{"人决定<br/>回 A / 改 profile / 取消"}
     G2 -- 回 A --> A["parse-financial-report"]
     G2 -- 改 profile --> G1
-    C1 -- 通过 --> C2["代码：fill-template<br/>node/raw_label/formula/constant + source comments"]
+    C1 -- 通过 --> C2["代码：fill-template<br/>node/formula/constant + source comments"]
     C2 --> OUT["filled.xlsx + filled cells"]
     OUT --> C3["代码：verify_spreadsheet<br/>formula + checking + reconciliation"]
     C3 -- 失败 --> G2
@@ -246,7 +246,7 @@ flowchart LR
 | 模板分类本体 | `spreading/template_taxonomy/*.yaml` 定义小计段/行/custom row 可承接的 node 与 note 要求，profile 载入时硬校验；AI 起草内容须人工确认 | `spreading/template_taxonomy/rating_spreading_template_v1.yaml` | 先更新 taxonomy 与负例，再改 profile |
 | 模板语义规则/对账 | 标准行不得承载非同类节点；对账/跨表/来源完整性由 `*.reconciliation.yaml` 校验；不进财报 `rules/rules.yaml` | `spreading/template_rules/rating_spreading_template_v1.yaml`、`*.reconciliation.yaml` | 新增错列/对账样例必须补规则与负例 |
 | 模板修复/空白模板 | 修复空白模板的旧外部链接、`#REF!`、未用公式；提供存量回归空白夹具 | `spreading/template_repairs/rating_spreading_template_v2.yaml`、`fixtures/spreading/rating_spreading_template_v1_blank.xlsx` | 用 repair script 生成修复版；填表与验证共用同一份 |
-| 模板 profile YAML | 模板单元格怎么消费标准值 | `finonto/spreading.py` 支持 `node`/`raw_label`/`formula`/`constant`/`ignore`、`value_scale`、`variables`、符号变换、重名限定、可选单元格和覆盖预检；已内置 `spreading/profiles/rating_spreading_template_v1.yaml` | 按模板版本维护、跨公司复用；不改 ontology |
+| 模板 profile YAML | 模板单元格怎么消费标准值 | `finonto/spreading.py` 引擎支持 `node`/`raw_label`/`formula`/`constant`/`ignore`、`value_scale`、`variables`、符号变换、重名限定、可选单元格和覆盖预检；已内置 `spreading/profiles/rating_spreading_template_v1.yaml`（當前 0 `raw_label`，實際只用 node/formula/constant/ignore） | 按模板版本维护、跨公司复用；不改 ontology |
 
 真实夹具的原文证据行已提交在 [fixtures/real/evidence/](fixtures/real/evidence/)，`verify.py` 在全新机器上也会跑 `source-check`，不是 skip。
 
