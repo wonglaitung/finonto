@@ -24,75 +24,20 @@ FinOnto 的核心不是「让模型更会猜」，而是把财报分析里的临
 
 ## 2. 快速开始
 
-在仓库根目录安装：
+安装：`python -m pip install -r requirements-dev.txt`
 
-```bash
-python -m pip install -r requirements-dev.txt
-```
+日常在 opencode 裡用技能（slash command），不用手敲底層 CLI：
 
-### A. 解析财报：PDF → `parsed.json`
+| 你說 | 技能 | 結果 |
+|---|---|---|
+| `/parse-report <pdf>` | [parse-financial-report](.opencode/skills/parse-financial-report/SKILL.md) | `reports/<issuer>_parsed/parsed.json`（帶 page/quote 證據） |
+| `/fill-template` | [fill-spreading-template](.opencode/skills/fill-spreading-template/SKILL.md) | `filled.xlsx`（coverage → fill → 獨立驗證，不平不交付） |
+| `/verify-template` | [verify-spreading-template](.opencode/skills/verify-spreading-template/SKILL.md) | 獨立驗 checking／公式／reconciliation |
+| `/forecast-report` | [analyze-cash-flow](.opencode/skills/analyze-cash-flow/SKILL.md) | `report.md`（`parsed.json` + 顯式假設） |
+| `/change <描述>` | [extend-finonto](.opencode/skills/extend-finonto/SKILL.md) | 通用缺口回流：補 ontology／規則／測試 |
+| `/check`、`/eval`、`/baseline` | [verify-finonto](.opencode/skills/verify-finonto/SKILL.md) | 全量門禁與基線 |
 
-在 opencode 里可直接说 `/parse-report <pdf路径>`。等价的低层命令：
-
-```bash
-mkdir -p reports/<issuer>_parsed
-python -m finonto dump-pdf <pdf> --out reports/<issuer>_parsed/dump.txt
-# 人工/AI 按 dump 写 reports/<issuer>_parsed/fixture.txt
-python -m finonto check-source reports/<issuer>_parsed/fixture.txt \
-  --dump reports/<issuer>_parsed/dump.txt
-python -m finonto run reports/<issuer>_parsed/fixture.txt \
-  --out reports/<issuer>_parsed/parsed.json
-```
-
-`parsed.json` 包含 `raw_rows`、`nodes`、`derived`、`checks`、`findings`、`unmapped`，以及 `periods/scopes/currencies` 覆盖信息。
-
-
-### C. 现金流预测：`parsed.json` → `report.md`
-
-```bash
-mkdir -p reports
-cp .opencode/skills/analyze-cash-flow/assumptions.example.json reports/assumptions.json
-python -m finonto forecast-report reports/<issuer>_parsed/parsed.json \
-  --assumptions reports/assumptions.json \
-  --out reports/<issuer>_forecast
-```
-
-也可用技能 `/forecast-report`。预测只消费 `parsed.json` 与显式假设，不重新解析 PDF、不读取模板。若 A 保存了 `check-source --json` 输出，可加 `--source-check <json>`。
-
-### B. 填写模板：`parsed.json` + template profile/taxonomy → `filled.xlsx`
-
-```bash
-python scripts/repair_spreadsheet_template.py <blank.xlsx> \
-  --repair spreading/template_repairs/rating_spreading_template_v2.yaml \
-  --out <repaired.xlsx>
-python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
-  --profile spreading/profiles/<template>.yaml --check --json
-python -m finonto fill-template reports/<issuer>_parsed/parsed.json \
-  --profile spreading/profiles/<template>.yaml \
-  --template <repaired.xlsx> \
-  --period-map current=2026-12-31 prior=2025-12-31 \
-  --out reports/<issuer>_spread/filled.xlsx
-python scripts/verify_spreadsheet.py reports/<issuer>_spread/filled.xlsx \
-  --template <repaired.xlsx> \
-  --parsed reports/<issuer>_parsed/parsed.json \
-  --reconciliation spreading/template_rules/rating_spreading_template_v1.reconciliation.yaml \
-  --period-map current=2026-12-31 prior=2025-12-31 \
-  --auto-check --require-ok --json
-```
-
-`--require-ok` 透過 `require_balanced()` 在 checking/reconciliation/formula/source 任一失敗時以非零碼拒絕交付，禁止由不平的 fill 出確認稿；本地報告由 `spreading/template_rules/local_reports.yaml` + `tests/test_local_reports.py` 納入 `verify.py` 門禁，未解的本地 convention 差異以 `pending` 鎖定確切失敗集合防退化。`repair_spreadsheet_template.py` 只清理空白模板中的旧外部链接、`#REF!`、未使用的第三期和比率列公式；填表与验证必须使用同一份修复版模板。`fill-template` 会加载 profile + template taxonomy；若 taxonomy/语义规则不接受来源分类会直接失败。`--value-scale` 在非默认模板单位（如元 vs 千元）时显式指定；profile 与 reconciliation 用 `current`/`prior` 期间槽（默认 2025-12-31／2024-12-31），非默认年度用 `--period-map current=2026-12-31 prior=2025-12-31` 显式绑定（填表与校验须用同一映射）。
-
-`filled.xlsx` 的每个写入值带 `FINONTO SOURCE` 批注（page、node/raw label、quote，跨页聚合另加 `source_pages=`）；落入 custom row 的值另带 `TEMPLATE NOTE`；若 formula 结果為 0 且無任何來源 node/quote（未披露），不寫 comment。模板特有 CF 分項的術語表在 `spreading/template_rules/cf_context.yaml`，以 `@section-also <sec>` 綁定 ontology node。批量审计（只对覆盖预检通过的夹具填表验证）：
-
-```bash
-python scripts/audit_real_fixtures.py \
-  --template reports/audit/rating_spreading_template_v2.xlsx \
-  --out reports/audit/summary.json
-```
-
-也可用技能 `/fill-template`。B 先过 Profile gate、Taxonomy gate 和 coverage preflight；缺字段时停下回到 A 补覆盖，不用模板旧值或猜数。若收到同事/人工的 Checking 参考表，只能作为复核线索：可把其 H 栏复制到确认副本同一栏位供对照；H 为 `OK` 时可在 `OK` 后附上已核对数值，但 H 中公式/注释可能不完整或有笔误，不能盲抄。未确认的分类、拆分、流动/非流动或 roll-forward 差异，要作为 `pending` 标出，并在确认稿用中文写明目前做法原因、差异影响、需确认的问题与选项；个案 row/cell/金额留在 reports/fixtures，不写入共享文档或 `rules/rules.yaml`。
-
-旧入口 `finonto report` / `/new-report` / `analyze-new-report` 暂时保留用于既有 PDF→现金流流程；新主流程使用 A/C/B。技能与命令**不是热加载**，改完 `.opencode/` 要重启 opencode。
+技能自帶 hard rules、人工 gate 與低層命令示例；每步要做什麼、誰拍板見 [§4 客户旅程](#4-客户旅程与判断权)，CLI 與示例入口見 [§8 示例与命令入口](#8-示例与命令入口)。技能與命令**不是熱加載**，改完 `.opencode/` 要重啟 opencode。
 
 ## 3. 运行时链路
 
@@ -206,7 +151,7 @@ flowchart TD
 
 - **AI 判断**：profile/taxonomy 映射草稿、待确认项的中文原因与选项、失败归因、缺字段建议。
 - **人判断**：模板/profile 是否配对；taxonomy 的小计段/行语义是否与模板标签或同事 golden 一致；缺失字段怎么处理；待确认的分类、拆分、流动/非流动、roll-forward 是否接受；公式校验失败是模板映射还是数据问题。
-- **代码判断**：coverage preflight、模板写入、注释生成、公式/checking 校验、reconciliation、来源完整性与确定性门禁。
+- **代码判断**：coverage preflight、模板写入、注释生成、公式/checking 校验、reconciliation、来源完整性与确定性门禁；`verify_spreadsheet.py --require-ok`（`require_balanced`）在任一未平時拒絕交付，本地報告由 `spreading/template_rules/local_reports.yaml` + `tests/test_local_reports.py` 納入 `verify.py`，未解 convention 以 `pending` 鎖定確切失敗集合。
 - **不在这里做**：解析 PDF、修改 ontology、用旧模板值补缺；不能因 checking 0/0 就宣称分类语义正确。
 
 ### D. 错题回流：`/change <描述>` → `extend-finonto`
